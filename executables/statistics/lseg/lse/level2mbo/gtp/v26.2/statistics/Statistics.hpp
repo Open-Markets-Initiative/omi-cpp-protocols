@@ -7,14 +7,13 @@
 
 #include "Settings.hpp"
 #include "../pcap/Parser.hpp"
-#include "cpp/binary/modern/lseg/lse/level2mbo/gtp/v26.2/definitions.hpp"
+#include "cpp/binary/advanced/lseg/lse/level2mbo/gtp/v26.2/messages/session.hpp"
 
 namespace statistics {
 
 // Lseg Gtp C++ statistics
 struct Statistics {
 
-    lseg::lse::level2mbo::gtp::v26_2::MessageIterator message;
     packet::Parser& parser;
     const statistics::Options& options;
 
@@ -24,6 +23,8 @@ struct Statistics {
     uint64_t total_messages = 0;
     uint64_t unknown_messages = 0;
     uint64_t heartbeats = 0;
+    // messages dispatch recognised; the rest of total_messages is unknown
+    uint64_t matched_messages = 0;
 
     // message counters
     uint64_t system_event_message = 0;
@@ -39,73 +40,43 @@ struct Statistics {
     explicit Statistics(const statistics::Options& options, packet::Parser& parser)
      : parser{ parser }, options{ options } {}
 
-    // process a frame: every tree carrying its transport reads it
+    // process udp packet: the session layer walks the segment and dispatches
+    // each message back to this handler
     void udp() {
         const auto& frame = parser.frame();
 
-        if (frame.is_udp()) {
-            walk_message(frame);
-        }
+        lseg::lse::level2mbo::gtp::v26_2::process_segment(*this, frame.payload, frame.payload_len, parser.source.timestamp_ns(), frame);
+
+        // whatever dispatch did not recognise is unknown
+        unknown_messages = total_messages - matched_messages;
     }
 
-    // walk the Packet tree's datagrams
-    void walk_message(const packet::Frame& frame) {
-        message.initialize(frame.payload, frame.payload_len);
+    // called once per segment, before any message is dispatched
+    lseg::lse::level2mbo::gtp::v26_2::seq_action on_transport_header(const lseg::lse::level2mbo::gtp::v26_2::unit_header& transport, const packet::Frame&) {
+        total_messages += transport.message_count.get().value();
 
-        while (message.next()) {
-            process_message(message.message, message.message_type);
-        }
+        return lseg::lse::level2mbo::gtp::v26_2::seq_action::process;
     }
 
-    // count a message of the Packet tree
-    void process_message(const std::byte*, const std::uint8_t message_type) {
-        switch (message_type) {
-            case 0x53:
-                ++total_messages;
-                ++system_event_message;
-                break;
-            case 0x70:
-                ++total_messages;
-                ++instrument_directory_message;
-                break;
-            case 0x48:
-                ++total_messages;
-                ++instrument_status_message;
-                break;
-            case 0x41:
-                ++total_messages;
-                ++add_order_mbo_message;
-                break;
-            case 0x65:
-                ++total_messages;
-                ++add_order_short_mbo_message;
-                break;
-            case 0x79:
-                ++total_messages;
-                ++order_book_clear_message;
-                break;
-            case 0x50:
-                ++total_messages;
-                ++trade_message;
-                break;
-            case 0x77:
-                ++total_messages;
-                ++statistics_message;
-                break;
-            case 0x6A:
-                ++total_messages;
-                ++statistics_update_message;
-                break;
-
-            default:
-                ++total_messages;
-                ++unknown_messages;
-                if (options.verbose) {
-                    std::cerr << "Unknown message_type: " << static_cast<int>(message_type) << std::endl;
-                }
-                break;
-        }
-    }
+    // one overload per dispatched message
+    void on_message(const lseg::lse::level2mbo::gtp::v26_2::system_event_message&, std::uint64_t, const lseg::lse::level2mbo::gtp::v26_2::unit_header&)
+        { ++system_event_message; ++matched_messages; }
+    void on_message(const lseg::lse::level2mbo::gtp::v26_2::instrument_directory_message&, std::uint64_t, const lseg::lse::level2mbo::gtp::v26_2::unit_header&)
+        { ++instrument_directory_message; ++matched_messages; }
+    void on_message(const lseg::lse::level2mbo::gtp::v26_2::instrument_status_message&, std::uint64_t, const lseg::lse::level2mbo::gtp::v26_2::unit_header&)
+        { ++instrument_status_message; ++matched_messages; }
+    void on_message(const lseg::lse::level2mbo::gtp::v26_2::add_order_mbo_message&, std::uint64_t, const lseg::lse::level2mbo::gtp::v26_2::unit_header&)
+        { ++add_order_mbo_message; ++matched_messages; }
+    void on_message(const lseg::lse::level2mbo::gtp::v26_2::add_order_short_mbo_message&, std::uint64_t, const lseg::lse::level2mbo::gtp::v26_2::unit_header&)
+        { ++add_order_short_mbo_message; ++matched_messages; }
+    void on_message(const lseg::lse::level2mbo::gtp::v26_2::order_book_clear_message&, std::uint64_t, const lseg::lse::level2mbo::gtp::v26_2::unit_header&)
+        { ++order_book_clear_message; ++matched_messages; }
+    void on_message(const lseg::lse::level2mbo::gtp::v26_2::trade_message&, std::uint64_t, const lseg::lse::level2mbo::gtp::v26_2::unit_header&)
+        { ++trade_message; ++matched_messages; }
+    void on_message(const lseg::lse::level2mbo::gtp::v26_2::statistics_message&, std::uint64_t, const lseg::lse::level2mbo::gtp::v26_2::unit_header&)
+        { ++statistics_message; ++matched_messages; }
+    void on_message(const lseg::lse::level2mbo::gtp::v26_2::statistics_update_message&, std::uint64_t, const lseg::lse::level2mbo::gtp::v26_2::unit_header&)
+        { ++statistics_update_message; ++matched_messages; }
 
     // report statistics
     void report() {

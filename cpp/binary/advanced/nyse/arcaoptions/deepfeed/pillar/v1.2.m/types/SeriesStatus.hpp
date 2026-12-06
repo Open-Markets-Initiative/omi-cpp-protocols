@@ -17,16 +17,22 @@ struct series_status {
         trading_halt = '4',
         resume = '5',
         suspend = '6',
+        core_pre_opening_eth_eligible_only = '7',
         pre_opening = 'P',
         begin_accepting_orders = 'B',
+        early_session_eth_eligible_only = 'E',
         core_session = 'O',
+        late_session_eth_eligible_only = 'L',
         closed = 'X'
     };
 
-    static constexpr std::array<std::pair<std::string_view, enum_type>, 7> from_string_map = {{
+    static constexpr std::array<std::pair<std::string_view, enum_type>, 10> from_string_map = {{
         {"Begin Accepting Orders", enum_type::begin_accepting_orders},
         {"Closed", enum_type::closed},
+        {"Core Pre Opening Eth Eligible Only", enum_type::core_pre_opening_eth_eligible_only},
         {"Core Session", enum_type::core_session},
+        {"Early Session Eth Eligible Only", enum_type::early_session_eth_eligible_only},
+        {"Late Session Eth Eligible Only", enum_type::late_session_eth_eligible_only},
         {"Pre Opening", enum_type::pre_opening},
         {"Resume", enum_type::resume},
         {"Suspend", enum_type::suspend},
@@ -38,9 +44,12 @@ struct series_status {
             case enum_type::trading_halt: return "Trading Halt";
             case enum_type::resume: return "Resume";
             case enum_type::suspend: return "Suspend";
+            case enum_type::core_pre_opening_eth_eligible_only: return "Core Pre Opening Eth Eligible Only";
             case enum_type::pre_opening: return "Pre Opening";
             case enum_type::begin_accepting_orders: return "Begin Accepting Orders";
+            case enum_type::early_session_eth_eligible_only: return "Early Session Eth Eligible Only";
             case enum_type::core_session: return "Core Session";
+            case enum_type::late_session_eth_eligible_only: return "Late Session Eth Eligible Only";
             case enum_type::closed: return "Closed";
             default: return "unknown";
         }

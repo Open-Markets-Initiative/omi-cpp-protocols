@@ -38,7 +38,7 @@ class SettlementMessage {
 
     std::uint32_t trade_date() const { return wire::read_u32_le(at(10)); }
 
-    Decimal settlement_price() const { return Decimal(static_cast<std::int64_t>(wire::read_u64_le(at(14))), -4); }
+    Decimal settlement_price() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(14))), -4); }
 
     Issue issue() const { return static_cast<Issue>(wire::read_char(at(22))); }
 

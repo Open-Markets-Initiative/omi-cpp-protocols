@@ -3,6 +3,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <optional>
 
 namespace cme::mdp3::v5 {
 
@@ -15,9 +16,9 @@ struct SubFraction {
     using type = std::uint8_t;
 static const type no_value = 255;
 
-    // default constructor
+    // default constructor: the null the model states, so an unset field reads as no value
     constexpr SubFraction()
-     : value{ 0 } {}
+     : value{ no_value } {}
 
     // standard constructor
     constexpr explicit SubFraction(const std::uint8_t &value)
@@ -26,6 +27,12 @@ static const type no_value = 255;
     // get value of SubFraction field
     [[nodiscard]] std::uint8_t get() const {
         return value;
+    }
+
+    // value, or empty where it equals the null sentinel
+    [[nodiscard]] std::optional<std::uint8_t> try_get() const {
+        const auto current = get();
+        return current == no_value ? std::nullopt : std::optional<std::uint8_t>{ current };
     }
 
   protected:

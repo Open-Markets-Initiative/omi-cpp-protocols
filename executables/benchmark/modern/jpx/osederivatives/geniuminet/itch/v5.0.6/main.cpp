@@ -53,10 +53,10 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->odd_lot_size.get());
             checksum += bench::digest(message->round_lot_size.get());
             checksum += bench::digest(message->block_lot_size.get());
-            checksum += bench::digest(message->nominal_value.get());
+            checksum += bench::digest(message->nominal_value.integer());
             checksum += bench::digest(message->number_of_legs.get());
             checksum += bench::digest(message->underlying_orderbook_id.get());
-            checksum += bench::digest(message->strike_price.get());
+            checksum += (static_cast<std::uint32_t>(message->strike_price.integer()) != 0x080000000U ? bench::digest(message->strike_price.integer()) : std::uint64_t{0});
             checksum += bench::digest(message->expiration_date.get());
             checksum += bench::digest(message->decimals_in_strike_price.get());
             checksum += bench::digest(message->put_or_call.get());
@@ -72,8 +72,8 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->nanoseconds.get());
             checksum += bench::digest(message->order_book_id.get());
             checksum += bench::digest(message->tick_size.get());
-            checksum += bench::digest(message->price_from.get());
-            checksum += bench::digest(message->price_to.get());
+            checksum += (static_cast<std::uint32_t>(message->price_from.integer()) != 0x080000000U ? bench::digest(message->price_from.integer()) : std::uint64_t{0});
+            checksum += (static_cast<std::uint32_t>(message->price_to.integer()) != 0x080000000U ? bench::digest(message->price_to.integer()) : std::uint64_t{0});
         } else if (iterator.message_type == protocol::SystemEventMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::SystemEventMessage::parse(iterator.message);
             checksum += bench::digest(message->nanoseconds.get());
@@ -88,10 +88,9 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->nanoseconds.get());
             checksum += bench::digest(message->order_id.get());
             checksum += bench::digest(message->order_book_id.get());
-            checksum += bench::digest(message->side.get());
             checksum += bench::digest(message->order_book_position.get());
             checksum += bench::digest(message->quantity.get());
-            checksum += bench::digest(message->price.get());
+            checksum += (static_cast<std::uint32_t>(message->price.integer()) != 0x080000000U ? bench::digest(message->price.integer()) : std::uint64_t{0});
             checksum += bench::digest(message->order_attributes.Force());
             checksum += bench::digest(message->order_attributes.ShortSell());
             checksum += bench::digest(message->order_attributes.MarketBid());
@@ -104,10 +103,9 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->nanoseconds.get());
             checksum += bench::digest(message->order_id.get());
             checksum += bench::digest(message->order_book_id.get());
-            checksum += bench::digest(message->side.get());
             checksum += bench::digest(message->order_book_position.get());
             checksum += bench::digest(message->quantity.get());
-            checksum += bench::digest(message->price.get());
+            checksum += (static_cast<std::uint32_t>(message->price.integer()) != 0x080000000U ? bench::digest(message->price.integer()) : std::uint64_t{0});
             checksum += bench::digest(message->order_attributes.Force());
             checksum += bench::digest(message->order_attributes.ShortSell());
             checksum += bench::digest(message->order_attributes.MarketBid());
@@ -121,24 +119,18 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->nanoseconds.get());
             checksum += bench::digest(message->order_id.get());
             checksum += bench::digest(message->order_book_id.get());
-            checksum += bench::digest(message->side.get());
             checksum += bench::digest(message->executed_quantity.get());
             checksum += bench::digest(message->match_id.get());
             checksum += bench::digest(message->combo_group_id.get());
-            checksum += bench::digest(message->participant_id_owner.get());
-            checksum += bench::digest(message->participant_id_counterparty.get());
         } else if (iterator.message_type == protocol::OrderExecutedWithPriceMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::OrderExecutedWithPriceMessage::parse(iterator.message);
             checksum += bench::digest(message->nanoseconds.get());
             checksum += bench::digest(message->order_id.get());
             checksum += bench::digest(message->order_book_id.get());
-            checksum += bench::digest(message->side.get());
             checksum += bench::digest(message->executed_quantity.get());
             checksum += bench::digest(message->match_id.get());
             checksum += bench::digest(message->combo_group_id.get());
-            checksum += bench::digest(message->owner_participant_id.get());
-            checksum += bench::digest(message->counterparty_participant_id.get());
-            checksum += bench::digest(message->trade_price.get());
+            checksum += (static_cast<std::uint32_t>(message->trade_price.integer()) != 0x080000000U ? bench::digest(message->trade_price.integer()) : std::uint64_t{0});
             checksum += bench::digest(message->occurred_at_cross.get());
             checksum += bench::digest(message->printable.get());
         } else if (iterator.message_type == protocol::OrderReplaceMessage::message_type) {
@@ -146,10 +138,9 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->nanoseconds.get());
             checksum += bench::digest(message->order_id.get());
             checksum += bench::digest(message->order_book_id.get());
-            checksum += bench::digest(message->side.get());
             checksum += bench::digest(message->new_orderbook_position.get());
             checksum += bench::digest(message->quantity.get());
-            checksum += bench::digest(message->price.get());
+            checksum += (static_cast<std::uint32_t>(message->price.integer()) != 0x080000000U ? bench::digest(message->price.integer()) : std::uint64_t{0});
             checksum += bench::digest(message->order_attributes.Force());
             checksum += bench::digest(message->order_attributes.ShortSell());
             checksum += bench::digest(message->order_attributes.MarketBid());
@@ -161,18 +152,14 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->nanoseconds.get());
             checksum += bench::digest(message->order_id.get());
             checksum += bench::digest(message->order_book_id.get());
-            checksum += bench::digest(message->side.get());
         } else if (iterator.message_type == protocol::TradeMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::TradeMessage::parse(iterator.message);
             checksum += bench::digest(message->nanoseconds.get());
             checksum += bench::digest(message->match_id.get());
             checksum += bench::digest(message->combo_group_id.get());
-            checksum += bench::digest(message->side.get());
             checksum += bench::digest(message->quantity.get());
             checksum += bench::digest(message->order_book_id.get());
-            checksum += bench::digest(message->trade_price.get());
-            checksum += bench::digest(message->owner_participant_id.get());
-            checksum += bench::digest(message->counterparty_participant_id.get());
+            checksum += (static_cast<std::uint32_t>(message->trade_price.integer()) != 0x080000000U ? bench::digest(message->trade_price.integer()) : std::uint64_t{0});
             checksum += bench::digest(message->printable.get());
             checksum += bench::digest(message->occurred_at_cross.get());
         } else if (iterator.message_type == protocol::EquilibriumPriceUpdate::message_type) {
@@ -181,7 +168,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->order_book_id.get());
             checksum += bench::digest(message->available_bid_quantity_at_equilibrium_price.get());
             checksum += bench::digest(message->available_ask_quantity_at_equilibrium_price.get());
-            checksum += bench::digest(message->equilibrium_price.get());
+            checksum += (static_cast<std::uint32_t>(message->equilibrium_price.integer()) != 0x080000000U ? bench::digest(message->equilibrium_price.integer()) : std::uint64_t{0});
         }
     }
 

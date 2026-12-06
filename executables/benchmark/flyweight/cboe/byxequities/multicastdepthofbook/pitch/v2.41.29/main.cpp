@@ -61,7 +61,7 @@ struct Reader {
         checksum += bench::digest(message.quantity());
         checksum += bench::digest(message.symbol_short());
         checksum += bench::digest(message.price().mantissa());
-        checksum += bench::digest(message.add_order_flags().display());
+        checksum += bench::digest(message.add_flags().display());
     }
 
     void on(const protocol::AddOrderShortMessage& message) {
@@ -72,7 +72,7 @@ struct Reader {
         checksum += bench::digest(message.quantity_short());
         checksum += bench::digest(message.symbol_short());
         checksum += bench::digest(message.price_short().mantissa());
-        checksum += bench::digest(message.add_order_flags().display());
+        checksum += bench::digest(message.add_flags().display());
     }
 
     void on(const protocol::AddOrderExpandedMessage& message) {
@@ -83,9 +83,7 @@ struct Reader {
         checksum += bench::digest(message.quantity());
         checksum += bench::digest(message.symbol_long());
         checksum += bench::digest(message.price().mantissa());
-        checksum += bench::digest(message.add_order_flags().display());
-        checksum += bench::digest(message.participant_id());
-        checksum += bench::digest(message.customer_indicator());
+        checksum += bench::digest(message.add_flags().display());
     }
 
     void on(const protocol::OrderExecutedMessage& message) {
@@ -126,8 +124,8 @@ struct Reader {
         checksum += bench::digest(message.order_id());
         checksum += bench::digest(message.quantity());
         checksum += bench::digest(message.price().mantissa());
-        checksum += bench::digest(message.modify_order_flags().display());
-        checksum += bench::digest(message.modify_order_flags().priority());
+        checksum += bench::digest(message.modify_flags().display());
+        checksum += bench::digest(message.modify_flags().priority());
     }
 
     void on(const protocol::ModifyOrderShortMessage& message) {
@@ -136,8 +134,8 @@ struct Reader {
         checksum += bench::digest(message.order_id());
         checksum += bench::digest(message.quantity_short());
         checksum += bench::digest(message.price_short().mantissa());
-        checksum += bench::digest(message.modify_order_flags().display());
-        checksum += bench::digest(message.modify_order_flags().priority());
+        checksum += bench::digest(message.modify_flags().display());
+        checksum += bench::digest(message.modify_flags().priority());
     }
 
     void on(const protocol::DeleteOrderMessage& message) {
@@ -203,11 +201,11 @@ struct Reader {
         checksum += bench::digest(message.time_offset());
         checksum += bench::digest(message.symbol_long());
         checksum += bench::digest(message.auction_type());
-        checksum += bench::digest(message.reference_price());
+        checksum += bench::digest(message.reference_price().mantissa());
         checksum += bench::digest(message.buy_shares());
         checksum += bench::digest(message.sell_shares());
-        checksum += bench::digest(message.indicative_price());
-        checksum += bench::digest(message.auction_only_price());
+        checksum += bench::digest(message.indicative_price().mantissa());
+        checksum += bench::digest(message.auction_only_price().mantissa());
     }
 
     void on(const protocol::AuctionSummaryMessage& message) {

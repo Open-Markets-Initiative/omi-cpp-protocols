@@ -14,20 +14,20 @@ struct stream_offset {
     static constexpr std::size_t size = 8;
     static constexpr bool is_optional = false;
 
-    using result_type = required<std::uint64_t>;
+    using result_type = required<std::int64_t>;
     using storage_type = result_type;
 
     constexpr stream_offset()
      : value{ 0 } {}
 
-    constexpr stream_offset(std::uint64_t v)
+    constexpr stream_offset(std::int64_t v)
      : value{ v } {}
 
     [[nodiscard]] constexpr result_type get() const {
         return result_type{value};
     }
 
-    constexpr void set(std::uint64_t v) {
+    constexpr void set(std::int64_t v) {
         value = v;
     }
 
@@ -39,6 +39,6 @@ struct stream_offset {
     }
 
   protected:
-    std::uint64_t value;
+    std::int64_t value;
 };
 }

@@ -63,7 +63,7 @@ struct Reader {
         checksum += bench::digest(message.fields.nominal_value.get().value());
         checksum += bench::digest(message.fields.number_of_legs.get().value());
         checksum += bench::digest(message.fields.underlying_orderbook_id.get().value());
-        checksum += bench::digest(message.fields.strike_price.get().value());
+        checksum += (message.fields.strike_price.get().has_value() ? bench::digest(message.fields.strike_price.get().value()) : std::uint64_t{0});
         checksum += bench::digest(message.fields.expiration_date.get().value());
         checksum += bench::digest(message.fields.decimals_in_strike_price.get().value());
         checksum += bench::digest(message.fields.put_or_call.get().value());
@@ -87,8 +87,8 @@ struct Reader {
         checksum += bench::digest(message.fields.nanoseconds.get().value());
         checksum += bench::digest(message.fields.order_book_id.get().value());
         checksum += bench::digest(message.fields.tick_size.get().value());
-        checksum += bench::digest(message.fields.price_from.get().value());
-        checksum += bench::digest(message.fields.price_to.get().value());
+        checksum += (message.fields.price_from.get().has_value() ? bench::digest(message.fields.price_from.get().value()) : std::uint64_t{0});
+        checksum += (message.fields.price_to.get().has_value() ? bench::digest(message.fields.price_to.get().value()) : std::uint64_t{0});
     }
 
     void on_message(const protocol::system_event_message& message, std::uint64_t, const protocol::packet_header&) {
@@ -115,10 +115,9 @@ struct Reader {
         checksum += bench::digest(message.fields.nanoseconds.get().value());
         checksum += bench::digest(message.fields.order_id.get().value());
         checksum += bench::digest(message.fields.order_book_id.get().value());
-        checksum += bench::digest(message.fields.side.get().value());
         checksum += bench::digest(message.fields.order_book_position.get().value());
         checksum += bench::digest(message.fields.quantity.get().value());
-        checksum += bench::digest(message.fields.price.get().value());
+        checksum += (message.fields.price.get().has_value() ? bench::digest(message.fields.price.get().value()) : std::uint64_t{0});
         checksum += bench::digest(message.fields.order_attributes.has_force());
         checksum += bench::digest(message.fields.order_attributes.has_short_sell());
         checksum += bench::digest(message.fields.order_attributes.has_market_bid());
@@ -135,10 +134,9 @@ struct Reader {
         checksum += bench::digest(message.fields.nanoseconds.get().value());
         checksum += bench::digest(message.fields.order_id.get().value());
         checksum += bench::digest(message.fields.order_book_id.get().value());
-        checksum += bench::digest(message.fields.side.get().value());
         checksum += bench::digest(message.fields.order_book_position.get().value());
         checksum += bench::digest(message.fields.quantity.get().value());
-        checksum += bench::digest(message.fields.price.get().value());
+        checksum += (message.fields.price.get().has_value() ? bench::digest(message.fields.price.get().value()) : std::uint64_t{0});
         checksum += bench::digest(message.fields.order_attributes.has_force());
         checksum += bench::digest(message.fields.order_attributes.has_short_sell());
         checksum += bench::digest(message.fields.order_attributes.has_market_bid());
@@ -156,12 +154,9 @@ struct Reader {
         checksum += bench::digest(message.fields.nanoseconds.get().value());
         checksum += bench::digest(message.fields.order_id.get().value());
         checksum += bench::digest(message.fields.order_book_id.get().value());
-        checksum += bench::digest(message.fields.side.get().value());
         checksum += bench::digest(message.fields.executed_quantity.get().value());
         checksum += bench::digest(message.fields.match_id.get().value());
         checksum += bench::digest(message.fields.combo_group_id.get().value());
-        checksum += bench::digest(message.fields.participant_id_owner.get().value());
-        checksum += bench::digest(message.fields.participant_id_counterparty.get().value());
     }
 
     void on_message(const protocol::order_executed_with_price_message& message, std::uint64_t, const protocol::packet_header&) {
@@ -171,13 +166,10 @@ struct Reader {
         checksum += bench::digest(message.fields.nanoseconds.get().value());
         checksum += bench::digest(message.fields.order_id.get().value());
         checksum += bench::digest(message.fields.order_book_id.get().value());
-        checksum += bench::digest(message.fields.side.get().value());
         checksum += bench::digest(message.fields.executed_quantity.get().value());
         checksum += bench::digest(message.fields.match_id.get().value());
         checksum += bench::digest(message.fields.combo_group_id.get().value());
-        checksum += bench::digest(message.fields.owner_participant_id.get().value());
-        checksum += bench::digest(message.fields.counterparty_participant_id.get().value());
-        checksum += bench::digest(message.fields.trade_price.get().value());
+        checksum += (message.fields.trade_price.get().has_value() ? bench::digest(message.fields.trade_price.get().value()) : std::uint64_t{0});
         checksum += bench::digest(message.fields.occurred_at_cross.get().value());
         checksum += bench::digest(message.fields.printable.get().value());
     }
@@ -189,10 +181,9 @@ struct Reader {
         checksum += bench::digest(message.fields.nanoseconds.get().value());
         checksum += bench::digest(message.fields.order_id.get().value());
         checksum += bench::digest(message.fields.order_book_id.get().value());
-        checksum += bench::digest(message.fields.side.get().value());
         checksum += bench::digest(message.fields.new_orderbook_position.get().value());
         checksum += bench::digest(message.fields.quantity.get().value());
-        checksum += bench::digest(message.fields.price.get().value());
+        checksum += (message.fields.price.get().has_value() ? bench::digest(message.fields.price.get().value()) : std::uint64_t{0});
         checksum += bench::digest(message.fields.order_attributes.has_force());
         checksum += bench::digest(message.fields.order_attributes.has_short_sell());
         checksum += bench::digest(message.fields.order_attributes.has_market_bid());
@@ -208,7 +199,6 @@ struct Reader {
         checksum += bench::digest(message.fields.nanoseconds.get().value());
         checksum += bench::digest(message.fields.order_id.get().value());
         checksum += bench::digest(message.fields.order_book_id.get().value());
-        checksum += bench::digest(message.fields.side.get().value());
     }
 
     void on_message(const protocol::trade_message& message, std::uint64_t, const protocol::packet_header&) {
@@ -218,12 +208,9 @@ struct Reader {
         checksum += bench::digest(message.fields.nanoseconds.get().value());
         checksum += bench::digest(message.fields.match_id.get().value());
         checksum += bench::digest(message.fields.combo_group_id.get().value());
-        checksum += bench::digest(message.fields.side.get().value());
         checksum += bench::digest(message.fields.quantity.get().value());
         checksum += bench::digest(message.fields.order_book_id.get().value());
-        checksum += bench::digest(message.fields.trade_price.get().value());
-        checksum += bench::digest(message.fields.owner_participant_id.get().value());
-        checksum += bench::digest(message.fields.counterparty_participant_id.get().value());
+        checksum += (message.fields.trade_price.get().has_value() ? bench::digest(message.fields.trade_price.get().value()) : std::uint64_t{0});
         checksum += bench::digest(message.fields.printable.get().value());
         checksum += bench::digest(message.fields.occurred_at_cross.get().value());
     }
@@ -236,7 +223,7 @@ struct Reader {
         checksum += bench::digest(message.fields.order_book_id.get().value());
         checksum += bench::digest(message.fields.available_bid_quantity_at_equilibrium_price.get().value());
         checksum += bench::digest(message.fields.available_ask_quantity_at_equilibrium_price.get().value());
-        checksum += bench::digest(message.fields.equilibrium_price.get().value());
+        checksum += (message.fields.equilibrium_price.get().has_value() ? bench::digest(message.fields.equilibrium_price.get().value()) : std::uint64_t{0});
     }
 };
 

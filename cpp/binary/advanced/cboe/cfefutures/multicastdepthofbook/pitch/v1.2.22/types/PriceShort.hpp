@@ -15,20 +15,20 @@ struct price_short {
     static constexpr bool is_optional = false;
     static constexpr int exponent = -2;
 
-    using result_type = required<std::uint16_t>;
+    using result_type = required<std::int16_t>;
     using storage_type = result_type;
 
     constexpr price_short()
      : value{ 0 } {}
 
-    constexpr price_short(std::uint16_t v)
+    constexpr price_short(std::int16_t v)
      : value{ v } {}
 
     [[nodiscard]] constexpr result_type get() const {
         return result_type{value};
     }
 
-    constexpr void set(std::uint16_t v) {
+    constexpr void set(std::int16_t v) {
         value = v;
     }
 
@@ -40,6 +40,6 @@ struct price_short {
     }
 
   protected:
-    std::uint16_t value;
+    std::int16_t value;
 };
 }

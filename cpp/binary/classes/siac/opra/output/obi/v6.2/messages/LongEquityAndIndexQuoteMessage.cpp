@@ -7,7 +7,7 @@
 
 namespace siac::opra::output::obi::v6_2 {
 
-LongEquityAndIndexQuoteMessage::LongEquityAndIndexQuoteMessage(BboIndicator bbo_indicator, std::uint32_t transaction_id, std::uint32_t participant_reference_number, const std::string& security_symbol, const std::array<std::byte, 1>& reserved_1, const ExpirationBlock& expiration_block, StrikePriceDenominatorCode strike_price_denominator_code, Decimal strike_price, PremiumPriceDenominatorCode premium_price_denominator_code, std::int32_t bid_price, std::uint32_t bid_size, std::int32_t offer_price, std::uint32_t offer_size, const std::optional<BestBidAppendage>& best_bid_appendage, const std::optional<BestOfferAppendage>& best_offer_appendage, const std::optional<BestBidAndOfferAppendage>& best_bid_and_offer_appendage)
+LongEquityAndIndexQuoteMessage::LongEquityAndIndexQuoteMessage(BboIndicator bbo_indicator, std::uint32_t transaction_id, std::uint32_t participant_reference_number, const std::string& security_symbol, const std::array<std::byte, 1>& reserved_1, const ExpirationBlock& expiration_block, StrikePriceDenominatorCode strike_price_denominator_code, Decimal strike_price, PremiumPriceDenominatorCode premium_price_denominator_code, Decimal bid_price, std::uint32_t bid_size, Decimal offer_price, std::uint32_t offer_size, const std::optional<BestBidAppendage>& best_bid_appendage, const std::optional<BestOfferAppendage>& best_offer_appendage, const std::optional<BestBidAndOfferAppendage>& best_bid_and_offer_appendage)
   : bbo_indicator_(bbo_indicator), transaction_id_(transaction_id), participant_reference_number_(participant_reference_number), security_symbol_(security_symbol), reserved_1_(reserved_1), expiration_block_(expiration_block), strike_price_denominator_code_(strike_price_denominator_code), strike_price_(strike_price), premium_price_denominator_code_(premium_price_denominator_code), bid_price_(bid_price), bid_size_(bid_size), offer_price_(offer_price), offer_size_(offer_size), best_bid_appendage_(best_bid_appendage), best_offer_appendage_(best_offer_appendage), best_bid_and_offer_appendage_(best_bid_and_offer_appendage) {}
 
 BboIndicator LongEquityAndIndexQuoteMessage::bbo_indicator() const { return bbo_indicator_; }
@@ -51,14 +51,40 @@ int LongEquityAndIndexQuoteMessage::strike_price_exponent(char code) {
 PremiumPriceDenominatorCode LongEquityAndIndexQuoteMessage::premium_price_denominator_code() const { return premium_price_denominator_code_; }
 void LongEquityAndIndexQuoteMessage::set_premium_price_denominator_code(PremiumPriceDenominatorCode value) { premium_price_denominator_code_ = value; }
 
-std::int32_t LongEquityAndIndexQuoteMessage::bid_price() const { return bid_price_; }
-void LongEquityAndIndexQuoteMessage::set_bid_price(std::int32_t value) { bid_price_ = value; }
+Decimal LongEquityAndIndexQuoteMessage::bid_price() const { return bid_price_; }
+void LongEquityAndIndexQuoteMessage::set_bid_price(Decimal value) { bid_price_ = value; }
+int LongEquityAndIndexQuoteMessage::bid_price_exponent(char code) {
+    switch (code) {
+        case 'A': return -1;
+        case 'B': return -2;
+        case 'C': return -3;
+        case 'D': return -4;
+        case 'E': return -5;
+        case 'F': return -6;
+        case 'G': return -7;
+        case 'I': return 0;
+        default: return 0;
+    }
+}
 
 std::uint32_t LongEquityAndIndexQuoteMessage::bid_size() const { return bid_size_; }
 void LongEquityAndIndexQuoteMessage::set_bid_size(std::uint32_t value) { bid_size_ = value; }
 
-std::int32_t LongEquityAndIndexQuoteMessage::offer_price() const { return offer_price_; }
-void LongEquityAndIndexQuoteMessage::set_offer_price(std::int32_t value) { offer_price_ = value; }
+Decimal LongEquityAndIndexQuoteMessage::offer_price() const { return offer_price_; }
+void LongEquityAndIndexQuoteMessage::set_offer_price(Decimal value) { offer_price_ = value; }
+int LongEquityAndIndexQuoteMessage::offer_price_exponent(char code) {
+    switch (code) {
+        case 'A': return -1;
+        case 'B': return -2;
+        case 'C': return -3;
+        case 'D': return -4;
+        case 'E': return -5;
+        case 'F': return -6;
+        case 'G': return -7;
+        case 'I': return 0;
+        default: return 0;
+    }
+}
 
 std::uint32_t LongEquityAndIndexQuoteMessage::offer_size() const { return offer_size_; }
 void LongEquityAndIndexQuoteMessage::set_offer_size(std::uint32_t value) { offer_size_ = value; }
@@ -118,7 +144,7 @@ std::size_t LongEquityAndIndexQuoteMessage::decode(const std::byte* data, std::s
     offset += 1;
 
     wire::require("LongEquityAndIndexQuoteMessage", offset + 4, length);
-    bid_price_ = wire::read_i32_be(data + offset);
+    bid_price_ = Decimal(static_cast<std::int64_t>(wire::read_i32_be(data + offset)), bid_price_exponent(static_cast<char>(premium_price_denominator_code_)));
     offset += 4;
 
     wire::require("LongEquityAndIndexQuoteMessage", offset + 4, length);
@@ -126,7 +152,7 @@ std::size_t LongEquityAndIndexQuoteMessage::decode(const std::byte* data, std::s
     offset += 4;
 
     wire::require("LongEquityAndIndexQuoteMessage", offset + 4, length);
-    offer_price_ = wire::read_i32_be(data + offset);
+    offer_price_ = Decimal(static_cast<std::int64_t>(wire::read_i32_be(data + offset)), offer_price_exponent(static_cast<char>(premium_price_denominator_code_)));
     offset += 4;
 
     wire::require("LongEquityAndIndexQuoteMessage", offset + 4, length);
@@ -190,13 +216,13 @@ std::size_t LongEquityAndIndexQuoteMessage::encode(std::byte* data, std::size_t 
     wire::write_char(data + offset, static_cast<char>(premium_price_denominator_code_));
     offset += 1;
 
-    wire::write_i32_be(data + offset, static_cast<std::int32_t>(bid_price_));
+    wire::write_i32_be(data + offset, static_cast<std::int32_t>(bid_price_.mantissa()));
     offset += 4;
 
     wire::write_u32_be(data + offset, static_cast<std::uint32_t>(bid_size_));
     offset += 4;
 
-    wire::write_i32_be(data + offset, static_cast<std::int32_t>(offer_price_));
+    wire::write_i32_be(data + offset, static_cast<std::int32_t>(offer_price_.mantissa()));
     offset += 4;
 
     wire::write_u32_be(data + offset, static_cast<std::uint32_t>(offer_size_));

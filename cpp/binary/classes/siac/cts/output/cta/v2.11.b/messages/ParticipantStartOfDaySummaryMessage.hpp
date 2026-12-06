@@ -1,9 +1,11 @@
 // Siac.Cts.Output.Cta.v2.11.b: messages/ParticipantStartOfDaySummaryMessage.hpp
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
+#include <optional>
 #include <ostream>
 #include <string>
 #include <string_view>
@@ -28,7 +30,7 @@ class ParticipantStartOfDaySummaryMessage : public SummaryMessagePayload {
     static constexpr std::size_t wire_size = 47;
 
     ParticipantStartOfDaySummaryMessage() = default;
-    ParticipantStartOfDaySummaryMessage(ParticipantId participant_id, const Timestamp1& timestamp_1, std::uint8_t message_id, std::uint32_t transaction_id, std::int64_t participant_reference_number, const std::string& security_symbol, InstrumentType instrument_type, char summary_participant_id, std::uint32_t previous_close_price_date, Decimal previous_close_price);
+    ParticipantStartOfDaySummaryMessage(ParticipantId participant_id, const Timestamp1& timestamp_1, std::uint8_t message_id, std::uint32_t transaction_id, std::int64_t participant_reference_number, const std::string& security_symbol, InstrumentType instrument_type, char summary_participant_id, std::optional<std::chrono::seconds> previous_close_price_date, Decimal previous_close_price);
 
     // Participant Id: Identifies the Participant or Processor that initiated the message
     ParticipantId participant_id() const;
@@ -67,8 +69,8 @@ class ParticipantStartOfDaySummaryMessage : public SummaryMessagePayload {
 
     // Previous Close Price Date: Represents the date the security last traded. Represented in
     // seconds since Epoch
-    std::uint32_t previous_close_price_date() const;
-    void set_previous_close_price_date(std::uint32_t value);
+    std::optional<std::chrono::seconds> previous_close_price_date() const;
+    void set_previous_close_price_date(std::optional<std::chrono::seconds> value);
 
     // Previous Close Price: Represents the last qualifying price paid for a security during
     // the trading day. Has implied 6 decimal places
@@ -98,7 +100,7 @@ class ParticipantStartOfDaySummaryMessage : public SummaryMessagePayload {
     std::string security_symbol_{};
     InstrumentType instrument_type_{};
     char summary_participant_id_{};
-    std::uint32_t previous_close_price_date_{};
+    std::optional<std::chrono::seconds> previous_close_price_date_{};
     Decimal previous_close_price_{ 0, -6 };
 };
 

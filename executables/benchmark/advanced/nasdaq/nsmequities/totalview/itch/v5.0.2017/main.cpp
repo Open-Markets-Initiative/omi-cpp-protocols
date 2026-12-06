@@ -219,7 +219,7 @@ struct Reader {
         checksum += bench::digest(message.fields.tracking_number.get().value());
         checksum += bench::digest(message.fields.timestamp.get().value());
         checksum += bench::digest(message.fields.order_reference_number.get().value());
-        checksum += bench::digest(message.fields.canceled_shares.get().value());
+        checksum += bench::digest(message.fields.cancelled_shares.get().value());
     }
 
     void on_message(const protocol::order_delete_message& message, std::uint64_t, const protocol::packet_header&) {

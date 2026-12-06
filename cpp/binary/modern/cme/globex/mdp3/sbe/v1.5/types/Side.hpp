@@ -3,6 +3,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <optional>
 
 namespace cme::mdp3::v5 {
 
@@ -15,9 +16,9 @@ struct Side {
     using type = std::int8_t;
 static const type no_value = 127;
 
-    // default constructor
+    // default constructor: the null the model states, so an unset field reads as no value
     constexpr Side()
-     : value{ 0 } {}
+     : value{ no_value } {}
 
     // standard constructor
     constexpr explicit Side(const std::int8_t &value)
@@ -26,6 +27,12 @@ static const type no_value = 127;
     // get value of Side field
     [[nodiscard]] std::int8_t get() const {
         return value;
+    }
+
+    // value, or empty where it equals the null sentinel
+    [[nodiscard]] std::optional<std::int8_t> try_get() const {
+        const auto current = get();
+        return current == no_value ? std::nullopt : std::optional<std::int8_t>{ current };
     }
 
   protected:

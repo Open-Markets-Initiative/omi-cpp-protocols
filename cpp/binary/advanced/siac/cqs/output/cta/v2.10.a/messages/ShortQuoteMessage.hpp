@@ -8,7 +8,7 @@
 #include "../types/MessageId.hpp"
 #include "../types/TransactionId.hpp"
 #include "../types/ParticipantReferenceNumber.hpp"
-#include "../types/SecuritySymbol.hpp"
+#include "../types/SecuritySymbol5.hpp"
 #include "../types/BidPriceShort.hpp"
 #include "../types/BidSizeShort.hpp"
 #include "../types/OfferPriceShort.hpp"
@@ -41,7 +41,7 @@ struct short_quote_message {
         cta_output::message_id message_id;
         cta_output::transaction_id transaction_id;
         cta_output::participant_reference_number participant_reference_number;
-        cta_output::security_symbol security_symbol;
+        cta_output::security_symbol_5 security_symbol_5;
         cta_output::bid_price_short bid_price_short;
         cta_output::bid_size_short bid_size_short;
         cta_output::offer_price_short offer_price_short;
@@ -147,14 +147,14 @@ static_assert(offsetof(short_quote_message::fields_type, timestamp_1) == 1, "une
 static_assert(offsetof(short_quote_message::fields_type, message_id) == 9, "unexpected offset of short_quote_message::fields_type::message_id");
 static_assert(offsetof(short_quote_message::fields_type, transaction_id) == 10, "unexpected offset of short_quote_message::fields_type::transaction_id");
 static_assert(offsetof(short_quote_message::fields_type, participant_reference_number) == 14, "unexpected offset of short_quote_message::fields_type::participant_reference_number");
-static_assert(offsetof(short_quote_message::fields_type, security_symbol) == 22, "unexpected offset of short_quote_message::fields_type::security_symbol");
-static_assert(offsetof(short_quote_message::fields_type, bid_price_short) == 33, "unexpected offset of short_quote_message::fields_type::bid_price_short");
-static_assert(offsetof(short_quote_message::fields_type, bid_size_short) == 35, "unexpected offset of short_quote_message::fields_type::bid_size_short");
-static_assert(offsetof(short_quote_message::fields_type, offer_price_short) == 37, "unexpected offset of short_quote_message::fields_type::offer_price_short");
-static_assert(offsetof(short_quote_message::fields_type, offer_size_short) == 39, "unexpected offset of short_quote_message::fields_type::offer_size_short");
-static_assert(offsetof(short_quote_message::fields_type, primary_listing_market_participant_id) == 41, "unexpected offset of short_quote_message::fields_type::primary_listing_market_participant_id");
-static_assert(offsetof(short_quote_message::fields_type, national_bbo_indicator) == 42, "unexpected offset of short_quote_message::fields_type::national_bbo_indicator");
-static_assert(sizeof(short_quote_message::fields_type) == 43, "unexpected sizeof short_quote_message::fields_type");
+static_assert(offsetof(short_quote_message::fields_type, security_symbol_5) == 22, "unexpected offset of short_quote_message::fields_type::security_symbol_5");
+static_assert(offsetof(short_quote_message::fields_type, bid_price_short) == 27, "unexpected offset of short_quote_message::fields_type::bid_price_short");
+static_assert(offsetof(short_quote_message::fields_type, bid_size_short) == 29, "unexpected offset of short_quote_message::fields_type::bid_size_short");
+static_assert(offsetof(short_quote_message::fields_type, offer_price_short) == 31, "unexpected offset of short_quote_message::fields_type::offer_price_short");
+static_assert(offsetof(short_quote_message::fields_type, offer_size_short) == 33, "unexpected offset of short_quote_message::fields_type::offer_size_short");
+static_assert(offsetof(short_quote_message::fields_type, primary_listing_market_participant_id) == 35, "unexpected offset of short_quote_message::fields_type::primary_listing_market_participant_id");
+static_assert(offsetof(short_quote_message::fields_type, national_bbo_indicator) == 36, "unexpected offset of short_quote_message::fields_type::national_bbo_indicator");
+static_assert(sizeof(short_quote_message::fields_type) == 37, "unexpected sizeof short_quote_message::fields_type");
 
 #pragma pack(pop)
 }

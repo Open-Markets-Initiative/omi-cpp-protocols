@@ -128,6 +128,7 @@ std::size_t Packet::encode(std::byte* data, std::size_t capacity) const {
 
     auto unit_header = unit_header_;
     if (kind_ == Kind::Messages) { unit_header.set_message_count(static_cast<std::uint8_t>(frames_.size())); }
+    unit_header.set_length(static_cast<std::uint16_t>(encoded_size()));
 
     offset += unit_header.encode(data + offset, capacity - offset);
 

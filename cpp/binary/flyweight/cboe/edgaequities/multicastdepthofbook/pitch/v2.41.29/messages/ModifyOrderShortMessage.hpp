@@ -11,7 +11,7 @@
 #include "../common/Print.hpp"
 #include "../common/View.hpp"
 #include "../common/Decimal.hpp"
-#include "../bitfields/ModifyOrderFlags.hpp"
+#include "../bitfields/ModifyFlags.hpp"
 
 namespace cboe::edgaequities::multicastdepthofbook::pitch::v2_41_29 {
 
@@ -39,7 +39,7 @@ class ModifyOrderShortMessage {
 
     Decimal price_short() const { return Decimal(static_cast<std::int64_t>(wire::read_u16_le(at(14))), -2); }
 
-    ModifyOrderFlags modify_order_flags() const { return ModifyOrderFlags{ bytes_.subspan(16) }; }
+    ModifyFlags modify_flags() const { return ModifyFlags{ bytes_.subspan(16) }; }
 
     void print(std::ostream& out) const {
         out << "ModifyOrderShortMessage{";
@@ -51,8 +51,8 @@ class ModifyOrderShortMessage {
         out << quantity_short();
         out << ", price_short=";
         out << price_short();
-        out << ", modify_order_flags=";
-        modify_order_flags().print(out);
+        out << ", modify_flags=";
+        modify_flags().print(out);
         out << '}';
     }
 

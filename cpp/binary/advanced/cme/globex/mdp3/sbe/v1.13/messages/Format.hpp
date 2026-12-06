@@ -440,6 +440,15 @@ inline std::ostream& operator<<(std::ostream& os, const simple_binary_header& va
     return os;
 }
 
+inline std::ostream& operator<<(std::ostream& os, const maturity_month_year& value) {
+    os << "year=" << (value.year.get().has_value() ? std::to_string(value.year.get().value()) : std::string_view("null"))
+       << ",month=" << (value.month.get().has_value() ? std::to_string(value.month.get().value()) : std::string_view("null"))
+       << ",day=" << (value.day.get().has_value() ? std::to_string(value.day.get().value()) : std::string_view("null"))
+       << ",week=" << (value.week.get().has_value() ? std::to_string(value.week.get().value()) : std::string_view("null"))
+       ;
+    return os;
+}
+
 inline std::ostream& operator<<(std::ostream& os, const mktdata_message& msg) {
     os << "tail=" << json::tail_to_json_string(msg)
        ;

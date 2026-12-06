@@ -111,15 +111,15 @@ std::uint64_t read(const packet::Frame& frame) {
                 checksum += bench::digest((*message_2).volume());
                 checksum += bench::digest((*message_2).open_interest_volume());
                 checksum += bench::digest((*message_2).premium_price_denominator_code());
-                checksum += bench::digest((*message_2).open_price());
-                checksum += bench::digest((*message_2).high_price());
-                checksum += bench::digest((*message_2).low_price());
-                checksum += bench::digest((*message_2).last_price());
-                checksum += bench::digest((*message_2).net_change());
+                checksum += bench::digest((*message_2).open_price().mantissa());
+                checksum += bench::digest((*message_2).high_price().mantissa());
+                checksum += bench::digest((*message_2).low_price().mantissa());
+                checksum += bench::digest((*message_2).last_price().mantissa());
+                checksum += bench::digest((*message_2).net_change().mantissa());
                 checksum += bench::digest((*message_2).underlying_price_denominator_code());
                 checksum += bench::digest((*message_2).underlying_price().mantissa());
-                checksum += bench::digest((*message_2).bid_price());
-                checksum += bench::digest((*message_2).offer_price());
+                checksum += bench::digest((*message_2).bid_price().mantissa());
+                checksum += bench::digest((*message_2).offer_price().mantissa());
             }
         } else if (const auto* message = dynamic_cast<const protocol::LongEquityAndIndexQuoteCategory*>(each.message())) {
             checksum += bench::digest((*message).long_equity_and_index_quote_message_type());
@@ -134,9 +134,9 @@ std::uint64_t read(const packet::Frame& frame) {
                 checksum += bench::digest((*message_2).strike_price_denominator_code());
                 checksum += bench::digest((*message_2).strike_price().mantissa());
                 checksum += bench::digest((*message_2).premium_price_denominator_code());
-                checksum += bench::digest((*message_2).bid_price());
+                checksum += bench::digest((*message_2).bid_price().mantissa());
                 checksum += bench::digest((*message_2).bid_size());
-                checksum += bench::digest((*message_2).offer_price());
+                checksum += bench::digest((*message_2).offer_price().mantissa());
                 checksum += bench::digest((*message_2).offer_size());
             }
         } else if (const auto* message = dynamic_cast<const protocol::ShortEquityAndIndexQuoteCategory*>(each.message())) {
@@ -170,8 +170,8 @@ std::uint64_t read(const packet::Frame& frame) {
                 checksum += bench::digest((*message_2).participant_reference_number());
                 checksum += bench::digest((*message_2).security_symbol());
                 checksum += bench::digest((*message_2).index_value_denominator_code());
-                checksum += bench::digest((*message_2).bid_index_value());
-                checksum += bench::digest((*message_2).offer_index_value());
+                checksum += bench::digest((*message_2).bid_index_value().mantissa());
+                checksum += bench::digest((*message_2).offer_index_value().mantissa());
             }
         }
     }

@@ -8,8 +8,8 @@
 #include <ostream>
 #include <string_view>
 
-#include "../enums/MarketState.hpp"
 #include "../enums/OptionsStatusHaltCondition.hpp"
+#include "../enums/OptionsStatusMarketState.hpp"
 #include "../enums/SeriesStatus.hpp"
 #include "../messages/Message.hpp"
 
@@ -27,7 +27,7 @@ class OptionsStatusMessage : public Message {
     static constexpr std::size_t wire_size = 19;
 
     OptionsStatusMessage() = default;
-    OptionsStatusMessage(std::chrono::seconds source_time, std::chrono::nanoseconds source_time_ns, std::uint32_t series_index, std::uint32_t series_seq_num, SeriesStatus series_status, MarketState market_state, OptionsStatusHaltCondition options_status_halt_condition);
+    OptionsStatusMessage(std::chrono::seconds source_time, std::chrono::nanoseconds source_time_ns, std::uint32_t series_index, std::uint32_t series_seq_num, SeriesStatus series_status, OptionsStatusMarketState options_status_market_state, OptionsStatusHaltCondition options_status_halt_condition);
 
     // Source Time: The time when this msg was generated in the order book, in seconds since
     // Jan 1, 1970 00:00:00 UTC.
@@ -51,9 +51,9 @@ class OptionsStatusMessage : public Message {
     SeriesStatus series_status() const;
     void set_series_status(SeriesStatus value);
 
-    // Market State: The current Market State.
-    MarketState market_state() const;
-    void set_market_state(MarketState value);
+    // Options Status Market State: The current Market State.
+    OptionsStatusMarketState options_status_market_state() const;
+    void set_options_status_market_state(OptionsStatusMarketState value);
 
     // Options Status Halt Condition: Halt condition for option series.
     OptionsStatusHaltCondition options_status_halt_condition() const;
@@ -79,7 +79,7 @@ class OptionsStatusMessage : public Message {
     std::uint32_t series_index_{};
     std::uint32_t series_seq_num_{};
     SeriesStatus series_status_{};
-    MarketState market_state_{};
+    OptionsStatusMarketState options_status_market_state_{};
     OptionsStatusHaltCondition options_status_halt_condition_{};
 };
 

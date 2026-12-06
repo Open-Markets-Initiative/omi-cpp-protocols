@@ -2,6 +2,7 @@
 #pragma once
 
 #include <cstddef>
+#include <optional>
 #include "../cache/Required.hpp"
 
 namespace nyse::arcaequities::integratedfeed::pillar::v2_5_g {
@@ -11,9 +12,9 @@ struct session_state {
 
     static constexpr const char* name = "session_state";
     static constexpr std::size_t size = 1;
-    static constexpr bool is_optional = false;
+    static constexpr bool is_optional = true;
 
-    using result_type = required<char>;
+    using result_type = std::optional<char>;
     using storage_type = result_type;
 
     constexpr session_state()

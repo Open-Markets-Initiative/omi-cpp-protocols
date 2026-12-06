@@ -58,7 +58,7 @@ std::size_t TradeLongMessage::decode(const std::byte* data, std::size_t length) 
     symbol_ = wire::read_text(data + offset, 6, ' ');
     offset += 6;
 
-    price_long_ = Decimal(static_cast<std::int64_t>(wire::read_u64_le(data + offset)), -4);
+    price_long_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -4);
     offset += 8;
 
     execution_id_ = wire::read_u64_le(data + offset);
@@ -89,7 +89,7 @@ std::size_t TradeLongMessage::encode(std::byte* data, std::size_t capacity) cons
     wire::write_text(data + offset, 6, ' ', symbol_);
     offset += 6;
 
-    wire::write_u64_le(data + offset, static_cast<std::uint64_t>(price_long_.mantissa()));
+    wire::write_i64_le(data + offset, static_cast<std::int64_t>(price_long_.mantissa()));
     offset += 8;
 
     wire::write_u64_le(data + offset, static_cast<std::uint64_t>(execution_id_));

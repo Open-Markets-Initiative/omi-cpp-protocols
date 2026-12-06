@@ -231,7 +231,7 @@ struct Reader {
         checksum += bench::digest(message.fields.message_id.get().value());
         checksum += bench::digest(message.fields.transaction_id.get().value());
         checksum += bench::digest(message.fields.participant_reference_number.get().value());
-        checksum += bench::digest(message.fields.security_symbol.get().value());
+        checksum += bench::digest(message.fields.security_symbol_5.get().value());
         checksum += bench::digest(message.fields.bid_price_short.get().value());
         checksum += bench::digest(message.fields.bid_size_short.get().value());
         checksum += bench::digest(message.fields.offer_price_short.get().value());

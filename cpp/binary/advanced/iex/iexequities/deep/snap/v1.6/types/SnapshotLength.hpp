@@ -14,20 +14,20 @@ struct snapshot_length {
     static constexpr std::size_t size = 8;
     static constexpr bool is_optional = false;
 
-    using result_type = required<std::uint64_t>;
+    using result_type = required<std::int64_t>;
     using storage_type = result_type;
 
     constexpr snapshot_length()
      : value{ 0 } {}
 
-    constexpr snapshot_length(std::uint64_t v)
+    constexpr snapshot_length(std::int64_t v)
      : value{ v } {}
 
     [[nodiscard]] constexpr result_type get() const {
         return result_type{value};
     }
 
-    constexpr void set(std::uint64_t v) {
+    constexpr void set(std::int64_t v) {
         value = v;
     }
 
@@ -39,6 +39,6 @@ struct snapshot_length {
     }
 
   protected:
-    std::uint64_t value;
+    std::int64_t value;
 };
 }

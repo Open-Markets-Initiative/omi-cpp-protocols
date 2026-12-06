@@ -58,7 +58,7 @@ std::size_t TradeShortMessage::decode(const std::byte* data, std::size_t length)
     symbol_ = wire::read_text(data + offset, 6, ' ');
     offset += 6;
 
-    price_short_ = Decimal(static_cast<std::int64_t>(wire::read_u16_le(data + offset)), -2);
+    price_short_ = Decimal(static_cast<std::int64_t>(wire::read_i16_le(data + offset)), -2);
     offset += 2;
 
     execution_id_ = wire::read_u64_le(data + offset);
@@ -89,7 +89,7 @@ std::size_t TradeShortMessage::encode(std::byte* data, std::size_t capacity) con
     wire::write_text(data + offset, 6, ' ', symbol_);
     offset += 6;
 
-    wire::write_u16_le(data + offset, static_cast<std::uint16_t>(price_short_.mantissa()));
+    wire::write_i16_le(data + offset, static_cast<std::int16_t>(price_short_.mantissa()));
     offset += 2;
 
     wire::write_u64_le(data + offset, static_cast<std::uint64_t>(execution_id_));

@@ -420,7 +420,6 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::time>(); }) { checksum += (static_cast<std::uint32_t>(message.template get<protocol::time>().value()) != 0x0U ? bench::digest(message.template get<protocol::time>().value()) : std::uint64_t{0}); }
         if constexpr (requires { message.template get<protocol::ssr_state>(); }) { checksum += bench::digest(message.template get<protocol::ssr_state>().value()); }
         if constexpr (requires { message.template get<protocol::market_state>(); }) { checksum += bench::digest(message.template get<protocol::market_state>().value()); }
-        if constexpr (requires { message.template get<protocol::session_state>(); }) { checksum += bench::digest(message.template get<protocol::session_state>().value()); }
     }
 
     void operator()(const protocol::message_unavailable_message& message) {
@@ -438,7 +437,6 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::price>(); }) { checksum += bench::digest(message.template get<protocol::price>().value()); }
         if constexpr (requires { message.template get<protocol::volume>(); }) { checksum += bench::digest(message.template get<protocol::volume>().value()); }
         if constexpr (requires { message.template get<protocol::side>(); }) { checksum += bench::digest(message.template get<protocol::side>().value()); }
-        if constexpr (requires { message.template get<protocol::firm_id>(); }) { checksum += bench::digest(message.template get<protocol::firm_id>().value()); }
     }
 
     void operator()(const protocol::modify_order_message& message) {
@@ -519,7 +517,6 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::price>(); }) { checksum += bench::digest(message.template get<protocol::price>().value()); }
         if constexpr (requires { message.template get<protocol::volume>(); }) { checksum += bench::digest(message.template get<protocol::volume>().value()); }
         if constexpr (requires { message.template get<protocol::side>(); }) { checksum += bench::digest(message.template get<protocol::side>().value()); }
-        if constexpr (requires { message.template get<protocol::firm_id>(); }) { checksum += bench::digest(message.template get<protocol::firm_id>().value()); }
     }
 
     void operator()(const protocol::non_displayed_trade_message& message) {

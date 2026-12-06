@@ -111,6 +111,24 @@ inline std::ostream& operator<<(std::ostream& os, const snapshot_full_refresh_or
     return os;
 }
 
+inline std::ostream& operator<<(std::ostream& os, const maturity_month_year& value) {
+    os << "year=" << (value.year.get().has_value() ? std::to_string(value.year.get().value()) : std::string_view("null"))
+       << ",month=" << (value.month.get().has_value() ? std::to_string(value.month.get().value()) : std::string_view("null"))
+       << ",day=" << (value.day.get().has_value() ? std::to_string(value.day.get().value()) : std::string_view("null"))
+       << ",week=" << (value.week.get().has_value() ? std::to_string(value.week.get().value()) : std::string_view("null"))
+       ;
+    return os;
+}
+
+inline std::ostream& operator<<(std::ostream& os, const contract_settl_month& value) {
+    os << "year=" << (value.year.get().has_value() ? std::to_string(value.year.get().value()) : std::string_view("null"))
+       << ",month=" << (value.month.get().has_value() ? std::to_string(value.month.get().value()) : std::string_view("null"))
+       << ",day=" << (value.day.get().has_value() ? std::to_string(value.day.get().value()) : std::string_view("null"))
+       << ",week=" << (value.week.get().has_value() ? std::to_string(value.week.get().value()) : std::string_view("null"))
+       ;
+    return os;
+}
+
 inline std::ostream& operator<<(std::ostream& os, const sequence_reset_message&) {
     return os;
 }
@@ -177,7 +195,7 @@ inline std::ostream& operator<<(std::ostream& os, const deprecated_security_defi
        << ",strike_price=" << (msg.fields.strike_price.get().has_value() ? std::to_string(msg.fields.strike_price.get().value()) : std::string_view("null"))
        << ",contract_multiplier=" << (msg.fields.contract_multiplier.get().has_value() ? std::to_string(msg.fields.contract_multiplier.get().value()) : std::string_view("null"))
        << ",price_divisor=" << (msg.fields.price_divisor.get().has_value() ? std::to_string(msg.fields.price_divisor.get().value()) : std::string_view("null"))
-       << ",security_validity_timestamp=" << (msg.fields.security_validity_timestamp.get().has_value() ? std::to_string(msg.fields.security_validity_timestamp.get().value()) : std::string_view("null"))
+       << ",security_validity_timestamp=\"" << (msg.fields.security_validity_timestamp.get().has_value() ? sbe_binaryumdf::security_validity_timestamp::to_string(msg.fields.security_validity_timestamp.get().value()) : std::string_view("null")) << '"'
        << ",no_shares_issued=" << (msg.fields.no_shares_issued.get().has_value() ? std::to_string(msg.fields.no_shares_issued.get().value()) : std::string_view("null"))
        << ",clearing_house_id=" << (msg.fields.clearing_house_id.get().has_value() ? std::to_string(msg.fields.clearing_house_id.get().value()) : std::string_view("null"))
        << ",min_order_qty=" << (msg.fields.min_order_qty.get().has_value() ? std::to_string(msg.fields.min_order_qty.get().value()) : std::string_view("null"))
@@ -240,7 +258,7 @@ inline std::ostream& operator<<(std::ostream& os, const security_definition_mess
        << ",strike_price=" << (msg.fields.strike_price.get().has_value() ? std::to_string(msg.fields.strike_price.get().value()) : std::string_view("null"))
        << ",contract_multiplier=" << (msg.fields.contract_multiplier.get().has_value() ? std::to_string(msg.fields.contract_multiplier.get().value()) : std::string_view("null"))
        << ",price_divisor=" << (msg.fields.price_divisor.get().has_value() ? std::to_string(msg.fields.price_divisor.get().value()) : std::string_view("null"))
-       << ",security_validity_timestamp=" << (msg.fields.security_validity_timestamp.get().has_value() ? std::to_string(msg.fields.security_validity_timestamp.get().value()) : std::string_view("null"))
+       << ",security_validity_timestamp=\"" << (msg.fields.security_validity_timestamp.get().has_value() ? sbe_binaryumdf::security_validity_timestamp::to_string(msg.fields.security_validity_timestamp.get().value()) : std::string_view("null")) << '"'
        << ",no_shares_issued=" << (msg.fields.no_shares_issued.get().has_value() ? std::to_string(msg.fields.no_shares_issued.get().value()) : std::string_view("null"))
        << ",clearing_house_id=" << (msg.fields.clearing_house_id.get().has_value() ? std::to_string(msg.fields.clearing_house_id.get().value()) : std::string_view("null"))
        << ",min_order_qty=" << (msg.fields.min_order_qty.get().has_value() ? std::to_string(msg.fields.min_order_qty.get().value()) : std::string_view("null"))

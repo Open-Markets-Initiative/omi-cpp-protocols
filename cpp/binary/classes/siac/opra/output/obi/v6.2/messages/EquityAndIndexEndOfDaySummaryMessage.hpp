@@ -29,7 +29,7 @@ class EquityAndIndexEndOfDaySummaryMessage : public EquityAndIndexEndOfDaySummar
     static constexpr std::size_t wire_size = 69;
 
     EquityAndIndexEndOfDaySummaryMessage() = default;
-    EquityAndIndexEndOfDaySummaryMessage(char message_indicator, std::uint32_t transaction_id, std::uint32_t participant_reference_number, const std::string& security_symbol, const std::array<std::byte, 1>& reserved_1, const ExpirationBlock& expiration_block, StrikePriceDenominatorCode strike_price_denominator_code, Decimal strike_price, std::uint32_t volume, std::uint32_t open_interest_volume, PremiumPriceDenominatorCode premium_price_denominator_code, std::int32_t open_price, std::int32_t high_price, std::int32_t low_price, std::int32_t last_price, std::int32_t net_change, UnderlyingPriceDenominatorCode underlying_price_denominator_code, Decimal underlying_price, std::int32_t bid_price, std::int32_t offer_price);
+    EquityAndIndexEndOfDaySummaryMessage(char message_indicator, std::uint32_t transaction_id, std::uint32_t participant_reference_number, const std::string& security_symbol, const std::array<std::byte, 1>& reserved_1, const ExpirationBlock& expiration_block, StrikePriceDenominatorCode strike_price_denominator_code, Decimal strike_price, std::uint32_t volume, std::uint32_t open_interest_volume, PremiumPriceDenominatorCode premium_price_denominator_code, Decimal open_price, Decimal high_price, Decimal low_price, Decimal last_price, Decimal net_change, UnderlyingPriceDenominatorCode underlying_price_denominator_code, Decimal underlying_price, Decimal bid_price, Decimal offer_price);
 
     // Message Indicator: Message identifier
     char message_indicator() const;
@@ -87,25 +87,35 @@ class EquityAndIndexEndOfDaySummaryMessage : public EquityAndIndexEndOfDaySummar
     void set_premium_price_denominator_code(PremiumPriceDenominatorCode value);
 
     // Open Price: Represents the first price paid for an option during the trading day.
-    std::int32_t open_price() const;
-    void set_open_price(std::int32_t value);
+    Decimal open_price() const;
+    void set_open_price(Decimal value);
+    // the exponent premium_price_denominator_code states, or 0 for a code it does not state
+    static int open_price_exponent(char code);
 
     // High Price: Represents the highest price paid for an option during the trading day.
-    std::int32_t high_price() const;
-    void set_high_price(std::int32_t value);
+    Decimal high_price() const;
+    void set_high_price(Decimal value);
+    // the exponent premium_price_denominator_code states, or 0 for a code it does not state
+    static int high_price_exponent(char code);
 
     // Low Price: Represents the lowest price paid for an option during the trading day.
-    std::int32_t low_price() const;
-    void set_low_price(std::int32_t value);
+    Decimal low_price() const;
+    void set_low_price(Decimal value);
+    // the exponent premium_price_denominator_code states, or 0 for a code it does not state
+    static int low_price_exponent(char code);
 
     // Last Price: Represents the last price paid for an option during the trading day.
-    std::int32_t last_price() const;
-    void set_last_price(std::int32_t value);
+    Decimal last_price() const;
+    void set_last_price(Decimal value);
+    // the exponent premium_price_denominator_code states, or 0 for a code it does not state
+    static int last_price_exponent(char code);
 
     // Net Change: Represents the change in the price of an option from the closing price of
     // one day to the closing price on the next day on which the option is traded.
-    std::int32_t net_change() const;
-    void set_net_change(std::int32_t value);
+    Decimal net_change() const;
+    void set_net_change(Decimal value);
+    // the exponent premium_price_denominator_code states, or 0 for a code it does not state
+    static int net_change_exponent(char code);
 
     // Underlying Price Denominator Code: The Underlying Price Denominator Code field indicates
     // the position of the floating decimal point within the Underlying Price field.
@@ -119,12 +129,16 @@ class EquityAndIndexEndOfDaySummaryMessage : public EquityAndIndexEndOfDaySummar
     static int underlying_price_exponent(char code);
 
     // Bid Price: Represents the price at which a buyer is willing to buy an option.
-    std::int32_t bid_price() const;
-    void set_bid_price(std::int32_t value);
+    Decimal bid_price() const;
+    void set_bid_price(Decimal value);
+    // the exponent premium_price_denominator_code states, or 0 for a code it does not state
+    static int bid_price_exponent(char code);
 
     // Offer Price: Represents the price at which a seller is offering to sell an option.
-    std::int32_t offer_price() const;
-    void set_offer_price(std::int32_t value);
+    Decimal offer_price() const;
+    void set_offer_price(Decimal value);
+    // the exponent premium_price_denominator_code states, or 0 for a code it does not state
+    static int offer_price_exponent(char code);
 
     // EquityAndIndexEndOfDaySummaryMessagePayload
     EquityAndIndexEndOfDaySummaryMessagePayloadCode type() const override;
@@ -152,15 +166,15 @@ class EquityAndIndexEndOfDaySummaryMessage : public EquityAndIndexEndOfDaySummar
     std::uint32_t volume_{};
     std::uint32_t open_interest_volume_{};
     PremiumPriceDenominatorCode premium_price_denominator_code_{};
-    std::int32_t open_price_{};
-    std::int32_t high_price_{};
-    std::int32_t low_price_{};
-    std::int32_t last_price_{};
-    std::int32_t net_change_{};
+    Decimal open_price_{};
+    Decimal high_price_{};
+    Decimal low_price_{};
+    Decimal last_price_{};
+    Decimal net_change_{};
     UnderlyingPriceDenominatorCode underlying_price_denominator_code_{};
     Decimal underlying_price_{};
-    std::int32_t bid_price_{};
-    std::int32_t offer_price_{};
+    Decimal bid_price_{};
+    Decimal offer_price_{};
 };
 
 } // namespace siac::opra::output::obi::v6_2

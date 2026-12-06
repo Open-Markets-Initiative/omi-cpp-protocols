@@ -7,7 +7,7 @@
 
 namespace iex::iexequities::deepplus::snap::v1_06 {
 
-TradeMessage::TradeMessage(const SaleConditionFlags& sale_condition_flags, std::chrono::nanoseconds timestamp, const std::string& symbol, std::uint32_t size, Decimal price, std::uint64_t trade_id)
+TradeMessage::TradeMessage(const SaleConditionFlags& sale_condition_flags, std::chrono::nanoseconds timestamp, const std::string& symbol, std::uint32_t size, Decimal price, std::int64_t trade_id)
   : sale_condition_flags_(sale_condition_flags), timestamp_(timestamp), symbol_(symbol), size_(size), price_(price), trade_id_(trade_id) {}
 
 const SaleConditionFlags& TradeMessage::sale_condition_flags() const { return sale_condition_flags_; }
@@ -27,8 +27,8 @@ void TradeMessage::set_size(std::uint32_t value) { size_ = value; }
 Decimal TradeMessage::price() const { return price_; }
 void TradeMessage::set_price(Decimal value) { price_ = value; }
 
-std::uint64_t TradeMessage::trade_id() const { return trade_id_; }
-void TradeMessage::set_trade_id(std::uint64_t value) { trade_id_ = value; }
+std::int64_t TradeMessage::trade_id() const { return trade_id_; }
+void TradeMessage::set_trade_id(std::int64_t value) { trade_id_ = value; }
 
 IexTpMessageDataCode TradeMessage::type() const { return message_type; }
 
@@ -52,7 +52,7 @@ std::size_t TradeMessage::decode(const std::byte* data, std::size_t length) {
     price_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -4);
     offset += 8;
 
-    trade_id_ = wire::read_u64_le(data + offset);
+    trade_id_ = wire::read_i64_le(data + offset);
     offset += 8;
 
     return offset;
@@ -76,7 +76,7 @@ std::size_t TradeMessage::encode(std::byte* data, std::size_t capacity) const {
     wire::write_i64_le(data + offset, static_cast<std::int64_t>(price_.mantissa()));
     offset += 8;
 
-    wire::write_u64_le(data + offset, static_cast<std::uint64_t>(trade_id_));
+    wire::write_i64_le(data + offset, static_cast<std::int64_t>(trade_id_));
     offset += 8;
 
     return offset;

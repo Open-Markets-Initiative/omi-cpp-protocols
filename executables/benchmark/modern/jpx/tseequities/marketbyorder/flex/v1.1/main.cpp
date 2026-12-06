@@ -28,7 +28,6 @@ std::uint64_t read(const packet::Frame& frame) {
     checksum += bench::digest(iterator.packet_header->multicast_group_number.get());
     checksum += bench::digest(iterator.packet_header->number_of_system_reboots.get());
     checksum += bench::digest(iterator.packet_header->sequence_number.get());
-    checksum += bench::digest(iterator.packet_header->issue_code.get());
     checksum += bench::digest(iterator.packet_header->update_number.get());
     checksum += bench::digest(iterator.packet_header->packet_number.get());
     checksum += bench::digest(iterator.packet_header->total_number_of_packets.get());

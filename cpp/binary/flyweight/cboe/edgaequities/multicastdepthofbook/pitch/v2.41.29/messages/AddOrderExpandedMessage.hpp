@@ -13,7 +13,7 @@
 #include "../common/View.hpp"
 #include "../enums/SideIndicator.hpp"
 #include "../common/Decimal.hpp"
-#include "../bitfields/AddOrderFlags.hpp"
+#include "../bitfields/AddFlags.hpp"
 
 namespace cboe::edgaequities::multicastdepthofbook::pitch::v2_41_29 {
 
@@ -45,7 +45,7 @@ class AddOrderExpandedMessage {
 
     Decimal price() const { return Decimal(static_cast<std::int64_t>(wire::read_u64_le(at(25))), -4); }
 
-    AddOrderFlags add_order_flags() const { return AddOrderFlags{ bytes_.subspan(33) }; }
+    AddFlags add_flags() const { return AddFlags{ bytes_.subspan(33) }; }
 
     std::string_view participant_id() const { return view::text(at(34), 4, ' '); }
 
@@ -65,8 +65,8 @@ class AddOrderExpandedMessage {
         print::text(out, symbol_long());
         out << ", price=";
         out << price();
-        out << ", add_order_flags=";
-        add_order_flags().print(out);
+        out << ", add_flags=";
+        add_flags().print(out);
         out << ", participant_id=";
         print::text(out, participant_id());
         out << ", customer_indicator=";

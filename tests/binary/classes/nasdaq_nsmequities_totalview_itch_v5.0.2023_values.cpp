@@ -178,7 +178,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.ordercancelmessage.trackingnumber"] = canonical::number((*message).tracking_number());
             values[entry + ".payload.ordercancelmessage.timestamp"] = canonical::number((*message).timestamp());
             values[entry + ".payload.ordercancelmessage.orderreferencenumber"] = canonical::number((*message).order_reference_number());
-            values[entry + ".payload.ordercancelmessage.canceledshares"] = canonical::number((*message).canceled_shares());
+            values[entry + ".payload.ordercancelmessage.cancelledshares"] = canonical::number((*message).cancelled_shares());
         } else if (const auto* message = dynamic_cast<const protocol::PayloadOrderDeleteMessage*>(each.message())) {
             values[entry + ".payload"] = "packet.messages.message.payload.orderdeletemessage";
             values[entry + ".payload.orderdeletemessage.stocklocate"] = canonical::number((*message).stock_locate());

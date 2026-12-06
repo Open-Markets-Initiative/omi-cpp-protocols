@@ -64,6 +64,10 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->prev_close_volume.get());
             checksum += bench::digest(message->price_resolution.get());
             checksum += bench::digest(message->round_lot.get());
+            checksum += bench::digest(message->mpv.get());
+            checksum += bench::digest(message->unit_of_trade.get());
+            checksum += bench::digest(message->late_close_eligible.get());
+            checksum += bench::digest(message->eth_eligible.get());
         } else if (iterator.message_type == protocol::SymbolClearMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::SymbolClearMessage::parse(iterator.message);
             checksum += bench::digest(message->source_time.get());
@@ -108,7 +112,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->series_index.get());
             checksum += bench::digest(message->series_seq_num.get());
             checksum += bench::digest(message->series_status.get());
-            checksum += bench::digest(message->market_state.get());
+            checksum += bench::digest(message->options_status_market_state.get());
             checksum += bench::digest(message->options_status_halt_condition.get());
         } else if (iterator.message_type == protocol::ComplexSeriesIndexMappingMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::ComplexSeriesIndexMappingMessage::parse(iterator.message);

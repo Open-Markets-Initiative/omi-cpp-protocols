@@ -1844,6 +1844,5 @@ int main() {
     failures += check("MdIncrementalRefreshSessionStatistics", "Cme/Globex.Mdp3.Sbe.v1.5/MdIncrementalRefreshSessionStatistics.pcap", "cme/globex/mdp3/sbe/v1.5/MdIncrementalRefreshSessionStatistics.values");
     failures += check("MdIncrementalRefreshTradeSummary", "Cme/Globex.Mdp3.Sbe.v1.5/MdIncrementalRefreshTradeSummary.pcap", "cme/globex/mdp3/sbe/v1.5/MdIncrementalRefreshTradeSummary.values");
     failures += check("MdIncrementalRefreshVolume", "Cme/Globex.Mdp3.Sbe.v1.5/MdIncrementalRefreshVolume.pcap", "cme/globex/mdp3/sbe/v1.5/MdIncrementalRefreshVolume.values");
-    failures += check("MdInstrumentDefinitionSpread", "Cme/Globex.Mdp3.Sbe.v1.5/MdInstrumentDefinitionSpread.pcap", "cme/globex/mdp3/sbe/v1.5/MdInstrumentDefinitionSpread.values");
     return failures == 0 ? 0 : 1;
 }

@@ -28,5 +28,5 @@ packet.packetbody.businessbodies.body[0].bodymessage.businessmessage.tradereport
 packet.packetbody.businessbodies.body[0].bodymessage.businessmessage.tradereportmessage.selldisplayvolume = (null)
 packet.packetbody.businessbodies.body[0].bodymessage.businessmessage.tradereportmessage.bypass = N
 packet.packetbody.businessbodies.body[0].bodymessage.businessmessage.tradereportmessage.tradetimestamp = 93000
-packet.packetbody.businessbodies.body[0].bodymessage.businessmessage.tradereportmessage.crosstype = (null)
+packet.packetbody.businessbodies.body[0].bodymessage.businessmessage.tradereportmessage.crosstype = 
 packet.packetbody.businessbodies.body[0].bodymessage.businessmessage.tradereportmessage.tradingsystemtimestamp = 1431091800012694

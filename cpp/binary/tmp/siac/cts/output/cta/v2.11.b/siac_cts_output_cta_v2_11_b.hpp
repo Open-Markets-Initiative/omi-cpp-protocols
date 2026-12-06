@@ -454,6 +454,7 @@ struct consolidated_previous_close_price_date {
     using type = std::uint32_t;
     static constexpr std::size_t size = 4;
     static constexpr std::endian order = std::endian::big;
+    static constexpr type no_value = static_cast<type>(0ULL);
 
     constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
     constexpr operator type() const noexcept { return value(); }
@@ -1510,6 +1511,7 @@ struct participant_previous_close_price_date {
     using type = std::uint32_t;
     static constexpr std::size_t size = 4;
     static constexpr std::endian order = std::endian::big;
+    static constexpr type no_value = static_cast<type>(0ULL);
 
     constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
     constexpr operator type() const noexcept { return value(); }
@@ -1575,6 +1577,7 @@ struct previous_close_price_date {
     using type = std::uint32_t;
     static constexpr std::size_t size = 4;
     static constexpr std::endian order = std::endian::big;
+    static constexpr type no_value = static_cast<type>(0ULL);
 
     constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
     constexpr operator type() const noexcept { return value(); }
@@ -3427,10 +3430,54 @@ struct fractional_prior_day_trade_message {
 
 static_assert(sizeof(fractional_prior_day_trade_message) == fractional_prior_day_trade_message::size, "fractional_prior_day_trade_message lies over its bytes exactly");
 
+// Original Prior Day Trade Date and Time: The original prior day trade date and time
+struct original_prior_day_trade_date_and_time {
+    static constexpr std::string_view name = "Original Prior Day Trade Date and Time";
+    static constexpr std::size_t size = 8;
+    static constexpr bool is_message = false;
+
+    // the types of its members, in wire order
+    using fields = tmp::list<
+        seconds,
+        nanoseconds>;
+
+    // the member of the type asked for
+    template <typename Field>
+    constexpr const Field& get() const noexcept { return ref(static_cast<const Field*>(nullptr)); }
+
+  protected:
+    CTSFIELD(seconds);
+    CTSFIELD(nanoseconds);
+};
+
+static_assert(sizeof(original_prior_day_trade_date_and_time) == original_prior_day_trade_date_and_time::size, "original_prior_day_trade_date_and_time lies over its bytes exactly");
+
+// Corrected Prior Day Trade Date and Time: The corrected prior day trade date and time
+struct corrected_prior_day_trade_date_and_time {
+    static constexpr std::string_view name = "Corrected Prior Day Trade Date and Time";
+    static constexpr std::size_t size = 8;
+    static constexpr bool is_message = false;
+
+    // the types of its members, in wire order
+    using fields = tmp::list<
+        seconds,
+        nanoseconds>;
+
+    // the member of the type asked for
+    template <typename Field>
+    constexpr const Field& get() const noexcept { return ref(static_cast<const Field*>(nullptr)); }
+
+  protected:
+    CTSFIELD(seconds);
+    CTSFIELD(nanoseconds);
+};
+
+static_assert(sizeof(corrected_prior_day_trade_date_and_time) == corrected_prior_day_trade_date_and_time::size, "corrected_prior_day_trade_date_and_time lies over its bytes exactly");
+
 // Fractional Prior Day Trade Correction Message: Used to correct a transaction originally reported on a trading day earlier than the current trading day. Volume is represented as a fractional value
 struct fractional_prior_day_trade_correction_message {
     static constexpr std::string_view name = "Fractional Prior Day Trade Correction Message";
-    static constexpr std::size_t size = 67;
+    static constexpr std::size_t size = 99;
     static constexpr bool is_message = true;
 
     // the types of its members, in wire order
@@ -3442,15 +3489,23 @@ struct fractional_prior_day_trade_correction_message {
         participant_reference_number,
         security_symbol,
         instrument_type,
-        sale_condition_4,
-        trade_price,
-        fractional_trade_volume,
-        sellers_sale_days,
-        stop_stock_indicator,
-        trade_through_exempt_indicator,
-        short_sale_restriction_indicator,
+        corrected_sale_condition,
+        corrected_trade_price,
+        corrected_fractional_trade_volume,
+        corrected_sellers_sale_days,
+        corrected_stop_stock_indicator,
+        corrected_trade_through_exempt_indicator,
+        corrected_short_sale_restriction_indicator,
+        corrected_prior_day_trade_date_and_time,
         trade_reporting_facility_id,
-        prior_day_trade_date_and_time>;
+        original_sale_condition,
+        original_trade_price,
+        original_fractional_trade_volume,
+        original_sellers_sale_days,
+        original_stop_stock_indicator,
+        original_trade_through_exempt_indicator,
+        original_short_sale_restriction_indicator,
+        original_prior_day_trade_date_and_time>;
 
     // the member of the type asked for
     template <typename Field>
@@ -3464,15 +3519,23 @@ struct fractional_prior_day_trade_correction_message {
     CTSFIELD(participant_reference_number);
     CTSFIELD(security_symbol);
     CTSFIELD(instrument_type);
-    CTSFIELD(sale_condition_4);
-    CTSFIELD(trade_price);
-    CTSFIELD(fractional_trade_volume);
-    CTSFIELD(sellers_sale_days);
-    CTSFIELD(stop_stock_indicator);
-    CTSFIELD(trade_through_exempt_indicator);
-    CTSFIELD(short_sale_restriction_indicator);
+    CTSFIELD(corrected_sale_condition);
+    CTSFIELD(corrected_trade_price);
+    CTSFIELD(corrected_fractional_trade_volume);
+    CTSFIELD(corrected_sellers_sale_days);
+    CTSFIELD(corrected_stop_stock_indicator);
+    CTSFIELD(corrected_trade_through_exempt_indicator);
+    CTSFIELD(corrected_short_sale_restriction_indicator);
+    CTSFIELD(corrected_prior_day_trade_date_and_time);
     CTSFIELD(trade_reporting_facility_id);
-    CTSFIELD(prior_day_trade_date_and_time);
+    CTSFIELD(original_sale_condition);
+    CTSFIELD(original_trade_price);
+    CTSFIELD(original_fractional_trade_volume);
+    CTSFIELD(original_sellers_sale_days);
+    CTSFIELD(original_stop_stock_indicator);
+    CTSFIELD(original_trade_through_exempt_indicator);
+    CTSFIELD(original_short_sale_restriction_indicator);
+    CTSFIELD(original_prior_day_trade_date_and_time);
 };
 
 static_assert(sizeof(fractional_prior_day_trade_correction_message) == fractional_prior_day_trade_correction_message::size, "fractional_prior_day_trade_correction_message lies over its bytes exactly");
@@ -3578,50 +3641,6 @@ struct prior_day_trade_message {
 };
 
 static_assert(sizeof(prior_day_trade_message) == prior_day_trade_message::size, "prior_day_trade_message lies over its bytes exactly");
-
-// Original Prior Day Trade Date and Time: The original prior day trade date and time
-struct original_prior_day_trade_date_and_time {
-    static constexpr std::string_view name = "Original Prior Day Trade Date and Time";
-    static constexpr std::size_t size = 8;
-    static constexpr bool is_message = false;
-
-    // the types of its members, in wire order
-    using fields = tmp::list<
-        seconds,
-        nanoseconds>;
-
-    // the member of the type asked for
-    template <typename Field>
-    constexpr const Field& get() const noexcept { return ref(static_cast<const Field*>(nullptr)); }
-
-  protected:
-    CTSFIELD(seconds);
-    CTSFIELD(nanoseconds);
-};
-
-static_assert(sizeof(original_prior_day_trade_date_and_time) == original_prior_day_trade_date_and_time::size, "original_prior_day_trade_date_and_time lies over its bytes exactly");
-
-// Corrected Prior Day Trade Date and Time: The corrected prior day trade date and time
-struct corrected_prior_day_trade_date_and_time {
-    static constexpr std::string_view name = "Corrected Prior Day Trade Date and Time";
-    static constexpr std::size_t size = 8;
-    static constexpr bool is_message = false;
-
-    // the types of its members, in wire order
-    using fields = tmp::list<
-        seconds,
-        nanoseconds>;
-
-    // the member of the type asked for
-    template <typename Field>
-    constexpr const Field& get() const noexcept { return ref(static_cast<const Field*>(nullptr)); }
-
-  protected:
-    CTSFIELD(seconds);
-    CTSFIELD(nanoseconds);
-};
-
-static_assert(sizeof(corrected_prior_day_trade_date_and_time) == corrected_prior_day_trade_date_and_time::size, "corrected_prior_day_trade_date_and_time lies over its bytes exactly");
 
 // Prior Day Trade Correction Message: Used to correct a transaction originally reported on a trading day earlier than the current trading day. To be descoped when Fractional Trade Volume publication is activated
 struct prior_day_trade_correction_message {

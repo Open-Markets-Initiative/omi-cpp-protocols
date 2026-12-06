@@ -9,7 +9,7 @@
 #include <string>
 #include <string_view>
 
-#include "../bitfields/AddOrderFlags.hpp"
+#include "../bitfields/AddFlags.hpp"
 #include "../common/Decimal.hpp"
 #include "../enums/SideIndicator.hpp"
 #include "../messages/Message.hpp"
@@ -27,7 +27,7 @@ class AddOrderLongMessage : public Message {
     static constexpr std::size_t wire_size = 32;
 
     AddOrderLongMessage() = default;
-    AddOrderLongMessage(std::chrono::nanoseconds time_offset, std::uint64_t order_id, SideIndicator side_indicator, std::uint32_t quantity, const std::string& symbol_short, Decimal price, const AddOrderFlags& add_order_flags);
+    AddOrderLongMessage(std::chrono::nanoseconds time_offset, std::uint64_t order_id, SideIndicator side_indicator, std::uint32_t quantity, const std::string& symbol_short, Decimal price, const AddFlags& add_flags);
 
     // Time Offset: Nanosecond offset from last unit timestamp
     std::chrono::nanoseconds time_offset() const;
@@ -55,10 +55,10 @@ class AddOrderLongMessage : public Message {
     Decimal price() const;
     void set_price(Decimal value);
 
-    // Add Order Flags: Add Order Flags
-    const AddOrderFlags& add_order_flags() const;
-    AddOrderFlags& add_order_flags();
-    void set_add_order_flags(const AddOrderFlags& value);
+    // Add Flags: Add Flags
+    const AddFlags& add_flags() const;
+    AddFlags& add_flags();
+    void set_add_flags(const AddFlags& value);
 
     // Message
     MessageCode type() const override;
@@ -81,7 +81,7 @@ class AddOrderLongMessage : public Message {
     std::uint32_t quantity_{};
     std::string symbol_short_{};
     Decimal price_{ 0, -4 };
-    AddOrderFlags add_order_flags_{};
+    AddFlags add_flags_{};
 };
 
 } // namespace cboe::edgxequities::multicastdepthofbook::pitch::v2_41_29

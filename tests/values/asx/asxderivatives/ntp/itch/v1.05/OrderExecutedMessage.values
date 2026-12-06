@@ -18,4 +18,4 @@ packet.messages.message[0].payload.orderexecutedmessage.tradeid = 65745488755567
 packet.messages.message[0].payload.orderexecutedmessage.executedquantity = 1
 packet.messages.message[0].payload.orderexecutedmessage.tradeprice = 65420000
 packet.messages.message[0].payload.orderexecutedmessage.combinationtradeid = 0
-packet.messages.message[0].payload.orderexecutedmessage.counterpartyid = 
+packet.messages.message[0].payload.orderexecutedmessage.counterpartyid = (null)

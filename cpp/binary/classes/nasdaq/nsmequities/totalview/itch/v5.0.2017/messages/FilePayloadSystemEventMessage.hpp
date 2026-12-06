@@ -16,7 +16,7 @@ namespace nasdaq::nsmequities::totalview::itch::v5_0_2017 {
 
 class FileMessageVisitor;
 
-// Reflects the number of seconds past midnight that the Timestamp message was generated.
+// The system event message type is used to signal a market or data feed handler event.
 class FilePayloadSystemEventMessage : public FileMessage {
   public:
     // The code that selects this message

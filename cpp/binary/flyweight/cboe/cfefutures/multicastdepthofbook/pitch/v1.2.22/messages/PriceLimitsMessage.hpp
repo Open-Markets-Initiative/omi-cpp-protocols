@@ -35,9 +35,9 @@ class PriceLimitsMessage {
 
     std::string_view symbol() const { return view::text(at(4), 6, ' '); }
 
-    Decimal upper_price_limit() const { return Decimal(static_cast<std::int64_t>(wire::read_u64_le(at(10))), -4); }
+    Decimal upper_price_limit() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(10))), -4); }
 
-    Decimal lower_price_limit() const { return Decimal(static_cast<std::int64_t>(wire::read_u64_le(at(18))), -4); }
+    Decimal lower_price_limit() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(18))), -4); }
 
     void print(std::ostream& out) const {
         out << "PriceLimitsMessage{";

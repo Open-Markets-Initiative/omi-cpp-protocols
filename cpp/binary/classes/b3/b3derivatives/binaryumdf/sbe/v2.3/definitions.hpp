@@ -41,6 +41,7 @@
 #include "enums/SecurityTradingStatus.hpp"
 #include "enums/SecurityType.hpp"
 #include "enums/SecurityUpdateAction.hpp"
+#include "enums/SecurityValidityTimestamp.hpp"
 #include "enums/SettlDateLocalMktDate32Optional.hpp"
 #include "enums/SettlPriceType.hpp"
 #include "enums/StartDate.hpp"

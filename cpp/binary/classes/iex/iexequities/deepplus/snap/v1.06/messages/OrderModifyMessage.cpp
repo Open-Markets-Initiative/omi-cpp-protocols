@@ -7,7 +7,7 @@
 
 namespace iex::iexequities::deepplus::snap::v1_06 {
 
-OrderModifyMessage::OrderModifyMessage(const ModifyFlags& modify_flags, std::chrono::nanoseconds timestamp, const std::string& symbol, std::uint64_t order_id_reference, std::uint32_t size, Decimal price)
+OrderModifyMessage::OrderModifyMessage(const ModifyFlags& modify_flags, std::chrono::nanoseconds timestamp, const std::string& symbol, std::int64_t order_id_reference, std::uint32_t size, Decimal price)
   : modify_flags_(modify_flags), timestamp_(timestamp), symbol_(symbol), order_id_reference_(order_id_reference), size_(size), price_(price) {}
 
 const ModifyFlags& OrderModifyMessage::modify_flags() const { return modify_flags_; }
@@ -21,8 +21,8 @@ const std::string& OrderModifyMessage::symbol() const { return symbol_; }
 std::string& OrderModifyMessage::symbol() { return symbol_; }
 void OrderModifyMessage::set_symbol(const std::string& value) { symbol_ = value; }
 
-std::uint64_t OrderModifyMessage::order_id_reference() const { return order_id_reference_; }
-void OrderModifyMessage::set_order_id_reference(std::uint64_t value) { order_id_reference_ = value; }
+std::int64_t OrderModifyMessage::order_id_reference() const { return order_id_reference_; }
+void OrderModifyMessage::set_order_id_reference(std::int64_t value) { order_id_reference_ = value; }
 
 std::uint32_t OrderModifyMessage::size() const { return size_; }
 void OrderModifyMessage::set_size(std::uint32_t value) { size_ = value; }
@@ -46,7 +46,7 @@ std::size_t OrderModifyMessage::decode(const std::byte* data, std::size_t length
     symbol_ = wire::read_text(data + offset, 8, ' ');
     offset += 8;
 
-    order_id_reference_ = wire::read_u64_le(data + offset);
+    order_id_reference_ = wire::read_i64_le(data + offset);
     offset += 8;
 
     size_ = wire::read_u32_le(data + offset);
@@ -70,7 +70,7 @@ std::size_t OrderModifyMessage::encode(std::byte* data, std::size_t capacity) co
     wire::write_text(data + offset, 8, ' ', symbol_);
     offset += 8;
 
-    wire::write_u64_le(data + offset, static_cast<std::uint64_t>(order_id_reference_));
+    wire::write_i64_le(data + offset, static_cast<std::int64_t>(order_id_reference_));
     offset += 8;
 
     wire::write_u32_le(data + offset, static_cast<std::uint32_t>(size_));

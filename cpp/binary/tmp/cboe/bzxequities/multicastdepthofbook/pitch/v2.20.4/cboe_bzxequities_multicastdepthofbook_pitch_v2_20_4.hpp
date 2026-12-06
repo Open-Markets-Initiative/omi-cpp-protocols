@@ -445,6 +445,7 @@ struct auction_only_price {
     using type = std::uint64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
+    static constexpr int exponent = -4;
 
     constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
     constexpr operator type() const noexcept { return value(); }
@@ -562,6 +563,7 @@ struct indicative_price {
     using type = std::uint64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
+    static constexpr int exponent = -4;
 
     constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
     constexpr operator type() const noexcept { return value(); }
@@ -749,6 +751,7 @@ struct reference_price {
     using type = std::uint64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
+    static constexpr int exponent = -4;
 
     constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
     constexpr operator type() const noexcept { return value(); }

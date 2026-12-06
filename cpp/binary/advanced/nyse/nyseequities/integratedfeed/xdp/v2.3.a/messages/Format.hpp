@@ -181,7 +181,7 @@ inline std::ostream& operator<<(std::ostream& os, const security_status_message&
        << ",time=" << (msg.fields.time.get().has_value() ? std::to_string(msg.fields.time.get().value()) : std::string_view("null"))
        << ",ssr_state=\"" << xdp_integratedfeed::ssr_state::to_string(msg.fields.ssr_state.get().value()) << '"'
        << ",market_state=\"" << xdp_integratedfeed::market_state::to_string(msg.fields.market_state.get().value()) << '"'
-       << ",session_state=\"" << msg.fields.session_state.get().value() << '"'
+       << ",session_state=\"" << (msg.fields.session_state.get().has_value() ? std::string(1, msg.fields.session_state.get().value()) : std::string_view("null")) << '"'
        ;
     return os;
 }
@@ -209,7 +209,7 @@ inline std::ostream& operator<<(std::ostream& os, const add_order_message& msg) 
        << ",price=" << msg.fields.price.get().value()
        << ",volume=" << msg.fields.volume.get().value()
        << ",side=\"" << xdp_integratedfeed::side::to_string(msg.fields.side.get().value()) << '"'
-       << ",firm_id=\"" << msg.fields.firm_id.get_trimmed().value() << '"'
+       << ",firm_id=\"" << (msg.fields.firm_id.get_trimmed().has_value() ? msg.fields.firm_id.get_trimmed().value() : std::string_view("null")) << '"'
        << ",num_parity_splits=" << static_cast<unsigned>(msg.fields.num_parity_splits.get().value())
        ;
     return os;
@@ -358,7 +358,7 @@ inline std::ostream& operator<<(std::ostream& os, const add_order_refresh_messag
        << ",price=" << msg.fields.price.get().value()
        << ",volume=" << msg.fields.volume.get().value()
        << ",side=\"" << xdp_integratedfeed::side::to_string(msg.fields.side.get().value()) << '"'
-       << ",firm_id=\"" << msg.fields.firm_id.get_trimmed().value() << '"'
+       << ",firm_id=\"" << (msg.fields.firm_id.get_trimmed().has_value() ? msg.fields.firm_id.get_trimmed().value() : std::string_view("null")) << '"'
        << ",num_parity_splits=" << static_cast<unsigned>(msg.fields.num_parity_splits.get().value())
        ;
     return os;

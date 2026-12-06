@@ -14,6 +14,7 @@
 #include "enums/FinraBboIndicator.hpp"
 #include "enums/FinraBboLuldIndicator.hpp"
 #include "enums/InstrumentType.hpp"
+#include "enums/LuldIndicator.hpp"
 #include "enums/MarketCondition.hpp"
 #include "enums/MarketStatusMessageType.hpp"
 #include "enums/MarketWideCircuitBreakerLevelIndicator.hpp"

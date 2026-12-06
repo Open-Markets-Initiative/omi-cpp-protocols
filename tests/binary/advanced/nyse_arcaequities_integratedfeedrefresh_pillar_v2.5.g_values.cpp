@@ -99,7 +99,6 @@ struct Reader {
         values[entry + ".payload.securitystatusmessage.time"] = (message.fields.time.get().has_value() ? canonical::number(message.fields.time.get().value()) : canonical::absent());
         values[entry + ".payload.securitystatusmessage.ssrstate"] = canonical::text(canonical::character(message.fields.ssr_state.get().value()), '\0', false);
         values[entry + ".payload.securitystatusmessage.marketstate"] = canonical::text(canonical::character(message.fields.market_state.get().value()), '\0', false);
-        values[entry + ".payload.securitystatusmessage.sessionstate"] = canonical::text(canonical::character(message.fields.session_state.get().value()), '\0', false);
     }
 
     void on_message(const protocol::refresh_header_message& message, std::uint64_t, const protocol::packet_header&) {
@@ -153,7 +152,6 @@ struct Reader {
         values[entry + ".payload.addorderrefreshmessage.price"] = canonical::number(message.fields.price.get().value());
         values[entry + ".payload.addorderrefreshmessage.volume"] = canonical::number(message.fields.volume.get().value());
         values[entry + ".payload.addorderrefreshmessage.side"] = canonical::text(canonical::character(message.fields.side.get().value()), '\0', false);
-        values[entry + ".payload.addorderrefreshmessage.firmid"] = canonical::text(std::string(message.fields.firm_id.get().value()), ' ', false);
     }
 };
 

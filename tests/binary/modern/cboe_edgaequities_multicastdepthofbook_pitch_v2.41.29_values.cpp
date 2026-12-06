@@ -53,7 +53,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.addorderlongmessage.quantity"] = canonical::number(message->quantity.get());
             values[entry + ".payload.addorderlongmessage.symbolshort"] = canonical::text(std::string(message->symbol_short.get()), ' ', false);
             values[entry + ".payload.addorderlongmessage.price"] = canonical::scaled(message->price.integer(), -4);
-            values[entry + ".payload.addorderlongmessage.addorderflags.display"] = canonical::number(static_cast<std::uint64_t>(message->add_order_flags.Display()));
+            values[entry + ".payload.addorderlongmessage.addflags.display"] = canonical::number(static_cast<std::uint64_t>(message->add_flags.Display()));
         } else if (iterator.message_type == protocol::AddOrderShortMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.addordershortmessage";
             [[maybe_unused]] const auto* message = protocol::AddOrderShortMessage::parse(iterator.message);
@@ -63,7 +63,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.addordershortmessage.quantityshort"] = canonical::number(message->quantity_short.get());
             values[entry + ".payload.addordershortmessage.symbolshort"] = canonical::text(std::string(message->symbol_short.get()), ' ', false);
             values[entry + ".payload.addordershortmessage.priceshort"] = canonical::scaled(message->price_short.integer(), -2);
-            values[entry + ".payload.addordershortmessage.addorderflags.display"] = canonical::number(static_cast<std::uint64_t>(message->add_order_flags.Display()));
+            values[entry + ".payload.addordershortmessage.addflags.display"] = canonical::number(static_cast<std::uint64_t>(message->add_flags.Display()));
         } else if (iterator.message_type == protocol::AddOrderExpandedMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.addorderexpandedmessage";
             [[maybe_unused]] const auto* message = protocol::AddOrderExpandedMessage::parse(iterator.message);
@@ -73,9 +73,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.addorderexpandedmessage.quantity"] = canonical::number(message->quantity.get());
             values[entry + ".payload.addorderexpandedmessage.symbollong"] = canonical::text(std::string(message->symbol_long.get()), ' ', false);
             values[entry + ".payload.addorderexpandedmessage.price"] = canonical::scaled(message->price.integer(), -4);
-            values[entry + ".payload.addorderexpandedmessage.addorderflags.display"] = canonical::number(static_cast<std::uint64_t>(message->add_order_flags.Display()));
-            values[entry + ".payload.addorderexpandedmessage.participantid"] = canonical::text(std::string(message->participant_id.get()), ' ', false);
-            values[entry + ".payload.addorderexpandedmessage.customerindicator"] = canonical::text(canonical::character(message->customer_indicator.get()), ' ', false);
+            values[entry + ".payload.addorderexpandedmessage.addflags.display"] = canonical::number(static_cast<std::uint64_t>(message->add_flags.Display()));
         } else if (iterator.message_type == protocol::OrderExecutedMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.orderexecutedmessage";
             [[maybe_unused]] const auto* message = protocol::OrderExecutedMessage::parse(iterator.message);
@@ -111,8 +109,8 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.modifyorderlongmessage.orderid"] = canonical::number(message->order_id.get());
             values[entry + ".payload.modifyorderlongmessage.quantity"] = canonical::number(message->quantity.get());
             values[entry + ".payload.modifyorderlongmessage.price"] = canonical::scaled(message->price.integer(), -4);
-            values[entry + ".payload.modifyorderlongmessage.modifyorderflags.display"] = canonical::number(static_cast<std::uint64_t>(message->modify_order_flags.Display()));
-            values[entry + ".payload.modifyorderlongmessage.modifyorderflags.priority"] = canonical::number(static_cast<std::uint64_t>(message->modify_order_flags.Priority()));
+            values[entry + ".payload.modifyorderlongmessage.modifyflags.display"] = canonical::number(static_cast<std::uint64_t>(message->modify_flags.Display()));
+            values[entry + ".payload.modifyorderlongmessage.modifyflags.priority"] = canonical::number(static_cast<std::uint64_t>(message->modify_flags.Priority()));
         } else if (iterator.message_type == protocol::ModifyOrderShortMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.modifyordershortmessage";
             [[maybe_unused]] const auto* message = protocol::ModifyOrderShortMessage::parse(iterator.message);
@@ -120,8 +118,8 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.modifyordershortmessage.orderid"] = canonical::number(message->order_id.get());
             values[entry + ".payload.modifyordershortmessage.quantityshort"] = canonical::number(message->quantity_short.get());
             values[entry + ".payload.modifyordershortmessage.priceshort"] = canonical::scaled(message->price_short.integer(), -2);
-            values[entry + ".payload.modifyordershortmessage.modifyorderflags.display"] = canonical::number(static_cast<std::uint64_t>(message->modify_order_flags.Display()));
-            values[entry + ".payload.modifyordershortmessage.modifyorderflags.priority"] = canonical::number(static_cast<std::uint64_t>(message->modify_order_flags.Priority()));
+            values[entry + ".payload.modifyordershortmessage.modifyflags.display"] = canonical::number(static_cast<std::uint64_t>(message->modify_flags.Display()));
+            values[entry + ".payload.modifyordershortmessage.modifyflags.priority"] = canonical::number(static_cast<std::uint64_t>(message->modify_flags.Priority()));
         } else if (iterator.message_type == protocol::DeleteOrderMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.deleteordermessage";
             [[maybe_unused]] const auto* message = protocol::DeleteOrderMessage::parse(iterator.message);

@@ -15,17 +15,33 @@ struct Price {
     static constexpr double denominator = 100000000;
     using type = std::int64_t;
 
+    // sign and magnitude: the top bit of the width is the sign, the bits below it the magnitude
+    static constexpr std::uint64_t sign = static_cast<std::uint64_t>(std::uint64_t{ 1 } << (8 * 8 - 1));
+
+    // the number the wire's bits state; a set sign over a zero magnitude reads as zero
+    [[nodiscard]] static constexpr std::int64_t from_wire(const std::int64_t held) {
+        const auto raw = static_cast<std::uint64_t>(held);
+        const auto magnitude = static_cast<std::int64_t>(raw & static_cast<std::uint64_t>(sign - 1));
+        return (raw & sign) == 0 ? magnitude : static_cast<std::int64_t>(-magnitude);
+    }
+
+    // the wire's bits for a number; the type's minimum has no magnitude below the sign and writes a negative zero
+    [[nodiscard]] static constexpr std::int64_t to_wire(const std::int64_t number) {
+        const auto raw = static_cast<std::uint64_t>(number);
+        return static_cast<std::int64_t>(number < 0 ? static_cast<std::uint64_t>(sign | (static_cast<std::uint64_t>(std::uint64_t{ 0 } - raw) & static_cast<std::uint64_t>(sign - 1))) : raw);
+    }
+
     // default constructor
     constexpr Price()
      : value{ 0 } {}
 
     // constructor for Price field
     constexpr explicit Price(const std::int64_t value)
-     : value{ value } {}
+     : value{ to_wire(value) } {}
 
     // get underlying integer of Price field
     [[nodiscard]] std::int64_t integer() const {
-        return value;
+        return from_wire(value);
     }
 
     // decimal value of Price field

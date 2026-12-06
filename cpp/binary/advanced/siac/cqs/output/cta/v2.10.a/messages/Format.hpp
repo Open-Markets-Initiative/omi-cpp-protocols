@@ -343,7 +343,7 @@ inline std::ostream& operator<<(std::ostream& os, const short_quote_message& msg
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
-       << ",security_symbol=\"" << msg.fields.security_symbol.get_trimmed().value() << '"'
+       << ",security_symbol_5=\"" << msg.fields.security_symbol_5.get_trimmed().value() << '"'
        << ",bid_price_short=" << msg.fields.bid_price_short.get().value()
        << ",bid_size_short=" << msg.fields.bid_size_short.get().value()
        << ",offer_price_short=" << msg.fields.offer_price_short.get().value()

@@ -78,9 +78,6 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.complexstrategyorderonbookmessage.execflag"] = canonical::text(canonical::character(message->exec_flag.get()), ' ', false);
             values[entry + ".payload.complexstrategyorderonbookmessage.ordercapacity"] = canonical::text(canonical::character(message->order_capacity.get()), ' ', false);
             values[entry + ".payload.complexstrategyorderonbookmessage.scope"] = canonical::text(canonical::character(message->scope.get()), ' ', false);
-            values[entry + ".payload.complexstrategyorderonbookmessage.ownerid"] = canonical::text(std::string(message->owner_id.get()), ' ', false);
-            values[entry + ".payload.complexstrategyorderonbookmessage.giveup"] = canonical::text(std::string(message->giveup.get()), ' ', false);
-            values[entry + ".payload.complexstrategyorderonbookmessage.cmta"] = canonical::text(std::string(message->cmta.get()), ' ', false);
         } else if (iterator.message_type == protocol::ComplexStrategyAuctionMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.complexstrategyauctionmessage";
             [[maybe_unused]] const auto* message = protocol::ComplexStrategyAuctionMessage::parse(iterator.message);
@@ -94,9 +91,6 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.complexstrategyauctionmessage.execflag"] = canonical::text(canonical::character(message->exec_flag.get()), ' ', false);
             values[entry + ".payload.complexstrategyauctionmessage.ordercapacity"] = canonical::text(canonical::character(message->order_capacity.get()), ' ', false);
             values[entry + ".payload.complexstrategyauctionmessage.scope"] = canonical::text(canonical::character(message->scope.get()), ' ', false);
-            values[entry + ".payload.complexstrategyauctionmessage.ownerid"] = canonical::text(std::string(message->owner_id.get()), ' ', false);
-            values[entry + ".payload.complexstrategyauctionmessage.giveup"] = canonical::text(std::string(message->giveup.get()), ' ', false);
-            values[entry + ".payload.complexstrategyauctionmessage.cmta"] = canonical::text(std::string(message->cmta.get()), ' ', false);
             values[entry + ".payload.complexstrategyauctionmessage.auctionevent"] = canonical::text(canonical::character(message->auction_event.get()), ' ', false);
             values[entry + ".payload.complexstrategyauctionmessage.auctiontype"] = canonical::text(canonical::character(message->auction_type.get()), ' ', false);
             values[entry + ".payload.complexstrategyauctionmessage.numberofresponses"] = canonical::number(message->number_of_responses.get());

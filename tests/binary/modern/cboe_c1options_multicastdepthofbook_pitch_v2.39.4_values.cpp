@@ -74,8 +74,6 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.addorderexpandedmessage.expandedsymbol"] = canonical::text(std::string(message->expanded_symbol.get()), ' ', false);
             values[entry + ".payload.addorderexpandedmessage.longprice"] = canonical::scaled(message->long_price.integer(), -4);
             values[entry + ".payload.addorderexpandedmessage.addflags.display"] = canonical::number(static_cast<std::uint64_t>(message->add_flags.Display()));
-            values[entry + ".payload.addorderexpandedmessage.participantid"] = canonical::text(std::string(message->participant_id.get()), ' ', false);
-            values[entry + ".payload.addorderexpandedmessage.customerindicator"] = canonical::text(canonical::character(message->customer_indicator.get()), ' ', false);
         } else if (iterator.message_type == protocol::OrderExecutedMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.orderexecutedmessage";
             [[maybe_unused]] const auto* message = protocol::OrderExecutedMessage::parse(iterator.message);
@@ -213,8 +211,6 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.auctionnotificationmessage.sideindicator"] = canonical::text(canonical::character(message->side_indicator.get()), ' ', false);
             values[entry + ".payload.auctionnotificationmessage.longprice"] = canonical::scaled(message->long_price.integer(), -4);
             values[entry + ".payload.auctionnotificationmessage.contracts"] = canonical::number(message->contracts.get());
-            values[entry + ".payload.auctionnotificationmessage.customerindicator"] = canonical::text(canonical::character(message->customer_indicator.get()), ' ', false);
-            values[entry + ".payload.auctionnotificationmessage.participantid"] = canonical::text(std::string(message->participant_id.get()), ' ', false);
             values[entry + ".payload.auctionnotificationmessage.auctionendoffset"] = canonical::number(message->auction_end_offset.get());
         } else if (iterator.message_type == protocol::AuctionCancelMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.auctioncancelmessage";

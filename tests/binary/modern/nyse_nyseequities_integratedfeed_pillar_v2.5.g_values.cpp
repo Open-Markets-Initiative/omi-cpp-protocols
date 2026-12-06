@@ -91,7 +91,6 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.securitystatusmessage.time"] = (static_cast<std::uint32_t>(message->time.get()) != 0x0U ? canonical::number(message->time.get()) : canonical::absent());
             values[entry + ".payload.securitystatusmessage.ssrstate"] = canonical::text(canonical::character(message->ssr_state.get()), '\0', false);
             values[entry + ".payload.securitystatusmessage.marketstate"] = canonical::text(canonical::character(message->market_state.get()), '\0', false);
-            values[entry + ".payload.securitystatusmessage.sessionstate"] = canonical::text(canonical::character(message->session_state.get()), '\0', false);
         } else if (iterator.message_type == protocol::AddOrderMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.addordermessage";
             [[maybe_unused]] const auto* message = protocol::AddOrderMessage::parse(iterator.message);
@@ -102,7 +101,6 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.addordermessage.price"] = canonical::number(message->price.get());
             values[entry + ".payload.addordermessage.volume"] = canonical::number(message->volume.get());
             values[entry + ".payload.addordermessage.side"] = canonical::text(canonical::character(message->side.get()), '\0', false);
-            values[entry + ".payload.addordermessage.firmid"] = canonical::text(std::string(message->firm_id.get()), ' ', false);
         } else if (iterator.message_type == protocol::ModifyOrderMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.modifyordermessage";
             [[maybe_unused]] const auto* message = protocol::ModifyOrderMessage::parse(iterator.message);
@@ -183,7 +181,6 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.addorderrefreshmessage.price"] = canonical::number(message->price.get());
             values[entry + ".payload.addorderrefreshmessage.volume"] = canonical::number(message->volume.get());
             values[entry + ".payload.addorderrefreshmessage.side"] = canonical::text(canonical::character(message->side.get()), '\0', false);
-            values[entry + ".payload.addorderrefreshmessage.firmid"] = canonical::text(std::string(message->firm_id.get()), ' ', false);
         } else if (iterator.message_type == protocol::NonDisplayedTradeMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.nondisplayedtrademessage";
             [[maybe_unused]] const auto* message = protocol::NonDisplayedTradeMessage::parse(iterator.message);

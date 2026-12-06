@@ -11,12 +11,13 @@ namespace nyse::arcaoptions::deepfeed::pillar::v1_2_m {
 // Otherwise defaulted to space (0x20).
 enum class SsrTriggeringExchangeId : char {
     NyseAmerican = 'A', // Nyse American
-    NasdaqOmxBx = 'B',  // Nasdaq Omx Bx
+    NasdaqOmxTx = 'B',  // Nasdaq Omx Tx
     NyseNational = 'C', // Nyse National
     Finra = 'D',        // Finra
     Txse = 'F',         // Txse
     N24x = 'G',         // N24X
-    Ise = 'I',          // Ise
+    MiaxPearl = 'H',    // Miax Pearl
+    NasdaqIse = 'I',    // Nasdaq Ise
     CboeEdga = 'J',     // Cboe Edga
     CboeEdgx = 'K',     // Cboe Edgx
     Ltse = 'L',         // Ltse
@@ -26,13 +27,12 @@ enum class SsrTriggeringExchangeId : char {
     Nasdaq = 'Q',       // Nasdaq
     Cts = 'S',          // Cts
     NasdaqOmx = 'T',    // Nasdaq Omx
+    Memx = 'U',         // Memx
     Iex = 'V',          // Iex
     Cbsx = 'W',         // Cbsx
     NasdaqOmxPsx = 'X', // Nasdaq Omx Psx
     CboeByx = 'Y',      // Cboe Byx
     CboeBzx = 'Z',      // Cboe Bzx
-    Miax = 'H',         // Miax
-    Memx = 'U',         // Memx
     NoValue = ' ',      // No Value
 };
 

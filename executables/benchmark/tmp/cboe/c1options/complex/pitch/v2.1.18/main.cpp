@@ -443,7 +443,6 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::feed_symbol>(); }) { checksum += bench::digest(message.template get<protocol::feed_symbol>().value()); }
         if constexpr (requires { message.template get<protocol::osi_symbol>(); }) { checksum += bench::digest(message.template get<protocol::osi_symbol>().value()); }
         if constexpr (requires { message.template get<protocol::symbol_condition>(); }) { checksum += bench::digest(message.template get<protocol::symbol_condition>().value()); }
-        if constexpr (requires { message.template get<protocol::underlying>(); }) { checksum += bench::digest(message.template get<protocol::underlying>().value()); }
     }
 
     void operator()(const protocol::add_order_long_message& message) {
@@ -471,9 +470,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::quantity>(); }) { checksum += bench::digest(message.template get<protocol::quantity>().value()); }
         if constexpr (requires { message.template get<protocol::complex_instrument_id_8>(); }) { checksum += bench::digest(message.template get<protocol::complex_instrument_id_8>().value()); }
         if constexpr (requires { message.template get<protocol::price>(); }) { checksum += bench::digest(message.template get<protocol::price>().value()); }
-        if constexpr (requires { message.template get<protocol::participant_id>(); }) { checksum += bench::digest(message.template get<protocol::participant_id>().value()); }
         if constexpr (requires { message.template get<protocol::customer_indicator>(); }) { checksum += bench::digest(message.template get<protocol::customer_indicator>().value()); }
-        if constexpr (requires { message.template get<protocol::client_id>(); }) { checksum += bench::digest(message.template get<protocol::client_id>().value()); }
     }
 
     void operator()(const protocol::order_executed_message& message) {
@@ -556,9 +553,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::price>(); }) { checksum += bench::digest(message.template get<protocol::price>().value()); }
         if constexpr (requires { message.template get<protocol::quantity>(); }) { checksum += bench::digest(message.template get<protocol::quantity>().value()); }
         if constexpr (requires { message.template get<protocol::customer_indicator>(); }) { checksum += bench::digest(message.template get<protocol::customer_indicator>().value()); }
-        if constexpr (requires { message.template get<protocol::participant_id>(); }) { checksum += bench::digest(message.template get<protocol::participant_id>().value()); }
         if constexpr (requires { message.template get<protocol::auction_end_offset>(); }) { checksum += bench::digest(message.template get<protocol::auction_end_offset>().value()); }
-        if constexpr (requires { message.template get<protocol::client_id>(); }) { checksum += bench::digest(message.template get<protocol::client_id>().value()); }
     }
 
     void operator()(const protocol::auction_cancel_message& message) {

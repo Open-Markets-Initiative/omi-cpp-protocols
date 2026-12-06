@@ -7,9 +7,6 @@ std::string_view to_string(TradingCollarVariationType value) {
     switch (value) {
         case TradingCollarVariationType::ProductDollarCollarValue: return "Product Dollar Collar Value";
         case TradingCollarVariationType::ProductCollarPercentageValue: return "Product Collar Percentage Value";
-        case TradingCollarVariationType::StandardCalendarSpread: return "Standard Calendar Spread";
-        case TradingCollarVariationType::EquityCalendarSpread: return "Equity Calendar Spread";
-        case TradingCollarVariationType::ButterflySpread: return "Butterfly Spread";
         default: return {};
     }
 }

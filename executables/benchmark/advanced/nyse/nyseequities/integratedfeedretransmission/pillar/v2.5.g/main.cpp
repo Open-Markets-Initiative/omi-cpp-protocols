@@ -106,7 +106,6 @@ struct Reader {
         checksum += (message.fields.time.get().has_value() ? bench::digest(message.fields.time.get().value()) : std::uint64_t{0});
         checksum += bench::digest(message.fields.ssr_state.get().value());
         checksum += bench::digest(message.fields.market_state.get().value());
-        checksum += bench::digest(message.fields.session_state.get().value());
     }
 
     void on_message(const protocol::message_unavailable_message& message, std::uint64_t, const protocol::packet_header&) {
@@ -130,7 +129,6 @@ struct Reader {
         checksum += bench::digest(message.fields.price.get().value());
         checksum += bench::digest(message.fields.volume.get().value());
         checksum += bench::digest(message.fields.side.get().value());
-        checksum += bench::digest(message.fields.firm_id.get().value());
     }
 
     void on_message(const protocol::modify_order_message& message, std::uint64_t, const protocol::packet_header&) {
@@ -229,7 +227,6 @@ struct Reader {
         checksum += bench::digest(message.fields.price.get().value());
         checksum += bench::digest(message.fields.volume.get().value());
         checksum += bench::digest(message.fields.side.get().value());
-        checksum += bench::digest(message.fields.firm_id.get().value());
     }
 
     void on_message(const protocol::non_displayed_trade_message& message, std::uint64_t, const protocol::packet_header&) {

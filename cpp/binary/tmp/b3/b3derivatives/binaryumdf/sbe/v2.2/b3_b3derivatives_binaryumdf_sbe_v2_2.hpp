@@ -2106,16 +2106,20 @@ struct security_update_action {
 
 // Security Validity Timestamp: securityValidityTimestamp
 struct security_validity_timestamp {
-    using type = std::int64_t;
+    enum class type : std::int64_t {
+        no_end_date = 253402300799,
+    };
+
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
-    static constexpr type no_value = static_cast<type>(-9223372036854775807LL - 1);
+    static constexpr type no_value = static_cast<type>((-9223372036854775807LL - 1));
 
-    constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
+    constexpr type value() const noexcept { return static_cast<type>(raw()); }
     constexpr operator type() const noexcept { return value(); }
+    constexpr std::underlying_type_t<type> raw() const noexcept { return tmp::ordered<order>(value_); }
 
   protected:
-    type value_;
+    std::underlying_type_t<type> value_;
 };
 
 // Seller Days: sellerDays

@@ -99,8 +99,13 @@ void expect(const char* name, const char* relative) {
 int main() {
     std::printf("== Cme.Globex.Mdp3.Sbe.v1.9 (advanced)\n");
     expect<protocol::md_incremental_refresh_book>("MdIncrementalRefreshBook", "Cme/Globex.Mdp3.Sbe.v1.9/MdIncrementalRefreshBook.pcap");
+    expect<protocol::md_incremental_refresh_limits_banding>("MdIncrementalRefreshLimitsBanding", "Cme/Globex.Mdp3.Sbe.v1.9/MdIncrementalRefreshLimitsBanding.pcap");
     expect<protocol::md_incremental_refresh_order_book>("MdIncrementalRefreshOrderBook", "Cme/Globex.Mdp3.Sbe.v1.9/MdIncrementalRefreshOrderBook.pcap");
+    expect<protocol::md_incremental_refresh_session_statistics>("MdIncrementalRefreshSessionStatistics", "Cme/Globex.Mdp3.Sbe.v1.9/MdIncrementalRefreshSessionStatistics.pcap");
     expect<protocol::md_incremental_refresh_trade_summary>("MdIncrementalRefreshTradeSummary", "Cme/Globex.Mdp3.Sbe.v1.9/MdIncrementalRefreshTradeSummary.pcap");
     expect<protocol::md_incremental_refresh_volume>("MdIncrementalRefreshVolume", "Cme/Globex.Mdp3.Sbe.v1.9/MdIncrementalRefreshVolume.pcap");
+    expect<protocol::md_instrument_definition_spread>("MdInstrumentDefinitionSpread", "Cme/Globex.Mdp3.Sbe.v1.9/MdInstrumentDefinitionSpread.pcap");
+    expect<protocol::quote_request>("QuoteRequest", "Cme/Globex.Mdp3.Sbe.v1.9/QuoteRequest.pcap");
+    expect<protocol::security_status>("SecurityStatus", "Cme/Globex.Mdp3.Sbe.v1.9/SecurityStatus.pcap");
     return failures == 0 ? 0 : 1;
 }

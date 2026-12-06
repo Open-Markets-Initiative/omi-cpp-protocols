@@ -17,7 +17,7 @@ struct market_state {
         pre_opening = 'P',
         early_session = 'E',
         core_session = 'O',
-        late_session_non_nyse_only = 'L',
+        late_session = 'L',
         closed = 'X'
     };
 
@@ -25,7 +25,7 @@ struct market_state {
         {"Closed", enum_type::closed},
         {"Core Session", enum_type::core_session},
         {"Early Session", enum_type::early_session},
-        {"Late Session Non Nyse Only", enum_type::late_session_non_nyse_only},
+        {"Late Session", enum_type::late_session},
         {"Pre Opening", enum_type::pre_opening}
     }};
 
@@ -34,7 +34,7 @@ struct market_state {
             case enum_type::pre_opening: return "Pre Opening";
             case enum_type::early_session: return "Early Session";
             case enum_type::core_session: return "Core Session";
-            case enum_type::late_session_non_nyse_only: return "Late Session Non Nyse Only";
+            case enum_type::late_session: return "Late Session";
             case enum_type::closed: return "Closed";
             default: return "unknown";
         }

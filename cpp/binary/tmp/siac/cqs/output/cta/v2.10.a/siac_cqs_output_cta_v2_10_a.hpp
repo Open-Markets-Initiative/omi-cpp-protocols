@@ -1382,6 +1382,19 @@ struct security_symbol {
     std::array<char, 11> value_;
 };
 
+// Security Symbol 5: Contains the security symbol. Left justified, space-filled
+struct security_symbol_5 {
+    using type = std::string_view;
+    static constexpr std::size_t size = 5;
+    static constexpr char fill = ' ';
+
+    constexpr type value() const noexcept { return tmp::trimmed(value_, fill); }
+    constexpr operator type() const noexcept { return value(); }
+
+  protected:
+    std::array<char, 5> value_;
+};
+
 // Settlement Condition: Identifies the settlement condition for a security
 struct settlement_condition {
     enum class type : char {
@@ -1809,7 +1822,7 @@ struct special_long_quote_message {
 // Short Quote Message Section 1
 struct short_quote_message_section_1 {
     static constexpr std::string_view name = "Short Quote Message Section 1";
-    static constexpr std::size_t size = 43;
+    static constexpr std::size_t size = 37;
     static constexpr bool is_message = false;
     // a section of a message no struct lies over: the fields it lays over in turn
     static constexpr bool is_section = true;
@@ -1821,7 +1834,7 @@ struct short_quote_message_section_1 {
         message_id,
         transaction_id,
         participant_reference_number,
-        security_symbol,
+        security_symbol_5,
         bid_price_short,
         bid_size_short,
         offer_price_short,
@@ -1839,7 +1852,7 @@ struct short_quote_message_section_1 {
     CQSFIELD(message_id);
     CQSFIELD(transaction_id);
     CQSFIELD(participant_reference_number);
-    CQSFIELD(security_symbol);
+    CQSFIELD(security_symbol_5);
     CQSFIELD(bid_price_short);
     CQSFIELD(bid_size_short);
     CQSFIELD(offer_price_short);

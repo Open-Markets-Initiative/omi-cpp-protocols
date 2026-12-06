@@ -7,7 +7,7 @@
 
 namespace iex::iexequities::tops::iextp::v1_56 {
 
-TradeReportMessage::TradeReportMessage(const SaleConditionFlags& sale_condition_flags, std::chrono::nanoseconds timestamp, const std::string& symbol, std::uint32_t size, Decimal price, std::uint64_t trade_id, const std::array<std::byte, 4>& reserved_4)
+TradeReportMessage::TradeReportMessage(const SaleConditionFlags& sale_condition_flags, std::chrono::nanoseconds timestamp, const std::string& symbol, std::uint32_t size, Decimal price, std::int64_t trade_id, const std::array<std::byte, 4>& reserved_4)
   : sale_condition_flags_(sale_condition_flags), timestamp_(timestamp), symbol_(symbol), size_(size), price_(price), trade_id_(trade_id), reserved_4_(reserved_4) {}
 
 const SaleConditionFlags& TradeReportMessage::sale_condition_flags() const { return sale_condition_flags_; }
@@ -27,8 +27,8 @@ void TradeReportMessage::set_size(std::uint32_t value) { size_ = value; }
 Decimal TradeReportMessage::price() const { return price_; }
 void TradeReportMessage::set_price(Decimal value) { price_ = value; }
 
-std::uint64_t TradeReportMessage::trade_id() const { return trade_id_; }
-void TradeReportMessage::set_trade_id(std::uint64_t value) { trade_id_ = value; }
+std::int64_t TradeReportMessage::trade_id() const { return trade_id_; }
+void TradeReportMessage::set_trade_id(std::int64_t value) { trade_id_ = value; }
 
 const std::array<std::byte, 4>& TradeReportMessage::reserved_4() const { return reserved_4_; }
 std::array<std::byte, 4>& TradeReportMessage::reserved_4() { return reserved_4_; }
@@ -56,7 +56,7 @@ std::size_t TradeReportMessage::decode(const std::byte* data, std::size_t length
     price_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -4);
     offset += 8;
 
-    trade_id_ = wire::read_u64_le(data + offset);
+    trade_id_ = wire::read_i64_le(data + offset);
     offset += 8;
 
     wire::read_bytes(data + offset, reserved_4_.data(), 4);
@@ -83,7 +83,7 @@ std::size_t TradeReportMessage::encode(std::byte* data, std::size_t capacity) co
     wire::write_i64_le(data + offset, static_cast<std::int64_t>(price_.mantissa()));
     offset += 8;
 
-    wire::write_u64_le(data + offset, static_cast<std::uint64_t>(trade_id_));
+    wire::write_i64_le(data + offset, static_cast<std::int64_t>(trade_id_));
     offset += 8;
 
     wire::write_bytes(data + offset, reserved_4_.data(), 4);

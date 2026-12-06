@@ -225,7 +225,6 @@ struct Reader {
         values[entry + ".payload.orderexecutedmessage.executedquantity"] = canonical::number(message.fields.executed_quantity.get().value());
         values[entry + ".payload.orderexecutedmessage.tradeprice"] = canonical::scaled(message.fields.trade_price.get().value(), -2);
         values[entry + ".payload.orderexecutedmessage.combinationtradeid"] = canonical::number(message.fields.combination_trade_id.get().value());
-        values[entry + ".payload.orderexecutedmessage.counterpartyid"] = canonical::text(std::string(message.fields.counter_party_id.get().value()), ' ', false, {std::string_view("   ", 3), std::string_view("", 0)});
     }
 
     void on_message(const protocol::auction_order_executed_message& message, std::uint64_t, const protocol::packet_header&) {
@@ -322,8 +321,6 @@ struct Reader {
         values[entry + ".payload.tradeexecutedmessage.executedquantity"] = canonical::number(message.fields.executed_quantity.get().value());
         values[entry + ".payload.tradeexecutedmessage.tradeprice"] = canonical::scaled(message.fields.trade_price.get().value(), -2);
         values[entry + ".payload.tradeexecutedmessage.combinationtradeid"] = canonical::number(message.fields.combination_trade_id.get().value());
-        values[entry + ".payload.tradeexecutedmessage.participantidbuyer"] = canonical::text(std::string(message.fields.participant_id_buyer.get().value()), ' ', false, {std::string_view("   ", 3), std::string_view("", 0)});
-        values[entry + ".payload.tradeexecutedmessage.participantidseller"] = canonical::text(std::string(message.fields.participant_id_seller.get().value()), ' ', false, {std::string_view("   ", 3), std::string_view("", 0)});
     }
 
     void on_message(const protocol::combination_trade_executed_message& message, std::uint64_t, const protocol::packet_header&) {
@@ -342,12 +339,10 @@ struct Reader {
         values[entry + ".payload.combinationtradeexecutedmessage.buyerside"] = canonical::text(canonical::character(message.fields.buyer_side.get().value()), ' ', false);
         values[entry + ".payload.combinationtradeexecutedmessage.buyerorderid"] = canonical::number(message.fields.buyer_order_id.get().value());
         values[entry + ".payload.combinationtradeexecutedmessage.buyercombinationtradeid"] = canonical::number(message.fields.buyer_combination_trade_id.get().value());
-        values[entry + ".payload.combinationtradeexecutedmessage.buyerparticipantid"] = canonical::text(std::string(message.fields.buyer_participant_id.get().value()), ' ', false, {std::string_view("   ", 3), std::string_view("", 0)});
         values[entry + ".payload.combinationtradeexecutedmessage.sellertradeableinstrumentid"] = canonical::number(message.fields.seller_tradeable_instrument_id.get().value());
         values[entry + ".payload.combinationtradeexecutedmessage.sellerside"] = canonical::text(canonical::character(message.fields.seller_side.get().value()), ' ', false);
         values[entry + ".payload.combinationtradeexecutedmessage.sellerorderid"] = canonical::number(message.fields.seller_order_id.get().value());
         values[entry + ".payload.combinationtradeexecutedmessage.sellercombinationtradeid"] = canonical::number(message.fields.seller_combination_trade_id.get().value());
-        values[entry + ".payload.combinationtradeexecutedmessage.sellerparticipantid"] = canonical::text(std::string(message.fields.seller_participant_id.get().value()), ' ', false, {std::string_view("   ", 3), std::string_view("", 0)});
     }
 
     void on_message(const protocol::trade_cancellation_message& message, std::uint64_t, const protocol::packet_header&) {

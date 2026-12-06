@@ -13,6 +13,7 @@
 #include "../enums/FinancialStatusIndicator.hpp"
 #include "../enums/FinraBboIndicator.hpp"
 #include "../enums/InstrumentType.hpp"
+#include "../enums/LuldIndicator.hpp"
 #include "../enums/MarketCondition.hpp"
 #include "../enums/NationalBboIndicator.hpp"
 #include "../enums/NationalBboLuldIndicator.hpp"
@@ -44,7 +45,7 @@ class LongQuoteMessage : public QuoteMessagePayload {
     static constexpr QuoteMessagePayloadCode message_type = QuoteMessageType::LongQuoteMessage;
 
     LongQuoteMessage() = default;
-    LongQuoteMessage(ParticipantId participant_id, const ParticipantTimestamp& participant_timestamp, std::uint8_t message_id, std::uint32_t transaction_id, std::int64_t participant_reference_number, const std::string& security_symbol_long, InstrumentType instrument_type, QuoteCondition quote_condition, SecurityStatusIndicator security_status_indicator, Decimal bid_price_lower_limit_price_band, std::uint32_t bid_size_long, Decimal offer_price_upper_limit_price_band, std::uint32_t offer_size_long, RetailInterestIndicator retail_interest_indicator, SettlementCondition settlement_condition, MarketCondition market_condition, const std::string& finra_market_maker_id, FinraBboIndicator finra_bbo_indicator, const AdfTimestamp& adf_timestamp, ShortSaleRestrictionIndicator short_sale_restriction_indicator, PrimaryListingMarketParticipantId primary_listing_market_participant_id, FinancialStatusIndicator financial_status_indicator, SipGeneratedMessageIdentifier sip_generated_message_identifier, char luld_indicator, NationalBboLuldIndicator national_bbo_luld_indicator, NationalBboIndicator national_bbo_indicator, const std::optional<NationalBestBidLongAppendage>& national_best_bid_long_appendage, const std::optional<NationalBestOfferLongAppendage>& national_best_offer_long_appendage, const std::optional<NationalBestBidShortAppendage>& national_best_bid_short_appendage, const std::optional<NationalBestOfferShortAppendage>& national_best_offer_short_appendage);
+    LongQuoteMessage(ParticipantId participant_id, const ParticipantTimestamp& participant_timestamp, std::uint8_t message_id, std::uint32_t transaction_id, std::int64_t participant_reference_number, const std::string& security_symbol_long, InstrumentType instrument_type, QuoteCondition quote_condition, SecurityStatusIndicator security_status_indicator, Decimal bid_price_lower_limit_price_band, std::uint32_t bid_size_long, Decimal offer_price_upper_limit_price_band, std::uint32_t offer_size_long, RetailInterestIndicator retail_interest_indicator, SettlementCondition settlement_condition, MarketCondition market_condition, const std::string& finra_market_maker_id, FinraBboIndicator finra_bbo_indicator, const AdfTimestamp& adf_timestamp, ShortSaleRestrictionIndicator short_sale_restriction_indicator, PrimaryListingMarketParticipantId primary_listing_market_participant_id, FinancialStatusIndicator financial_status_indicator, SipGeneratedMessageIdentifier sip_generated_message_identifier, LuldIndicator luld_indicator, NationalBboLuldIndicator national_bbo_luld_indicator, NationalBboIndicator national_bbo_indicator, const std::optional<NationalBestBidLongAppendage>& national_best_bid_long_appendage, const std::optional<NationalBestOfferLongAppendage>& national_best_offer_long_appendage, const std::optional<NationalBestBidShortAppendage>& national_best_bid_short_appendage, const std::optional<NationalBestOfferShortAppendage>& national_best_offer_short_appendage);
 
     // Participant Id: Participant or Processor that generated the message
     ParticipantId participant_id() const;
@@ -157,8 +158,8 @@ class LongQuoteMessage : public QuoteMessagePayload {
 
     // Luld Indicator: Indicates the affect the Quote has on the Limit Up-Limit Down Price Band
     // range.
-    char luld_indicator() const;
-    void set_luld_indicator(char value);
+    LuldIndicator luld_indicator() const;
+    void set_luld_indicator(LuldIndicator value);
 
     // National Bbo Luld Indicator: Indicates the affect that the Limit Up-Limit Down Price
     // Band changes have on the National Best Bid and National Best Offer
@@ -227,7 +228,7 @@ class LongQuoteMessage : public QuoteMessagePayload {
     PrimaryListingMarketParticipantId primary_listing_market_participant_id_{};
     FinancialStatusIndicator financial_status_indicator_{};
     SipGeneratedMessageIdentifier sip_generated_message_identifier_{};
-    char luld_indicator_{};
+    LuldIndicator luld_indicator_{};
     NationalBboLuldIndicator national_bbo_luld_indicator_{};
     NationalBboIndicator national_bbo_indicator_{};
     std::optional<NationalBestBidLongAppendage> national_best_bid_long_appendage_{};

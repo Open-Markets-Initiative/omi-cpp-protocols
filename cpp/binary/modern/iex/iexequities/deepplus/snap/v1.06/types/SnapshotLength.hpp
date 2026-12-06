@@ -11,22 +11,22 @@ struct SnapshotLength {
 
     static constexpr const char* name = "Snapshot Length";
     static constexpr std::size_t size =  8;
-    using type = std::uint64_t;
+    using type = std::int64_t;
 
     // default constructor
     constexpr SnapshotLength()
      : value{ 0 } {}
 
     // standard constructor
-    constexpr explicit SnapshotLength(const std::uint64_t value)
+    constexpr explicit SnapshotLength(const std::int64_t value)
      : value{ value } {}
 
     // get value of SnapshotLength field
-    [[nodiscard]] std::uint64_t get() const {
+    [[nodiscard]] std::int64_t get() const {
         return value;
     }
 
   protected:
-    std::uint64_t value;
+    std::int64_t value;
 };
 }

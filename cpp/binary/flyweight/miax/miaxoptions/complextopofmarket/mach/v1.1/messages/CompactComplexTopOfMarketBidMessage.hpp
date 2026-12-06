@@ -28,9 +28,9 @@ class CompactComplexTopOfMarketBidMessage {
     std::span<const std::byte> bytes() const noexcept { return bytes_; }
 
     // the bytes every CompactComplexTopOfMarketBidMessage has, which a reader checks before it views them
-    static constexpr std::size_t minimum_size = 13;
-    static constexpr std::size_t fixed_size = 13;
-    std::size_t encoded_size() const { return 13; }
+    static constexpr std::size_t minimum_size = 15;
+    static constexpr std::size_t fixed_size = 15;
+    std::size_t encoded_size() const { return 15; }
 
     std::chrono::nanoseconds nanoseconds() const { return std::chrono::nanoseconds(static_cast<std::int64_t>(wire::read_u32_le(at(0)))); }
 
@@ -40,7 +40,9 @@ class CompactComplexTopOfMarketBidMessage {
 
     std::uint16_t compact_size() const { return wire::read_u16_le(at(10)); }
 
-    TopOfMarketQuoteCondition top_of_market_quote_condition() const { return static_cast<TopOfMarketQuoteCondition>(wire::read_char(at(12))); }
+    std::span<const std::byte, 2> reserved_2() const { return bytes_.subspan(12).template first<2>(); }
+
+    TopOfMarketQuoteCondition top_of_market_quote_condition() const { return static_cast<TopOfMarketQuoteCondition>(wire::read_char(at(14))); }
 
     void print(std::ostream& out) const {
         out << "CompactComplexTopOfMarketBidMessage{";
@@ -52,6 +54,8 @@ class CompactComplexTopOfMarketBidMessage {
         out << compact_price();
         out << ", compact_size=";
         out << compact_size();
+        out << ", reserved_2=";
+        print::hex(out, reserved_2().data(), reserved_2().size());
         out << ", top_of_market_quote_condition=";
         out << top_of_market_quote_condition();
         out << '}';

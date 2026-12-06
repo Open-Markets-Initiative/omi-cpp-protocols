@@ -16,7 +16,7 @@ struct ModifyFlags {
     static constexpr std::size_t size = 1;
 
     struct mask {
-        static const type Priority = 0x80;
+        static const type Priority = 0x01;
     };
 
     // default constructor

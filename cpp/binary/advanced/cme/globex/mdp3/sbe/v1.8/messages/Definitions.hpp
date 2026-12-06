@@ -34,6 +34,7 @@
 #include "../structs/SecurityStatusRequestRelatedSymbolGroups.hpp"
 #include "../structs/ClientTechnicalHeader.hpp"
 #include "../structs/ServerTechnicalHeader.hpp"
+#include "../structs/MaturityMonthYear.hpp"
 
 #include "MktdataMessage.hpp"
 #include "ChannelReset.hpp"

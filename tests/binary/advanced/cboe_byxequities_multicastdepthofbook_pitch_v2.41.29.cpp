@@ -109,6 +109,7 @@ int main() {
     expect<protocol::order_executed_message>("OrderExecutedMessage", "Cboe/ByxEquities.MulticastDepthOfBook.Pitch.v2.41.29/OrderExecutedMessage.pcap");
     expect<protocol::reduce_size_short_message>("ReduceSizeShortMessage", "Cboe/ByxEquities.MulticastDepthOfBook.Pitch.v2.41.29/ReduceSizeShortMessage.pcap");
     expect<protocol::retail_price_improvement_message>("RetailPriceImprovementMessage", "Cboe/ByxEquities.MulticastDepthOfBook.Pitch.v2.41.29/RetailPriceImprovementMessage.pcap");
+    expect<protocol::time_message>("TimeMessage", "Cboe/ByxEquities.MulticastDepthOfBook.Pitch.v2.41.29/TimeMessage.pcap");
     expect<protocol::trade_long_message>("TradeLongMessage", "Cboe/ByxEquities.MulticastDepthOfBook.Pitch.v2.41.29/TradeLongMessage.pcap");
     expect<protocol::trade_short_message>("TradeShortMessage", "Cboe/ByxEquities.MulticastDepthOfBook.Pitch.v2.41.29/TradeShortMessage.pcap");
     expect<protocol::trading_status_message>("TradingStatusMessage", "Cboe/ByxEquities.MulticastDepthOfBook.Pitch.v2.41.29/TradingStatusMessage.pcap");

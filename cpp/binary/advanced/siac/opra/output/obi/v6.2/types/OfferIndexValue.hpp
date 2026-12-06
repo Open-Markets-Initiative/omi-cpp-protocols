@@ -11,24 +11,24 @@ namespace siac::opra::output::obi::v6_2 {
 struct offer_index_value {
 
     static constexpr const char* name = "offer_index_value";
-    static constexpr std::size_t size = 8;
+    static constexpr std::size_t size = 4;
     static constexpr bool is_optional = false;
 
-    using result_type = required<std::int64_t>;
+    using result_type = required<std::int32_t>;
     using storage_type = result_type;
 
     constexpr offer_index_value()
      : value{ 0 } {}
 
-    offer_index_value(std::int64_t v)
-     : value{ static_cast<std::int64_t>(__builtin_bswap64(v)) } {}
+    offer_index_value(std::int32_t v)
+     : value{ static_cast<std::int32_t>(__builtin_bswap32(v)) } {}
 
     [[nodiscard]] result_type get() const {
-        return result_type{static_cast<std::int64_t>(__builtin_bswap64(value))};
+        return result_type{static_cast<std::int32_t>(__builtin_bswap32(value))};
     }
 
-    void set(std::int64_t v) {
-        value = __builtin_bswap64(v);
+    void set(std::int32_t v) {
+        value = __builtin_bswap32(v);
     }
 
     void set(result_type value) {
@@ -39,6 +39,6 @@ struct offer_index_value {
     }
 
   protected:
-    std::int64_t value;
+    std::int32_t value;
 };
 }

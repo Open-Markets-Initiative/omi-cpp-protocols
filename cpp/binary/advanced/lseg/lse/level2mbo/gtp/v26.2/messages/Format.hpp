@@ -158,7 +158,7 @@ inline std::ostream& operator<<(std::ostream& os, const instrument_directory_mes
        << ",static_circuit_breaker_tolerances=" << msg.fields.static_circuit_breaker_tolerances.get().value()
        << ",segment=\"" << (msg.fields.segment.get_trimmed().has_value() ? text::windows1252_to_utf8(msg.fields.segment.get_trimmed().value()) : std::string_view("null")) << '"'
        << ",currency=\"" << (msg.fields.currency.get_trimmed().has_value() ? text::windows1252_to_utf8(msg.fields.currency.get_trimmed().value()) : std::string_view("null")) << '"'
-       << ",partition_id=\"" << (msg.fields.partition_id.get().has_value() ? std::string_view(1, msg.fields.partition_id.get().value()) : std::string_view("null")) << '"'
+       << ",partition_id=\"" << (msg.fields.partition_id.get().has_value() ? text::windows1252_to_utf8(msg.fields.partition_id.get().value()) : std::string_view("null")) << '"'
        << ",average_daily_turnover_adt=" << msg.fields.average_daily_turnover_adt.get().value()
        ;
     return os;

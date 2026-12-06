@@ -7,11 +7,11 @@
 
 namespace iex::iexequities::tops::snap::v1_6 {
 
-SnapshotEndMessage::SnapshotEndMessage(std::uint64_t snapshot_sequence_number)
+SnapshotEndMessage::SnapshotEndMessage(std::int64_t snapshot_sequence_number)
   : snapshot_sequence_number_(snapshot_sequence_number) {}
 
-std::uint64_t SnapshotEndMessage::snapshot_sequence_number() const { return snapshot_sequence_number_; }
-void SnapshotEndMessage::set_snapshot_sequence_number(std::uint64_t value) { snapshot_sequence_number_ = value; }
+std::int64_t SnapshotEndMessage::snapshot_sequence_number() const { return snapshot_sequence_number_; }
+void SnapshotEndMessage::set_snapshot_sequence_number(std::int64_t value) { snapshot_sequence_number_ = value; }
 
 MessageCode SnapshotEndMessage::type() const { return message_type; }
 
@@ -21,7 +21,7 @@ std::size_t SnapshotEndMessage::decode(const std::byte* data, std::size_t length
     std::size_t offset = 0;
     wire::require("SnapshotEndMessage", wire_size, length);
 
-    snapshot_sequence_number_ = wire::read_u64_le(data + offset);
+    snapshot_sequence_number_ = wire::read_i64_le(data + offset);
     offset += 8;
 
     return offset;
@@ -31,7 +31,7 @@ std::size_t SnapshotEndMessage::encode(std::byte* data, std::size_t capacity) co
     std::size_t offset = 0;
     wire::require_capacity("SnapshotEndMessage", wire_size, capacity);
 
-    wire::write_u64_le(data + offset, static_cast<std::uint64_t>(snapshot_sequence_number_));
+    wire::write_i64_le(data + offset, static_cast<std::int64_t>(snapshot_sequence_number_));
     offset += 8;
 
     return offset;

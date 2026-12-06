@@ -97,7 +97,7 @@ std::unique_ptr<protocol::Message> build_AddOrderLongMessage() {
     message->set_quantity(static_cast<std::uint32_t>(4));
     message->set_symbol_short(std::string("FGH"));
     message->set_price(protocol::Decimal(6, -4));
-    message->set_add_order_flags([] { protocol::AddOrderFlags value; value.set_display(true); return value; }());
+    message->set_add_flags([] { protocol::AddFlags value; value.set_display(true); return value; }());
     return message;
 }
 
@@ -110,7 +110,7 @@ std::unique_ptr<protocol::Message> build_AddOrderShortMessage() {
     message->set_quantity_short(static_cast<std::uint16_t>(4));
     message->set_symbol_short(std::string("FGH"));
     message->set_price_short(protocol::Decimal(6, -2));
-    message->set_add_order_flags([] { protocol::AddOrderFlags value; value.set_display(true); return value; }());
+    message->set_add_flags([] { protocol::AddFlags value; value.set_display(true); return value; }());
     return message;
 }
 
@@ -123,7 +123,7 @@ std::unique_ptr<protocol::Message> build_AddOrderExpandedMessage() {
     message->set_quantity(static_cast<std::uint32_t>(4));
     message->set_symbol_long(std::string("FGH"));
     message->set_price(protocol::Decimal(6, -4));
-    message->set_add_order_flags([] { protocol::AddOrderFlags value; value.set_display(true); return value; }());
+    message->set_add_flags([] { protocol::AddFlags value; value.set_display(true); return value; }());
     message->set_participant_id(std::string("IJK"));
     message->set_customer_indicator('J');
     return message;
@@ -176,7 +176,7 @@ std::unique_ptr<protocol::Message> build_ModifyOrderLongMessage() {
     message->set_order_id(static_cast<std::uint64_t>(2));
     message->set_quantity(static_cast<std::uint32_t>(3));
     message->set_price(protocol::Decimal(4, -4));
-    message->set_modify_order_flags([] { protocol::ModifyOrderFlags value; value.set_display(true); value.set_priority(true); return value; }());
+    message->set_modify_flags([] { protocol::ModifyFlags value; value.set_display(true); value.set_priority(true); return value; }());
     return message;
 }
 
@@ -187,7 +187,7 @@ std::unique_ptr<protocol::Message> build_ModifyOrderShortMessage() {
     message->set_order_id(static_cast<std::uint64_t>(2));
     message->set_quantity_short(static_cast<std::uint16_t>(3));
     message->set_price_short(protocol::Decimal(4, -2));
-    message->set_modify_order_flags([] { protocol::ModifyOrderFlags value; value.set_display(true); value.set_priority(true); return value; }());
+    message->set_modify_flags([] { protocol::ModifyFlags value; value.set_display(true); value.set_priority(true); return value; }());
     return message;
 }
 
@@ -269,11 +269,11 @@ std::unique_ptr<protocol::Message> build_AuctionUpdateMessage() {
     message->set_time_offset(std::chrono::nanoseconds{1});
     message->set_symbol_long(std::string("CDE"));
     message->set_auction_type(protocol::AuctionType::IpoAuction);
-    message->set_reference_price(static_cast<std::uint64_t>(4));
+    message->set_reference_price(protocol::Decimal(4, -4));
     message->set_buy_shares(static_cast<std::uint32_t>(5));
     message->set_sell_shares(static_cast<std::uint32_t>(6));
-    message->set_indicative_price(static_cast<std::uint64_t>(7));
-    message->set_auction_only_price(static_cast<std::uint64_t>(8));
+    message->set_indicative_price(protocol::Decimal(7, -4));
+    message->set_auction_only_price(protocol::Decimal(8, -4));
     return message;
 }
 
@@ -365,8 +365,8 @@ int check_AddOrderLongMessage(const protocol::Message* read) {
         std::printf("FAIL AddOrderLongMessage: price does not read as it was written\n");
         ++failures;
     }
-    if (!(message->add_order_flags().display() == true)) {
-        std::printf("FAIL AddOrderLongMessage: add_order_flags.display does not read as it was written\n");
+    if (!(message->add_flags().display() == true)) {
+        std::printf("FAIL AddOrderLongMessage: add_flags.display does not read as it was written\n");
         ++failures;
     }
     return failures;
@@ -406,8 +406,8 @@ int check_AddOrderShortMessage(const protocol::Message* read) {
         std::printf("FAIL AddOrderShortMessage: price_short does not read as it was written\n");
         ++failures;
     }
-    if (!(message->add_order_flags().display() == true)) {
-        std::printf("FAIL AddOrderShortMessage: add_order_flags.display does not read as it was written\n");
+    if (!(message->add_flags().display() == true)) {
+        std::printf("FAIL AddOrderShortMessage: add_flags.display does not read as it was written\n");
         ++failures;
     }
     return failures;
@@ -447,8 +447,8 @@ int check_AddOrderExpandedMessage(const protocol::Message* read) {
         std::printf("FAIL AddOrderExpandedMessage: price does not read as it was written\n");
         ++failures;
     }
-    if (!(message->add_order_flags().display() == true)) {
-        std::printf("FAIL AddOrderExpandedMessage: add_order_flags.display does not read as it was written\n");
+    if (!(message->add_flags().display() == true)) {
+        std::printf("FAIL AddOrderExpandedMessage: add_flags.display does not read as it was written\n");
         ++failures;
     }
     if (!(message->participant_id() == std::string("IJK"))) {
@@ -604,12 +604,12 @@ int check_ModifyOrderLongMessage(const protocol::Message* read) {
         std::printf("FAIL ModifyOrderLongMessage: price does not read as it was written\n");
         ++failures;
     }
-    if (!(message->modify_order_flags().display() == true)) {
-        std::printf("FAIL ModifyOrderLongMessage: modify_order_flags.display does not read as it was written\n");
+    if (!(message->modify_flags().display() == true)) {
+        std::printf("FAIL ModifyOrderLongMessage: modify_flags.display does not read as it was written\n");
         ++failures;
     }
-    if (!(message->modify_order_flags().priority() == true)) {
-        std::printf("FAIL ModifyOrderLongMessage: modify_order_flags.priority does not read as it was written\n");
+    if (!(message->modify_flags().priority() == true)) {
+        std::printf("FAIL ModifyOrderLongMessage: modify_flags.priority does not read as it was written\n");
         ++failures;
     }
     return failures;
@@ -641,12 +641,12 @@ int check_ModifyOrderShortMessage(const protocol::Message* read) {
         std::printf("FAIL ModifyOrderShortMessage: price_short does not read as it was written\n");
         ++failures;
     }
-    if (!(message->modify_order_flags().display() == true)) {
-        std::printf("FAIL ModifyOrderShortMessage: modify_order_flags.display does not read as it was written\n");
+    if (!(message->modify_flags().display() == true)) {
+        std::printf("FAIL ModifyOrderShortMessage: modify_flags.display does not read as it was written\n");
         ++failures;
     }
-    if (!(message->modify_order_flags().priority() == true)) {
-        std::printf("FAIL ModifyOrderShortMessage: modify_order_flags.priority does not read as it was written\n");
+    if (!(message->modify_flags().priority() == true)) {
+        std::printf("FAIL ModifyOrderShortMessage: modify_flags.priority does not read as it was written\n");
         ++failures;
     }
     return failures;
@@ -885,7 +885,7 @@ int check_AuctionUpdateMessage(const protocol::Message* read) {
         std::printf("FAIL AuctionUpdateMessage: auction_type does not read as it was written\n");
         ++failures;
     }
-    if (!(message->reference_price() == static_cast<std::uint64_t>(4))) {
+    if (!(message->reference_price() == protocol::Decimal(4, -4))) {
         std::printf("FAIL AuctionUpdateMessage: reference_price does not read as it was written\n");
         ++failures;
     }
@@ -897,11 +897,11 @@ int check_AuctionUpdateMessage(const protocol::Message* read) {
         std::printf("FAIL AuctionUpdateMessage: sell_shares does not read as it was written\n");
         ++failures;
     }
-    if (!(message->indicative_price() == static_cast<std::uint64_t>(7))) {
+    if (!(message->indicative_price() == protocol::Decimal(7, -4))) {
         std::printf("FAIL AuctionUpdateMessage: indicative_price does not read as it was written\n");
         ++failures;
     }
-    if (!(message->auction_only_price() == static_cast<std::uint64_t>(8))) {
+    if (!(message->auction_only_price() == protocol::Decimal(8, -4))) {
         std::printf("FAIL AuctionUpdateMessage: auction_only_price does not read as it was written\n");
         ++failures;
     }

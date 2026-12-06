@@ -206,7 +206,7 @@ struct Reader {
         checksum += bench::digest(message.tracking_number());
         checksum += bench::digest(message.timestamp());
         checksum += bench::digest(message.order_reference_number());
-        checksum += bench::digest(message.canceled_shares());
+        checksum += bench::digest(message.cancelled_shares());
     }
 
     void on(const protocol::PayloadOrderDeleteMessage& message) {

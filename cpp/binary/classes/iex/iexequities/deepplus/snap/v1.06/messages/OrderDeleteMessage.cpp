@@ -7,7 +7,7 @@
 
 namespace iex::iexequities::deepplus::snap::v1_06 {
 
-OrderDeleteMessage::OrderDeleteMessage(const std::array<std::byte, 1>& reserved_1, std::chrono::nanoseconds timestamp, const std::string& symbol, std::uint64_t order_id_reference)
+OrderDeleteMessage::OrderDeleteMessage(const std::array<std::byte, 1>& reserved_1, std::chrono::nanoseconds timestamp, const std::string& symbol, std::int64_t order_id_reference)
   : reserved_1_(reserved_1), timestamp_(timestamp), symbol_(symbol), order_id_reference_(order_id_reference) {}
 
 const std::array<std::byte, 1>& OrderDeleteMessage::reserved_1() const { return reserved_1_; }
@@ -21,8 +21,8 @@ const std::string& OrderDeleteMessage::symbol() const { return symbol_; }
 std::string& OrderDeleteMessage::symbol() { return symbol_; }
 void OrderDeleteMessage::set_symbol(const std::string& value) { symbol_ = value; }
 
-std::uint64_t OrderDeleteMessage::order_id_reference() const { return order_id_reference_; }
-void OrderDeleteMessage::set_order_id_reference(std::uint64_t value) { order_id_reference_ = value; }
+std::int64_t OrderDeleteMessage::order_id_reference() const { return order_id_reference_; }
+void OrderDeleteMessage::set_order_id_reference(std::int64_t value) { order_id_reference_ = value; }
 
 IexTpMessageDataCode OrderDeleteMessage::type() const { return message_type; }
 
@@ -41,7 +41,7 @@ std::size_t OrderDeleteMessage::decode(const std::byte* data, std::size_t length
     symbol_ = wire::read_text(data + offset, 8, ' ');
     offset += 8;
 
-    order_id_reference_ = wire::read_u64_le(data + offset);
+    order_id_reference_ = wire::read_i64_le(data + offset);
     offset += 8;
 
     return offset;
@@ -60,7 +60,7 @@ std::size_t OrderDeleteMessage::encode(std::byte* data, std::size_t capacity) co
     wire::write_text(data + offset, 8, ' ', symbol_);
     offset += 8;
 
-    wire::write_u64_le(data + offset, static_cast<std::uint64_t>(order_id_reference_));
+    wire::write_i64_le(data + offset, static_cast<std::int64_t>(order_id_reference_));
     offset += 8;
 
     return offset;

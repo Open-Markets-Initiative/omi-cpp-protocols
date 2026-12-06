@@ -210,7 +210,7 @@ std::uint64_t read(const packet::Frame& frame) {
                 checksum += bench::digest(message_2->message_id.get());
                 checksum += bench::digest(message_2->transaction_id.get());
                 checksum += bench::digest(message_2->participant_reference_number.get());
-                checksum += bench::digest(message_2->security_symbol.get());
+                checksum += bench::digest(message_2->security_symbol_5.get());
                 checksum += bench::digest(message_2->bid_price_short.integer());
                 checksum += bench::digest(message_2->bid_size_short.get());
                 checksum += bench::digest(message_2->offer_price_short.integer());

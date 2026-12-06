@@ -8,6 +8,7 @@ std::string_view to_string(SeriesType value) {
         case SeriesType::Standard: return "Standard";
         case SeriesType::Flex: return "Flex";
         case SeriesType::FlexPercentage: return "Flex Percentage";
+        case SeriesType::Binary: return "Binary";
         default: return {};
     }
 }

@@ -20,28 +20,28 @@ Within a protocol:
 
 | Parser | Protocol Count | Generated Lines |
 | --- | --- | --- |
-| Advanced | 102 | 801,342 |
+| Advanced | 102 | 802,987 |
 
 | Organization | Protocol Count | Generated Lines |
 | --- | --- | --- |
-| Asx | 1 | 8,027 |
-| B3 | 10 | 167,707 |
+| Asx | 1 | 8,033 |
+| B3 | 10 | 168,092 |
 | Bse | 1 | 5,662 |
-| Cboe | 10 | 48,224 |
+| Cboe | 10 | 48,249 |
 | CixAts | 1 | 2,854 |
-| Cme | 4 | 95,919 |
+| Cme | 4 | 95,959 |
 | Databento | 3 | 33,434 |
 | Eurex | 4 | 35,301 |
 | Iex | 10 | 38,169 |
 | Jnx | 3 | 12,892 |
-| Jpx | 2 | 8,882 |
-| Lseg | 2 | 10,120 |
+| Jpx | 2 | 9,050 |
+| Lseg | 2 | 10,312 |
 | Memx | 1 | 3,124 |
-| Miax | 4 | 21,310 |
+| Miax | 4 | 21,342 |
 | Nasdaq | 13 | 86,462 |
-| Nyse | 23 | 137,773 |
+| Nyse | 23 | 138,066 |
 | OtcMarkets | 1 | 6,529 |
-| Siac | 7 | 66,751 |
+| Siac | 7 | 67,255 |
 | Tmx | 2 | 12,202 |
 
 ## Protocols (102)

@@ -14,18 +14,18 @@ namespace nyse::arcaoptions::deepfeed::pillar::v1_2_m {
 struct closing_only_indicator {
 
     enum class enum_type : char {
-        standard_series = '0',
+        normal_series = '0',
         closing_only_series = '1'
     };
 
     static constexpr std::array<std::pair<std::string_view, enum_type>, 2> from_string_map = {{
         {"Closing Only Series", enum_type::closing_only_series},
-        {"Standard Series", enum_type::standard_series}
+        {"Normal Series", enum_type::normal_series}
     }};
 
     static constexpr std::string_view to_string(enum_type value) {
         switch (value) {
-            case enum_type::standard_series: return "Standard Series";
+            case enum_type::normal_series: return "Normal Series";
             case enum_type::closing_only_series: return "Closing Only Series";
             default: return "unknown";
         }

@@ -12,5 +12,5 @@ packet.messages.message[0].payload.modifyorderlongmessage.timeoffset = 75801000
 packet.messages.message[0].payload.modifyorderlongmessage.orderid = 1660017550794624034
 packet.messages.message[0].payload.modifyorderlongmessage.quantity = 500
 packet.messages.message[0].payload.modifyorderlongmessage.price = 0.445
-packet.messages.message[0].payload.modifyorderlongmessage.modifyorderflags.display = 1
-packet.messages.message[0].payload.modifyorderlongmessage.modifyorderflags.priority = 0
+packet.messages.message[0].payload.modifyorderlongmessage.modifyflags.display = 1
+packet.messages.message[0].payload.modifyorderlongmessage.modifyflags.priority = 0

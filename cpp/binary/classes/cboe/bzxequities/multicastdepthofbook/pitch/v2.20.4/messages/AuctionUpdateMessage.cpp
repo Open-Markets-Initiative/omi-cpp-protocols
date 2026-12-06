@@ -7,7 +7,7 @@
 
 namespace cboe::bzxequities::multicastdepthofbook::pitch::v2_20_4 {
 
-AuctionUpdateMessage::AuctionUpdateMessage(std::chrono::nanoseconds time_offset, const std::string& stock_symbol, AuctionType auction_type, std::uint64_t reference_price, std::uint32_t buy_shares, std::uint32_t sell_shares, std::uint64_t indicative_price, std::uint64_t auction_only_price)
+AuctionUpdateMessage::AuctionUpdateMessage(std::chrono::nanoseconds time_offset, const std::string& stock_symbol, AuctionType auction_type, Decimal reference_price, std::uint32_t buy_shares, std::uint32_t sell_shares, Decimal indicative_price, Decimal auction_only_price)
   : time_offset_(time_offset), stock_symbol_(stock_symbol), auction_type_(auction_type), reference_price_(reference_price), buy_shares_(buy_shares), sell_shares_(sell_shares), indicative_price_(indicative_price), auction_only_price_(auction_only_price) {}
 
 std::chrono::nanoseconds AuctionUpdateMessage::time_offset() const { return time_offset_; }
@@ -20,8 +20,8 @@ void AuctionUpdateMessage::set_stock_symbol(const std::string& value) { stock_sy
 AuctionType AuctionUpdateMessage::auction_type() const { return auction_type_; }
 void AuctionUpdateMessage::set_auction_type(AuctionType value) { auction_type_ = value; }
 
-std::uint64_t AuctionUpdateMessage::reference_price() const { return reference_price_; }
-void AuctionUpdateMessage::set_reference_price(std::uint64_t value) { reference_price_ = value; }
+Decimal AuctionUpdateMessage::reference_price() const { return reference_price_; }
+void AuctionUpdateMessage::set_reference_price(Decimal value) { reference_price_ = value; }
 
 std::uint32_t AuctionUpdateMessage::buy_shares() const { return buy_shares_; }
 void AuctionUpdateMessage::set_buy_shares(std::uint32_t value) { buy_shares_ = value; }
@@ -29,11 +29,11 @@ void AuctionUpdateMessage::set_buy_shares(std::uint32_t value) { buy_shares_ = v
 std::uint32_t AuctionUpdateMessage::sell_shares() const { return sell_shares_; }
 void AuctionUpdateMessage::set_sell_shares(std::uint32_t value) { sell_shares_ = value; }
 
-std::uint64_t AuctionUpdateMessage::indicative_price() const { return indicative_price_; }
-void AuctionUpdateMessage::set_indicative_price(std::uint64_t value) { indicative_price_ = value; }
+Decimal AuctionUpdateMessage::indicative_price() const { return indicative_price_; }
+void AuctionUpdateMessage::set_indicative_price(Decimal value) { indicative_price_ = value; }
 
-std::uint64_t AuctionUpdateMessage::auction_only_price() const { return auction_only_price_; }
-void AuctionUpdateMessage::set_auction_only_price(std::uint64_t value) { auction_only_price_ = value; }
+Decimal AuctionUpdateMessage::auction_only_price() const { return auction_only_price_; }
+void AuctionUpdateMessage::set_auction_only_price(Decimal value) { auction_only_price_ = value; }
 
 MessageCode AuctionUpdateMessage::type() const { return message_type; }
 
@@ -52,7 +52,7 @@ std::size_t AuctionUpdateMessage::decode(const std::byte* data, std::size_t leng
     auction_type_ = static_cast<AuctionType>(wire::read_char(data + offset));
     offset += 1;
 
-    reference_price_ = wire::read_u64_le(data + offset);
+    reference_price_ = Decimal(static_cast<std::int64_t>(wire::read_u64_le(data + offset)), -4);
     offset += 8;
 
     buy_shares_ = wire::read_u32_le(data + offset);
@@ -61,10 +61,10 @@ std::size_t AuctionUpdateMessage::decode(const std::byte* data, std::size_t leng
     sell_shares_ = wire::read_u32_le(data + offset);
     offset += 4;
 
-    indicative_price_ = wire::read_u64_le(data + offset);
+    indicative_price_ = Decimal(static_cast<std::int64_t>(wire::read_u64_le(data + offset)), -4);
     offset += 8;
 
-    auction_only_price_ = wire::read_u64_le(data + offset);
+    auction_only_price_ = Decimal(static_cast<std::int64_t>(wire::read_u64_le(data + offset)), -4);
     offset += 8;
 
     return offset;
@@ -83,7 +83,7 @@ std::size_t AuctionUpdateMessage::encode(std::byte* data, std::size_t capacity) 
     wire::write_char(data + offset, static_cast<char>(auction_type_));
     offset += 1;
 
-    wire::write_u64_le(data + offset, static_cast<std::uint64_t>(reference_price_));
+    wire::write_u64_le(data + offset, static_cast<std::uint64_t>(reference_price_.mantissa()));
     offset += 8;
 
     wire::write_u32_le(data + offset, static_cast<std::uint32_t>(buy_shares_));
@@ -92,10 +92,10 @@ std::size_t AuctionUpdateMessage::encode(std::byte* data, std::size_t capacity) 
     wire::write_u32_le(data + offset, static_cast<std::uint32_t>(sell_shares_));
     offset += 4;
 
-    wire::write_u64_le(data + offset, static_cast<std::uint64_t>(indicative_price_));
+    wire::write_u64_le(data + offset, static_cast<std::uint64_t>(indicative_price_.mantissa()));
     offset += 8;
 
-    wire::write_u64_le(data + offset, static_cast<std::uint64_t>(auction_only_price_));
+    wire::write_u64_le(data + offset, static_cast<std::uint64_t>(auction_only_price_.mantissa()));
     offset += 8;
 
     return offset;

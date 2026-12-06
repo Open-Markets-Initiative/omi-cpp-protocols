@@ -65,7 +65,7 @@ std::uint64_t read(const packet::Frame& frame) {
         } else if (iterator.message_category == 'a') {
             [[maybe_unused]] const auto* message = protocol::EquityAndIndexLastSaleCategory::parse(iterator.message);
             checksum += bench::digest(message->equity_and_index_last_sale_message_type.get());
-            if (message->equity_and_index_last_sale_message_type.get() == 'A' || message->equity_and_index_last_sale_message_type.get() == 'B' || message->equity_and_index_last_sale_message_type.get() == 'C' || message->equity_and_index_last_sale_message_type.get() == 'D' || message->equity_and_index_last_sale_message_type.get() == 'E' || message->equity_and_index_last_sale_message_type.get() == 'F' || message->equity_and_index_last_sale_message_type.get() == 'G' || message->equity_and_index_last_sale_message_type.get() == 'H' || message->equity_and_index_last_sale_message_type.get() == 'I' || message->equity_and_index_last_sale_message_type.get() == 'J' || message->equity_and_index_last_sale_message_type.get() == 'K' || message->equity_and_index_last_sale_message_type.get() == 'L' || message->equity_and_index_last_sale_message_type.get() == 'M' || message->equity_and_index_last_sale_message_type.get() == 'N' || message->equity_and_index_last_sale_message_type.get() == 'O' || message->equity_and_index_last_sale_message_type.get() == 'P' || message->equity_and_index_last_sale_message_type.get() == 'Q' || message->equity_and_index_last_sale_message_type.get() == 'R' || message->equity_and_index_last_sale_message_type.get() == 'S' || message->equity_and_index_last_sale_message_type.get() == 'T' || message->equity_and_index_last_sale_message_type.get() == 'X') {
+            if (message->equity_and_index_last_sale_message_type.get() == 'A' || message->equity_and_index_last_sale_message_type.get() == 'B' || message->equity_and_index_last_sale_message_type.get() == 'C' || message->equity_and_index_last_sale_message_type.get() == 'D' || message->equity_and_index_last_sale_message_type.get() == 'E' || message->equity_and_index_last_sale_message_type.get() == 'F' || message->equity_and_index_last_sale_message_type.get() == 'G' || message->equity_and_index_last_sale_message_type.get() == 'H' || message->equity_and_index_last_sale_message_type.get() == 'I' || message->equity_and_index_last_sale_message_type.get() == 'J' || message->equity_and_index_last_sale_message_type.get() == 'S' || message->equity_and_index_last_sale_message_type.get() == 'a' || message->equity_and_index_last_sale_message_type.get() == 'b' || message->equity_and_index_last_sale_message_type.get() == 'c' || message->equity_and_index_last_sale_message_type.get() == 'd' || message->equity_and_index_last_sale_message_type.get() == 'e' || message->equity_and_index_last_sale_message_type.get() == 'f' || message->equity_and_index_last_sale_message_type.get() == 'g' || message->equity_and_index_last_sale_message_type.get() == 'h' || message->equity_and_index_last_sale_message_type.get() == 'i' || message->equity_and_index_last_sale_message_type.get() == 'j' || message->equity_and_index_last_sale_message_type.get() == 'k' || message->equity_and_index_last_sale_message_type.get() == 'l' || message->equity_and_index_last_sale_message_type.get() == 'm' || message->equity_and_index_last_sale_message_type.get() == 'n' || message->equity_and_index_last_sale_message_type.get() == 'o' || message->equity_and_index_last_sale_message_type.get() == 'p' || message->equity_and_index_last_sale_message_type.get() == 'q' || message->equity_and_index_last_sale_message_type.get() == 'r' || message->equity_and_index_last_sale_message_type.get() == 's' || message->equity_and_index_last_sale_message_type.get() == 't' || message->equity_and_index_last_sale_message_type.get() == 'u' || message->equity_and_index_last_sale_message_type.get() == 'v') {
                 [[maybe_unused]] const auto* message_2 = protocol::EquityAndIndexLastSaleMessage::parse(iterator.message + sizeof(protocol::EquityAndIndexLastSaleCategory));
                 checksum += bench::digest(message_2->message_indicator.get());
                 checksum += bench::digest(message_2->transaction_id.get());
@@ -114,15 +114,15 @@ std::uint64_t read(const packet::Frame& frame) {
                 checksum += bench::digest(message_2->volume.get());
                 checksum += bench::digest(message_2->open_interest_volume.get());
                 checksum += bench::digest(message_2->premium_price_denominator_code.get());
-                checksum += bench::digest(message_2->open_price.get());
-                checksum += bench::digest(message_2->high_price.get());
-                checksum += bench::digest(message_2->low_price.get());
-                checksum += bench::digest(message_2->last_price.get());
-                checksum += bench::digest(message_2->net_change.get());
+                checksum += bench::digest(message_2->open_price.integer());
+                checksum += bench::digest(message_2->high_price.integer());
+                checksum += bench::digest(message_2->low_price.integer());
+                checksum += bench::digest(message_2->last_price.integer());
+                checksum += bench::digest(message_2->net_change.integer());
                 checksum += bench::digest(message_2->underlying_price_denominator_code.get());
                 checksum += bench::digest(message_2->underlying_price.integer());
-                checksum += bench::digest(message_2->bid_price.get());
-                checksum += bench::digest(message_2->offer_price.get());
+                checksum += bench::digest(message_2->bid_price.integer());
+                checksum += bench::digest(message_2->offer_price.integer());
             }
         } else if (iterator.message_category == 'k') {
             [[maybe_unused]] const auto* message = protocol::LongEquityAndIndexQuoteCategory::parse(iterator.message);
@@ -139,9 +139,9 @@ std::uint64_t read(const packet::Frame& frame) {
                 checksum += bench::digest(message_2->strike_price_denominator_code.get());
                 checksum += bench::digest(message_2->strike_price.integer());
                 checksum += bench::digest(message_2->premium_price_denominator_code.get());
-                checksum += bench::digest(message_2->bid_price.get());
+                checksum += bench::digest(message_2->bid_price.integer());
                 checksum += bench::digest(message_2->bid_size.get());
-                checksum += bench::digest(message_2->offer_price.get());
+                checksum += bench::digest(message_2->offer_price.integer());
                 checksum += bench::digest(message_2->offer_size.get());
             }
         } else if (iterator.message_category == 'q') {
@@ -180,8 +180,8 @@ std::uint64_t read(const packet::Frame& frame) {
                 checksum += bench::digest(message_2->participant_reference_number.get());
                 checksum += bench::digest(message_2->security_symbol.get());
                 checksum += bench::digest(message_2->index_value_denominator_code.get());
-                checksum += bench::digest(message_2->bid_index_value.get());
-                checksum += bench::digest(message_2->offer_index_value.get());
+                checksum += bench::digest(message_2->bid_index_value.integer());
+                checksum += bench::digest(message_2->offer_index_value.integer());
             }
         }
     }

@@ -11,9 +11,6 @@ namespace miax::onyxfutures::topofmarket::mach::v1_0_b {
 enum class TradingCollarVariationType : char {
     ProductDollarCollarValue = 'D',     // Product Dollar Collar Value
     ProductCollarPercentageValue = 'P', // Product Collar Percentage Value
-    StandardCalendarSpread = 'S',       // Standard Calendar Spread
-    EquityCalendarSpread = 'E',         // Equity Calendar Spread
-    ButterflySpread = 'B',              // Butterfly Spread
 };
 
 // The documented name of a code, or empty for one the specification does not list

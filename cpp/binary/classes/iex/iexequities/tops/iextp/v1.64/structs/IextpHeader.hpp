@@ -16,7 +16,7 @@ class IextpHeader {
     static constexpr std::size_t wire_size = 40;
 
     IextpHeader() = default;
-    IextpHeader(std::uint8_t version, const std::array<std::byte, 1>& reserved, std::uint16_t message_protocol_id, std::uint32_t channel_id, std::uint32_t session_id, std::uint16_t payload_length, std::uint16_t message_count, std::uint64_t stream_offset, std::uint64_t first_message_sequence_number, std::chrono::nanoseconds send_time);
+    IextpHeader(std::uint8_t version, const std::array<std::byte, 1>& reserved, std::uint16_t message_protocol_id, std::uint32_t channel_id, std::uint32_t session_id, std::uint16_t payload_length, std::uint16_t message_count, std::int64_t stream_offset, std::int64_t first_message_sequence_number, std::chrono::nanoseconds send_time);
 
     // Version: Version of transport specification
     std::uint8_t version() const;
@@ -48,12 +48,12 @@ class IextpHeader {
     void set_message_count(std::uint16_t value);
 
     // Stream Offset: Byte offset of the data stream
-    std::uint64_t stream_offset() const;
-    void set_stream_offset(std::uint64_t value);
+    std::int64_t stream_offset() const;
+    void set_stream_offset(std::int64_t value);
 
     // First Message Sequence Number: Sequence of the first message in the segment
-    std::uint64_t first_message_sequence_number() const;
-    void set_first_message_sequence_number(std::uint64_t value);
+    std::int64_t first_message_sequence_number() const;
+    void set_first_message_sequence_number(std::int64_t value);
 
     // Send Time: Send time of segment
     std::chrono::nanoseconds send_time() const;
@@ -78,8 +78,8 @@ class IextpHeader {
     std::uint32_t session_id_{};
     std::uint16_t payload_length_{};
     std::uint16_t message_count_{};
-    std::uint64_t stream_offset_{};
-    std::uint64_t first_message_sequence_number_{};
+    std::int64_t stream_offset_{};
+    std::int64_t first_message_sequence_number_{};
     std::chrono::nanoseconds send_time_{};
 };
 

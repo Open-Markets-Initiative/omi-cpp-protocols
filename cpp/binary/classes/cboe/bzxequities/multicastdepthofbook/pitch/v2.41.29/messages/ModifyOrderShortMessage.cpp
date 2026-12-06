@@ -7,8 +7,8 @@
 
 namespace cboe::bzxequities::multicastdepthofbook::pitch::v2_41_29 {
 
-ModifyOrderShortMessage::ModifyOrderShortMessage(std::chrono::nanoseconds time_offset, std::uint64_t order_id, std::uint16_t quantity_short, Decimal price_short, const ModifyOrderFlags& modify_order_flags)
-  : time_offset_(time_offset), order_id_(order_id), quantity_short_(quantity_short), price_short_(price_short), modify_order_flags_(modify_order_flags) {}
+ModifyOrderShortMessage::ModifyOrderShortMessage(std::chrono::nanoseconds time_offset, std::uint64_t order_id, std::uint16_t quantity_short, Decimal price_short, const ModifyFlags& modify_flags)
+  : time_offset_(time_offset), order_id_(order_id), quantity_short_(quantity_short), price_short_(price_short), modify_flags_(modify_flags) {}
 
 std::chrono::nanoseconds ModifyOrderShortMessage::time_offset() const { return time_offset_; }
 void ModifyOrderShortMessage::set_time_offset(std::chrono::nanoseconds value) { time_offset_ = value; }
@@ -22,9 +22,9 @@ void ModifyOrderShortMessage::set_quantity_short(std::uint16_t value) { quantity
 Decimal ModifyOrderShortMessage::price_short() const { return price_short_; }
 void ModifyOrderShortMessage::set_price_short(Decimal value) { price_short_ = value; }
 
-const ModifyOrderFlags& ModifyOrderShortMessage::modify_order_flags() const { return modify_order_flags_; }
-ModifyOrderFlags& ModifyOrderShortMessage::modify_order_flags() { return modify_order_flags_; }
-void ModifyOrderShortMessage::set_modify_order_flags(const ModifyOrderFlags& value) { modify_order_flags_ = value; }
+const ModifyFlags& ModifyOrderShortMessage::modify_flags() const { return modify_flags_; }
+ModifyFlags& ModifyOrderShortMessage::modify_flags() { return modify_flags_; }
+void ModifyOrderShortMessage::set_modify_flags(const ModifyFlags& value) { modify_flags_ = value; }
 
 MessageCode ModifyOrderShortMessage::type() const { return message_type; }
 
@@ -46,7 +46,7 @@ std::size_t ModifyOrderShortMessage::decode(const std::byte* data, std::size_t l
     price_short_ = Decimal(static_cast<std::int64_t>(wire::read_u16_le(data + offset)), -2);
     offset += 2;
 
-    offset += modify_order_flags_.decode(data + offset, length - offset);
+    offset += modify_flags_.decode(data + offset, length - offset);
 
     return offset;
 }
@@ -67,7 +67,7 @@ std::size_t ModifyOrderShortMessage::encode(std::byte* data, std::size_t capacit
     wire::write_u16_le(data + offset, static_cast<std::uint16_t>(price_short_.mantissa()));
     offset += 2;
 
-    offset += modify_order_flags_.encode(data + offset, capacity - offset);
+    offset += modify_flags_.encode(data + offset, capacity - offset);
 
     return offset;
 }
@@ -94,8 +94,8 @@ void ModifyOrderShortMessage::print(std::ostream& out) const {
     out << quantity_short_;
     out << ", price_short=";
     out << price_short_;
-    out << ", modify_order_flags=";
-    modify_order_flags_.print(out);
+    out << ", modify_flags=";
+    modify_flags_.print(out);
     out << '}';
 }
 
@@ -109,7 +109,7 @@ bool ModifyOrderShortMessage::operator==(const ModifyOrderShortMessage& other) c
         && order_id_ == other.order_id_
         && quantity_short_ == other.quantity_short_
         && price_short_ == other.price_short_
-        && modify_order_flags_ == other.modify_order_flags_;
+        && modify_flags_ == other.modify_flags_;
 }
 
 bool ModifyOrderShortMessage::operator!=(const ModifyOrderShortMessage& other) const {

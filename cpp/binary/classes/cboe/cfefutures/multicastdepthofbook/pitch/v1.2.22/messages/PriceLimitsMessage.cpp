@@ -37,10 +37,10 @@ std::size_t PriceLimitsMessage::decode(const std::byte* data, std::size_t length
     symbol_ = wire::read_text(data + offset, 6, ' ');
     offset += 6;
 
-    upper_price_limit_ = Decimal(static_cast<std::int64_t>(wire::read_u64_le(data + offset)), -4);
+    upper_price_limit_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -4);
     offset += 8;
 
-    lower_price_limit_ = Decimal(static_cast<std::int64_t>(wire::read_u64_le(data + offset)), -4);
+    lower_price_limit_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -4);
     offset += 8;
 
     return offset;
@@ -56,10 +56,10 @@ std::size_t PriceLimitsMessage::encode(std::byte* data, std::size_t capacity) co
     wire::write_text(data + offset, 6, ' ', symbol_);
     offset += 6;
 
-    wire::write_u64_le(data + offset, static_cast<std::uint64_t>(upper_price_limit_.mantissa()));
+    wire::write_i64_le(data + offset, static_cast<std::int64_t>(upper_price_limit_.mantissa()));
     offset += 8;
 
-    wire::write_u64_le(data + offset, static_cast<std::uint64_t>(lower_price_limit_.mantissa()));
+    wire::write_i64_le(data + offset, static_cast<std::int64_t>(lower_price_limit_.mantissa()));
     offset += 8;
 
     return offset;

@@ -17,10 +17,12 @@ struct series_type {
     enum class enum_type : std::uint8_t {
         standard = 0,
         flex = 1,
-        flex_percentage = 2
+        flex_percentage = 2,
+        binary = 4
     };
 
-    static constexpr std::array<std::pair<std::string_view, enum_type>, 3> from_string_map = {{
+    static constexpr std::array<std::pair<std::string_view, enum_type>, 4> from_string_map = {{
+        {"Binary", enum_type::binary},
         {"Flex", enum_type::flex},
         {"Flex Percentage", enum_type::flex_percentage},
         {"Standard", enum_type::standard}
@@ -31,6 +33,7 @@ struct series_type {
             case enum_type::standard: return "Standard";
             case enum_type::flex: return "Flex";
             case enum_type::flex_percentage: return "Flex Percentage";
+            case enum_type::binary: return "Binary";
             default: return "unknown";
         }
     }
@@ -73,7 +76,7 @@ struct series_type {
         if (value.has_value())
             set(value.value());
         else
-            set(enum_type::flex_percentage);
+            set(enum_type::binary);
     }
 
   protected:

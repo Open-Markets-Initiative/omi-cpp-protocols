@@ -226,7 +226,7 @@ canonical::Listing read(const packet::Frame& frame) {
                 values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.messageid"] = canonical::number(message_2->message_id.get());
                 values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.transactionid"] = canonical::number(message_2->transaction_id.get());
                 values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.participantreferencenumber"] = canonical::number(message_2->participant_reference_number.get());
-                values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.securitysymbol"] = canonical::text(std::string(message_2->security_symbol.get()), ' ', false);
+                values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.securitysymbol5"] = canonical::text(std::string(message_2->security_symbol_5.get()), ' ', false);
                 values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.bidpriceshort"] = canonical::scaled(message_2->bid_price_short.integer(), -2);
                 values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.bidsizeshort"] = canonical::number(message_2->bid_size_short.get());
                 values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.offerpriceshort"] = canonical::scaled(message_2->offer_price_short.integer(), -2);

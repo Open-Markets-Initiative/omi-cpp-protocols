@@ -7,8 +7,8 @@
 
 namespace nyse::arcaoptions::deepfeed::pillar::v1_2_m {
 
-OptionsStatusMessage::OptionsStatusMessage(std::chrono::seconds source_time, std::chrono::nanoseconds source_time_ns, std::uint32_t series_index, std::uint32_t series_seq_num, SeriesStatus series_status, MarketState market_state, OptionsStatusHaltCondition options_status_halt_condition)
-  : source_time_(source_time), source_time_ns_(source_time_ns), series_index_(series_index), series_seq_num_(series_seq_num), series_status_(series_status), market_state_(market_state), options_status_halt_condition_(options_status_halt_condition) {}
+OptionsStatusMessage::OptionsStatusMessage(std::chrono::seconds source_time, std::chrono::nanoseconds source_time_ns, std::uint32_t series_index, std::uint32_t series_seq_num, SeriesStatus series_status, OptionsStatusMarketState options_status_market_state, OptionsStatusHaltCondition options_status_halt_condition)
+  : source_time_(source_time), source_time_ns_(source_time_ns), series_index_(series_index), series_seq_num_(series_seq_num), series_status_(series_status), options_status_market_state_(options_status_market_state), options_status_halt_condition_(options_status_halt_condition) {}
 
 std::chrono::seconds OptionsStatusMessage::source_time() const { return source_time_; }
 void OptionsStatusMessage::set_source_time(std::chrono::seconds value) { source_time_ = value; }
@@ -25,8 +25,8 @@ void OptionsStatusMessage::set_series_seq_num(std::uint32_t value) { series_seq_
 SeriesStatus OptionsStatusMessage::series_status() const { return series_status_; }
 void OptionsStatusMessage::set_series_status(SeriesStatus value) { series_status_ = value; }
 
-MarketState OptionsStatusMessage::market_state() const { return market_state_; }
-void OptionsStatusMessage::set_market_state(MarketState value) { market_state_ = value; }
+OptionsStatusMarketState OptionsStatusMessage::options_status_market_state() const { return options_status_market_state_; }
+void OptionsStatusMessage::set_options_status_market_state(OptionsStatusMarketState value) { options_status_market_state_ = value; }
 
 OptionsStatusHaltCondition OptionsStatusMessage::options_status_halt_condition() const { return options_status_halt_condition_; }
 void OptionsStatusMessage::set_options_status_halt_condition(OptionsStatusHaltCondition value) { options_status_halt_condition_ = value; }
@@ -54,7 +54,7 @@ std::size_t OptionsStatusMessage::decode(const std::byte* data, std::size_t leng
     series_status_ = static_cast<SeriesStatus>(wire::read_char(data + offset));
     offset += 1;
 
-    market_state_ = static_cast<MarketState>(wire::read_char(data + offset));
+    options_status_market_state_ = static_cast<OptionsStatusMarketState>(wire::read_char(data + offset));
     offset += 1;
 
     options_status_halt_condition_ = static_cast<OptionsStatusHaltCondition>(wire::read_char(data + offset));
@@ -82,7 +82,7 @@ std::size_t OptionsStatusMessage::encode(std::byte* data, std::size_t capacity) 
     wire::write_char(data + offset, static_cast<char>(series_status_));
     offset += 1;
 
-    wire::write_char(data + offset, static_cast<char>(market_state_));
+    wire::write_char(data + offset, static_cast<char>(options_status_market_state_));
     offset += 1;
 
     wire::write_char(data + offset, static_cast<char>(options_status_halt_condition_));
@@ -115,8 +115,8 @@ void OptionsStatusMessage::print(std::ostream& out) const {
     out << series_seq_num_;
     out << ", series_status=";
     out << series_status_;
-    out << ", market_state=";
-    out << market_state_;
+    out << ", options_status_market_state=";
+    out << options_status_market_state_;
     out << ", options_status_halt_condition=";
     out << options_status_halt_condition_;
     out << '}';
@@ -133,7 +133,7 @@ bool OptionsStatusMessage::operator==(const OptionsStatusMessage& other) const {
         && series_index_ == other.series_index_
         && series_seq_num_ == other.series_seq_num_
         && series_status_ == other.series_status_
-        && market_state_ == other.market_state_
+        && options_status_market_state_ == other.options_status_market_state_
         && options_status_halt_condition_ == other.options_status_halt_condition_;
 }
 

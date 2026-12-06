@@ -77,6 +77,10 @@ struct Reader {
         values[entry + ".payload.symbolindexmappingmessage.prevclosevolume"] = canonical::number(message.fields.prev_close_volume.get().value());
         values[entry + ".payload.symbolindexmappingmessage.priceresolution"] = canonical::number(message.fields.price_resolution.get().value());
         values[entry + ".payload.symbolindexmappingmessage.roundlot"] = canonical::text(canonical::character(message.fields.round_lot.get().value()), '\0', false);
+        values[entry + ".payload.symbolindexmappingmessage.mpv"] = canonical::number(message.fields.mpv.get().value());
+        values[entry + ".payload.symbolindexmappingmessage.unitoftrade"] = canonical::number(message.fields.unit_of_trade.get().value());
+        values[entry + ".payload.symbolindexmappingmessage.latecloseeligible"] = canonical::number(message.fields.late_close_eligible.get().value());
+        values[entry + ".payload.symbolindexmappingmessage.etheligible"] = canonical::number(message.fields.eth_eligible.get().value());
     }
 
     void on_message(const protocol::symbol_clear_message& message, std::uint64_t, const protocol::packet_header&) {
@@ -141,7 +145,7 @@ struct Reader {
         values[entry + ".payload.optionsstatusmessage.seriesindex"] = canonical::number(message.fields.series_index.get().value());
         values[entry + ".payload.optionsstatusmessage.seriesseqnum"] = canonical::number(message.fields.series_seq_num.get().value());
         values[entry + ".payload.optionsstatusmessage.seriesstatus"] = canonical::text(canonical::character(message.fields.series_status.get().value()), '\0', false);
-        values[entry + ".payload.optionsstatusmessage.marketstate"] = canonical::text(canonical::character(message.fields.market_state.get().value()), '\0', false);
+        values[entry + ".payload.optionsstatusmessage.optionsstatusmarketstate"] = canonical::text(canonical::character(message.fields.options_status_market_state.get().value()), '\0', false);
         values[entry + ".payload.optionsstatusmessage.optionsstatushaltcondition"] = canonical::text(canonical::character(message.fields.options_status_halt_condition.get().value()), '\0', false);
     }
 

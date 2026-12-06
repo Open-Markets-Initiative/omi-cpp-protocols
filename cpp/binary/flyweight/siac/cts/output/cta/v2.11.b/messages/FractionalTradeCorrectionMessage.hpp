@@ -1,8 +1,10 @@
 // Siac.Cts.Output.Cta.v2.11.b: messages/FractionalTradeCorrectionMessage.hpp
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
+#include <optional>
 #include <ostream>
 #include <span>
 #include <string_view>
@@ -89,7 +91,7 @@ class FractionalTradeCorrectionMessage {
 
     FinancialStatusIndicator financial_status_indicator() const { return static_cast<FinancialStatusIndicator>(wire::read_char(at(100))); }
 
-    std::uint32_t consolidated_previous_close_price_date() const { return wire::read_u32_be(at(101)); }
+    std::optional<std::chrono::seconds> consolidated_previous_close_price_date() const { return wire::nullable_duration<std::chrono::seconds>(wire::read_u32_be(at(101)), static_cast<std::uint32_t>(0ULL)); }
 
     char consolidated_last_participant_id() const { return wire::read_char(at(105)); }
 
@@ -103,7 +105,7 @@ class FractionalTradeCorrectionMessage {
 
     char consolidated_tick() const { return wire::read_char(at(138)); }
 
-    std::uint32_t participant_previous_close_price_date() const { return wire::read_u32_be(at(139)); }
+    std::optional<std::chrono::seconds> participant_previous_close_price_date() const { return wire::nullable_duration<std::chrono::seconds>(wire::read_u32_be(at(139)), static_cast<std::uint32_t>(0ULL)); }
 
     Decimal participant_last_price() const { return Decimal(static_cast<std::int64_t>(wire::read_u64_be(at(143))), -6); }
 
@@ -172,7 +174,7 @@ class FractionalTradeCorrectionMessage {
         out << ", financial_status_indicator=";
         out << financial_status_indicator();
         out << ", consolidated_previous_close_price_date=";
-        out << consolidated_previous_close_price_date();
+        print::optional_duration(out, consolidated_previous_close_price_date());
         out << ", consolidated_last_participant_id=";
         print::character(out, consolidated_last_participant_id());
         out << ", consolidated_last_price=";
@@ -186,7 +188,7 @@ class FractionalTradeCorrectionMessage {
         out << ", consolidated_tick=";
         print::character(out, consolidated_tick());
         out << ", participant_previous_close_price_date=";
-        out << participant_previous_close_price_date();
+        print::optional_duration(out, participant_previous_close_price_date());
         out << ", participant_last_price=";
         out << participant_last_price();
         out << ", participant_high_price=";

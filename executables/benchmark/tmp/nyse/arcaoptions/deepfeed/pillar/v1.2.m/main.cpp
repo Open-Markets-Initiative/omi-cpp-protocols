@@ -478,6 +478,10 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::prev_close_volume>(); }) { checksum += bench::digest(message.template get<protocol::prev_close_volume>().value()); }
         if constexpr (requires { message.template get<protocol::price_resolution>(); }) { checksum += bench::digest(message.template get<protocol::price_resolution>().value()); }
         if constexpr (requires { message.template get<protocol::round_lot>(); }) { checksum += bench::digest(message.template get<protocol::round_lot>().value()); }
+        if constexpr (requires { message.template get<protocol::mpv>(); }) { checksum += bench::digest(message.template get<protocol::mpv>().value()); }
+        if constexpr (requires { message.template get<protocol::unit_of_trade>(); }) { checksum += bench::digest(message.template get<protocol::unit_of_trade>().value()); }
+        if constexpr (requires { message.template get<protocol::late_close_eligible>(); }) { checksum += bench::digest(message.template get<protocol::late_close_eligible>().value()); }
+        if constexpr (requires { message.template get<protocol::eth_eligible>(); }) { checksum += bench::digest(message.template get<protocol::eth_eligible>().value()); }
     }
 
     void operator()(const protocol::symbol_clear_message& message) {
@@ -526,7 +530,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::series_index>(); }) { checksum += bench::digest(message.template get<protocol::series_index>().value()); }
         if constexpr (requires { message.template get<protocol::series_seq_num>(); }) { checksum += bench::digest(message.template get<protocol::series_seq_num>().value()); }
         if constexpr (requires { message.template get<protocol::series_status>(); }) { checksum += bench::digest(message.template get<protocol::series_status>().value()); }
-        if constexpr (requires { message.template get<protocol::market_state>(); }) { checksum += bench::digest(message.template get<protocol::market_state>().value()); }
+        if constexpr (requires { message.template get<protocol::options_status_market_state>(); }) { checksum += bench::digest(message.template get<protocol::options_status_market_state>().value()); }
         if constexpr (requires { message.template get<protocol::options_status_halt_condition>(); }) { checksum += bench::digest(message.template get<protocol::options_status_halt_condition>().value()); }
     }
 

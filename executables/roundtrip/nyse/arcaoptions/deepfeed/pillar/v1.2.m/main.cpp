@@ -108,6 +108,10 @@ std::unique_ptr<protocol::Message> build_SymbolIndexMappingMessage() {
     message->set_prev_close_volume(static_cast<std::uint32_t>(11));
     message->set_price_resolution(protocol::PriceResolution::AllPenny);
     message->set_round_lot(protocol::RoundLot::No);
+    message->set_mpv(static_cast<std::uint16_t>(14));
+    message->set_unit_of_trade(static_cast<std::uint16_t>(15));
+    message->set_late_close_eligible(protocol::LateCloseEligible::NotEligible);
+    message->set_eth_eligible(protocol::EthEligible::Eligible);
     return message;
 }
 
@@ -128,11 +132,11 @@ std::unique_ptr<protocol::Message> build_SecurityStatusMessage() {
     message->set_source_time_ns(std::chrono::nanoseconds{2});
     message->set_symbol_index(static_cast<std::uint32_t>(3));
     message->set_symbol_seq_num(static_cast<std::uint32_t>(4));
-    message->set_security_status(protocol::SecurityStatus::ShortSaleRestrictionDeactivated);
-    message->set_halt_condition(protocol::HaltCondition::AdditionalInformationRequested);
+    message->set_security_status(protocol::SecurityStatus::ShortSaleRestrictionContinuedDay2);
+    message->set_halt_condition(protocol::HaltCondition::SipOutageMaterialSipLatencyOrExtraordinaryMarketActivity);
     message->set_price_1(static_cast<std::uint32_t>(8));
     message->set_price_2(static_cast<std::uint32_t>(9));
-    message->set_ssr_triggering_exchange_id(protocol::SsrTriggeringExchangeId::NyseTexas);
+    message->set_ssr_triggering_exchange_id(protocol::SsrTriggeringExchangeId::Ltse);
     message->set_ssr_triggering_volume(static_cast<std::uint32_t>(11));
     message->set_time(static_cast<std::uint32_t>(12));
     message->set_ssr_state(protocol::SsrState::ShortSaleRestrictionInEffect);
@@ -167,8 +171,8 @@ std::unique_ptr<protocol::Message> build_OptionsStatusMessage() {
     message->set_source_time_ns(std::chrono::nanoseconds{2});
     message->set_series_index(static_cast<std::uint32_t>(3));
     message->set_series_seq_num(static_cast<std::uint32_t>(4));
-    message->set_series_status(protocol::SeriesStatus::CoreSession);
-    message->set_market_state(protocol::MarketState::EarlySession);
+    message->set_series_status(protocol::SeriesStatus::BeginAcceptingOrders);
+    message->set_options_status_market_state(protocol::OptionsStatusMarketState::CoreSession);
     message->set_options_status_halt_condition(protocol::OptionsStatusHaltCondition::OptionSeriesIsHalted);
     return message;
 }
@@ -533,6 +537,22 @@ int check_SymbolIndexMappingMessage(const protocol::Message* read) {
         std::printf("FAIL SymbolIndexMappingMessage: round_lot does not read as it was written\n");
         ++failures;
     }
+    if (!(message->mpv() == static_cast<std::uint16_t>(14))) {
+        std::printf("FAIL SymbolIndexMappingMessage: mpv does not read as it was written\n");
+        ++failures;
+    }
+    if (!(message->unit_of_trade() == static_cast<std::uint16_t>(15))) {
+        std::printf("FAIL SymbolIndexMappingMessage: unit_of_trade does not read as it was written\n");
+        ++failures;
+    }
+    if (!(message->late_close_eligible() == protocol::LateCloseEligible::NotEligible)) {
+        std::printf("FAIL SymbolIndexMappingMessage: late_close_eligible does not read as it was written\n");
+        ++failures;
+    }
+    if (!(message->eth_eligible() == protocol::EthEligible::Eligible)) {
+        std::printf("FAIL SymbolIndexMappingMessage: eth_eligible does not read as it was written\n");
+        ++failures;
+    }
     return failures;
 }
 
@@ -591,11 +611,11 @@ int check_SecurityStatusMessage(const protocol::Message* read) {
         std::printf("FAIL SecurityStatusMessage: symbol_seq_num does not read as it was written\n");
         ++failures;
     }
-    if (!(message->security_status() == protocol::SecurityStatus::ShortSaleRestrictionDeactivated)) {
+    if (!(message->security_status() == protocol::SecurityStatus::ShortSaleRestrictionContinuedDay2)) {
         std::printf("FAIL SecurityStatusMessage: security_status does not read as it was written\n");
         ++failures;
     }
-    if (!(message->halt_condition() == protocol::HaltCondition::AdditionalInformationRequested)) {
+    if (!(message->halt_condition() == protocol::HaltCondition::SipOutageMaterialSipLatencyOrExtraordinaryMarketActivity)) {
         std::printf("FAIL SecurityStatusMessage: halt_condition does not read as it was written\n");
         ++failures;
     }
@@ -607,7 +627,7 @@ int check_SecurityStatusMessage(const protocol::Message* read) {
         std::printf("FAIL SecurityStatusMessage: price_2 does not read as it was written\n");
         ++failures;
     }
-    if (!(message->ssr_triggering_exchange_id() == protocol::SsrTriggeringExchangeId::NyseTexas)) {
+    if (!(message->ssr_triggering_exchange_id() == protocol::SsrTriggeringExchangeId::Ltse)) {
         std::printf("FAIL SecurityStatusMessage: ssr_triggering_exchange_id does not read as it was written\n");
         ++failures;
     }
@@ -725,12 +745,12 @@ int check_OptionsStatusMessage(const protocol::Message* read) {
         std::printf("FAIL OptionsStatusMessage: series_seq_num does not read as it was written\n");
         ++failures;
     }
-    if (!(message->series_status() == protocol::SeriesStatus::CoreSession)) {
+    if (!(message->series_status() == protocol::SeriesStatus::BeginAcceptingOrders)) {
         std::printf("FAIL OptionsStatusMessage: series_status does not read as it was written\n");
         ++failures;
     }
-    if (!(message->market_state() == protocol::MarketState::EarlySession)) {
-        std::printf("FAIL OptionsStatusMessage: market_state does not read as it was written\n");
+    if (!(message->options_status_market_state() == protocol::OptionsStatusMarketState::CoreSession)) {
+        std::printf("FAIL OptionsStatusMessage: options_status_market_state does not read as it was written\n");
         ++failures;
     }
     if (!(message->options_status_halt_condition() == protocol::OptionsStatusHaltCondition::OptionSeriesIsHalted)) {

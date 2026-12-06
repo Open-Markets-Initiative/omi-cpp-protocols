@@ -216,7 +216,7 @@ canonical::Listing read(const packet::Frame& frame) {
                 values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.messageid"] = canonical::number((*message_2).message_id());
                 values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.transactionid"] = canonical::number((*message_2).transaction_id());
                 values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.participantreferencenumber"] = canonical::number((*message_2).participant_reference_number());
-                values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.securitysymbol"] = canonical::text(std::string((*message_2).security_symbol()), ' ', false);
+                values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.securitysymbol5"] = canonical::text(std::string((*message_2).security_symbol_5()), ' ', false);
                 values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.bidpriceshort"] = canonical::scaled((*message_2).bid_price_short().mantissa(), (*message_2).bid_price_short().exponent());
                 values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.bidsizeshort"] = canonical::number((*message_2).bid_size_short());
                 values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.offerpriceshort"] = canonical::scaled((*message_2).offer_price_short().mantissa(), (*message_2).offer_price_short().exponent());

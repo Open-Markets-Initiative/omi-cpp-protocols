@@ -15,7 +15,7 @@
 
 namespace nasdaq::nsmequities::totalview::itch::v5_0_2017 {
 
-// Reflects the number of seconds past midnight that the Timestamp message was generated.
+// The system event message type is used to signal a market or data feed handler event.
 class SystemEventMessage {
   public:
     static constexpr const char* name = "SystemEventMessage";

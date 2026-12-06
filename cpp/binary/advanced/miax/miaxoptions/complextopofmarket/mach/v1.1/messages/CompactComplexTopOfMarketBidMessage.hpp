@@ -7,6 +7,7 @@
 #include "../types/StrategyId.hpp"
 #include "../types/CompactPrice.hpp"
 #include "../types/CompactSize.hpp"
+#include "../types/Reserved2.hpp"
 #include "../types/TopOfMarketQuoteCondition.hpp"
 #include "../types/MessageType.hpp"
 
@@ -24,6 +25,7 @@ struct compact_complex_top_of_market_bid_message {
         mach_complextopofmarket::strategy_id strategy_id;
         mach_complextopofmarket::compact_price compact_price;
         mach_complextopofmarket::compact_size compact_size;
+        mach_complextopofmarket::reserved_2 reserved_2;
         mach_complextopofmarket::top_of_market_quote_condition top_of_market_quote_condition;
     };
 
@@ -49,9 +51,10 @@ static_assert(offsetof(compact_complex_top_of_market_bid_message::fields_type, n
 static_assert(offsetof(compact_complex_top_of_market_bid_message::fields_type, strategy_id) == 4, "unexpected offset of compact_complex_top_of_market_bid_message::fields_type::strategy_id");
 static_assert(offsetof(compact_complex_top_of_market_bid_message::fields_type, compact_price) == 8, "unexpected offset of compact_complex_top_of_market_bid_message::fields_type::compact_price");
 static_assert(offsetof(compact_complex_top_of_market_bid_message::fields_type, compact_size) == 10, "unexpected offset of compact_complex_top_of_market_bid_message::fields_type::compact_size");
-static_assert(offsetof(compact_complex_top_of_market_bid_message::fields_type, top_of_market_quote_condition) == 12, "unexpected offset of compact_complex_top_of_market_bid_message::fields_type::top_of_market_quote_condition");
-static_assert(sizeof(compact_complex_top_of_market_bid_message::fields_type) == 13, "unexpected sizeof compact_complex_top_of_market_bid_message::fields_type");
-static_assert(sizeof(compact_complex_top_of_market_bid_message) == sizeof(mach_complextopofmarket::mach_packet_header) + sizeof(mach_complextopofmarket::message_type) + 13, "unexpected sizeof compact_complex_top_of_market_bid_message");
+static_assert(offsetof(compact_complex_top_of_market_bid_message::fields_type, reserved_2) == 12, "unexpected offset of compact_complex_top_of_market_bid_message::fields_type::reserved_2");
+static_assert(offsetof(compact_complex_top_of_market_bid_message::fields_type, top_of_market_quote_condition) == 14, "unexpected offset of compact_complex_top_of_market_bid_message::fields_type::top_of_market_quote_condition");
+static_assert(sizeof(compact_complex_top_of_market_bid_message::fields_type) == 15, "unexpected sizeof compact_complex_top_of_market_bid_message::fields_type");
+static_assert(sizeof(compact_complex_top_of_market_bid_message) == sizeof(mach_complextopofmarket::mach_packet_header) + sizeof(mach_complextopofmarket::message_type) + 15, "unexpected sizeof compact_complex_top_of_market_bid_message");
 
 #pragma pack(pop)
 }

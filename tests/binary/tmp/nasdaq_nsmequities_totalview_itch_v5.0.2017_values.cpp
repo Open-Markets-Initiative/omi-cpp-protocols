@@ -1031,7 +1031,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::tracking_number>(); }) { values[entry + ".payload.ordercancelmessage.trackingnumber"] = canonical::number(message.template get<protocol::tracking_number>().value()); }
         if constexpr (requires { message.template get<protocol::timestamp>(); }) { values[entry + ".payload.ordercancelmessage.timestamp"] = canonical::number(message.template get<protocol::timestamp>().value()); }
         if constexpr (requires { message.template get<protocol::order_reference_number>(); }) { values[entry + ".payload.ordercancelmessage.orderreferencenumber"] = canonical::number(message.template get<protocol::order_reference_number>().value()); }
-        if constexpr (requires { message.template get<protocol::canceled_shares>(); }) { values[entry + ".payload.ordercancelmessage.canceledshares"] = canonical::number(message.template get<protocol::canceled_shares>().value()); }
+        if constexpr (requires { message.template get<protocol::cancelled_shares>(); }) { values[entry + ".payload.ordercancelmessage.cancelledshares"] = canonical::number(message.template get<protocol::cancelled_shares>().value()); }
     }
 
     void operator()(const protocol::order_delete_message& message) {

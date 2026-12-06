@@ -37,7 +37,7 @@ packet.message[1].categorypayload.summarymessage.summarymessagepayload.fractiona
 packet.message[1].categorypayload.summarymessage.summarymessagepayload.fractionalconsolidatedendofdaysummarymessage.securitysymbol = JENA
 packet.message[1].categorypayload.summarymessage.summarymessagepayload.fractionalconsolidatedendofdaysummarymessage.instrumenttype = 0
 packet.message[1].categorypayload.summarymessage.summarymessagepayload.fractionalconsolidatedendofdaysummarymessage.lastparticipantid = N
-packet.message[1].categorypayload.summarymessage.summarymessagepayload.fractionalconsolidatedendofdaysummarymessage.previousclosepricedate = 0
+packet.message[1].categorypayload.summarymessage.summarymessagepayload.fractionalconsolidatedendofdaysummarymessage.previousclosepricedate = (null)
 packet.message[1].categorypayload.summarymessage.summarymessagepayload.fractionalconsolidatedendofdaysummarymessage.lastprice = 10.21
 packet.message[1].categorypayload.summarymessage.summarymessagepayload.fractionalconsolidatedendofdaysummarymessage.highprice = 10.35
 packet.message[1].categorypayload.summarymessage.summarymessagepayload.fractionalconsolidatedendofdaysummarymessage.lowprice = 10.21
@@ -105,7 +105,7 @@ packet.message[4].categorypayload.summarymessage.summarymessagepayload.fractiona
 packet.message[4].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.securitysymbol = JENA
 packet.message[4].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.instrumenttype = 0
 packet.message[4].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.summaryparticipantid = N
-packet.message[4].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.previousclosepricedate = 0
+packet.message[4].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.previousclosepricedate = (null)
 packet.message[4].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.lastprice = 10.21
 packet.message[4].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.highprice = 10.35
 packet.message[4].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.lowprice = 10.21
@@ -127,7 +127,7 @@ packet.message[5].categorypayload.summarymessage.summarymessagepayload.fractiona
 packet.message[5].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.securitysymbol = JENA
 packet.message[5].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.instrumenttype = 0
 packet.message[5].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.summaryparticipantid = P
-packet.message[5].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.previousclosepricedate = 0
+packet.message[5].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.previousclosepricedate = (null)
 packet.message[5].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.lastprice = 10.21
 packet.message[5].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.highprice = 10.21
 packet.message[5].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.lowprice = 10.21

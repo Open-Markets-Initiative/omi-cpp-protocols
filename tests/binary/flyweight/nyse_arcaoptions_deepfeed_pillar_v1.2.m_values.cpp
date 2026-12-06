@@ -76,6 +76,10 @@ struct Reader {
         values[entry + ".payload.symbolindexmappingmessage.prevclosevolume"] = canonical::number(message.prev_close_volume());
         values[entry + ".payload.symbolindexmappingmessage.priceresolution"] = canonical::number(message.price_resolution());
         values[entry + ".payload.symbolindexmappingmessage.roundlot"] = canonical::text(canonical::character(message.round_lot()), '\0', false);
+        values[entry + ".payload.symbolindexmappingmessage.mpv"] = canonical::number(message.mpv());
+        values[entry + ".payload.symbolindexmappingmessage.unitoftrade"] = canonical::number(message.unit_of_trade());
+        values[entry + ".payload.symbolindexmappingmessage.latecloseeligible"] = canonical::number(message.late_close_eligible());
+        values[entry + ".payload.symbolindexmappingmessage.etheligible"] = canonical::number(message.eth_eligible());
     }
 
     void on(const protocol::SymbolClearMessage& message) {
@@ -132,7 +136,7 @@ struct Reader {
         values[entry + ".payload.optionsstatusmessage.seriesindex"] = canonical::number(message.series_index());
         values[entry + ".payload.optionsstatusmessage.seriesseqnum"] = canonical::number(message.series_seq_num());
         values[entry + ".payload.optionsstatusmessage.seriesstatus"] = canonical::text(canonical::character(message.series_status()), '\0', false);
-        values[entry + ".payload.optionsstatusmessage.marketstate"] = canonical::text(canonical::character(message.market_state()), '\0', false);
+        values[entry + ".payload.optionsstatusmessage.optionsstatusmarketstate"] = canonical::text(canonical::character(message.options_status_market_state()), '\0', false);
         values[entry + ".payload.optionsstatusmessage.optionsstatushaltcondition"] = canonical::text(canonical::character(message.options_status_halt_condition()), '\0', false);
     }
 

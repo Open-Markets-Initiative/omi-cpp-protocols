@@ -11,7 +11,7 @@
 #include "../common/Print.hpp"
 #include "../common/View.hpp"
 #include "../enums/SeriesStatus.hpp"
-#include "../enums/MarketState.hpp"
+#include "../enums/OptionsStatusMarketState.hpp"
 #include "../enums/OptionsStatusHaltCondition.hpp"
 
 namespace nyse::arcaoptions::deepfeed::pillar::v1_2_m {
@@ -42,7 +42,7 @@ class OptionsStatusMessage {
 
     SeriesStatus series_status() const { return static_cast<SeriesStatus>(wire::read_char(at(16))); }
 
-    MarketState market_state() const { return static_cast<MarketState>(wire::read_char(at(17))); }
+    OptionsStatusMarketState options_status_market_state() const { return static_cast<OptionsStatusMarketState>(wire::read_char(at(17))); }
 
     OptionsStatusHaltCondition options_status_halt_condition() const { return static_cast<OptionsStatusHaltCondition>(wire::read_char(at(18))); }
 
@@ -58,8 +58,8 @@ class OptionsStatusMessage {
         out << series_seq_num();
         out << ", series_status=";
         out << series_status();
-        out << ", market_state=";
-        out << market_state();
+        out << ", options_status_market_state=";
+        out << options_status_market_state();
         out << ", options_status_halt_condition=";
         out << options_status_halt_condition();
         out << '}';

@@ -76,8 +76,6 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.addorderexpandedmessage.expandedsymbol"] = canonical::text(std::string((*message).expanded_symbol()), ' ', false);
             values[entry + ".payload.addorderexpandedmessage.longprice"] = canonical::scaled((*message).long_price().mantissa(), (*message).long_price().exponent());
             values[entry + ".payload.addorderexpandedmessage.addflags.display"] = canonical::number(static_cast<std::uint64_t>((*message).add_flags().display()));
-            values[entry + ".payload.addorderexpandedmessage.participantid"] = canonical::text(std::string((*message).participant_id()), ' ', false);
-            values[entry + ".payload.addorderexpandedmessage.customerindicator"] = canonical::text(canonical::character((*message).customer_indicator()), ' ', false);
         } else if (const auto* message = dynamic_cast<const protocol::OrderExecutedMessage*>(each.message())) {
             values[entry + ".payload"] = "packet.messages.message.payload.orderexecutedmessage";
             values[entry + ".payload.orderexecutedmessage.timeoffset"] = canonical::number((*message).time_offset());
@@ -198,8 +196,6 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.auctionnotificationmessage.sideindicator"] = canonical::text(canonical::character((*message).side_indicator()), ' ', false);
             values[entry + ".payload.auctionnotificationmessage.longprice"] = canonical::scaled((*message).long_price().mantissa(), (*message).long_price().exponent());
             values[entry + ".payload.auctionnotificationmessage.contracts"] = canonical::number((*message).contracts());
-            values[entry + ".payload.auctionnotificationmessage.customerindicator"] = canonical::text(canonical::character((*message).customer_indicator()), ' ', false);
-            values[entry + ".payload.auctionnotificationmessage.participantid"] = canonical::text(std::string((*message).participant_id()), ' ', false);
             values[entry + ".payload.auctionnotificationmessage.auctionendoffset"] = canonical::number((*message).auction_end_offset());
         } else if (const auto* message = dynamic_cast<const protocol::AuctionCancelMessage*>(each.message())) {
             values[entry + ".payload"] = "packet.messages.message.payload.auctioncancelmessage";

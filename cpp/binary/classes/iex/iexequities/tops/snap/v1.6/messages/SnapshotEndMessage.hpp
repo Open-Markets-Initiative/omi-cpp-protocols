@@ -23,11 +23,11 @@ class SnapshotEndMessage : public Message {
     static constexpr std::size_t wire_size = 8;
 
     SnapshotEndMessage() = default;
-    SnapshotEndMessage(std::uint64_t snapshot_sequence_number);
+    SnapshotEndMessage(std::int64_t snapshot_sequence_number);
 
     // Snapshot Sequence Number: Sequence at which the snapshot was created
-    std::uint64_t snapshot_sequence_number() const;
-    void set_snapshot_sequence_number(std::uint64_t value);
+    std::int64_t snapshot_sequence_number() const;
+    void set_snapshot_sequence_number(std::int64_t value);
 
     // Message
     MessageCode type() const override;
@@ -44,7 +44,7 @@ class SnapshotEndMessage : public Message {
     bool operator!=(const SnapshotEndMessage& other) const;
 
   private:
-    std::uint64_t snapshot_sequence_number_{};
+    std::int64_t snapshot_sequence_number_{};
 };
 
 } // namespace iex::iexequities::tops::snap::v1_6

@@ -26,6 +26,7 @@
 #include "../enums/PrimaryListingMarketParticipantId.hpp"
 #include "../enums/FinancialStatusIndicator.hpp"
 #include "../enums/SipGeneratedMessageIdentifier.hpp"
+#include "../enums/LuldIndicator.hpp"
 #include "../enums/NationalBboLuldIndicator.hpp"
 #include "../enums/NationalBboIndicator.hpp"
 #include "../structs/NationalBestBidLongAppendage.hpp"
@@ -96,7 +97,7 @@ class LongQuoteMessage {
 
     SipGeneratedMessageIdentifier sip_generated_message_identifier() const { return static_cast<SipGeneratedMessageIdentifier>(wire::read_char(at(79))); }
 
-    char luld_indicator() const { return wire::read_char(at(80)); }
+    LuldIndicator luld_indicator() const { return static_cast<LuldIndicator>(wire::read_char(at(80))); }
 
     NationalBboLuldIndicator national_bbo_luld_indicator() const { return static_cast<NationalBboLuldIndicator>(wire::read_char(at(81))); }
 
@@ -175,7 +176,7 @@ class LongQuoteMessage {
         out << ", sip_generated_message_identifier=";
         out << sip_generated_message_identifier();
         out << ", luld_indicator=";
-        print::character(out, luld_indicator());
+        out << luld_indicator();
         out << ", national_bbo_luld_indicator=";
         out << national_bbo_luld_indicator();
         out << ", national_bbo_indicator=";

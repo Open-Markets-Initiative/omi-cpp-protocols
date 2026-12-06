@@ -18,6 +18,7 @@
 #include "../enums/InstrumentType.hpp"
 #include "../enums/MatchAlgorithm.hpp"
 #include "../enums/SettlementCurrency.hpp"
+#include "../enums/SpreadType.hpp"
 #include "../enums/TradingCollarVariationType.hpp"
 #include "../enums/UnderlyingAssetType.hpp"
 #include "../enums/UnitOfMeasure.hpp"
@@ -36,7 +37,7 @@ class ComplexInstrumentDefinitionMessage : public Data {
     static constexpr DataCode message_type = MessageType::ComplexInstrumentDefinitionMessage;
 
     ComplexInstrumentDefinitionMessage() = default;
-    ComplexInstrumentDefinitionMessage(std::chrono::nanoseconds timestamp, std::uint32_t strategy_id, UnderlyingAssetType underlying_asset_type, const std::string& underlying_asset, const std::string& product_group_code, char spread_type, const std::string& exchange, InstrumentIdSource instrument_id_source, InstrumentType instrument_type, Currency currency, SettlementCurrency settlement_currency, MatchAlgorithm match_algorithm, std::uint32_t minimum_size, std::uint32_t maximum_size, Decimal tick, const std::string& unit_of_measure, std::uint32_t unit_of_measure_quantity, TradingCollarVariationType trading_collar_variation_type, Decimal trading_collar_variation, const std::array<std::byte, 16>& reserved_16, std::uint8_t number_of_legs, const std::vector<InstrumentLeg>& instrument_leg);
+    ComplexInstrumentDefinitionMessage(std::chrono::nanoseconds timestamp, std::uint32_t strategy_id, UnderlyingAssetType underlying_asset_type, const std::string& underlying_asset, const std::string& product_group_code, SpreadType spread_type, const std::string& exchange, InstrumentIdSource instrument_id_source, InstrumentType instrument_type, Currency currency, SettlementCurrency settlement_currency, MatchAlgorithm match_algorithm, std::uint32_t minimum_size, std::uint32_t maximum_size, Decimal tick, const std::string& unit_of_measure, std::uint32_t unit_of_measure_quantity, TradingCollarVariationType trading_collar_variation_type, Decimal trading_collar_variation, const std::array<std::byte, 16>& reserved_16, std::uint8_t number_of_legs, const std::vector<InstrumentLeg>& instrument_leg);
 
     // Timestamp: Matching Engine time
     std::chrono::nanoseconds timestamp() const;
@@ -62,8 +63,8 @@ class ComplexInstrumentDefinitionMessage : public Data {
     void set_product_group_code(const std::string& value);
 
     // Spread Type: Spread Type
-    char spread_type() const;
-    void set_spread_type(char value);
+    SpreadType spread_type() const;
+    void set_spread_type(SpreadType value);
 
     // Exchange: Exchange
     const std::string& exchange() const;
@@ -159,7 +160,7 @@ class ComplexInstrumentDefinitionMessage : public Data {
     UnderlyingAssetType underlying_asset_type_{};
     std::string underlying_asset_{};
     std::string product_group_code_{};
-    char spread_type_{};
+    SpreadType spread_type_{};
     std::string exchange_{};
     InstrumentIdSource instrument_id_source_{};
     InstrumentType instrument_type_{};

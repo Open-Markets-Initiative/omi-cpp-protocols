@@ -203,7 +203,7 @@ struct QuoteMessagePayloadHandler {
         checksum += bench::digest(message.message_id());
         checksum += bench::digest(message.transaction_id());
         checksum += bench::digest(message.participant_reference_number());
-        checksum += bench::digest(message.security_symbol());
+        checksum += bench::digest(message.security_symbol_5());
         checksum += bench::digest(message.bid_price_short().mantissa());
         checksum += bench::digest(message.bid_size_short());
         checksum += bench::digest(message.offer_price_short().mantissa());

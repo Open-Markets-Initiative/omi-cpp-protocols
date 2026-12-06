@@ -66,10 +66,10 @@ std::size_t StatisticsMessage::decode(const std::byte* data, std::size_t length)
     volume_on_book_only_ = Decimal(static_cast<std::int64_t>(wire::read_u64_le(data + offset)), -4);
     offset += 8;
 
-    vwap_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -4);
+    vwap_ = Decimal(static_cast<std::int64_t>(wire::read_sm64_le(data + offset)), -4);
     offset += 8;
 
-    vwap_on_book_only_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -4);
+    vwap_on_book_only_ = Decimal(static_cast<std::int64_t>(wire::read_sm64_le(data + offset)), -4);
     offset += 8;
 
     number_of_trades_ = wire::read_u32_le(data + offset);
@@ -78,10 +78,10 @@ std::size_t StatisticsMessage::decode(const std::byte* data, std::size_t length)
     number_of_trades_on_book_only_ = wire::read_u32_le(data + offset);
     offset += 4;
 
-    turnover_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -4);
+    turnover_ = Decimal(static_cast<std::int64_t>(wire::read_sm64_le(data + offset)), -4);
     offset += 8;
 
-    turnover_on_book_only_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -4);
+    turnover_on_book_only_ = Decimal(static_cast<std::int64_t>(wire::read_sm64_le(data + offset)), -4);
     offset += 8;
 
     return offset;
@@ -106,10 +106,10 @@ std::size_t StatisticsMessage::encode(std::byte* data, std::size_t capacity) con
     wire::write_u64_le(data + offset, static_cast<std::uint64_t>(volume_on_book_only_.mantissa()));
     offset += 8;
 
-    wire::write_i64_le(data + offset, static_cast<std::int64_t>(vwap_.mantissa()));
+    wire::write_sm64_le(data + offset, static_cast<std::int64_t>(vwap_.mantissa()));
     offset += 8;
 
-    wire::write_i64_le(data + offset, static_cast<std::int64_t>(vwap_on_book_only_.mantissa()));
+    wire::write_sm64_le(data + offset, static_cast<std::int64_t>(vwap_on_book_only_.mantissa()));
     offset += 8;
 
     wire::write_u32_le(data + offset, static_cast<std::uint32_t>(number_of_trades_));
@@ -118,10 +118,10 @@ std::size_t StatisticsMessage::encode(std::byte* data, std::size_t capacity) con
     wire::write_u32_le(data + offset, static_cast<std::uint32_t>(number_of_trades_on_book_only_));
     offset += 4;
 
-    wire::write_i64_le(data + offset, static_cast<std::int64_t>(turnover_.mantissa()));
+    wire::write_sm64_le(data + offset, static_cast<std::int64_t>(turnover_.mantissa()));
     offset += 8;
 
-    wire::write_i64_le(data + offset, static_cast<std::int64_t>(turnover_on_book_only_.mantissa()));
+    wire::write_sm64_le(data + offset, static_cast<std::int64_t>(turnover_on_book_only_.mantissa()));
     offset += 8;
 
     return offset;

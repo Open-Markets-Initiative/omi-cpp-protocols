@@ -7,8 +7,8 @@
 
 namespace cboe::byxequities::multicastdepthofbook::pitch::v2_41_29 {
 
-AddOrderLongMessage::AddOrderLongMessage(std::chrono::nanoseconds time_offset, std::uint64_t order_id, SideIndicator side_indicator, std::uint32_t quantity, const std::string& symbol_short, Decimal price, const AddOrderFlags& add_order_flags)
-  : time_offset_(time_offset), order_id_(order_id), side_indicator_(side_indicator), quantity_(quantity), symbol_short_(symbol_short), price_(price), add_order_flags_(add_order_flags) {}
+AddOrderLongMessage::AddOrderLongMessage(std::chrono::nanoseconds time_offset, std::uint64_t order_id, SideIndicator side_indicator, std::uint32_t quantity, const std::string& symbol_short, Decimal price, const AddFlags& add_flags)
+  : time_offset_(time_offset), order_id_(order_id), side_indicator_(side_indicator), quantity_(quantity), symbol_short_(symbol_short), price_(price), add_flags_(add_flags) {}
 
 std::chrono::nanoseconds AddOrderLongMessage::time_offset() const { return time_offset_; }
 void AddOrderLongMessage::set_time_offset(std::chrono::nanoseconds value) { time_offset_ = value; }
@@ -29,9 +29,9 @@ void AddOrderLongMessage::set_symbol_short(const std::string& value) { symbol_sh
 Decimal AddOrderLongMessage::price() const { return price_; }
 void AddOrderLongMessage::set_price(Decimal value) { price_ = value; }
 
-const AddOrderFlags& AddOrderLongMessage::add_order_flags() const { return add_order_flags_; }
-AddOrderFlags& AddOrderLongMessage::add_order_flags() { return add_order_flags_; }
-void AddOrderLongMessage::set_add_order_flags(const AddOrderFlags& value) { add_order_flags_ = value; }
+const AddFlags& AddOrderLongMessage::add_flags() const { return add_flags_; }
+AddFlags& AddOrderLongMessage::add_flags() { return add_flags_; }
+void AddOrderLongMessage::set_add_flags(const AddFlags& value) { add_flags_ = value; }
 
 MessageCode AddOrderLongMessage::type() const { return message_type; }
 
@@ -59,7 +59,7 @@ std::size_t AddOrderLongMessage::decode(const std::byte* data, std::size_t lengt
     price_ = Decimal(static_cast<std::int64_t>(wire::read_u64_le(data + offset)), -4);
     offset += 8;
 
-    offset += add_order_flags_.decode(data + offset, length - offset);
+    offset += add_flags_.decode(data + offset, length - offset);
 
     return offset;
 }
@@ -86,7 +86,7 @@ std::size_t AddOrderLongMessage::encode(std::byte* data, std::size_t capacity) c
     wire::write_u64_le(data + offset, static_cast<std::uint64_t>(price_.mantissa()));
     offset += 8;
 
-    offset += add_order_flags_.encode(data + offset, capacity - offset);
+    offset += add_flags_.encode(data + offset, capacity - offset);
 
     return offset;
 }
@@ -117,8 +117,8 @@ void AddOrderLongMessage::print(std::ostream& out) const {
     print::text(out, symbol_short_);
     out << ", price=";
     out << price_;
-    out << ", add_order_flags=";
-    add_order_flags_.print(out);
+    out << ", add_flags=";
+    add_flags_.print(out);
     out << '}';
 }
 
@@ -134,7 +134,7 @@ bool AddOrderLongMessage::operator==(const AddOrderLongMessage& other) const {
         && quantity_ == other.quantity_
         && symbol_short_ == other.symbol_short_
         && price_ == other.price_
-        && add_order_flags_ == other.add_order_flags_;
+        && add_flags_ == other.add_flags_;
 }
 
 bool AddOrderLongMessage::operator!=(const AddOrderLongMessage& other) const {

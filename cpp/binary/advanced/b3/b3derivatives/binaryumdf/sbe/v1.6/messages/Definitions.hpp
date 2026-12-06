@@ -7,6 +7,8 @@
 #include "../structs/DeprecatedLegsGroups.hpp"
 #include "../structs/DeprecatedInstrAttribsGroups.hpp"
 #include "../structs/SnapshotFullRefreshOrdersMbO71MessageNoMDEntriesGroups.hpp"
+#include "../structs/MaturityMonthYear.hpp"
+#include "../structs/ContractSettlMonth.hpp"
 
 #include "SequenceResetMessage.hpp"
 #include "SequenceMessage.hpp"

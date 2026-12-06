@@ -51,7 +51,7 @@ class FuturesInstrumentDefinitionMessage {
 
     ListingState listing_state() const { return static_cast<ListingState>(wire::read_char(at(27))); }
 
-    Decimal price_increment() const { return Decimal(static_cast<std::int64_t>(wire::read_u64_le(at(28))), -4); }
+    Decimal price_increment() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(28))), -4); }
 
     std::uint8_t leg_count() const { return wire::read_u8(at(36)); }
 

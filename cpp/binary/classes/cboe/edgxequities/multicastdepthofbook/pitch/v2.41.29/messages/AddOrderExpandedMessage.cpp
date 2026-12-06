@@ -7,8 +7,8 @@
 
 namespace cboe::edgxequities::multicastdepthofbook::pitch::v2_41_29 {
 
-AddOrderExpandedMessage::AddOrderExpandedMessage(std::chrono::nanoseconds time_offset, std::uint64_t order_id, SideIndicator side_indicator, std::uint32_t quantity, const std::string& symbol_long, Decimal price, const AddOrderFlags& add_order_flags, const std::string& participant_id, char customer_indicator)
-  : time_offset_(time_offset), order_id_(order_id), side_indicator_(side_indicator), quantity_(quantity), symbol_long_(symbol_long), price_(price), add_order_flags_(add_order_flags), participant_id_(participant_id), customer_indicator_(customer_indicator) {}
+AddOrderExpandedMessage::AddOrderExpandedMessage(std::chrono::nanoseconds time_offset, std::uint64_t order_id, SideIndicator side_indicator, std::uint32_t quantity, const std::string& symbol_long, Decimal price, const AddFlags& add_flags, const std::string& participant_id, char customer_indicator)
+  : time_offset_(time_offset), order_id_(order_id), side_indicator_(side_indicator), quantity_(quantity), symbol_long_(symbol_long), price_(price), add_flags_(add_flags), participant_id_(participant_id), customer_indicator_(customer_indicator) {}
 
 std::chrono::nanoseconds AddOrderExpandedMessage::time_offset() const { return time_offset_; }
 void AddOrderExpandedMessage::set_time_offset(std::chrono::nanoseconds value) { time_offset_ = value; }
@@ -29,9 +29,9 @@ void AddOrderExpandedMessage::set_symbol_long(const std::string& value) { symbol
 Decimal AddOrderExpandedMessage::price() const { return price_; }
 void AddOrderExpandedMessage::set_price(Decimal value) { price_ = value; }
 
-const AddOrderFlags& AddOrderExpandedMessage::add_order_flags() const { return add_order_flags_; }
-AddOrderFlags& AddOrderExpandedMessage::add_order_flags() { return add_order_flags_; }
-void AddOrderExpandedMessage::set_add_order_flags(const AddOrderFlags& value) { add_order_flags_ = value; }
+const AddFlags& AddOrderExpandedMessage::add_flags() const { return add_flags_; }
+AddFlags& AddOrderExpandedMessage::add_flags() { return add_flags_; }
+void AddOrderExpandedMessage::set_add_flags(const AddFlags& value) { add_flags_ = value; }
 
 const std::string& AddOrderExpandedMessage::participant_id() const { return participant_id_; }
 std::string& AddOrderExpandedMessage::participant_id() { return participant_id_; }
@@ -66,7 +66,7 @@ std::size_t AddOrderExpandedMessage::decode(const std::byte* data, std::size_t l
     price_ = Decimal(static_cast<std::int64_t>(wire::read_u64_le(data + offset)), -4);
     offset += 8;
 
-    offset += add_order_flags_.decode(data + offset, length - offset);
+    offset += add_flags_.decode(data + offset, length - offset);
 
     participant_id_ = wire::read_text(data + offset, 4, ' ');
     offset += 4;
@@ -99,7 +99,7 @@ std::size_t AddOrderExpandedMessage::encode(std::byte* data, std::size_t capacit
     wire::write_u64_le(data + offset, static_cast<std::uint64_t>(price_.mantissa()));
     offset += 8;
 
-    offset += add_order_flags_.encode(data + offset, capacity - offset);
+    offset += add_flags_.encode(data + offset, capacity - offset);
 
     wire::write_text(data + offset, 4, ' ', participant_id_);
     offset += 4;
@@ -136,8 +136,8 @@ void AddOrderExpandedMessage::print(std::ostream& out) const {
     print::text(out, symbol_long_);
     out << ", price=";
     out << price_;
-    out << ", add_order_flags=";
-    add_order_flags_.print(out);
+    out << ", add_flags=";
+    add_flags_.print(out);
     out << ", participant_id=";
     print::text(out, participant_id_);
     out << ", customer_indicator=";
@@ -157,7 +157,7 @@ bool AddOrderExpandedMessage::operator==(const AddOrderExpandedMessage& other) c
         && quantity_ == other.quantity_
         && symbol_long_ == other.symbol_long_
         && price_ == other.price_
-        && add_order_flags_ == other.add_order_flags_
+        && add_flags_ == other.add_flags_
         && participant_id_ == other.participant_id_
         && customer_indicator_ == other.customer_indicator_;
 }

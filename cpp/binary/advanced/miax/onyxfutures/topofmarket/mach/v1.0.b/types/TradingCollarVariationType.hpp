@@ -15,27 +15,18 @@ struct trading_collar_variation_type {
 
     enum class enum_type : char {
         product_dollar_collar_value = 'D',
-        product_collar_percentage_value = 'P',
-        standard_calendar_spread = 'S',
-        equity_calendar_spread = 'E',
-        butterfly_spread = 'B'
+        product_collar_percentage_value = 'P'
     };
 
-    static constexpr std::array<std::pair<std::string_view, enum_type>, 5> from_string_map = {{
-        {"Butterfly Spread", enum_type::butterfly_spread},
-        {"Equity Calendar Spread", enum_type::equity_calendar_spread},
+    static constexpr std::array<std::pair<std::string_view, enum_type>, 2> from_string_map = {{
         {"Product Collar Percentage Value", enum_type::product_collar_percentage_value},
-        {"Product Dollar Collar Value", enum_type::product_dollar_collar_value},
-        {"Standard Calendar Spread", enum_type::standard_calendar_spread}
+        {"Product Dollar Collar Value", enum_type::product_dollar_collar_value}
     }};
 
     static constexpr std::string_view to_string(enum_type value) {
         switch (value) {
             case enum_type::product_dollar_collar_value: return "Product Dollar Collar Value";
             case enum_type::product_collar_percentage_value: return "Product Collar Percentage Value";
-            case enum_type::standard_calendar_spread: return "Standard Calendar Spread";
-            case enum_type::equity_calendar_spread: return "Equity Calendar Spread";
-            case enum_type::butterfly_spread: return "Butterfly Spread";
             default: return "unknown";
         }
     }
@@ -78,7 +69,7 @@ struct trading_collar_variation_type {
         if (value.has_value())
             set(value.value());
         else
-            set(enum_type::butterfly_spread);
+            set(enum_type::product_collar_percentage_value);
     }
 
   protected:

@@ -43,7 +43,7 @@ class TradeShortMessage {
 
     std::string_view symbol() const { return view::text(at(15), 6, ' '); }
 
-    Decimal price_short() const { return Decimal(static_cast<std::int64_t>(wire::read_u16_le(at(21))), -2); }
+    Decimal price_short() const { return Decimal(static_cast<std::int64_t>(wire::read_i16_le(at(21))), -2); }
 
     std::uint64_t execution_id() const { return wire::read_u64_le(at(23)); }
 

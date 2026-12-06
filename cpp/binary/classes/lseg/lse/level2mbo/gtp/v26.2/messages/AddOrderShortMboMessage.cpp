@@ -41,7 +41,7 @@ std::size_t AddOrderShortMboMessage::decode(const std::byte* data, std::size_t l
     size_ = Decimal(static_cast<std::int64_t>(wire::read_u64_le(data + offset)), -8);
     offset += 8;
 
-    price_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -8);
+    price_ = Decimal(static_cast<std::int64_t>(wire::read_sm64_le(data + offset)), -8);
     offset += 8;
 
     wire::read_bytes(data + offset, reserved_8_.data(), 8);
@@ -63,7 +63,7 @@ std::size_t AddOrderShortMboMessage::encode(std::byte* data, std::size_t capacit
     wire::write_u64_le(data + offset, static_cast<std::uint64_t>(size_.mantissa()));
     offset += 8;
 
-    wire::write_i64_le(data + offset, static_cast<std::int64_t>(price_.mantissa()));
+    wire::write_sm64_le(data + offset, static_cast<std::int64_t>(price_.mantissa()));
     offset += 8;
 
     wire::write_bytes(data + offset, reserved_8_.data(), 8);

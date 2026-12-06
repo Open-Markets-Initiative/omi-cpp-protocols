@@ -171,7 +171,7 @@ std::unique_ptr<protocol::Message> build_TradeReportMessage() {
     message->set_symbol(std::string("DEF"));
     message->set_size(static_cast<std::uint32_t>(4));
     message->set_price(protocol::Decimal(5, -4));
-    message->set_trade_id(static_cast<std::uint64_t>(6));
+    message->set_trade_id(static_cast<std::int64_t>(6));
     return message;
 }
 
@@ -193,7 +193,7 @@ std::unique_ptr<protocol::Message> build_TradeBreakMessage() {
     message->set_symbol(std::string("DEF"));
     message->set_size(static_cast<std::uint32_t>(4));
     message->set_price(protocol::Decimal(5, -4));
-    message->set_trade_id(static_cast<std::uint64_t>(6));
+    message->set_trade_id(static_cast<std::int64_t>(6));
     return message;
 }
 
@@ -528,7 +528,7 @@ int check_TradeReportMessage(const protocol::Message* read) {
         std::printf("FAIL TradeReportMessage: price does not read as it was written\n");
         ++failures;
     }
-    if (!(message->trade_id() == static_cast<std::uint64_t>(6))) {
+    if (!(message->trade_id() == static_cast<std::int64_t>(6))) {
         std::printf("FAIL TradeReportMessage: trade_id does not read as it was written\n");
         ++failures;
     }
@@ -610,7 +610,7 @@ int check_TradeBreakMessage(const protocol::Message* read) {
         std::printf("FAIL TradeBreakMessage: price does not read as it was written\n");
         ++failures;
     }
-    if (!(message->trade_id() == static_cast<std::uint64_t>(6))) {
+    if (!(message->trade_id() == static_cast<std::int64_t>(6))) {
         std::printf("FAIL TradeBreakMessage: trade_id does not read as it was written\n");
         ++failures;
     }

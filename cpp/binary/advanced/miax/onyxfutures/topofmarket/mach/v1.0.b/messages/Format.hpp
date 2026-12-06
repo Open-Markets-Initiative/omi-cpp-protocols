@@ -68,7 +68,7 @@ inline std::ostream& operator<<(std::ostream& os, const complex_instrument_defin
        << ",underlying_asset_type=\"" << mach_topofmarket::underlying_asset_type::to_string(msg.fields.underlying_asset_type.get().value()) << '"'
        << ",underlying_asset=\"" << msg.fields.underlying_asset.get_trimmed().value() << '"'
        << ",product_group_code=\"" << msg.fields.product_group_code.get_trimmed().value() << '"'
-       << ",spread_type=\"" << msg.fields.spread_type.get().value() << '"'
+       << ",spread_type=\"" << mach_topofmarket::spread_type::to_string(msg.fields.spread_type.get().value()) << '"'
        << ",exchange=\"" << msg.fields.exchange.get_trimmed().value() << '"'
        << ",instrument_id_source=\"" << mach_topofmarket::instrument_id_source::to_string(msg.fields.instrument_id_source.get().value()) << '"'
        << ",instrument_type=\"" << mach_topofmarket::instrument_type::to_string(msg.fields.instrument_type.get().value()) << '"'

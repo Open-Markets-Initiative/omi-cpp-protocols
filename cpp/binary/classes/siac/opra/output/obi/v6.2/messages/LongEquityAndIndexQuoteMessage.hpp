@@ -31,7 +31,7 @@ class LongEquityAndIndexQuoteMessage : public LongEquityAndIndexQuoteMessagePayl
     static constexpr LongEquityAndIndexQuoteMessagePayloadCode message_type = LongEquityAndIndexQuoteMessageType::RegularTrading;
 
     LongEquityAndIndexQuoteMessage() = default;
-    LongEquityAndIndexQuoteMessage(BboIndicator bbo_indicator, std::uint32_t transaction_id, std::uint32_t participant_reference_number, const std::string& security_symbol, const std::array<std::byte, 1>& reserved_1, const ExpirationBlock& expiration_block, StrikePriceDenominatorCode strike_price_denominator_code, Decimal strike_price, PremiumPriceDenominatorCode premium_price_denominator_code, std::int32_t bid_price, std::uint32_t bid_size, std::int32_t offer_price, std::uint32_t offer_size, const std::optional<BestBidAppendage>& best_bid_appendage, const std::optional<BestOfferAppendage>& best_offer_appendage, const std::optional<BestBidAndOfferAppendage>& best_bid_and_offer_appendage);
+    LongEquityAndIndexQuoteMessage(BboIndicator bbo_indicator, std::uint32_t transaction_id, std::uint32_t participant_reference_number, const std::string& security_symbol, const std::array<std::byte, 1>& reserved_1, const ExpirationBlock& expiration_block, StrikePriceDenominatorCode strike_price_denominator_code, Decimal strike_price, PremiumPriceDenominatorCode premium_price_denominator_code, Decimal bid_price, std::uint32_t bid_size, Decimal offer_price, std::uint32_t offer_size, const std::optional<BestBidAppendage>& best_bid_appendage, const std::optional<BestOfferAppendage>& best_offer_appendage, const std::optional<BestBidAndOfferAppendage>& best_bid_and_offer_appendage);
 
     // Bbo Indicator: Indicates the effect the new quote has on the Best Bid and/or the Best
     // Offer.
@@ -80,8 +80,10 @@ class LongEquityAndIndexQuoteMessage : public LongEquityAndIndexQuoteMessagePayl
     void set_premium_price_denominator_code(PremiumPriceDenominatorCode value);
 
     // Bid Price: Represents the price at which a buyer is willing to buy an option.
-    std::int32_t bid_price() const;
-    void set_bid_price(std::int32_t value);
+    Decimal bid_price() const;
+    void set_bid_price(Decimal value);
+    // the exponent premium_price_denominator_code states, or 0 for a code it does not state
+    static int bid_price_exponent(char code);
 
     // Bid Size: The Bid Size identifies the number of contracts being bought for an option at
     // the Bid Price.
@@ -89,8 +91,10 @@ class LongEquityAndIndexQuoteMessage : public LongEquityAndIndexQuoteMessagePayl
     void set_bid_size(std::uint32_t value);
 
     // Offer Price: Represents the price at which a seller is offering to sell an option.
-    std::int32_t offer_price() const;
-    void set_offer_price(std::int32_t value);
+    Decimal offer_price() const;
+    void set_offer_price(Decimal value);
+    // the exponent premium_price_denominator_code states, or 0 for a code it does not state
+    static int offer_price_exponent(char code);
 
     // Offer Size: The Offer Size identifies the number of contracts for sale for an option at
     // the Offer Price.
@@ -137,9 +141,9 @@ class LongEquityAndIndexQuoteMessage : public LongEquityAndIndexQuoteMessagePayl
     StrikePriceDenominatorCode strike_price_denominator_code_{};
     Decimal strike_price_{};
     PremiumPriceDenominatorCode premium_price_denominator_code_{};
-    std::int32_t bid_price_{};
+    Decimal bid_price_{};
     std::uint32_t bid_size_{};
-    std::int32_t offer_price_{};
+    Decimal offer_price_{};
     std::uint32_t offer_size_{};
     std::optional<BestBidAppendage> best_bid_appendage_{};
     std::optional<BestOfferAppendage> best_offer_appendage_{};

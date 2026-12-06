@@ -14,4 +14,4 @@ packet.messages.message[0].payload.addorderlongmessage.sideindicator = B
 packet.messages.message[0].payload.addorderlongmessage.quantity = 6400
 packet.messages.message[0].payload.addorderlongmessage.symbolshort = PSDN
 packet.messages.message[0].payload.addorderlongmessage.price = 0.979
-packet.messages.message[0].payload.addorderlongmessage.addorderflags.display = 1
+packet.messages.message[0].payload.addorderlongmessage.addflags.display = 1

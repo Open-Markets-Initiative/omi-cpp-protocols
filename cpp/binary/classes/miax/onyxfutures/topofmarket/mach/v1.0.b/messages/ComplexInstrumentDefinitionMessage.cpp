@@ -7,7 +7,7 @@
 
 namespace miax::onyxfutures::topofmarket::mach::v1_0_b {
 
-ComplexInstrumentDefinitionMessage::ComplexInstrumentDefinitionMessage(std::chrono::nanoseconds timestamp, std::uint32_t strategy_id, UnderlyingAssetType underlying_asset_type, const std::string& underlying_asset, const std::string& product_group_code, char spread_type, const std::string& exchange, InstrumentIdSource instrument_id_source, InstrumentType instrument_type, Currency currency, SettlementCurrency settlement_currency, MatchAlgorithm match_algorithm, std::uint32_t minimum_size, std::uint32_t maximum_size, Decimal tick, const std::string& unit_of_measure, std::uint32_t unit_of_measure_quantity, TradingCollarVariationType trading_collar_variation_type, Decimal trading_collar_variation, const std::array<std::byte, 16>& reserved_16, std::uint8_t number_of_legs, const std::vector<InstrumentLeg>& instrument_leg)
+ComplexInstrumentDefinitionMessage::ComplexInstrumentDefinitionMessage(std::chrono::nanoseconds timestamp, std::uint32_t strategy_id, UnderlyingAssetType underlying_asset_type, const std::string& underlying_asset, const std::string& product_group_code, SpreadType spread_type, const std::string& exchange, InstrumentIdSource instrument_id_source, InstrumentType instrument_type, Currency currency, SettlementCurrency settlement_currency, MatchAlgorithm match_algorithm, std::uint32_t minimum_size, std::uint32_t maximum_size, Decimal tick, const std::string& unit_of_measure, std::uint32_t unit_of_measure_quantity, TradingCollarVariationType trading_collar_variation_type, Decimal trading_collar_variation, const std::array<std::byte, 16>& reserved_16, std::uint8_t number_of_legs, const std::vector<InstrumentLeg>& instrument_leg)
   : timestamp_(timestamp), strategy_id_(strategy_id), underlying_asset_type_(underlying_asset_type), underlying_asset_(underlying_asset), product_group_code_(product_group_code), spread_type_(spread_type), exchange_(exchange), instrument_id_source_(instrument_id_source), instrument_type_(instrument_type), currency_(currency), settlement_currency_(settlement_currency), match_algorithm_(match_algorithm), minimum_size_(minimum_size), maximum_size_(maximum_size), tick_(tick), unit_of_measure_(unit_of_measure), unit_of_measure_quantity_(unit_of_measure_quantity), trading_collar_variation_type_(trading_collar_variation_type), trading_collar_variation_(trading_collar_variation), reserved_16_(reserved_16), number_of_legs_(number_of_legs), instrument_leg_(instrument_leg) {}
 
 std::chrono::nanoseconds ComplexInstrumentDefinitionMessage::timestamp() const { return timestamp_; }
@@ -27,8 +27,8 @@ const std::string& ComplexInstrumentDefinitionMessage::product_group_code() cons
 std::string& ComplexInstrumentDefinitionMessage::product_group_code() { return product_group_code_; }
 void ComplexInstrumentDefinitionMessage::set_product_group_code(const std::string& value) { product_group_code_ = value; }
 
-char ComplexInstrumentDefinitionMessage::spread_type() const { return spread_type_; }
-void ComplexInstrumentDefinitionMessage::set_spread_type(char value) { spread_type_ = value; }
+SpreadType ComplexInstrumentDefinitionMessage::spread_type() const { return spread_type_; }
+void ComplexInstrumentDefinitionMessage::set_spread_type(SpreadType value) { spread_type_ = value; }
 
 const std::string& ComplexInstrumentDefinitionMessage::exchange() const { return exchange_; }
 std::string& ComplexInstrumentDefinitionMessage::exchange() { return exchange_; }
@@ -110,7 +110,7 @@ std::size_t ComplexInstrumentDefinitionMessage::decode(const std::byte* data, st
     offset += 6;
 
     wire::require("ComplexInstrumentDefinitionMessage", offset + 1, length);
-    spread_type_ = wire::read_char(data + offset);
+    spread_type_ = static_cast<SpreadType>(wire::read_char(data + offset));
     offset += 1;
 
     wire::require("ComplexInstrumentDefinitionMessage", offset + 4, length);
@@ -211,7 +211,7 @@ std::size_t ComplexInstrumentDefinitionMessage::encode(std::byte* data, std::siz
     wire::write_text(data + offset, 6, ' ', product_group_code_);
     offset += 6;
 
-    wire::write_char(data + offset, spread_type_);
+    wire::write_char(data + offset, static_cast<char>(spread_type_));
     offset += 1;
 
     wire::write_text(data + offset, 4, ' ', exchange_);
@@ -291,7 +291,7 @@ void ComplexInstrumentDefinitionMessage::print(std::ostream& out) const {
     out << ", product_group_code=";
     print::text(out, product_group_code_);
     out << ", spread_type=";
-    print::character(out, spread_type_);
+    out << spread_type_;
     out << ", exchange=";
     print::text(out, exchange_);
     out << ", instrument_id_source=";

@@ -37,13 +37,13 @@ class OrderExecutedMessage {
 
     std::string_view symbol() const { return view::text(at(9), 8, ' '); }
 
-    std::uint64_t order_id_reference() const { return wire::read_u64_le(at(17)); }
+    std::int64_t order_id_reference() const { return wire::read_i64_le(at(17)); }
 
     std::uint32_t size() const { return wire::read_u32_le(at(25)); }
 
     Decimal price() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(29))), -4); }
 
-    std::uint64_t trade_id() const { return wire::read_u64_le(at(37)); }
+    std::int64_t trade_id() const { return wire::read_i64_le(at(37)); }
 
     void print(std::ostream& out) const {
         out << "OrderExecutedMessage{";

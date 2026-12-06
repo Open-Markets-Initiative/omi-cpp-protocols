@@ -164,7 +164,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest((*message).tracking_number());
             checksum += bench::digest((*message).timestamp());
             checksum += bench::digest((*message).order_reference_number());
-            checksum += bench::digest((*message).canceled_shares());
+            checksum += bench::digest((*message).cancelled_shares());
         } else if (const auto* message = dynamic_cast<const protocol::PayloadOrderDeleteMessage*>(each.message())) {
             checksum += bench::digest((*message).stock_locate());
             checksum += bench::digest((*message).tracking_number());

@@ -481,6 +481,10 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::prev_close_volume>(); }) { values[entry + ".payload.symbolindexmappingmessage.prevclosevolume"] = canonical::number(message.template get<protocol::prev_close_volume>().value()); }
         if constexpr (requires { message.template get<protocol::price_resolution>(); }) { values[entry + ".payload.symbolindexmappingmessage.priceresolution"] = canonical::number(message.template get<protocol::price_resolution>().value()); }
         if constexpr (requires { message.template get<protocol::round_lot>(); }) { values[entry + ".payload.symbolindexmappingmessage.roundlot"] = canonical::text(canonical::character(message.template get<protocol::round_lot>().value()), '\0', false); }
+        if constexpr (requires { message.template get<protocol::mpv>(); }) { values[entry + ".payload.symbolindexmappingmessage.mpv"] = canonical::number(message.template get<protocol::mpv>().value()); }
+        if constexpr (requires { message.template get<protocol::unit_of_trade>(); }) { values[entry + ".payload.symbolindexmappingmessage.unitoftrade"] = canonical::number(message.template get<protocol::unit_of_trade>().value()); }
+        if constexpr (requires { message.template get<protocol::late_close_eligible>(); }) { values[entry + ".payload.symbolindexmappingmessage.latecloseeligible"] = canonical::number(message.template get<protocol::late_close_eligible>().value()); }
+        if constexpr (requires { message.template get<protocol::eth_eligible>(); }) { values[entry + ".payload.symbolindexmappingmessage.etheligible"] = canonical::number(message.template get<protocol::eth_eligible>().value()); }
     }
 
     void operator()(const protocol::symbol_clear_message& message) {
@@ -533,7 +537,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::series_index>(); }) { values[entry + ".payload.optionsstatusmessage.seriesindex"] = canonical::number(message.template get<protocol::series_index>().value()); }
         if constexpr (requires { message.template get<protocol::series_seq_num>(); }) { values[entry + ".payload.optionsstatusmessage.seriesseqnum"] = canonical::number(message.template get<protocol::series_seq_num>().value()); }
         if constexpr (requires { message.template get<protocol::series_status>(); }) { values[entry + ".payload.optionsstatusmessage.seriesstatus"] = canonical::text(canonical::character(message.template get<protocol::series_status>().value()), '\0', false); }
-        if constexpr (requires { message.template get<protocol::market_state>(); }) { values[entry + ".payload.optionsstatusmessage.marketstate"] = canonical::text(canonical::character(message.template get<protocol::market_state>().value()), '\0', false); }
+        if constexpr (requires { message.template get<protocol::options_status_market_state>(); }) { values[entry + ".payload.optionsstatusmessage.optionsstatusmarketstate"] = canonical::text(canonical::character(message.template get<protocol::options_status_market_state>().value()), '\0', false); }
         if constexpr (requires { message.template get<protocol::options_status_halt_condition>(); }) { values[entry + ".payload.optionsstatusmessage.optionsstatushaltcondition"] = canonical::text(canonical::character(message.template get<protocol::options_status_halt_condition>().value()), '\0', false); }
     }
 

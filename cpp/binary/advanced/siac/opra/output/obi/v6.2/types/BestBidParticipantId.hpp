@@ -27,18 +27,21 @@ struct best_bid_participant_id {
         options_price_reporting_authority = 'O',
         miax_pearl = 'P',
         nasdaq_options_market = 'Q',
+        sphr = 'S',
         nasdaq_bx_options = 'T',
+        memx = 'U',
         cboe_c_2_options = 'W',
         nasdaq_phlx = 'X',
         cboe_bzx_options_exchange = 'Z'
     };
 
-    static constexpr std::array<std::pair<std::string_view, enum_type>, 17> from_string_map = {{
+    static constexpr std::array<std::pair<std::string_view, enum_type>, 19> from_string_map = {{
         {"Boston Options Exchange", enum_type::boston_options_exchange},
         {"Cboe Bzx Options Exchange", enum_type::cboe_bzx_options_exchange},
         {"Cboe C 2 Options", enum_type::cboe_c_2_options},
         {"Cboe Edgx Options", enum_type::cboe_edgx_options},
         {"Cboe Options Exchange", enum_type::cboe_options_exchange},
+        {"Memx", enum_type::memx},
         {"Miami International Securities Exchange", enum_type::miami_international_securities_exchange},
         {"Miax Emerald", enum_type::miax_emerald},
         {"Miax Pearl", enum_type::miax_pearl},
@@ -50,7 +53,8 @@ struct best_bid_participant_id {
         {"Nasdaq Phlx", enum_type::nasdaq_phlx},
         {"Nyse American", enum_type::nyse_american},
         {"Nyse Arca", enum_type::nyse_arca},
-        {"Options Price Reporting Authority", enum_type::options_price_reporting_authority}
+        {"Options Price Reporting Authority", enum_type::options_price_reporting_authority},
+        {"Sphr", enum_type::sphr}
     }};
 
     static constexpr std::string_view to_string(enum_type value) {
@@ -68,7 +72,9 @@ struct best_bid_participant_id {
             case enum_type::options_price_reporting_authority: return "Options Price Reporting Authority";
             case enum_type::miax_pearl: return "Miax Pearl";
             case enum_type::nasdaq_options_market: return "Nasdaq Options Market";
+            case enum_type::sphr: return "Sphr";
             case enum_type::nasdaq_bx_options: return "Nasdaq Bx Options";
+            case enum_type::memx: return "Memx";
             case enum_type::cboe_c_2_options: return "Cboe C 2 Options";
             case enum_type::nasdaq_phlx: return "Nasdaq Phlx";
             case enum_type::cboe_bzx_options_exchange: return "Cboe Bzx Options Exchange";

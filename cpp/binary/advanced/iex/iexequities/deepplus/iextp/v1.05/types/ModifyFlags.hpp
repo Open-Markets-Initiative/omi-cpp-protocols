@@ -13,7 +13,7 @@ struct modify_flags {
 
     using type = uint8_t;
 
-    static constexpr type priority = type{1} << 7;
+    static constexpr type priority = type{1} << 0;
 
     static constexpr const char* name = "modify_flags";
     static constexpr std::size_t size = 1;

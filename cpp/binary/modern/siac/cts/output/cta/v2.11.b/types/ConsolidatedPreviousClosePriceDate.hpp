@@ -13,10 +13,11 @@ struct ConsolidatedPreviousClosePriceDate {
     static constexpr const char* name = "Consolidated Previous Close Price Date";
     static constexpr std::size_t size =  4;
     using type = std::uint32_t;
+static const type no_value = 0;
 
-    // default constructor
+    // default constructor: the null the model states, where it states one
     constexpr ConsolidatedPreviousClosePriceDate()
-     : value{ 0 } {}
+     : value{ std::byteswap(no_value) } {}
 
     // standard constructor
     constexpr explicit ConsolidatedPreviousClosePriceDate(const std::uint32_t value)

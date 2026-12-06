@@ -370,9 +370,6 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::exec_flag>(); }) { values[entry + ".payload.complexstrategyorderonbookmessage.execflag"] = canonical::text(canonical::character(message.template get<protocol::exec_flag>().value()), ' ', false); }
         if constexpr (requires { message.template get<protocol::order_capacity>(); }) { values[entry + ".payload.complexstrategyorderonbookmessage.ordercapacity"] = canonical::text(canonical::character(message.template get<protocol::order_capacity>().value()), ' ', false); }
         if constexpr (requires { message.template get<protocol::scope>(); }) { values[entry + ".payload.complexstrategyorderonbookmessage.scope"] = canonical::text(canonical::character(message.template get<protocol::scope>().value()), ' ', false); }
-        if constexpr (requires { message.template get<protocol::owner_id>(); }) { values[entry + ".payload.complexstrategyorderonbookmessage.ownerid"] = canonical::text(std::string(message.template get<protocol::owner_id>().value()), ' ', false); }
-        if constexpr (requires { message.template get<protocol::giveup>(); }) { values[entry + ".payload.complexstrategyorderonbookmessage.giveup"] = canonical::text(std::string(message.template get<protocol::giveup>().value()), ' ', false); }
-        if constexpr (requires { message.template get<protocol::cmta>(); }) { values[entry + ".payload.complexstrategyorderonbookmessage.cmta"] = canonical::text(std::string(message.template get<protocol::cmta>().value()), ' ', false); }
     }
 
     void operator()(const protocol::complex_strategy_auction_message&) {

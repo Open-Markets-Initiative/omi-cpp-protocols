@@ -39,5 +39,5 @@ packet.messages.message[2].payload.optionsstatusmessage.sourcetimens = 875971584
 packet.messages.message[2].payload.optionsstatusmessage.seriesindex = 25731064
 packet.messages.message[2].payload.optionsstatusmessage.seriesseqnum = 1
 packet.messages.message[2].payload.optionsstatusmessage.seriesstatus = P
-packet.messages.message[2].payload.optionsstatusmessage.marketstate = P
+packet.messages.message[2].payload.optionsstatusmessage.optionsstatusmarketstate = P
 packet.messages.message[2].payload.optionsstatusmessage.optionsstatushaltcondition = ~

@@ -8,7 +8,7 @@
 #include <ostream>
 #include <string_view>
 
-#include "../bitfields/ModifyOrderFlags.hpp"
+#include "../bitfields/ModifyFlags.hpp"
 #include "../common/Decimal.hpp"
 #include "../messages/Message.hpp"
 
@@ -26,7 +26,7 @@ class ModifyOrderShortMessage : public Message {
     static constexpr std::size_t wire_size = 17;
 
     ModifyOrderShortMessage() = default;
-    ModifyOrderShortMessage(std::chrono::nanoseconds time_offset, std::uint64_t order_id, std::uint16_t quantity_short, Decimal price_short, const ModifyOrderFlags& modify_order_flags);
+    ModifyOrderShortMessage(std::chrono::nanoseconds time_offset, std::uint64_t order_id, std::uint16_t quantity_short, Decimal price_short, const ModifyFlags& modify_flags);
 
     // Time Offset: Nanosecond offset from last unit timestamp
     std::chrono::nanoseconds time_offset() const;
@@ -45,10 +45,10 @@ class ModifyOrderShortMessage : public Message {
     Decimal price_short() const;
     void set_price_short(Decimal value);
 
-    // Modify Order Flags: Modify Order Flags
-    const ModifyOrderFlags& modify_order_flags() const;
-    ModifyOrderFlags& modify_order_flags();
-    void set_modify_order_flags(const ModifyOrderFlags& value);
+    // Modify Flags: Modify Flags
+    const ModifyFlags& modify_flags() const;
+    ModifyFlags& modify_flags();
+    void set_modify_flags(const ModifyFlags& value);
 
     // Message
     MessageCode type() const override;
@@ -69,7 +69,7 @@ class ModifyOrderShortMessage : public Message {
     std::uint64_t order_id_{};
     std::uint16_t quantity_short_{};
     Decimal price_short_{ 0, -2 };
-    ModifyOrderFlags modify_order_flags_{};
+    ModifyFlags modify_flags_{};
 };
 
 } // namespace cboe::bzxequities::multicastdepthofbook::pitch::v2_41_29

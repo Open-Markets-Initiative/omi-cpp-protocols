@@ -26,7 +26,7 @@ class AddOrderMessage : public Message {
     static constexpr std::size_t wire_size = 37;
 
     AddOrderMessage() = default;
-    AddOrderMessage(Side side, std::chrono::nanoseconds timestamp, const std::string& symbol, std::uint64_t order_id, std::uint32_t size, Decimal price);
+    AddOrderMessage(Side side, std::chrono::nanoseconds timestamp, const std::string& symbol, std::int64_t order_id, std::uint32_t size, Decimal price);
 
     // Side: Side of order
     Side side() const;
@@ -42,8 +42,8 @@ class AddOrderMessage : public Message {
     void set_symbol(const std::string& value);
 
     // Order Id: Order ID of new order
-    std::uint64_t order_id() const;
-    void set_order_id(std::uint64_t value);
+    std::int64_t order_id() const;
+    void set_order_id(std::int64_t value);
 
     // Size: Quoted size
     std::uint32_t size() const;
@@ -71,7 +71,7 @@ class AddOrderMessage : public Message {
     Side side_{};
     std::chrono::nanoseconds timestamp_{};
     std::string symbol_{};
-    std::uint64_t order_id_{};
+    std::int64_t order_id_{};
     std::uint32_t size_{};
     Decimal price_{ 0, -4 };
 };

@@ -17,7 +17,7 @@
 #include "../types/TradeThroughExemptIndicator.hpp"
 #include "../types/ShortSaleRestrictionIndicator.hpp"
 #include "../types/TradeReportingFacilityId.hpp"
-#include "../structs/PriorDayTradeDateAndTime.hpp"
+#include "../types/PriorDayTradeDateAndTimeOptional.hpp"
 #include "../types/CancelErrorAction.hpp"
 #include "../types/MessageLength.hpp"
 #include "../types/MessageCategory.hpp"
@@ -48,7 +48,7 @@ struct fractional_prior_day_trade_cancel_error_message {
         cta_output::trade_through_exempt_indicator trade_through_exempt_indicator;
         cta_output::short_sale_restriction_indicator short_sale_restriction_indicator;
         cta_output::trade_reporting_facility_id trade_reporting_facility_id;
-        cta_output::prior_day_trade_date_and_time prior_day_trade_date_and_time;
+        cta_output::prior_day_trade_date_and_time_optional prior_day_trade_date_and_time;
         cta_output::cancel_error_action cancel_error_action;
     };
 

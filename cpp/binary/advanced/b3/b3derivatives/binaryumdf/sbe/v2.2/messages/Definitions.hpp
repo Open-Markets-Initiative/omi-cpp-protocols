@@ -7,6 +7,8 @@
 #include "../structs/LegsGroups.hpp"
 #include "../structs/InstrAttribsGroups.hpp"
 #include "../structs/SnapshotFullRefreshOrdersMbO71MessageNoMDEntriesGroups.hpp"
+#include "../structs/MaturityMonthYear.hpp"
+#include "../structs/ContractSettlMonth.hpp"
 
 #include "SequenceResetMessage.hpp"
 #include "SequenceMessage.hpp"

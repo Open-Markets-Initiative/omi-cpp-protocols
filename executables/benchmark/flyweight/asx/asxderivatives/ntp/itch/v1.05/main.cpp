@@ -198,7 +198,6 @@ struct Reader {
         checksum += bench::digest(message.executed_quantity());
         checksum += bench::digest(message.trade_price().mantissa());
         checksum += bench::digest(message.combination_trade_id());
-        checksum += bench::digest(message.counter_party_id());
     }
 
     void on(const protocol::AuctionOrderExecutedMessage& message) {
@@ -277,8 +276,6 @@ struct Reader {
         checksum += bench::digest(message.executed_quantity());
         checksum += bench::digest(message.trade_price().mantissa());
         checksum += bench::digest(message.combination_trade_id());
-        checksum += bench::digest(message.participant_id_buyer());
-        checksum += bench::digest(message.participant_id_seller());
     }
 
     void on(const protocol::CombinationTradeExecutedMessage& message) {
@@ -294,12 +291,10 @@ struct Reader {
         checksum += bench::digest(message.buyer_side());
         checksum += bench::digest(message.buyer_order_id());
         checksum += bench::digest(message.buyer_combination_trade_id());
-        checksum += bench::digest(message.buyer_participant_id());
         checksum += bench::digest(message.seller_tradeable_instrument_id());
         checksum += bench::digest(message.seller_side());
         checksum += bench::digest(message.seller_order_id());
         checksum += bench::digest(message.seller_combination_trade_id());
-        checksum += bench::digest(message.seller_participant_id());
     }
 
     void on(const protocol::TradeCancellationMessage& message) {

@@ -186,7 +186,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.ordercancelmessage.trackingnumber"] = canonical::number(message->tracking_number.get());
             values[entry + ".payload.ordercancelmessage.timestamp"] = canonical::number(message->timestamp.get());
             values[entry + ".payload.ordercancelmessage.orderreferencenumber"] = canonical::number(message->order_reference_number.get());
-            values[entry + ".payload.ordercancelmessage.canceledshares"] = canonical::number(message->canceled_shares.get());
+            values[entry + ".payload.ordercancelmessage.cancelledshares"] = canonical::number(message->cancelled_shares.get());
         } else if (iterator.message_type == protocol::OrderDeleteMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.orderdeletemessage";
             [[maybe_unused]] const auto* message = protocol::OrderDeleteMessage::parse(iterator.message);

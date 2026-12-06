@@ -1,7 +1,10 @@
 // Jpx.OseDerivatives.GeniumInet.Itch.v5.0.6: types/PriceTo.hpp
 #pragma once
 
+#include <algorithm>
+#include <array>
 #include <bit>
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
 
@@ -14,17 +17,52 @@ struct PriceTo {
     static constexpr std::size_t size =  4;
     using type = std::int32_t;
 
-    // default constructor
-    constexpr PriceTo()
-     : value{ 0 } {}
+    // the denominators decimalsinprice states; any other value it holds is a count of decimal places
+    static constexpr std::array<std::int64_t, 1> denominators { 256 };
+static const type no_value = -2147483648;
 
-    // standard constructor
+    // default constructor: the null the model states
+    constexpr PriceTo()
+     : value{ std::byteswap(no_value) } {}
+
+    // constructor for PriceTo field
     constexpr explicit PriceTo(const std::int32_t value)
      : value{ std::byteswap(value) } {}
 
-    // get value of PriceTo field
-    [[nodiscard]] std::int32_t get() const {
+    // get underlying integer of PriceTo field
+    [[nodiscard]] std::int32_t integer() const {
         return std::byteswap(value);
+    }
+
+    // does PriceTo hold a value, rather than the one reserved for none
+    [[nodiscard]] bool has_value() const {
+        return integer() != no_value;
+    }
+
+    // does decimalsinprice name one of the stated denominators, making this a fraction
+    [[nodiscard]] static constexpr bool is_fraction(const std::int64_t recorded) {
+        return std::ranges::find(denominators, recorded) != denominators.end();
+    }
+
+    // is this an ordinary decimal instead, decimalsinprice counting its places
+    [[nodiscard]] static constexpr bool is_decimal(const std::int64_t recorded) {
+        return !is_fraction(recorded);
+    }
+
+    // mantissa over the denominator decimalsinprice names
+    [[nodiscard]] double fraction(const std::int64_t recorded) const {
+        return recorded == 0 ? static_cast<double>(integer())
+                             : static_cast<double>(integer()) / static_cast<double>(recorded);
+    }
+
+    // mantissa shifted by the places decimalsinprice counts
+    [[nodiscard]] double decimal(const std::int64_t recorded) const {
+        return static_cast<double>(integer()) / std::pow(10.0, static_cast<double>(recorded));
+    }
+
+    // value of PriceTo field, read the way decimalsinprice says to read it
+    [[nodiscard]] double get(const std::int64_t recorded) const {
+        return is_fraction(recorded) ? fraction(recorded) : decimal(recorded);
     }
 
   protected:

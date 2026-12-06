@@ -7,7 +7,7 @@
 
 namespace siac::cqs::output::cta::v1_91 {
 
-LongQuoteMessage::LongQuoteMessage(ParticipantId participant_id, const ParticipantTimestamp& participant_timestamp, std::uint8_t message_id, std::uint32_t transaction_id, std::int64_t participant_reference_number, const std::string& security_symbol_long, InstrumentType instrument_type, QuoteCondition quote_condition, SecurityStatusIndicator security_status_indicator, Decimal bid_price_lower_limit_price_band, std::uint32_t bid_size_long, Decimal offer_price_upper_limit_price_band, std::uint32_t offer_size_long, RetailInterestIndicator retail_interest_indicator, SettlementCondition settlement_condition, MarketCondition market_condition, const std::string& finra_market_maker_id, FinraBboIndicator finra_bbo_indicator, const AdfTimestamp& adf_timestamp, ShortSaleRestrictionIndicator short_sale_restriction_indicator, PrimaryListingMarketParticipantId primary_listing_market_participant_id, FinancialStatusIndicator financial_status_indicator, SipGeneratedMessageIdentifier sip_generated_message_identifier, char luld_indicator, NationalBboLuldIndicator national_bbo_luld_indicator, NationalBboIndicator national_bbo_indicator, const std::optional<NationalBestBidLongAppendage>& national_best_bid_long_appendage, const std::optional<NationalBestOfferLongAppendage>& national_best_offer_long_appendage, const std::optional<NationalBestBidShortAppendage>& national_best_bid_short_appendage, const std::optional<NationalBestOfferShortAppendage>& national_best_offer_short_appendage)
+LongQuoteMessage::LongQuoteMessage(ParticipantId participant_id, const ParticipantTimestamp& participant_timestamp, std::uint8_t message_id, std::uint32_t transaction_id, std::int64_t participant_reference_number, const std::string& security_symbol_long, InstrumentType instrument_type, QuoteCondition quote_condition, SecurityStatusIndicator security_status_indicator, Decimal bid_price_lower_limit_price_band, std::uint32_t bid_size_long, Decimal offer_price_upper_limit_price_band, std::uint32_t offer_size_long, RetailInterestIndicator retail_interest_indicator, SettlementCondition settlement_condition, MarketCondition market_condition, const std::string& finra_market_maker_id, FinraBboIndicator finra_bbo_indicator, const AdfTimestamp& adf_timestamp, ShortSaleRestrictionIndicator short_sale_restriction_indicator, PrimaryListingMarketParticipantId primary_listing_market_participant_id, FinancialStatusIndicator financial_status_indicator, SipGeneratedMessageIdentifier sip_generated_message_identifier, LuldIndicator luld_indicator, NationalBboLuldIndicator national_bbo_luld_indicator, NationalBboIndicator national_bbo_indicator, const std::optional<NationalBestBidLongAppendage>& national_best_bid_long_appendage, const std::optional<NationalBestOfferLongAppendage>& national_best_offer_long_appendage, const std::optional<NationalBestBidShortAppendage>& national_best_bid_short_appendage, const std::optional<NationalBestOfferShortAppendage>& national_best_offer_short_appendage)
   : participant_id_(participant_id), participant_timestamp_(participant_timestamp), message_id_(message_id), transaction_id_(transaction_id), participant_reference_number_(participant_reference_number), security_symbol_long_(security_symbol_long), instrument_type_(instrument_type), quote_condition_(quote_condition), security_status_indicator_(security_status_indicator), bid_price_lower_limit_price_band_(bid_price_lower_limit_price_band), bid_size_long_(bid_size_long), offer_price_upper_limit_price_band_(offer_price_upper_limit_price_band), offer_size_long_(offer_size_long), retail_interest_indicator_(retail_interest_indicator), settlement_condition_(settlement_condition), market_condition_(market_condition), finra_market_maker_id_(finra_market_maker_id), finra_bbo_indicator_(finra_bbo_indicator), adf_timestamp_(adf_timestamp), short_sale_restriction_indicator_(short_sale_restriction_indicator), primary_listing_market_participant_id_(primary_listing_market_participant_id), financial_status_indicator_(financial_status_indicator), sip_generated_message_identifier_(sip_generated_message_identifier), luld_indicator_(luld_indicator), national_bbo_luld_indicator_(national_bbo_luld_indicator), national_bbo_indicator_(national_bbo_indicator), national_best_bid_long_appendage_(national_best_bid_long_appendage), national_best_offer_long_appendage_(national_best_offer_long_appendage), national_best_bid_short_appendage_(national_best_bid_short_appendage), national_best_offer_short_appendage_(national_best_offer_short_appendage) {}
 
 ParticipantId LongQuoteMessage::participant_id() const { return participant_id_; }
@@ -83,8 +83,8 @@ void LongQuoteMessage::set_financial_status_indicator(FinancialStatusIndicator v
 SipGeneratedMessageIdentifier LongQuoteMessage::sip_generated_message_identifier() const { return sip_generated_message_identifier_; }
 void LongQuoteMessage::set_sip_generated_message_identifier(SipGeneratedMessageIdentifier value) { sip_generated_message_identifier_ = value; }
 
-char LongQuoteMessage::luld_indicator() const { return luld_indicator_; }
-void LongQuoteMessage::set_luld_indicator(char value) { luld_indicator_ = value; }
+LuldIndicator LongQuoteMessage::luld_indicator() const { return luld_indicator_; }
+void LongQuoteMessage::set_luld_indicator(LuldIndicator value) { luld_indicator_ = value; }
 
 NationalBboLuldIndicator LongQuoteMessage::national_bbo_luld_indicator() const { return national_bbo_luld_indicator_; }
 void LongQuoteMessage::set_national_bbo_luld_indicator(NationalBboLuldIndicator value) { national_bbo_luld_indicator_ = value; }
@@ -204,7 +204,7 @@ std::size_t LongQuoteMessage::decode(const std::byte* data, std::size_t length) 
     offset += 1;
 
     wire::require("LongQuoteMessage", offset + 1, length);
-    luld_indicator_ = wire::read_char(data + offset);
+    luld_indicator_ = static_cast<LuldIndicator>(wire::read_char(data + offset));
     offset += 1;
 
     wire::require("LongQuoteMessage", offset + 1, length);
@@ -321,7 +321,7 @@ std::size_t LongQuoteMessage::encode(std::byte* data, std::size_t capacity) cons
     wire::write_char(data + offset, static_cast<char>(sip_generated_message_identifier_));
     offset += 1;
 
-    wire::write_char(data + offset, luld_indicator_);
+    wire::write_char(data + offset, static_cast<char>(luld_indicator_));
     offset += 1;
 
     wire::write_char(data + offset, static_cast<char>(national_bbo_luld_indicator_));
@@ -410,7 +410,7 @@ void LongQuoteMessage::print(std::ostream& out) const {
     out << ", sip_generated_message_identifier=";
     out << sip_generated_message_identifier_;
     out << ", luld_indicator=";
-    print::character(out, luld_indicator_);
+    out << luld_indicator_;
     out << ", national_bbo_luld_indicator=";
     out << national_bbo_luld_indicator_;
     out << ", national_bbo_indicator=";

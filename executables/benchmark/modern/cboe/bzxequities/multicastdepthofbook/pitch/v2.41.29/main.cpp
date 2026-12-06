@@ -51,7 +51,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->quantity.get());
             checksum += bench::digest(message->symbol_short.get());
             checksum += bench::digest(message->price.integer());
-            checksum += bench::digest(message->add_order_flags.Display());
+            checksum += bench::digest(message->add_flags.Display());
         } else if (iterator.message_type == protocol::AddOrderShortMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::AddOrderShortMessage::parse(iterator.message);
             checksum += bench::digest(message->time_offset.get());
@@ -60,7 +60,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->quantity_short.get());
             checksum += bench::digest(message->symbol_short.get());
             checksum += bench::digest(message->price_short.integer());
-            checksum += bench::digest(message->add_order_flags.Display());
+            checksum += bench::digest(message->add_flags.Display());
         } else if (iterator.message_type == protocol::AddOrderExpandedMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::AddOrderExpandedMessage::parse(iterator.message);
             checksum += bench::digest(message->time_offset.get());
@@ -69,9 +69,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->quantity.get());
             checksum += bench::digest(message->symbol_long.get());
             checksum += bench::digest(message->price.integer());
-            checksum += bench::digest(message->add_order_flags.Display());
-            checksum += bench::digest(message->participant_id.get());
-            checksum += bench::digest(message->customer_indicator.get());
+            checksum += bench::digest(message->add_flags.Display());
         } else if (iterator.message_type == protocol::OrderExecutedMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::OrderExecutedMessage::parse(iterator.message);
             checksum += bench::digest(message->time_offset.get());
@@ -102,16 +100,16 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->order_id.get());
             checksum += bench::digest(message->quantity.get());
             checksum += bench::digest(message->price.integer());
-            checksum += bench::digest(message->modify_order_flags.Display());
-            checksum += bench::digest(message->modify_order_flags.Priority());
+            checksum += bench::digest(message->modify_flags.Display());
+            checksum += bench::digest(message->modify_flags.Priority());
         } else if (iterator.message_type == protocol::ModifyOrderShortMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::ModifyOrderShortMessage::parse(iterator.message);
             checksum += bench::digest(message->time_offset.get());
             checksum += bench::digest(message->order_id.get());
             checksum += bench::digest(message->quantity_short.get());
             checksum += bench::digest(message->price_short.integer());
-            checksum += bench::digest(message->modify_order_flags.Display());
-            checksum += bench::digest(message->modify_order_flags.Priority());
+            checksum += bench::digest(message->modify_flags.Display());
+            checksum += bench::digest(message->modify_flags.Priority());
         } else if (iterator.message_type == protocol::DeleteOrderMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::DeleteOrderMessage::parse(iterator.message);
             checksum += bench::digest(message->time_offset.get());
@@ -161,11 +159,11 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->time_offset.get());
             checksum += bench::digest(message->symbol_long.get());
             checksum += bench::digest(message->auction_type.get());
-            checksum += bench::digest(message->reference_price.get());
+            checksum += bench::digest(message->reference_price.integer());
             checksum += bench::digest(message->buy_shares.get());
             checksum += bench::digest(message->sell_shares.get());
-            checksum += bench::digest(message->indicative_price.get());
-            checksum += bench::digest(message->auction_only_price.get());
+            checksum += bench::digest(message->indicative_price.integer());
+            checksum += bench::digest(message->auction_only_price.integer());
         } else if (iterator.message_type == protocol::AuctionSummaryMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::AuctionSummaryMessage::parse(iterator.message);
             checksum += bench::digest(message->time_offset.get());

@@ -8,8 +8,8 @@ namespace iex::iexequities::deepplus::snap::v1_06 {
 
 ModifyFlags::ModifyFlags(std::uint8_t raw) : raw_(raw) {}
 
-bool ModifyFlags::priority() const { return (raw_ & static_cast<std::uint8_t>(0x80)) != 0; }
-void ModifyFlags::set_priority(bool value) { raw_ = static_cast<std::uint8_t>(value ? (raw_ | static_cast<std::uint8_t>(0x80)) : (raw_ & ~static_cast<std::uint8_t>(0x80))); }
+bool ModifyFlags::priority() const { return (raw_ & static_cast<std::uint8_t>(0x1)) != 0; }
+void ModifyFlags::set_priority(bool value) { raw_ = static_cast<std::uint8_t>(value ? (raw_ | static_cast<std::uint8_t>(0x1)) : (raw_ & ~static_cast<std::uint8_t>(0x1))); }
 
 std::uint8_t ModifyFlags::raw() const { return raw_; }
 void ModifyFlags::set_raw(std::uint8_t value) { raw_ = value; }

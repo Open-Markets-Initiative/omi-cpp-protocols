@@ -42,7 +42,7 @@ class StatisticsUpdateMessage {
 
     StatisticType statistic_type() const { return static_cast<StatisticType>(wire::read_u16_le(at(18))); }
 
-    Decimal statistic_price() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(20))), -8); }
+    Decimal statistic_price() const { return Decimal(static_cast<std::int64_t>(wire::read_sm64_le(at(20))), -8); }
 
     Decimal statistic_size() const { return Decimal(static_cast<std::int64_t>(wire::read_u64_le(at(28))), -8); }
 

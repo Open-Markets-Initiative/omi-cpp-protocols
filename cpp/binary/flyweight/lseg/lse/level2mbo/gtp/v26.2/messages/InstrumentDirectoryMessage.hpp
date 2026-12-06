@@ -49,9 +49,9 @@ class InstrumentDirectoryMessage {
 
     std::span<const std::byte, 8> reserved_8() const { return bytes_.subspan(44).template first<8>(); }
 
-    Decimal dynamic_circuit_breaker_tolerances() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(52))), -8); }
+    Decimal dynamic_circuit_breaker_tolerances() const { return Decimal(static_cast<std::int64_t>(wire::read_sm64_le(at(52))), -8); }
 
-    Decimal static_circuit_breaker_tolerances() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(60))), -8); }
+    Decimal static_circuit_breaker_tolerances() const { return Decimal(static_cast<std::int64_t>(wire::read_sm64_le(at(60))), -8); }
 
     std::string_view segment() const { return view::text(at(68), 6, ' '); }
 
@@ -65,7 +65,7 @@ class InstrumentDirectoryMessage {
 
     std::span<const std::byte, 4> reserved_4() const { return bytes_.subspan(101).template first<4>(); }
 
-    Decimal average_daily_turnover_adt() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(105))), -4); }
+    Decimal average_daily_turnover_adt() const { return Decimal(static_cast<std::int64_t>(wire::read_sm64_le(at(105))), -4); }
 
     std::span<const std::byte, 8> second_reserved_8() const { return bytes_.subspan(113).template first<8>(); }
 

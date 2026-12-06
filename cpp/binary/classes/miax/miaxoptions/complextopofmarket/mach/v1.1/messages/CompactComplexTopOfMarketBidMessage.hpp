@@ -1,6 +1,7 @@
 // Miax.MiaxOptions.ComplexTopOfMarket.Mach.v1.1: messages/CompactComplexTopOfMarketBidMessage.hpp
 #pragma once
 
+#include <array>
 #include <chrono>
 #include <cstddef>
 #include <cstdint>
@@ -24,10 +25,10 @@ class CompactComplexTopOfMarketBidMessage : public Data {
     // The code that selects this message
     static constexpr DataCode message_type = MessageType::CompactComplexTopOfMarketBidMessage;
     // Bytes of this message on the wire
-    static constexpr std::size_t wire_size = 13;
+    static constexpr std::size_t wire_size = 15;
 
     CompactComplexTopOfMarketBidMessage() = default;
-    CompactComplexTopOfMarketBidMessage(std::chrono::nanoseconds nanoseconds, std::uint32_t strategy_id, Decimal compact_price, std::uint16_t compact_size, TopOfMarketQuoteCondition top_of_market_quote_condition);
+    CompactComplexTopOfMarketBidMessage(std::chrono::nanoseconds nanoseconds, std::uint32_t strategy_id, Decimal compact_price, std::uint16_t compact_size, const std::array<std::byte, 2>& reserved_2, TopOfMarketQuoteCondition top_of_market_quote_condition);
 
     // Nanoseconds: Time at which this product is added/updated on MIAX system today.
     std::chrono::nanoseconds nanoseconds() const;
@@ -47,6 +48,11 @@ class CompactComplexTopOfMarketBidMessage : public Data {
     // specified in Message Type
     std::uint16_t compact_size() const;
     void set_compact_size(std::uint16_t value);
+
+    // Reserved 2: Reserved for future use
+    const std::array<std::byte, 2>& reserved_2() const;
+    std::array<std::byte, 2>& reserved_2();
+    void set_reserved_2(const std::array<std::byte, 2>& value);
 
     // Top Of Market Quote Condition: Top of Strategy Market Quote Conditions
     TopOfMarketQuoteCondition top_of_market_quote_condition() const;
@@ -71,6 +77,7 @@ class CompactComplexTopOfMarketBidMessage : public Data {
     std::uint32_t strategy_id_{};
     Decimal compact_price_{ 0, -2 };
     std::uint16_t compact_size_{};
+    std::array<std::byte, 2> reserved_2_{};
     TopOfMarketQuoteCondition top_of_market_quote_condition_{};
 };
 

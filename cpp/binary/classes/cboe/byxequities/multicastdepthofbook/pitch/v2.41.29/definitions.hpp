@@ -14,8 +14,8 @@
 #include "enums/SideIndicator.hpp"
 #include "enums/TradingStatus.hpp"
 
-#include "bitfields/AddOrderFlags.hpp"
-#include "bitfields/ModifyOrderFlags.hpp"
+#include "bitfields/AddFlags.hpp"
+#include "bitfields/ModifyFlags.hpp"
 
 #include "structs/MessageHeader.hpp"
 #include "structs/PacketHeader.hpp"

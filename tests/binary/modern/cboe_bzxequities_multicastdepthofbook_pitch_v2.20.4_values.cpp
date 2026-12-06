@@ -74,7 +74,6 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.addorderexpandedmessage.symbollong"] = canonical::text(std::string(message->symbol_long.get()), ' ', false);
             values[entry + ".payload.addorderexpandedmessage.pricelong"] = canonical::scaled(message->price_long.integer(), -4);
             values[entry + ".payload.addorderexpandedmessage.addflags.display"] = canonical::number(static_cast<std::uint64_t>(message->add_flags.Display()));
-            values[entry + ".payload.addorderexpandedmessage.participantid"] = canonical::text(std::string(message->participant_id.get()), ' ', false);
         } else if (iterator.message_type == protocol::OrderExecutedMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.orderexecutedmessage";
             [[maybe_unused]] const auto* message = protocol::OrderExecutedMessage::parse(iterator.message);
@@ -184,11 +183,11 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.auctionupdatemessage.timeoffset"] = canonical::number(message->time_offset.get());
             values[entry + ".payload.auctionupdatemessage.stocksymbol"] = canonical::text(std::string(message->stock_symbol.get()), ' ', false);
             values[entry + ".payload.auctionupdatemessage.auctiontype"] = canonical::text(canonical::character(message->auction_type.get()), ' ', false);
-            values[entry + ".payload.auctionupdatemessage.referenceprice"] = canonical::number(message->reference_price.get());
+            values[entry + ".payload.auctionupdatemessage.referenceprice"] = canonical::scaled(message->reference_price.integer(), -4);
             values[entry + ".payload.auctionupdatemessage.buyshares"] = canonical::number(message->buy_shares.get());
             values[entry + ".payload.auctionupdatemessage.sellshares"] = canonical::number(message->sell_shares.get());
-            values[entry + ".payload.auctionupdatemessage.indicativeprice"] = canonical::number(message->indicative_price.get());
-            values[entry + ".payload.auctionupdatemessage.auctiononlyprice"] = canonical::number(message->auction_only_price.get());
+            values[entry + ".payload.auctionupdatemessage.indicativeprice"] = canonical::scaled(message->indicative_price.integer(), -4);
+            values[entry + ".payload.auctionupdatemessage.auctiononlyprice"] = canonical::scaled(message->auction_only_price.integer(), -4);
         } else if (iterator.message_type == protocol::AuctionSummaryMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.auctionsummarymessage";
             [[maybe_unused]] const auto* message = protocol::AuctionSummaryMessage::parse(iterator.message);

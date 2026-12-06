@@ -219,7 +219,7 @@ struct QuoteMessagePayloadHandler {
         values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.messageid"] = canonical::number(message.message_id());
         values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.transactionid"] = canonical::number(message.transaction_id());
         values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.participantreferencenumber"] = canonical::number(message.participant_reference_number());
-        values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.securitysymbol"] = canonical::text(std::string(message.security_symbol()), ' ', false);
+        values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.securitysymbol5"] = canonical::text(std::string(message.security_symbol_5()), ' ', false);
         values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.bidpriceshort"] = canonical::scaled(message.bid_price_short().mantissa(), message.bid_price_short().exponent());
         values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.bidsizeshort"] = canonical::number(message.bid_size_short());
         values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.offerpriceshort"] = canonical::scaled(message.offer_price_short().mantissa(), message.offer_price_short().exponent());

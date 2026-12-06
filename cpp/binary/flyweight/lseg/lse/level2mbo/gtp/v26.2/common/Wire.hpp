@@ -103,6 +103,23 @@ inline std::uint64_t read_u48_le(const std::byte* data) {
 inline std::int64_t read_i48_be(const std::byte* data) { return static_cast<std::int64_t>(read_u48_be(data) << 16) >> 16; }
 inline std::int64_t read_i48_le(const std::byte* data) { return static_cast<std::int64_t>(read_u48_le(data) << 16) >> 16; }
 
+// Sign and magnitude: the top bit of the value's own width is its sign, the bits
+// below it its magnitude; a set sign over a zero magnitude reads as zero
+template <typename T, typename U>
+inline T sign_magnitude(U value) {
+    constexpr U sign = static_cast<U>(U{ 1 } << (sizeof(U) * 8 - 1));
+    const auto magnitude = static_cast<T>(value & static_cast<U>(sign - 1));
+    return (value & sign) == 0 ? magnitude : static_cast<T>(-magnitude);
+}
+
+inline std::int8_t read_sm8(const std::byte* data) { return sign_magnitude<std::int8_t>(read_u8(data)); }
+inline std::int16_t read_sm16_be(const std::byte* data) { return sign_magnitude<std::int16_t>(read_u16_be(data)); }
+inline std::int16_t read_sm16_le(const std::byte* data) { return sign_magnitude<std::int16_t>(read_u16_le(data)); }
+inline std::int32_t read_sm32_be(const std::byte* data) { return sign_magnitude<std::int32_t>(read_u32_be(data)); }
+inline std::int32_t read_sm32_le(const std::byte* data) { return sign_magnitude<std::int32_t>(read_u32_le(data)); }
+inline std::int64_t read_sm64_be(const std::byte* data) { return sign_magnitude<std::int64_t>(read_u64_be(data)); }
+inline std::int64_t read_sm64_le(const std::byte* data) { return sign_magnitude<std::int64_t>(read_u64_le(data)); }
+
 inline float read_f32_be(const std::byte* data) { return std::bit_cast<float>(read_u32_be(data)); }
 inline float read_f32_le(const std::byte* data) { return std::bit_cast<float>(read_u32_le(data)); }
 inline double read_f64_be(const std::byte* data) { return std::bit_cast<double>(read_u64_be(data)); }

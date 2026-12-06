@@ -68,6 +68,10 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest((*message).prev_close_volume());
             checksum += bench::digest((*message).price_resolution());
             checksum += bench::digest((*message).round_lot());
+            checksum += bench::digest((*message).mpv());
+            checksum += bench::digest((*message).unit_of_trade());
+            checksum += bench::digest((*message).late_close_eligible());
+            checksum += bench::digest((*message).eth_eligible());
         } else if (const auto* message = dynamic_cast<const protocol::SymbolClearMessage*>(each.message())) {
             checksum += bench::digest((*message).source_time());
             checksum += bench::digest((*message).source_time_ns());
@@ -108,7 +112,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest((*message).series_index());
             checksum += bench::digest((*message).series_seq_num());
             checksum += bench::digest((*message).series_status());
-            checksum += bench::digest((*message).market_state());
+            checksum += bench::digest((*message).options_status_market_state());
             checksum += bench::digest((*message).options_status_halt_condition());
         } else if (const auto* message = dynamic_cast<const protocol::ComplexSeriesIndexMappingMessage*>(each.message())) {
             checksum += bench::digest((*message).series_index());

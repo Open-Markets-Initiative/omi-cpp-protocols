@@ -209,7 +209,7 @@ struct Reader {
         values[entry + ".payload.ordercancelmessage.trackingnumber"] = canonical::number(message.tracking_number());
         values[entry + ".payload.ordercancelmessage.timestamp"] = canonical::number(message.timestamp());
         values[entry + ".payload.ordercancelmessage.orderreferencenumber"] = canonical::number(message.order_reference_number());
-        values[entry + ".payload.ordercancelmessage.canceledshares"] = canonical::number(message.canceled_shares());
+        values[entry + ".payload.ordercancelmessage.cancelledshares"] = canonical::number(message.cancelled_shares());
     }
 
     void on(const protocol::PayloadOrderDeleteMessage& message) {

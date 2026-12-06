@@ -6,7 +6,7 @@
 
 namespace iex::iexequities::tops::snap::v1_6 {
 
-IextpHeader::IextpHeader(std::uint8_t version, const std::array<std::byte, 1>& reserved, std::uint16_t message_protocol_id, std::uint32_t channel_id, std::uint32_t session_id, std::uint16_t payload_length, std::uint16_t message_count, std::uint64_t stream_offset, std::uint64_t first_message_sequence_number, std::chrono::nanoseconds send_time)
+IextpHeader::IextpHeader(std::uint8_t version, const std::array<std::byte, 1>& reserved, std::uint16_t message_protocol_id, std::uint32_t channel_id, std::uint32_t session_id, std::uint16_t payload_length, std::uint16_t message_count, std::int64_t stream_offset, std::int64_t first_message_sequence_number, std::chrono::nanoseconds send_time)
   : version_(version), reserved_(reserved), message_protocol_id_(message_protocol_id), channel_id_(channel_id), session_id_(session_id), payload_length_(payload_length), message_count_(message_count), stream_offset_(stream_offset), first_message_sequence_number_(first_message_sequence_number), send_time_(send_time) {}
 
 std::uint8_t IextpHeader::version() const { return version_; }
@@ -31,11 +31,11 @@ void IextpHeader::set_payload_length(std::uint16_t value) { payload_length_ = va
 std::uint16_t IextpHeader::message_count() const { return message_count_; }
 void IextpHeader::set_message_count(std::uint16_t value) { message_count_ = value; }
 
-std::uint64_t IextpHeader::stream_offset() const { return stream_offset_; }
-void IextpHeader::set_stream_offset(std::uint64_t value) { stream_offset_ = value; }
+std::int64_t IextpHeader::stream_offset() const { return stream_offset_; }
+void IextpHeader::set_stream_offset(std::int64_t value) { stream_offset_ = value; }
 
-std::uint64_t IextpHeader::first_message_sequence_number() const { return first_message_sequence_number_; }
-void IextpHeader::set_first_message_sequence_number(std::uint64_t value) { first_message_sequence_number_ = value; }
+std::int64_t IextpHeader::first_message_sequence_number() const { return first_message_sequence_number_; }
+void IextpHeader::set_first_message_sequence_number(std::int64_t value) { first_message_sequence_number_ = value; }
 
 std::chrono::nanoseconds IextpHeader::send_time() const { return send_time_; }
 void IextpHeader::set_send_time(std::chrono::nanoseconds value) { send_time_ = value; }
@@ -65,10 +65,10 @@ std::size_t IextpHeader::decode(const std::byte* data, std::size_t length) {
     message_count_ = wire::read_u16_le(data + offset);
     offset += 2;
 
-    stream_offset_ = wire::read_u64_le(data + offset);
+    stream_offset_ = wire::read_i64_le(data + offset);
     offset += 8;
 
-    first_message_sequence_number_ = wire::read_u64_le(data + offset);
+    first_message_sequence_number_ = wire::read_i64_le(data + offset);
     offset += 8;
 
     send_time_ = std::chrono::nanoseconds(static_cast<std::int64_t>(wire::read_i64_le(data + offset)));
@@ -102,10 +102,10 @@ std::size_t IextpHeader::encode(std::byte* data, std::size_t capacity) const {
     wire::write_u16_le(data + offset, static_cast<std::uint16_t>(message_count_));
     offset += 2;
 
-    wire::write_u64_le(data + offset, static_cast<std::uint64_t>(stream_offset_));
+    wire::write_i64_le(data + offset, static_cast<std::int64_t>(stream_offset_));
     offset += 8;
 
-    wire::write_u64_le(data + offset, static_cast<std::uint64_t>(first_message_sequence_number_));
+    wire::write_i64_le(data + offset, static_cast<std::int64_t>(first_message_sequence_number_));
     offset += 8;
 
     wire::write_i64_le(data + offset, static_cast<std::int64_t>(send_time_.count()));

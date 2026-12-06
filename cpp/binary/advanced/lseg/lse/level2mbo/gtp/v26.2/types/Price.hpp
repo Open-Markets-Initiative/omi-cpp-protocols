@@ -18,18 +18,34 @@ struct price {
     using result_type = required<std::int64_t>;
     using storage_type = result_type;
 
+    static constexpr std::uint64_t sign = static_cast<std::uint64_t>(std::uint64_t{ 1 } << (64 - 1));
+
+    // The number the wire's bits state: the magnitude, negated under a set sign.
+    [[nodiscard]] static constexpr std::int64_t from_wire(std::uint64_t held) {
+        const std::uint64_t host = held;
+        const auto magnitude = static_cast<std::int64_t>(host & static_cast<std::uint64_t>(sign - 1));
+        return (host & sign) == 0 ? magnitude : static_cast<std::int64_t>(-magnitude);
+    }
+
+    // The wire's bits for a number: its magnitude, under the sign when negative; the type's minimum writes a negative zero.
+    [[nodiscard]] static constexpr std::uint64_t to_wire(std::int64_t v) {
+        const auto raw = static_cast<std::uint64_t>(v);
+        const std::uint64_t host = v < 0 ? static_cast<std::uint64_t>(sign | (static_cast<std::uint64_t>(std::uint64_t{ 0 } - raw) & static_cast<std::uint64_t>(sign - 1))) : raw;
+        return host;
+    }
+
     constexpr price()
      : value{ 0 } {}
 
     constexpr price(std::int64_t v)
-     : value{ v } {}
+     : value{ to_wire(v) } {}
 
     [[nodiscard]] constexpr result_type get() const {
-        return result_type{value};
+        return result_type{from_wire(value)};
     }
 
     constexpr void set(std::int64_t v) {
-        value = v;
+        value = to_wire(v);
     }
 
     constexpr void set(result_type value) {
@@ -40,6 +56,6 @@ struct price {
     }
 
   protected:
-    std::int64_t value;
+    std::uint64_t value;
 };
 }

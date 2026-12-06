@@ -147,7 +147,7 @@ std::unique_ptr<protocol::Message> build_AddOrderMessage() {
     message->set_side(protocol::Side::Sell);
     message->set_timestamp(std::chrono::nanoseconds{2});
     message->set_symbol(std::string("DEF"));
-    message->set_order_id(static_cast<std::uint64_t>(4));
+    message->set_order_id(static_cast<std::int64_t>(4));
     message->set_size(static_cast<std::uint32_t>(5));
     message->set_price(protocol::Decimal(6, -4));
     return message;
@@ -159,7 +159,7 @@ std::unique_ptr<protocol::Message> build_OrderModifyMessage() {
     message->set_modify_flags([] { protocol::ModifyFlags value; value.set_priority(true); return value; }());
     message->set_timestamp(std::chrono::nanoseconds{2});
     message->set_symbol(std::string("DEF"));
-    message->set_order_id_reference(static_cast<std::uint64_t>(4));
+    message->set_order_id_reference(static_cast<std::int64_t>(4));
     message->set_size(static_cast<std::uint32_t>(5));
     message->set_price(protocol::Decimal(6, -4));
     return message;
@@ -170,7 +170,7 @@ std::unique_ptr<protocol::Message> build_OrderDeleteMessage() {
     auto message = std::make_unique<protocol::OrderDeleteMessage>();
     message->set_timestamp(std::chrono::nanoseconds{2});
     message->set_symbol(std::string("DEF"));
-    message->set_order_id_reference(static_cast<std::uint64_t>(4));
+    message->set_order_id_reference(static_cast<std::int64_t>(4));
     return message;
 }
 
@@ -180,10 +180,10 @@ std::unique_ptr<protocol::Message> build_OrderExecutedMessage() {
     message->set_sale_condition_flags([] { protocol::SaleConditionFlags value; value.set_single_price_cross_trade(true); value.set_trade_through_exempt(true); value.set_odd_lot(true); value.set_extended_hours(true); value.set_intermarket_sweep(true); return value; }());
     message->set_timestamp(std::chrono::nanoseconds{2});
     message->set_symbol(std::string("DEF"));
-    message->set_order_id_reference(static_cast<std::uint64_t>(4));
+    message->set_order_id_reference(static_cast<std::int64_t>(4));
     message->set_size(static_cast<std::uint32_t>(5));
     message->set_price(protocol::Decimal(6, -4));
-    message->set_trade_id(static_cast<std::uint64_t>(7));
+    message->set_trade_id(static_cast<std::int64_t>(7));
     return message;
 }
 
@@ -195,7 +195,7 @@ std::unique_ptr<protocol::Message> build_TradeMessage() {
     message->set_symbol(std::string("DEF"));
     message->set_size(static_cast<std::uint32_t>(4));
     message->set_price(protocol::Decimal(5, -4));
-    message->set_trade_id(static_cast<std::uint64_t>(6));
+    message->set_trade_id(static_cast<std::int64_t>(6));
     return message;
 }
 
@@ -207,7 +207,7 @@ std::unique_ptr<protocol::Message> build_TradeBreakMessage() {
     message->set_symbol(std::string("DEF"));
     message->set_size(static_cast<std::uint32_t>(4));
     message->set_price(protocol::Decimal(5, -4));
-    message->set_trade_id(static_cast<std::uint64_t>(6));
+    message->set_trade_id(static_cast<std::int64_t>(6));
     return message;
 }
 
@@ -440,7 +440,7 @@ int check_AddOrderMessage(const protocol::Message* read) {
         std::printf("FAIL AddOrderMessage: symbol does not read as it was written\n");
         ++failures;
     }
-    if (!(message->order_id() == static_cast<std::uint64_t>(4))) {
+    if (!(message->order_id() == static_cast<std::int64_t>(4))) {
         std::printf("FAIL AddOrderMessage: order_id does not read as it was written\n");
         ++failures;
     }
@@ -477,7 +477,7 @@ int check_OrderModifyMessage(const protocol::Message* read) {
         std::printf("FAIL OrderModifyMessage: symbol does not read as it was written\n");
         ++failures;
     }
-    if (!(message->order_id_reference() == static_cast<std::uint64_t>(4))) {
+    if (!(message->order_id_reference() == static_cast<std::int64_t>(4))) {
         std::printf("FAIL OrderModifyMessage: order_id_reference does not read as it was written\n");
         ++failures;
     }
@@ -510,7 +510,7 @@ int check_OrderDeleteMessage(const protocol::Message* read) {
         std::printf("FAIL OrderDeleteMessage: symbol does not read as it was written\n");
         ++failures;
     }
-    if (!(message->order_id_reference() == static_cast<std::uint64_t>(4))) {
+    if (!(message->order_id_reference() == static_cast<std::int64_t>(4))) {
         std::printf("FAIL OrderDeleteMessage: order_id_reference does not read as it was written\n");
         ++failures;
     }
@@ -555,7 +555,7 @@ int check_OrderExecutedMessage(const protocol::Message* read) {
         std::printf("FAIL OrderExecutedMessage: symbol does not read as it was written\n");
         ++failures;
     }
-    if (!(message->order_id_reference() == static_cast<std::uint64_t>(4))) {
+    if (!(message->order_id_reference() == static_cast<std::int64_t>(4))) {
         std::printf("FAIL OrderExecutedMessage: order_id_reference does not read as it was written\n");
         ++failures;
     }
@@ -567,7 +567,7 @@ int check_OrderExecutedMessage(const protocol::Message* read) {
         std::printf("FAIL OrderExecutedMessage: price does not read as it was written\n");
         ++failures;
     }
-    if (!(message->trade_id() == static_cast<std::uint64_t>(7))) {
+    if (!(message->trade_id() == static_cast<std::int64_t>(7))) {
         std::printf("FAIL OrderExecutedMessage: trade_id does not read as it was written\n");
         ++failures;
     }
@@ -620,7 +620,7 @@ int check_TradeMessage(const protocol::Message* read) {
         std::printf("FAIL TradeMessage: price does not read as it was written\n");
         ++failures;
     }
-    if (!(message->trade_id() == static_cast<std::uint64_t>(6))) {
+    if (!(message->trade_id() == static_cast<std::int64_t>(6))) {
         std::printf("FAIL TradeMessage: trade_id does not read as it was written\n");
         ++failures;
     }
@@ -673,7 +673,7 @@ int check_TradeBreakMessage(const protocol::Message* read) {
         std::printf("FAIL TradeBreakMessage: price does not read as it was written\n");
         ++failures;
     }
-    if (!(message->trade_id() == static_cast<std::uint64_t>(6))) {
+    if (!(message->trade_id() == static_cast<std::int64_t>(6))) {
         std::printf("FAIL TradeBreakMessage: trade_id does not read as it was written\n");
         ++failures;
     }

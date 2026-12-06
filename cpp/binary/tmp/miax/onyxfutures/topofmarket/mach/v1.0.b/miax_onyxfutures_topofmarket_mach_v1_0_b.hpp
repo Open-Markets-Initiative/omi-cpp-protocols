@@ -585,14 +585,20 @@ struct size_type {
 
 // Spread Type
 struct spread_type {
-    using type = char;
+    enum class type : char {
+        standard_calendar_spread = 'S',
+        equity_calendar_spread = 'E',
+        butterfly_spread = 'B',
+    };
+
     static constexpr std::size_t size = 1;
 
-    constexpr type value() const noexcept { return value_; }
+    constexpr type value() const noexcept { return static_cast<type>(raw()); }
     constexpr operator type() const noexcept { return value(); }
+    constexpr std::underlying_type_t<type> raw() const noexcept { return value_; }
 
   protected:
-    char value_;
+    std::underlying_type_t<type> value_;
 };
 
 // Strategy Id: Unique ID assigned by MIAX Futures Onyx for a Complex instrument and is permanent for the life of an instrument
@@ -725,9 +731,6 @@ struct trading_collar_variation_type {
     enum class type : char {
         product_dollar_collar_value = 'D',
         product_collar_percentage_value = 'P',
-        standard_calendar_spread = 'S',
-        equity_calendar_spread = 'E',
-        butterfly_spread = 'B',
     };
 
     static constexpr std::size_t size = 1;

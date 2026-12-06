@@ -94,7 +94,7 @@ std::size_t FuturesInstrumentDefinitionMessage::decode(const std::byte* data, st
     offset += 1;
 
     wire::require("FuturesInstrumentDefinitionMessage", offset + 8, length);
-    price_increment_ = Decimal(static_cast<std::int64_t>(wire::read_u64_le(data + offset)), -4);
+    price_increment_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -4);
     offset += 8;
 
     wire::require("FuturesInstrumentDefinitionMessage", offset + 1, length);
@@ -159,7 +159,7 @@ std::size_t FuturesInstrumentDefinitionMessage::encode(std::byte* data, std::siz
     wire::write_char(data + offset, static_cast<char>(listing_state_));
     offset += 1;
 
-    wire::write_u64_le(data + offset, static_cast<std::uint64_t>(price_increment_.mantissa()));
+    wire::write_i64_le(data + offset, static_cast<std::int64_t>(price_increment_.mantissa()));
     offset += 8;
 
     wire::write_u8(data + offset, static_cast<std::uint8_t>(leg_count));

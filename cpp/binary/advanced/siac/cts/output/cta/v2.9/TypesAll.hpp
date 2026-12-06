@@ -51,6 +51,7 @@
 #include "types/StopStockIndicator.hpp"
 #include "types/TradeThroughExemptIndicator.hpp"
 #include "types/ShortSaleRestrictionIndicator.hpp"
+#include "types/PriorDayTradeDateAndTimeOptional.hpp"
 #include "types/TradeReportingFacilityId.hpp"
 #include "types/CancelErrorAction.hpp"
 #include "types/SummaryMessageType.hpp"

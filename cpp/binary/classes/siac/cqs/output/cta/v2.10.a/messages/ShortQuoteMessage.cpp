@@ -7,8 +7,8 @@
 
 namespace siac::cqs::output::cta::v2_10_a {
 
-ShortQuoteMessage::ShortQuoteMessage(ParticipantId participant_id, const Timestamp1& timestamp_1, std::uint8_t message_id, std::uint32_t transaction_id, std::int64_t participant_reference_number, const std::string& security_symbol, Decimal bid_price_short, std::uint16_t bid_size_short, Decimal offer_price_short, std::uint16_t offer_size_short, PrimaryListingMarketParticipantId primary_listing_market_participant_id, NationalBboIndicator national_bbo_indicator, const std::optional<NationalBestBidLongAppendage>& national_best_bid_long_appendage, const std::optional<NationalBestOfferLongAppendage>& national_best_offer_long_appendage, const std::optional<NationalBestBidAndOfferLongAppendage>& national_best_bid_and_offer_long_appendage, const std::optional<NationalBestBidShortAppendage>& national_best_bid_short_appendage, const std::optional<NationalBestOfferShortAppendage>& national_best_offer_short_appendage, const std::optional<NationalBestBidAndOfferShortAppendage>& national_best_bid_and_offer_short_appendage)
-  : participant_id_(participant_id), timestamp_1_(timestamp_1), message_id_(message_id), transaction_id_(transaction_id), participant_reference_number_(participant_reference_number), security_symbol_(security_symbol), bid_price_short_(bid_price_short), bid_size_short_(bid_size_short), offer_price_short_(offer_price_short), offer_size_short_(offer_size_short), primary_listing_market_participant_id_(primary_listing_market_participant_id), national_bbo_indicator_(national_bbo_indicator), national_best_bid_long_appendage_(national_best_bid_long_appendage), national_best_offer_long_appendage_(national_best_offer_long_appendage), national_best_bid_and_offer_long_appendage_(national_best_bid_and_offer_long_appendage), national_best_bid_short_appendage_(national_best_bid_short_appendage), national_best_offer_short_appendage_(national_best_offer_short_appendage), national_best_bid_and_offer_short_appendage_(national_best_bid_and_offer_short_appendage) {}
+ShortQuoteMessage::ShortQuoteMessage(ParticipantId participant_id, const Timestamp1& timestamp_1, std::uint8_t message_id, std::uint32_t transaction_id, std::int64_t participant_reference_number, const std::string& security_symbol_5, Decimal bid_price_short, std::uint16_t bid_size_short, Decimal offer_price_short, std::uint16_t offer_size_short, PrimaryListingMarketParticipantId primary_listing_market_participant_id, NationalBboIndicator national_bbo_indicator, const std::optional<NationalBestBidLongAppendage>& national_best_bid_long_appendage, const std::optional<NationalBestOfferLongAppendage>& national_best_offer_long_appendage, const std::optional<NationalBestBidAndOfferLongAppendage>& national_best_bid_and_offer_long_appendage, const std::optional<NationalBestBidShortAppendage>& national_best_bid_short_appendage, const std::optional<NationalBestOfferShortAppendage>& national_best_offer_short_appendage, const std::optional<NationalBestBidAndOfferShortAppendage>& national_best_bid_and_offer_short_appendage)
+  : participant_id_(participant_id), timestamp_1_(timestamp_1), message_id_(message_id), transaction_id_(transaction_id), participant_reference_number_(participant_reference_number), security_symbol_5_(security_symbol_5), bid_price_short_(bid_price_short), bid_size_short_(bid_size_short), offer_price_short_(offer_price_short), offer_size_short_(offer_size_short), primary_listing_market_participant_id_(primary_listing_market_participant_id), national_bbo_indicator_(national_bbo_indicator), national_best_bid_long_appendage_(national_best_bid_long_appendage), national_best_offer_long_appendage_(national_best_offer_long_appendage), national_best_bid_and_offer_long_appendage_(national_best_bid_and_offer_long_appendage), national_best_bid_short_appendage_(national_best_bid_short_appendage), national_best_offer_short_appendage_(national_best_offer_short_appendage), national_best_bid_and_offer_short_appendage_(national_best_bid_and_offer_short_appendage) {}
 
 ParticipantId ShortQuoteMessage::participant_id() const { return participant_id_; }
 void ShortQuoteMessage::set_participant_id(ParticipantId value) { participant_id_ = value; }
@@ -26,9 +26,9 @@ void ShortQuoteMessage::set_transaction_id(std::uint32_t value) { transaction_id
 std::int64_t ShortQuoteMessage::participant_reference_number() const { return participant_reference_number_; }
 void ShortQuoteMessage::set_participant_reference_number(std::int64_t value) { participant_reference_number_ = value; }
 
-const std::string& ShortQuoteMessage::security_symbol() const { return security_symbol_; }
-std::string& ShortQuoteMessage::security_symbol() { return security_symbol_; }
-void ShortQuoteMessage::set_security_symbol(const std::string& value) { security_symbol_ = value; }
+const std::string& ShortQuoteMessage::security_symbol_5() const { return security_symbol_5_; }
+std::string& ShortQuoteMessage::security_symbol_5() { return security_symbol_5_; }
+void ShortQuoteMessage::set_security_symbol_5(const std::string& value) { security_symbol_5_ = value; }
 
 Decimal ShortQuoteMessage::bid_price_short() const { return bid_price_short_; }
 void ShortQuoteMessage::set_bid_price_short(Decimal value) { bid_price_short_ = value; }
@@ -97,9 +97,9 @@ std::size_t ShortQuoteMessage::decode(const std::byte* data, std::size_t length)
     participant_reference_number_ = wire::read_i64_be(data + offset);
     offset += 8;
 
-    wire::require("ShortQuoteMessage", offset + 11, length);
-    security_symbol_ = wire::read_text(data + offset, 11, ' ');
-    offset += 11;
+    wire::require("ShortQuoteMessage", offset + 5, length);
+    security_symbol_5_ = wire::read_text(data + offset, 5, ' ');
+    offset += 5;
 
     wire::require("ShortQuoteMessage", offset + 2, length);
     bid_price_short_ = Decimal(static_cast<std::int64_t>(wire::read_u16_be(data + offset)), -2);
@@ -194,8 +194,8 @@ std::size_t ShortQuoteMessage::encode(std::byte* data, std::size_t capacity) con
     wire::write_i64_be(data + offset, static_cast<std::int64_t>(participant_reference_number_));
     offset += 8;
 
-    wire::write_text(data + offset, 11, ' ', security_symbol_);
-    offset += 11;
+    wire::write_text(data + offset, 5, ' ', security_symbol_5_);
+    offset += 5;
 
     wire::write_u16_be(data + offset, static_cast<std::uint16_t>(bid_price_short_.mantissa()));
     offset += 2;
@@ -243,7 +243,7 @@ std::size_t ShortQuoteMessage::encode(std::byte* data, std::size_t capacity) con
 }
 
 std::size_t ShortQuoteMessage::encoded_size() const {
-    return 1 + timestamp_1_.encoded_size() + 1 + 4 + 8 + 11 + 2 + 2 + 2 + 2 + 1 + 1 + (national_best_bid_long_appendage_ ? national_best_bid_long_appendage_->encoded_size() : 0) + (national_best_offer_long_appendage_ ? national_best_offer_long_appendage_->encoded_size() : 0) + (national_best_bid_and_offer_long_appendage_ ? national_best_bid_and_offer_long_appendage_->encoded_size() : 0) + (national_best_bid_short_appendage_ ? national_best_bid_short_appendage_->encoded_size() : 0) + (national_best_offer_short_appendage_ ? national_best_offer_short_appendage_->encoded_size() : 0) + (national_best_bid_and_offer_short_appendage_ ? national_best_bid_and_offer_short_appendage_->encoded_size() : 0);
+    return 1 + timestamp_1_.encoded_size() + 1 + 4 + 8 + 5 + 2 + 2 + 2 + 2 + 1 + 1 + (national_best_bid_long_appendage_ ? national_best_bid_long_appendage_->encoded_size() : 0) + (national_best_offer_long_appendage_ ? national_best_offer_long_appendage_->encoded_size() : 0) + (national_best_bid_and_offer_long_appendage_ ? national_best_bid_and_offer_long_appendage_->encoded_size() : 0) + (national_best_bid_short_appendage_ ? national_best_bid_short_appendage_->encoded_size() : 0) + (national_best_offer_short_appendage_ ? national_best_offer_short_appendage_->encoded_size() : 0) + (national_best_bid_and_offer_short_appendage_ ? national_best_bid_and_offer_short_appendage_->encoded_size() : 0);
 }
 
 void ShortQuoteMessage::accept(QuoteMessagePayloadVisitor& visitor) const {
@@ -266,8 +266,8 @@ void ShortQuoteMessage::print(std::ostream& out) const {
     out << transaction_id_;
     out << ", participant_reference_number=";
     out << participant_reference_number_;
-    out << ", security_symbol=";
-    print::text(out, security_symbol_);
+    out << ", security_symbol_5=";
+    print::text(out, security_symbol_5_);
     out << ", bid_price_short=";
     out << bid_price_short_;
     out << ", bid_size_short=";
@@ -306,7 +306,7 @@ bool ShortQuoteMessage::operator==(const ShortQuoteMessage& other) const {
         && message_id_ == other.message_id_
         && transaction_id_ == other.transaction_id_
         && participant_reference_number_ == other.participant_reference_number_
-        && security_symbol_ == other.security_symbol_
+        && security_symbol_5_ == other.security_symbol_5_
         && bid_price_short_ == other.bid_price_short_
         && bid_size_short_ == other.bid_size_short_
         && offer_price_short_ == other.offer_price_short_

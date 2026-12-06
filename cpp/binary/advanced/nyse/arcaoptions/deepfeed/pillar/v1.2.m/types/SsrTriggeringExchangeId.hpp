@@ -15,12 +15,13 @@ struct ssr_triggering_exchange_id {
 
     enum class enum_type : char {
         nyse_american = 'A',
-        nasdaq_omx_bx = 'B',
+        nasdaq_omx_tx = 'B',
         nyse_national = 'C',
         finra = 'D',
         txse = 'F',
         n24x = 'G',
-        ise = 'I',
+        miax_pearl = 'H',
+        nasdaq_ise = 'I',
         cboe_edga = 'J',
         cboe_edgx = 'K',
         ltse = 'L',
@@ -30,13 +31,12 @@ struct ssr_triggering_exchange_id {
         nasdaq = 'Q',
         cts = 'S',
         nasdaq_omx = 'T',
+        memx = 'U',
         iex = 'V',
         cbsx = 'W',
         nasdaq_omx_psx = 'X',
         cboe_byx = 'Y',
         cboe_bzx = 'Z',
-        miax = 'H',
-        memx = 'U',
         no_value = ' '
     };
 
@@ -49,15 +49,15 @@ struct ssr_triggering_exchange_id {
         {"Cts", enum_type::cts},
         {"Finra", enum_type::finra},
         {"Iex", enum_type::iex},
-        {"Ise", enum_type::ise},
         {"Ltse", enum_type::ltse},
         {"Memx", enum_type::memx},
-        {"Miax", enum_type::miax},
+        {"Miax Pearl", enum_type::miax_pearl},
         {"N24X", enum_type::n24x},
         {"Nasdaq", enum_type::nasdaq},
+        {"Nasdaq Ise", enum_type::nasdaq_ise},
         {"Nasdaq Omx", enum_type::nasdaq_omx},
-        {"Nasdaq Omx Bx", enum_type::nasdaq_omx_bx},
         {"Nasdaq Omx Psx", enum_type::nasdaq_omx_psx},
+        {"Nasdaq Omx Tx", enum_type::nasdaq_omx_tx},
         {"No Value", enum_type::no_value},
         {"Nyse", enum_type::nyse},
         {"Nyse American", enum_type::nyse_american},
@@ -70,12 +70,13 @@ struct ssr_triggering_exchange_id {
     static constexpr std::string_view to_string(enum_type value) {
         switch (value) {
             case enum_type::nyse_american: return "Nyse American";
-            case enum_type::nasdaq_omx_bx: return "Nasdaq Omx Bx";
+            case enum_type::nasdaq_omx_tx: return "Nasdaq Omx Tx";
             case enum_type::nyse_national: return "Nyse National";
             case enum_type::finra: return "Finra";
             case enum_type::txse: return "Txse";
             case enum_type::n24x: return "N24X";
-            case enum_type::ise: return "Ise";
+            case enum_type::miax_pearl: return "Miax Pearl";
+            case enum_type::nasdaq_ise: return "Nasdaq Ise";
             case enum_type::cboe_edga: return "Cboe Edga";
             case enum_type::cboe_edgx: return "Cboe Edgx";
             case enum_type::ltse: return "Ltse";
@@ -85,13 +86,12 @@ struct ssr_triggering_exchange_id {
             case enum_type::nasdaq: return "Nasdaq";
             case enum_type::cts: return "Cts";
             case enum_type::nasdaq_omx: return "Nasdaq Omx";
+            case enum_type::memx: return "Memx";
             case enum_type::iex: return "Iex";
             case enum_type::cbsx: return "Cbsx";
             case enum_type::nasdaq_omx_psx: return "Nasdaq Omx Psx";
             case enum_type::cboe_byx: return "Cboe Byx";
             case enum_type::cboe_bzx: return "Cboe Bzx";
-            case enum_type::miax: return "Miax";
-            case enum_type::memx: return "Memx";
             case enum_type::no_value: return "No Value";
             default: return "unknown";
         }

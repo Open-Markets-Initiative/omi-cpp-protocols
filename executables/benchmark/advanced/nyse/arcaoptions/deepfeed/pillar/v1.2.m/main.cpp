@@ -75,6 +75,10 @@ struct Reader {
         checksum += bench::digest(message.fields.prev_close_volume.get().value());
         checksum += bench::digest(message.fields.price_resolution.get().value());
         checksum += bench::digest(message.fields.round_lot.get().value());
+        checksum += bench::digest(message.fields.mpv.get().value());
+        checksum += bench::digest(message.fields.unit_of_trade.get().value());
+        checksum += bench::digest(message.fields.late_close_eligible.get().value());
+        checksum += bench::digest(message.fields.eth_eligible.get().value());
     }
 
     void on_message(const protocol::symbol_clear_message& message, std::uint64_t, const protocol::packet_header&) {
@@ -135,7 +139,7 @@ struct Reader {
         checksum += bench::digest(message.fields.series_index.get().value());
         checksum += bench::digest(message.fields.series_seq_num.get().value());
         checksum += bench::digest(message.fields.series_status.get().value());
-        checksum += bench::digest(message.fields.market_state.get().value());
+        checksum += bench::digest(message.fields.options_status_market_state.get().value());
         checksum += bench::digest(message.fields.options_status_halt_condition.get().value());
     }
 

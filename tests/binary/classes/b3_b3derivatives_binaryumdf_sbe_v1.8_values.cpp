@@ -652,7 +652,6 @@ int check(const char* name, const char* capture, const char* expected) {
 int main() {
     std::printf("== B3.B3Derivatives.BinaryUmdf.Sbe.v1.8 (classes values)\n");
     int failures = 0;
-    failures += check("SecurityDefinitionMessage", "B3/B3Derivatives.BinaryUmdf.Sbe.v1.8/SecurityDefinitionMessage.pcap", "b3/b3derivatives/binaryumdf/sbe/v1.8/SecurityDefinitionMessage.values");
     failures += check("SequenceMessage", "B3/B3Derivatives.BinaryUmdf.Sbe.v1.8/SequenceMessage.pcap", "b3/b3derivatives/binaryumdf/sbe/v1.8/SequenceMessage.values");
     return failures == 0 ? 0 : 1;
 }

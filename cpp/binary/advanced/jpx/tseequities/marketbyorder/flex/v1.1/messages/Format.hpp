@@ -29,7 +29,7 @@ inline std::ostream& operator<<(std::ostream& os, const packet_header& value) {
     os << "multicast_group_number=" << static_cast<unsigned>(value.multicast_group_number.get().value())
        << ",number_of_system_reboots=" << static_cast<unsigned>(value.number_of_system_reboots.get().value())
        << ",sequence_number=" << value.sequence_number.get().value()
-       << ",issue_code=\"" << value.issue_code.get_trimmed().value() << '"'
+       << ",issue_code=\"" << (value.issue_code.get_trimmed().has_value() ? value.issue_code.get_trimmed().value() : std::string_view("null")) << '"'
        << ",update_number=" << value.update_number.get().value()
        << ",packet_number=" << static_cast<unsigned>(value.packet_number.get().value())
        << ",total_number_of_packets=" << static_cast<unsigned>(value.total_number_of_packets.get().value())

@@ -6,14 +6,14 @@
 #include "structs/MessageHeader.hpp"
 #include "structs/FullRefreshHeader.hpp"
 
-#include "messages/SequenceNumberResetMessage.hpp"
-#include "messages/SourceTimeReferenceMessage.hpp"
-#include "messages/SymbolIndexMappingMessage.hpp"
-#include "messages/SecurityStatusMessage.hpp"
-#include "messages/RefreshHeaderMessage.hpp"
-#include "messages/ImbalanceMessage.hpp"
-#include "messages/AddOrderRefreshMessage.hpp"
+#include "application/messages/SequenceNumberResetMessage.hpp"
+#include "application/messages/SourceTimeReferenceMessage.hpp"
+#include "application/messages/SymbolIndexMappingMessage.hpp"
+#include "application/messages/SecurityStatusMessage.hpp"
+#include "application/messages/RefreshHeaderMessage.hpp"
+#include "application/messages/ImbalanceMessage.hpp"
+#include "application/messages/AddOrderRefreshMessage.hpp"
 
-#include "actions/Heartbeat.hpp"
+#include "session/messages/Heartbeat.hpp"
 
 #include "iterators/MessageIterator.hpp"

@@ -26,7 +26,7 @@ class TradeBreakMessage : public Message {
     static constexpr std::size_t wire_size = 37;
 
     TradeBreakMessage() = default;
-    TradeBreakMessage(const SaleConditionFlags& sale_condition_flags, std::chrono::nanoseconds timestamp, const std::string& symbol, std::uint32_t size, Decimal price, std::uint64_t trade_id);
+    TradeBreakMessage(const SaleConditionFlags& sale_condition_flags, std::chrono::nanoseconds timestamp, const std::string& symbol, std::uint32_t size, Decimal price, std::int64_t trade_id);
 
     // Sale Condition Flags: Sale Condition Flags
     const SaleConditionFlags& sale_condition_flags() const;
@@ -51,8 +51,8 @@ class TradeBreakMessage : public Message {
     void set_price(Decimal value);
 
     // Trade Id: IEX Generated Identifier. Trade ID is also
-    std::uint64_t trade_id() const;
-    void set_trade_id(std::uint64_t value);
+    std::int64_t trade_id() const;
+    void set_trade_id(std::int64_t value);
 
     // Message
     MessageCode type() const override;
@@ -74,7 +74,7 @@ class TradeBreakMessage : public Message {
     std::string symbol_{};
     std::uint32_t size_{};
     Decimal price_{ 0, -4 };
-    std::uint64_t trade_id_{};
+    std::int64_t trade_id_{};
 };
 
 } // namespace iex::iexequities::deep::iextp::v1_06

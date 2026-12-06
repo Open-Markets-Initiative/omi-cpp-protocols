@@ -289,7 +289,7 @@ inline std::ostream& operator<<(std::ostream& os, const order_cancel_message& ms
        << ",tracking_number=" << msg.fields.tracking_number.get().value()
        << ",timestamp=" << msg.fields.timestamp.get().value()
        << ",order_reference_number=" << msg.fields.order_reference_number.get().value()
-       << ",canceled_shares=" << msg.fields.canceled_shares.get().value()
+       << ",cancelled_shares=" << msg.fields.cancelled_shares.get().value()
        ;
     return os;
 }

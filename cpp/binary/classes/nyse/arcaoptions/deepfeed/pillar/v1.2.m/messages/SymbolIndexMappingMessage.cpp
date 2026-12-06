@@ -7,8 +7,8 @@
 
 namespace nyse::arcaoptions::deepfeed::pillar::v1_2_m {
 
-SymbolIndexMappingMessage::SymbolIndexMappingMessage(std::uint32_t symbol_index, const std::string& symbol, const std::array<std::byte, 1>& reserved_1, MarketId market_id, std::uint8_t system_id, ExchangeCode exchange_code, PriceScaleCode price_scale_code, SecurityType security_type, std::uint16_t lot_size, std::uint32_t prev_close_price, std::uint32_t prev_close_volume, PriceResolution price_resolution, RoundLot round_lot, const std::array<std::byte, 2>& reserved_2, const std::array<std::byte, 2>& second_reserved_2, const std::array<std::byte, 2>& third_reserved_2)
-  : symbol_index_(symbol_index), symbol_(symbol), reserved_1_(reserved_1), market_id_(market_id), system_id_(system_id), exchange_code_(exchange_code), price_scale_code_(price_scale_code), security_type_(security_type), lot_size_(lot_size), prev_close_price_(prev_close_price), prev_close_volume_(prev_close_volume), price_resolution_(price_resolution), round_lot_(round_lot), reserved_2_(reserved_2), second_reserved_2_(second_reserved_2), third_reserved_2_(third_reserved_2) {}
+SymbolIndexMappingMessage::SymbolIndexMappingMessage(std::uint32_t symbol_index, const std::string& symbol, const std::array<std::byte, 1>& reserved_1, MarketId market_id, std::uint8_t system_id, ExchangeCode exchange_code, PriceScaleCode price_scale_code, SecurityType security_type, std::uint16_t lot_size, std::uint32_t prev_close_price, std::uint32_t prev_close_volume, PriceResolution price_resolution, RoundLot round_lot, std::uint16_t mpv, std::uint16_t unit_of_trade, LateCloseEligible late_close_eligible, EthEligible eth_eligible)
+  : symbol_index_(symbol_index), symbol_(symbol), reserved_1_(reserved_1), market_id_(market_id), system_id_(system_id), exchange_code_(exchange_code), price_scale_code_(price_scale_code), security_type_(security_type), lot_size_(lot_size), prev_close_price_(prev_close_price), prev_close_volume_(prev_close_volume), price_resolution_(price_resolution), round_lot_(round_lot), mpv_(mpv), unit_of_trade_(unit_of_trade), late_close_eligible_(late_close_eligible), eth_eligible_(eth_eligible) {}
 
 std::uint32_t SymbolIndexMappingMessage::symbol_index() const { return symbol_index_; }
 void SymbolIndexMappingMessage::set_symbol_index(std::uint32_t value) { symbol_index_ = value; }
@@ -51,17 +51,17 @@ void SymbolIndexMappingMessage::set_price_resolution(PriceResolution value) { pr
 RoundLot SymbolIndexMappingMessage::round_lot() const { return round_lot_; }
 void SymbolIndexMappingMessage::set_round_lot(RoundLot value) { round_lot_ = value; }
 
-const std::array<std::byte, 2>& SymbolIndexMappingMessage::reserved_2() const { return reserved_2_; }
-std::array<std::byte, 2>& SymbolIndexMappingMessage::reserved_2() { return reserved_2_; }
-void SymbolIndexMappingMessage::set_reserved_2(const std::array<std::byte, 2>& value) { reserved_2_ = value; }
+std::uint16_t SymbolIndexMappingMessage::mpv() const { return mpv_; }
+void SymbolIndexMappingMessage::set_mpv(std::uint16_t value) { mpv_ = value; }
 
-const std::array<std::byte, 2>& SymbolIndexMappingMessage::second_reserved_2() const { return second_reserved_2_; }
-std::array<std::byte, 2>& SymbolIndexMappingMessage::second_reserved_2() { return second_reserved_2_; }
-void SymbolIndexMappingMessage::set_second_reserved_2(const std::array<std::byte, 2>& value) { second_reserved_2_ = value; }
+std::uint16_t SymbolIndexMappingMessage::unit_of_trade() const { return unit_of_trade_; }
+void SymbolIndexMappingMessage::set_unit_of_trade(std::uint16_t value) { unit_of_trade_ = value; }
 
-const std::array<std::byte, 2>& SymbolIndexMappingMessage::third_reserved_2() const { return third_reserved_2_; }
-std::array<std::byte, 2>& SymbolIndexMappingMessage::third_reserved_2() { return third_reserved_2_; }
-void SymbolIndexMappingMessage::set_third_reserved_2(const std::array<std::byte, 2>& value) { third_reserved_2_ = value; }
+LateCloseEligible SymbolIndexMappingMessage::late_close_eligible() const { return late_close_eligible_; }
+void SymbolIndexMappingMessage::set_late_close_eligible(LateCloseEligible value) { late_close_eligible_ = value; }
+
+EthEligible SymbolIndexMappingMessage::eth_eligible() const { return eth_eligible_; }
+void SymbolIndexMappingMessage::set_eth_eligible(EthEligible value) { eth_eligible_ = value; }
 
 MessageCode SymbolIndexMappingMessage::type() const { return message_type; }
 
@@ -110,14 +110,17 @@ std::size_t SymbolIndexMappingMessage::decode(const std::byte* data, std::size_t
     round_lot_ = static_cast<RoundLot>(wire::read_char(data + offset));
     offset += 1;
 
-    wire::read_bytes(data + offset, reserved_2_.data(), 2);
+    mpv_ = wire::read_u16_le(data + offset);
     offset += 2;
 
-    wire::read_bytes(data + offset, second_reserved_2_.data(), 2);
+    unit_of_trade_ = wire::read_u16_le(data + offset);
     offset += 2;
 
-    wire::read_bytes(data + offset, third_reserved_2_.data(), 2);
-    offset += 2;
+    late_close_eligible_ = static_cast<LateCloseEligible>(wire::read_u8(data + offset));
+    offset += 1;
+
+    eth_eligible_ = static_cast<EthEligible>(wire::read_u8(data + offset));
+    offset += 1;
 
     return offset;
 }
@@ -165,14 +168,17 @@ std::size_t SymbolIndexMappingMessage::encode(std::byte* data, std::size_t capac
     wire::write_char(data + offset, static_cast<char>(round_lot_));
     offset += 1;
 
-    wire::write_bytes(data + offset, reserved_2_.data(), 2);
+    wire::write_u16_le(data + offset, static_cast<std::uint16_t>(mpv_));
     offset += 2;
 
-    wire::write_bytes(data + offset, second_reserved_2_.data(), 2);
+    wire::write_u16_le(data + offset, static_cast<std::uint16_t>(unit_of_trade_));
     offset += 2;
 
-    wire::write_bytes(data + offset, third_reserved_2_.data(), 2);
-    offset += 2;
+    wire::write_u8(data + offset, static_cast<std::uint8_t>(late_close_eligible_));
+    offset += 1;
+
+    wire::write_u8(data + offset, static_cast<std::uint8_t>(eth_eligible_));
+    offset += 1;
 
     return offset;
 }
@@ -217,12 +223,14 @@ void SymbolIndexMappingMessage::print(std::ostream& out) const {
     out << price_resolution_;
     out << ", round_lot=";
     out << round_lot_;
-    out << ", reserved_2=";
-    print::hex(out, reserved_2_.data(), reserved_2_.size());
-    out << ", second_reserved_2=";
-    print::hex(out, second_reserved_2_.data(), second_reserved_2_.size());
-    out << ", third_reserved_2=";
-    print::hex(out, third_reserved_2_.data(), third_reserved_2_.size());
+    out << ", mpv=";
+    out << mpv_;
+    out << ", unit_of_trade=";
+    out << unit_of_trade_;
+    out << ", late_close_eligible=";
+    out << late_close_eligible_;
+    out << ", eth_eligible=";
+    out << eth_eligible_;
     out << '}';
 }
 
@@ -245,9 +253,10 @@ bool SymbolIndexMappingMessage::operator==(const SymbolIndexMappingMessage& othe
         && prev_close_volume_ == other.prev_close_volume_
         && price_resolution_ == other.price_resolution_
         && round_lot_ == other.round_lot_
-        && reserved_2_ == other.reserved_2_
-        && second_reserved_2_ == other.second_reserved_2_
-        && third_reserved_2_ == other.third_reserved_2_;
+        && mpv_ == other.mpv_
+        && unit_of_trade_ == other.unit_of_trade_
+        && late_close_eligible_ == other.late_close_eligible_
+        && eth_eligible_ == other.eth_eligible_;
 }
 
 bool SymbolIndexMappingMessage::operator!=(const SymbolIndexMappingMessage& other) const {

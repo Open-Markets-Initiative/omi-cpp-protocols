@@ -9,15 +9,23 @@
 #include "../types/ParticipantReferenceNumber.hpp"
 #include "../types/SecuritySymbol.hpp"
 #include "../types/InstrumentType.hpp"
-#include "../structs/SaleCondition4.hpp"
-#include "../types/TradePrice.hpp"
-#include "../types/FractionalTradeVolume.hpp"
-#include "../types/SellersSaleDays.hpp"
-#include "../types/StopStockIndicator.hpp"
-#include "../types/TradeThroughExemptIndicator.hpp"
-#include "../types/ShortSaleRestrictionIndicator.hpp"
+#include "../types/CorrectedSaleCondition.hpp"
+#include "../types/CorrectedTradePrice.hpp"
+#include "../types/CorrectedFractionalTradeVolume.hpp"
+#include "../types/CorrectedSellersSaleDays.hpp"
+#include "../types/CorrectedStopStockIndicator.hpp"
+#include "../types/CorrectedTradeThroughExemptIndicator.hpp"
+#include "../types/CorrectedShortSaleRestrictionIndicator.hpp"
+#include "../types/CorrectedPriorDayTradeDateAndTimeOptional.hpp"
 #include "../types/TradeReportingFacilityId.hpp"
-#include "../structs/PriorDayTradeDateAndTime.hpp"
+#include "../types/OriginalSaleCondition.hpp"
+#include "../types/OriginalTradePrice.hpp"
+#include "../types/OriginalFractionalTradeVolume.hpp"
+#include "../types/OriginalSellersSaleDays.hpp"
+#include "../types/OriginalStopStockIndicator.hpp"
+#include "../types/OriginalTradeThroughExemptIndicator.hpp"
+#include "../types/OriginalShortSaleRestrictionIndicator.hpp"
+#include "../types/OriginalPriorDayTradeDateAndTimeOptional.hpp"
 #include "../types/MessageLength.hpp"
 #include "../types/MessageCategory.hpp"
 #include "../types/PriorDayMessageType.hpp"
@@ -39,15 +47,23 @@ struct fractional_prior_day_trade_correction_message {
         cta_output::participant_reference_number participant_reference_number;
         cta_output::security_symbol security_symbol;
         cta_output::instrument_type instrument_type;
-        cta_output::sale_condition_4 sale_condition_4;
-        cta_output::trade_price trade_price;
-        cta_output::fractional_trade_volume fractional_trade_volume;
-        cta_output::sellers_sale_days sellers_sale_days;
-        cta_output::stop_stock_indicator stop_stock_indicator;
-        cta_output::trade_through_exempt_indicator trade_through_exempt_indicator;
-        cta_output::short_sale_restriction_indicator short_sale_restriction_indicator;
+        cta_output::corrected_sale_condition corrected_sale_condition;
+        cta_output::corrected_trade_price corrected_trade_price;
+        cta_output::corrected_fractional_trade_volume corrected_fractional_trade_volume;
+        cta_output::corrected_sellers_sale_days corrected_sellers_sale_days;
+        cta_output::corrected_stop_stock_indicator corrected_stop_stock_indicator;
+        cta_output::corrected_trade_through_exempt_indicator corrected_trade_through_exempt_indicator;
+        cta_output::corrected_short_sale_restriction_indicator corrected_short_sale_restriction_indicator;
+        cta_output::corrected_prior_day_trade_date_and_time_optional corrected_prior_day_trade_date_and_time;
         cta_output::trade_reporting_facility_id trade_reporting_facility_id;
-        cta_output::prior_day_trade_date_and_time prior_day_trade_date_and_time;
+        cta_output::original_sale_condition original_sale_condition;
+        cta_output::original_trade_price original_trade_price;
+        cta_output::original_fractional_trade_volume original_fractional_trade_volume;
+        cta_output::original_sellers_sale_days original_sellers_sale_days;
+        cta_output::original_stop_stock_indicator original_stop_stock_indicator;
+        cta_output::original_trade_through_exempt_indicator original_trade_through_exempt_indicator;
+        cta_output::original_short_sale_restriction_indicator original_short_sale_restriction_indicator;
+        cta_output::original_prior_day_trade_date_and_time_optional original_prior_day_trade_date_and_time;
     };
 
     // Transport framing: message size precedes the SBE header on the wire
@@ -77,17 +93,25 @@ static_assert(offsetof(fractional_prior_day_trade_correction_message::fields_typ
 static_assert(offsetof(fractional_prior_day_trade_correction_message::fields_type, participant_reference_number) == 14, "unexpected offset of fractional_prior_day_trade_correction_message::fields_type::participant_reference_number");
 static_assert(offsetof(fractional_prior_day_trade_correction_message::fields_type, security_symbol) == 22, "unexpected offset of fractional_prior_day_trade_correction_message::fields_type::security_symbol");
 static_assert(offsetof(fractional_prior_day_trade_correction_message::fields_type, instrument_type) == 33, "unexpected offset of fractional_prior_day_trade_correction_message::fields_type::instrument_type");
-static_assert(offsetof(fractional_prior_day_trade_correction_message::fields_type, sale_condition_4) == 34, "unexpected offset of fractional_prior_day_trade_correction_message::fields_type::sale_condition_4");
-static_assert(offsetof(fractional_prior_day_trade_correction_message::fields_type, trade_price) == 38, "unexpected offset of fractional_prior_day_trade_correction_message::fields_type::trade_price");
-static_assert(offsetof(fractional_prior_day_trade_correction_message::fields_type, fractional_trade_volume) == 46, "unexpected offset of fractional_prior_day_trade_correction_message::fields_type::fractional_trade_volume");
-static_assert(offsetof(fractional_prior_day_trade_correction_message::fields_type, sellers_sale_days) == 54, "unexpected offset of fractional_prior_day_trade_correction_message::fields_type::sellers_sale_days");
-static_assert(offsetof(fractional_prior_day_trade_correction_message::fields_type, stop_stock_indicator) == 55, "unexpected offset of fractional_prior_day_trade_correction_message::fields_type::stop_stock_indicator");
-static_assert(offsetof(fractional_prior_day_trade_correction_message::fields_type, trade_through_exempt_indicator) == 56, "unexpected offset of fractional_prior_day_trade_correction_message::fields_type::trade_through_exempt_indicator");
-static_assert(offsetof(fractional_prior_day_trade_correction_message::fields_type, short_sale_restriction_indicator) == 57, "unexpected offset of fractional_prior_day_trade_correction_message::fields_type::short_sale_restriction_indicator");
-static_assert(offsetof(fractional_prior_day_trade_correction_message::fields_type, trade_reporting_facility_id) == 58, "unexpected offset of fractional_prior_day_trade_correction_message::fields_type::trade_reporting_facility_id");
-static_assert(offsetof(fractional_prior_day_trade_correction_message::fields_type, prior_day_trade_date_and_time) == 59, "unexpected offset of fractional_prior_day_trade_correction_message::fields_type::prior_day_trade_date_and_time");
-static_assert(sizeof(fractional_prior_day_trade_correction_message::fields_type) == 67, "unexpected sizeof fractional_prior_day_trade_correction_message::fields_type");
-static_assert(sizeof(fractional_prior_day_trade_correction_message) == sizeof(cta_output::message_length) + sizeof(cta_output::message_category) + sizeof(cta_output::prior_day_message_type) + 67, "unexpected sizeof fractional_prior_day_trade_correction_message");
+static_assert(offsetof(fractional_prior_day_trade_correction_message::fields_type, corrected_sale_condition) == 34, "unexpected offset of fractional_prior_day_trade_correction_message::fields_type::corrected_sale_condition");
+static_assert(offsetof(fractional_prior_day_trade_correction_message::fields_type, corrected_trade_price) == 38, "unexpected offset of fractional_prior_day_trade_correction_message::fields_type::corrected_trade_price");
+static_assert(offsetof(fractional_prior_day_trade_correction_message::fields_type, corrected_fractional_trade_volume) == 46, "unexpected offset of fractional_prior_day_trade_correction_message::fields_type::corrected_fractional_trade_volume");
+static_assert(offsetof(fractional_prior_day_trade_correction_message::fields_type, corrected_sellers_sale_days) == 54, "unexpected offset of fractional_prior_day_trade_correction_message::fields_type::corrected_sellers_sale_days");
+static_assert(offsetof(fractional_prior_day_trade_correction_message::fields_type, corrected_stop_stock_indicator) == 55, "unexpected offset of fractional_prior_day_trade_correction_message::fields_type::corrected_stop_stock_indicator");
+static_assert(offsetof(fractional_prior_day_trade_correction_message::fields_type, corrected_trade_through_exempt_indicator) == 56, "unexpected offset of fractional_prior_day_trade_correction_message::fields_type::corrected_trade_through_exempt_indicator");
+static_assert(offsetof(fractional_prior_day_trade_correction_message::fields_type, corrected_short_sale_restriction_indicator) == 57, "unexpected offset of fractional_prior_day_trade_correction_message::fields_type::corrected_short_sale_restriction_indicator");
+static_assert(offsetof(fractional_prior_day_trade_correction_message::fields_type, corrected_prior_day_trade_date_and_time) == 58, "unexpected offset of fractional_prior_day_trade_correction_message::fields_type::corrected_prior_day_trade_date_and_time");
+static_assert(offsetof(fractional_prior_day_trade_correction_message::fields_type, trade_reporting_facility_id) == 66, "unexpected offset of fractional_prior_day_trade_correction_message::fields_type::trade_reporting_facility_id");
+static_assert(offsetof(fractional_prior_day_trade_correction_message::fields_type, original_sale_condition) == 67, "unexpected offset of fractional_prior_day_trade_correction_message::fields_type::original_sale_condition");
+static_assert(offsetof(fractional_prior_day_trade_correction_message::fields_type, original_trade_price) == 71, "unexpected offset of fractional_prior_day_trade_correction_message::fields_type::original_trade_price");
+static_assert(offsetof(fractional_prior_day_trade_correction_message::fields_type, original_fractional_trade_volume) == 79, "unexpected offset of fractional_prior_day_trade_correction_message::fields_type::original_fractional_trade_volume");
+static_assert(offsetof(fractional_prior_day_trade_correction_message::fields_type, original_sellers_sale_days) == 87, "unexpected offset of fractional_prior_day_trade_correction_message::fields_type::original_sellers_sale_days");
+static_assert(offsetof(fractional_prior_day_trade_correction_message::fields_type, original_stop_stock_indicator) == 88, "unexpected offset of fractional_prior_day_trade_correction_message::fields_type::original_stop_stock_indicator");
+static_assert(offsetof(fractional_prior_day_trade_correction_message::fields_type, original_trade_through_exempt_indicator) == 89, "unexpected offset of fractional_prior_day_trade_correction_message::fields_type::original_trade_through_exempt_indicator");
+static_assert(offsetof(fractional_prior_day_trade_correction_message::fields_type, original_short_sale_restriction_indicator) == 90, "unexpected offset of fractional_prior_day_trade_correction_message::fields_type::original_short_sale_restriction_indicator");
+static_assert(offsetof(fractional_prior_day_trade_correction_message::fields_type, original_prior_day_trade_date_and_time) == 91, "unexpected offset of fractional_prior_day_trade_correction_message::fields_type::original_prior_day_trade_date_and_time");
+static_assert(sizeof(fractional_prior_day_trade_correction_message::fields_type) == 99, "unexpected sizeof fractional_prior_day_trade_correction_message::fields_type");
+static_assert(sizeof(fractional_prior_day_trade_correction_message) == sizeof(cta_output::message_length) + sizeof(cta_output::message_category) + sizeof(cta_output::prior_day_message_type) + 99, "unexpected sizeof fractional_prior_day_trade_correction_message");
 
 #pragma pack(pop)
 }

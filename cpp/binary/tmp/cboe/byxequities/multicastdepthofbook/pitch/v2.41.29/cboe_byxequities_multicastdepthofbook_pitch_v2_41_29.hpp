@@ -445,6 +445,7 @@ struct auction_only_price {
     using type = std::uint64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
+    static constexpr int exponent = -4;
 
     constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
     constexpr operator type() const noexcept { return value(); }
@@ -576,6 +577,7 @@ struct indicative_price {
     using type = std::uint64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
+    static constexpr int exponent = -4;
 
     constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
     constexpr operator type() const noexcept { return value(); }
@@ -762,6 +764,7 @@ struct reference_price {
     using type = std::uint64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
+    static constexpr int exponent = -4;
 
     constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
     constexpr operator type() const noexcept { return value(); }
@@ -1257,9 +1260,9 @@ struct delete_order_message {
 
 static_assert(sizeof(delete_order_message) == delete_order_message::size, "delete_order_message lies over its bytes exactly");
 
-// Modify Order Flags: Order Modify Flags
-struct modify_order_flags {
-    static constexpr std::string_view name = "Modify Order Flags";
+// Modify Flags: Order Modify Flags
+struct modify_flags {
+    static constexpr std::string_view name = "Modify Flags";
     using type = std::uint8_t;
     static constexpr std::size_t size = 1;
 
@@ -1273,7 +1276,7 @@ struct modify_order_flags {
     type value_;
 };
 
-static_assert(sizeof(modify_order_flags) == modify_order_flags::size, "modify_order_flags lies over its bytes exactly");
+static_assert(sizeof(modify_flags) == modify_flags::size, "modify_flags lies over its bytes exactly");
 
 // Modify Order Short Message: The Modify Order message is sent whenever an open order is visibly modified. The Order Id refers to the Order Id of the original Add Order message.
 struct modify_order_short_message {
@@ -1287,7 +1290,7 @@ struct modify_order_short_message {
         order_id,
         quantity_short,
         price_short,
-        modify_order_flags>;
+        modify_flags>;
 
     // the member of the type asked for
     template <typename Field>
@@ -1298,7 +1301,7 @@ struct modify_order_short_message {
     PITCHFIELD(order_id);
     PITCHFIELD(quantity_short);
     PITCHFIELD(price_short);
-    PITCHFIELD(modify_order_flags);
+    PITCHFIELD(modify_flags);
 };
 
 static_assert(sizeof(modify_order_short_message) == modify_order_short_message::size, "modify_order_short_message lies over its bytes exactly");
@@ -1315,7 +1318,7 @@ struct modify_order_long_message {
         order_id,
         quantity,
         price,
-        modify_order_flags>;
+        modify_flags>;
 
     // the member of the type asked for
     template <typename Field>
@@ -1326,7 +1329,7 @@ struct modify_order_long_message {
     PITCHFIELD(order_id);
     PITCHFIELD(quantity);
     PITCHFIELD(price);
-    PITCHFIELD(modify_order_flags);
+    PITCHFIELD(modify_flags);
 };
 
 static_assert(sizeof(modify_order_long_message) == modify_order_long_message::size, "modify_order_long_message lies over its bytes exactly");
@@ -1435,9 +1438,9 @@ struct order_executed_message {
 
 static_assert(sizeof(order_executed_message) == order_executed_message::size, "order_executed_message lies over its bytes exactly");
 
-// Add Order Flags
-struct add_order_flags {
-    static constexpr std::string_view name = "Add Order Flags";
+// Add Flags
+struct add_flags {
+    static constexpr std::string_view name = "Add Flags";
     using type = std::uint8_t;
     static constexpr std::size_t size = 1;
 
@@ -1451,7 +1454,7 @@ struct add_order_flags {
     type value_;
 };
 
-static_assert(sizeof(add_order_flags) == add_order_flags::size, "add_order_flags lies over its bytes exactly");
+static_assert(sizeof(add_flags) == add_flags::size, "add_flags lies over its bytes exactly");
 
 // Add Order Expanded Message: An Add Order message represents a newly accepted visible order on the Cboe book. Expanded version accommodates larger symbol sizes possible through the ISRA plan.
 struct add_order_expanded_message {
@@ -1467,7 +1470,7 @@ struct add_order_expanded_message {
         quantity,
         symbol_long,
         price,
-        add_order_flags,
+        add_flags,
         participant_id,
         customer_indicator>;
 
@@ -1482,7 +1485,7 @@ struct add_order_expanded_message {
     PITCHFIELD(quantity);
     PITCHFIELD(symbol_long);
     PITCHFIELD(price);
-    PITCHFIELD(add_order_flags);
+    PITCHFIELD(add_flags);
     PITCHFIELD(participant_id);
     PITCHFIELD(customer_indicator);
 };
@@ -1503,7 +1506,7 @@ struct add_order_short_message {
         quantity_short,
         symbol_short,
         price_short,
-        add_order_flags>;
+        add_flags>;
 
     // the member of the type asked for
     template <typename Field>
@@ -1516,7 +1519,7 @@ struct add_order_short_message {
     PITCHFIELD(quantity_short);
     PITCHFIELD(symbol_short);
     PITCHFIELD(price_short);
-    PITCHFIELD(add_order_flags);
+    PITCHFIELD(add_flags);
 };
 
 static_assert(sizeof(add_order_short_message) == add_order_short_message::size, "add_order_short_message lies over its bytes exactly");
@@ -1535,7 +1538,7 @@ struct add_order_long_message {
         quantity,
         symbol_short,
         price,
-        add_order_flags>;
+        add_flags>;
 
     // the member of the type asked for
     template <typename Field>
@@ -1548,7 +1551,7 @@ struct add_order_long_message {
     PITCHFIELD(quantity);
     PITCHFIELD(symbol_short);
     PITCHFIELD(price);
-    PITCHFIELD(add_order_flags);
+    PITCHFIELD(add_flags);
 };
 
 static_assert(sizeof(add_order_long_message) == add_order_long_message::size, "add_order_long_message lies over its bytes exactly");

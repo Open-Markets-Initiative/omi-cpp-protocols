@@ -91,7 +91,7 @@ inline std::ostream& operator<<(std::ostream& os, const add_order_expanded_messa
        << ",symbol_long=\"" << msg.fields.symbol_long.get_trimmed().value() << '"'
        << ",price_long=" << msg.fields.price_long.get().value()
        << ",add_flags=" << static_cast<unsigned>(msg.fields.add_flags.get().value())
-       << ",participant_id=\"" << msg.fields.participant_id.get_trimmed().value() << '"'
+       << ",participant_id=\"" << (msg.fields.participant_id.get_trimmed().has_value() ? msg.fields.participant_id.get_trimmed().value() : std::string_view("null")) << '"'
        ;
     return os;
 }

@@ -36,7 +36,7 @@ class ModifyOrderShortMessage {
 
     std::uint16_t quantity_short() const { return wire::read_u16_le(at(12)); }
 
-    Decimal price_short() const { return Decimal(static_cast<std::int64_t>(wire::read_u16_le(at(14))), -2); }
+    Decimal price_short() const { return Decimal(static_cast<std::int64_t>(wire::read_i16_le(at(14))), -2); }
 
     void print(std::ostream& out) const {
         out << "ModifyOrderShortMessage{";

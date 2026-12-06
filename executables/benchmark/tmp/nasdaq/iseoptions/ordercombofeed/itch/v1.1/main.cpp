@@ -365,9 +365,6 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::exec_flag>(); }) { checksum += bench::digest(message.template get<protocol::exec_flag>().value()); }
         if constexpr (requires { message.template get<protocol::order_capacity>(); }) { checksum += bench::digest(message.template get<protocol::order_capacity>().value()); }
         if constexpr (requires { message.template get<protocol::scope>(); }) { checksum += bench::digest(message.template get<protocol::scope>().value()); }
-        if constexpr (requires { message.template get<protocol::owner_id>(); }) { checksum += bench::digest(message.template get<protocol::owner_id>().value()); }
-        if constexpr (requires { message.template get<protocol::giveup>(); }) { checksum += bench::digest(message.template get<protocol::giveup>().value()); }
-        if constexpr (requires { message.template get<protocol::cmta>(); }) { checksum += bench::digest(message.template get<protocol::cmta>().value()); }
     }
 
     void operator()(const protocol::complex_strategy_auction_message&) {

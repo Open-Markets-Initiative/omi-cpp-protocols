@@ -14,6 +14,6 @@ packet.messages.message[0].payload.addorderexpandedmessage.sideindicator = B
 packet.messages.message[0].payload.addorderexpandedmessage.quantity = 100
 packet.messages.message[0].payload.addorderexpandedmessage.symbollong = CODI
 packet.messages.message[0].payload.addorderexpandedmessage.price = 19.35
-packet.messages.message[0].payload.addorderexpandedmessage.addorderflags.display = 1
+packet.messages.message[0].payload.addorderexpandedmessage.addflags.display = 1
 packet.messages.message[0].payload.addorderexpandedmessage.participantid = XGWD
 packet.messages.message[0].payload.addorderexpandedmessage.customerindicator = (null)

@@ -79,6 +79,7 @@
 #include "types/BestBidSizeShort.hpp"
 #include "types/BestOfferPriceShort.hpp"
 #include "types/BestOfferSizeShort.hpp"
+#include "types/SecuritySymbol5.hpp"
 #include "types/BidPriceShort.hpp"
 #include "types/BidSizeShort.hpp"
 #include "types/OfferPriceShort.hpp"

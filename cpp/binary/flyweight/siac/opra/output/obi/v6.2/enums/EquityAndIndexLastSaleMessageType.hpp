@@ -19,17 +19,29 @@ enum class EquityAndIndexLastSaleMessageType : char {
     Opnl = 'H', // Opnl
     Auto = 'I', // Auto
     Reop = 'J', // Reop
-    Ajst = 'K', // Ajst
-    Sprd = 'L', // Sprd
-    Stdl = 'M', // Stdl
-    Stpd = 'N', // Stpd
-    Cstp = 'O', // Cstp
-    Bwrt = 'P', // Bwrt
-    Cmbo = 'Q', // Cmbo
-    Spim = 'R', // Spim
     Isoi = 'S', // Isoi
-    Bnmt = 'T', // Bnmt
-    Xmpt = 'X', // Xmpt
+    Slan = 'a', // Slan
+    Slai = 'b', // Slai
+    Slcn = 'c', // Slcn
+    Scli = 'd', // Scli
+    Slft = 'e', // Slft
+    Mlet = 'f', // Mlet
+    Mlat = 'g', // Mlat
+    Mlct = 'h', // Mlct
+    Mlft = 'i', // Mlft
+    Mesl = 'j', // Mesl
+    Tlat = 'k', // Tlat
+    Masl = 'l', // Masl
+    Mfsl = 'm', // Mfsl
+    Tlet = 'n', // Tlet
+    Tlct = 'o', // Tlct
+    Tlft = 'p', // Tlft
+    Tesl = 'q', // Tesl
+    Tasl = 'r', // Tasl
+    Tfsl = 's', // Tfsl
+    Cbmo = 't', // Cbmo
+    Mctp = 'u', // Mctp
+    Exht = 'v', // Exht
 };
 
 // The documented name of a code, or empty for one the specification does not list

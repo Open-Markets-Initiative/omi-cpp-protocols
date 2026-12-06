@@ -89,7 +89,6 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += ((*message).time().has_value() ? bench::digest((*(*message).time())) : std::uint64_t{0});
             checksum += bench::digest((*message).ssr_state());
             checksum += bench::digest((*message).market_state());
-            checksum += bench::digest((*message).session_state());
         } else if (const auto* message = dynamic_cast<const protocol::MessageUnavailableMessage*>(each.message())) {
             checksum += bench::digest((*message).begin_seq_num());
             checksum += bench::digest((*message).end_seq_num());
@@ -103,7 +102,6 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest((*message).price());
             checksum += bench::digest((*message).volume());
             checksum += bench::digest((*message).side());
-            checksum += bench::digest((*message).firm_id());
         } else if (const auto* message = dynamic_cast<const protocol::ModifyOrderMessage*>(each.message())) {
             checksum += bench::digest((*message).source_time_ns());
             checksum += bench::digest((*message).symbol_index());
@@ -172,7 +170,6 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest((*message).price());
             checksum += bench::digest((*message).volume());
             checksum += bench::digest((*message).side());
-            checksum += bench::digest((*message).firm_id());
         } else if (const auto* message = dynamic_cast<const protocol::NonDisplayedTradeMessage*>(each.message())) {
             checksum += bench::digest((*message).source_time_ns());
             checksum += bench::digest((*message).symbol_index());

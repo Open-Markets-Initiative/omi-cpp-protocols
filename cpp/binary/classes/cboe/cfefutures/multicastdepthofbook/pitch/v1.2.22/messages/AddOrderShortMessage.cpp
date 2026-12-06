@@ -52,7 +52,7 @@ std::size_t AddOrderShortMessage::decode(const std::byte* data, std::size_t leng
     symbol_ = wire::read_text(data + offset, 6, ' ');
     offset += 6;
 
-    price_short_ = Decimal(static_cast<std::int64_t>(wire::read_u16_le(data + offset)), -2);
+    price_short_ = Decimal(static_cast<std::int64_t>(wire::read_i16_le(data + offset)), -2);
     offset += 2;
 
     return offset;
@@ -77,7 +77,7 @@ std::size_t AddOrderShortMessage::encode(std::byte* data, std::size_t capacity) 
     wire::write_text(data + offset, 6, ' ', symbol_);
     offset += 6;
 
-    wire::write_u16_le(data + offset, static_cast<std::uint16_t>(price_short_.mantissa()));
+    wire::write_i16_le(data + offset, static_cast<std::int16_t>(price_short_.mantissa()));
     offset += 2;
 
     return offset;

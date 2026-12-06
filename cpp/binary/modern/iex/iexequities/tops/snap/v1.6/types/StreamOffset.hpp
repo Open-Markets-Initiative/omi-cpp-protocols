@@ -11,22 +11,22 @@ struct StreamOffset {
 
     static constexpr const char* name = "Stream Offset";
     static constexpr std::size_t size =  8;
-    using type = std::uint64_t;
+    using type = std::int64_t;
 
     // default constructor
     constexpr StreamOffset()
      : value{ 0 } {}
 
     // standard constructor
-    constexpr explicit StreamOffset(const std::uint64_t value)
+    constexpr explicit StreamOffset(const std::int64_t value)
      : value{ value } {}
 
     // get value of StreamOffset field
-    [[nodiscard]] std::uint64_t get() const {
+    [[nodiscard]] std::int64_t get() const {
         return value;
     }
 
   protected:
-    std::uint64_t value;
+    std::int64_t value;
 };
 }

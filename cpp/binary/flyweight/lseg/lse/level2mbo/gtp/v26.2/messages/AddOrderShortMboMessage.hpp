@@ -33,7 +33,7 @@ class AddOrderShortMboMessage {
 
     Decimal size() const { return Decimal(static_cast<std::int64_t>(wire::read_u64_le(at(8))), -8); }
 
-    Decimal price() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(16))), -8); }
+    Decimal price() const { return Decimal(static_cast<std::int64_t>(wire::read_sm64_le(at(16))), -8); }
 
     std::span<const std::byte, 8> reserved_8() const { return bytes_.subspan(24).template first<8>(); }
 

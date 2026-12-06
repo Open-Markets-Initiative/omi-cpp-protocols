@@ -76,9 +76,6 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->expanded_symbol.get());
             checksum += bench::digest(message->price_long.integer());
             checksum += bench::digest(message->add_flags.Aon());
-            checksum += bench::digest(message->participant_id.get());
-            checksum += bench::digest(message->customer_indicator.get());
-            checksum += bench::digest(message->client_id.get());
         } else if (iterator.message_type == protocol::OrderExecutedMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::OrderExecutedMessage::parse(iterator.message);
             checksum += bench::digest(message->time_offset.get());
@@ -209,10 +206,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->side.get());
             checksum += bench::digest(message->price_long.integer());
             checksum += bench::digest(message->contracts.get());
-            checksum += bench::digest(message->customer_indicator.get());
-            checksum += bench::digest(message->participant_id.get());
             checksum += bench::digest(message->auction_end_offset.get());
-            checksum += bench::digest(message->client_id.get());
         } else if (iterator.message_type == protocol::AuctionCancelMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::AuctionCancelMessage::parse(iterator.message);
             checksum += bench::digest(message->time_offset.get());

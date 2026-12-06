@@ -41,7 +41,7 @@ class TradeBreakMessage {
 
     Decimal price() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(21))), -4); }
 
-    std::uint64_t trade_id() const { return wire::read_u64_le(at(29)); }
+    std::int64_t trade_id() const { return wire::read_i64_le(at(29)); }
 
     void print(std::ostream& out) const {
         out << "TradeBreakMessage{";

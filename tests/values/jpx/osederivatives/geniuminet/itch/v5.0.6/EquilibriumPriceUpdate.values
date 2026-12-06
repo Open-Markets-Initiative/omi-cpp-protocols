@@ -11,4 +11,4 @@ packet.messages.message[0].payload.equilibriumpriceupdate.nanoseconds = 63166643
 packet.messages.message[0].payload.equilibriumpriceupdate.orderbookid = 94634085
 packet.messages.message[0].payload.equilibriumpriceupdate.availablebidquantityatequilibriumprice = 0
 packet.messages.message[0].payload.equilibriumpriceupdate.availableaskquantityatequilibriumprice = 0
-packet.messages.message[0].payload.equilibriumpriceupdate.equilibriumprice = -2147483648
+packet.messages.message[0].payload.equilibriumpriceupdate.equilibriumprice = (null)

@@ -245,7 +245,7 @@ struct Reader {
         values[entry + ".payload.ordercancelmessage.trackingnumber"] = canonical::number(message.fields.tracking_number.get().value());
         values[entry + ".payload.ordercancelmessage.timestamp"] = canonical::number(message.fields.timestamp.get().value());
         values[entry + ".payload.ordercancelmessage.orderreferencenumber"] = canonical::number(message.fields.order_reference_number.get().value());
-        values[entry + ".payload.ordercancelmessage.canceledshares"] = canonical::number(message.fields.canceled_shares.get().value());
+        values[entry + ".payload.ordercancelmessage.cancelledshares"] = canonical::number(message.fields.cancelled_shares.get().value());
     }
 
     void on_message(const protocol::order_delete_message& message, std::uint64_t, const protocol::packet_header&) {

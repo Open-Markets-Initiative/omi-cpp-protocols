@@ -39,7 +39,7 @@ std::size_t ModifyOrderLongMessage::decode(const std::byte* data, std::size_t le
     quantity_long_ = wire::read_u32_le(data + offset);
     offset += 4;
 
-    price_long_ = Decimal(static_cast<std::int64_t>(wire::read_u64_le(data + offset)), -4);
+    price_long_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -4);
     offset += 8;
 
     return offset;
@@ -58,7 +58,7 @@ std::size_t ModifyOrderLongMessage::encode(std::byte* data, std::size_t capacity
     wire::write_u32_le(data + offset, static_cast<std::uint32_t>(quantity_long_));
     offset += 4;
 
-    wire::write_u64_le(data + offset, static_cast<std::uint64_t>(price_long_.mantissa()));
+    wire::write_i64_le(data + offset, static_cast<std::int64_t>(price_long_.mantissa()));
     offset += 8;
 
     return offset;

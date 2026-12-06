@@ -8,9 +8,12 @@ std::string_view to_string(SeriesStatus value) {
         case SeriesStatus::TradingHalt: return "Trading Halt";
         case SeriesStatus::Resume: return "Resume";
         case SeriesStatus::Suspend: return "Suspend";
+        case SeriesStatus::CorePreOpeningEthEligibleOnly: return "Core Pre Opening Eth Eligible Only";
         case SeriesStatus::PreOpening: return "Pre Opening";
         case SeriesStatus::BeginAcceptingOrders: return "Begin Accepting Orders";
+        case SeriesStatus::EarlySessionEthEligibleOnly: return "Early Session Eth Eligible Only";
         case SeriesStatus::CoreSession: return "Core Session";
+        case SeriesStatus::LateSessionEthEligibleOnly: return "Late Session Eth Eligible Only";
         case SeriesStatus::Closed: return "Closed";
         default: return {};
     }

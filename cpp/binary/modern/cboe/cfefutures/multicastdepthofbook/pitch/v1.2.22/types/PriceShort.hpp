@@ -13,18 +13,18 @@ struct PriceShort {
     static constexpr std::size_t size =  2;
     static constexpr std::size_t precision = 2;
     static constexpr double denominator = 100;
-    using type = std::uint16_t;
+    using type = std::int16_t;
 
     // default constructor
     constexpr PriceShort()
      : value{ 0 } {}
 
     // constructor for PriceShort field
-    constexpr explicit PriceShort(const std::uint16_t value)
+    constexpr explicit PriceShort(const std::int16_t value)
      : value{ value } {}
 
     // get underlying integer of PriceShort field
-    [[nodiscard]] std::uint16_t integer() const {
+    [[nodiscard]] std::int16_t integer() const {
         return value;
     }
 
@@ -34,6 +34,6 @@ struct PriceShort {
     }
 
   protected:
-    std::uint16_t value;
+    std::int16_t value;
 };
 }

@@ -508,7 +508,6 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::time>(); }) { values[entry + ".payload.securitystatusmessage.time"] = (static_cast<std::uint32_t>(message.template get<protocol::time>().value()) != 0x0U ? canonical::number(message.template get<protocol::time>().value()) : canonical::absent()); }
         if constexpr (requires { message.template get<protocol::ssr_state>(); }) { values[entry + ".payload.securitystatusmessage.ssrstate"] = canonical::text(canonical::character(message.template get<protocol::ssr_state>().value()), '\0', false); }
         if constexpr (requires { message.template get<protocol::market_state>(); }) { values[entry + ".payload.securitystatusmessage.marketstate"] = canonical::text(canonical::character(message.template get<protocol::market_state>().value()), '\0', false); }
-        if constexpr (requires { message.template get<protocol::session_state>(); }) { values[entry + ".payload.securitystatusmessage.sessionstate"] = canonical::text(canonical::character(message.template get<protocol::session_state>().value()), '\0', false); }
     }
 
     void operator()(const protocol::refresh_header_message&) {
@@ -524,7 +523,6 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::price>(); }) { values[entry + ".payload.addordermessage.price"] = canonical::number(message.template get<protocol::price>().value()); }
         if constexpr (requires { message.template get<protocol::volume>(); }) { values[entry + ".payload.addordermessage.volume"] = canonical::number(message.template get<protocol::volume>().value()); }
         if constexpr (requires { message.template get<protocol::side>(); }) { values[entry + ".payload.addordermessage.side"] = canonical::text(canonical::character(message.template get<protocol::side>().value()), '\0', false); }
-        if constexpr (requires { message.template get<protocol::firm_id>(); }) { values[entry + ".payload.addordermessage.firmid"] = canonical::text(std::string(message.template get<protocol::firm_id>().value()), ' ', false); }
         if constexpr (requires { message.template get<protocol::num_parity_splits>(); }) { values[entry + ".payload.addordermessage.numparitysplits"] = canonical::number(message.template get<protocol::num_parity_splits>().value()); }
     }
 
@@ -609,7 +607,6 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::price>(); }) { values[entry + ".payload.addorderrefreshmessage.price"] = canonical::number(message.template get<protocol::price>().value()); }
         if constexpr (requires { message.template get<protocol::volume>(); }) { values[entry + ".payload.addorderrefreshmessage.volume"] = canonical::number(message.template get<protocol::volume>().value()); }
         if constexpr (requires { message.template get<protocol::side>(); }) { values[entry + ".payload.addorderrefreshmessage.side"] = canonical::text(canonical::character(message.template get<protocol::side>().value()), '\0', false); }
-        if constexpr (requires { message.template get<protocol::firm_id>(); }) { values[entry + ".payload.addorderrefreshmessage.firmid"] = canonical::text(std::string(message.template get<protocol::firm_id>().value()), ' ', false); }
         if constexpr (requires { message.template get<protocol::num_parity_splits>(); }) { values[entry + ".payload.addorderrefreshmessage.numparitysplits"] = canonical::number(message.template get<protocol::num_parity_splits>().value()); }
     }
 

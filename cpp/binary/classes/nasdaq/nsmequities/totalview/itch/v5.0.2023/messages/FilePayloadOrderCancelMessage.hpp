@@ -25,7 +25,7 @@ class FilePayloadOrderCancelMessage : public FileMessage {
     static constexpr std::size_t wire_size = 22;
 
     FilePayloadOrderCancelMessage() = default;
-    FilePayloadOrderCancelMessage(std::uint16_t stock_locate, std::uint16_t tracking_number, std::chrono::nanoseconds timestamp, std::uint64_t order_reference_number, std::uint32_t canceled_shares);
+    FilePayloadOrderCancelMessage(std::uint16_t stock_locate, std::uint16_t tracking_number, std::chrono::nanoseconds timestamp, std::uint64_t order_reference_number, std::uint32_t cancelled_shares);
 
     // Stock Locate: Locate Code uniquely assigned to the security symbol for the day
     std::uint16_t stock_locate() const;
@@ -45,10 +45,10 @@ class FilePayloadOrderCancelMessage : public FileMessage {
     std::uint64_t order_reference_number() const;
     void set_order_reference_number(std::uint64_t value);
 
-    // Canceled Shares: The number of shares being removed from the display size of the order
+    // Cancelled Shares: The number of shares being removed from the display size of the order
     // as the result of a cancellation
-    std::uint32_t canceled_shares() const;
-    void set_canceled_shares(std::uint32_t value);
+    std::uint32_t cancelled_shares() const;
+    void set_cancelled_shares(std::uint32_t value);
 
     // FileMessage
     FileMessageCode type() const override;
@@ -69,7 +69,7 @@ class FilePayloadOrderCancelMessage : public FileMessage {
     std::uint16_t tracking_number_{};
     std::chrono::nanoseconds timestamp_{};
     std::uint64_t order_reference_number_{};
-    std::uint32_t canceled_shares_{};
+    std::uint32_t cancelled_shares_{};
 };
 
 } // namespace nasdaq::nsmequities::totalview::itch::v5_0_2023

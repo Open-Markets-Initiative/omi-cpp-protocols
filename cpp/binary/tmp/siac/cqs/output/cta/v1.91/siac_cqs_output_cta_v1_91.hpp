@@ -726,14 +726,20 @@ struct instrument_type {
 
 // Luld Indicator: Indicates the affect the Quote has on the Limit Up-Limit Down Price Band range.
 struct luld_indicator {
-    using type = char;
+    enum class type : char {
+        limit_up_limit_down_not_applicable = ' ',
+        bid_is_non_executable = 'A',
+        offer_is_non_executable = 'B',
+    };
+
     static constexpr std::size_t size = 1;
 
-    constexpr type value() const noexcept { return value_; }
+    constexpr type value() const noexcept { return static_cast<type>(raw()); }
     constexpr operator type() const noexcept { return value(); }
+    constexpr std::underlying_type_t<type> raw() const noexcept { return value_; }
 
   protected:
-    char value_;
+    std::underlying_type_t<type> value_;
 };
 
 // Market Condition: Identifies the market condition of a quote for a security.

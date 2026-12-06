@@ -99,6 +99,10 @@ inline std::ostream& operator<<(std::ostream& os, const symbol_index_mapping_mes
        << ",prev_close_volume=" << msg.fields.prev_close_volume.get().value()
        << ",price_resolution=\"" << pillar_deepfeed::price_resolution::to_string(msg.fields.price_resolution.get().value()) << '"'
        << ",round_lot=\"" << pillar_deepfeed::round_lot::to_string(msg.fields.round_lot.get().value()) << '"'
+       << ",mpv=" << msg.fields.mpv.get().value()
+       << ",unit_of_trade=" << msg.fields.unit_of_trade.get().value()
+       << ",late_close_eligible=\"" << pillar_deepfeed::late_close_eligible::to_string(msg.fields.late_close_eligible.get().value()) << '"'
+       << ",eth_eligible=\"" << pillar_deepfeed::eth_eligible::to_string(msg.fields.eth_eligible.get().value()) << '"'
        ;
     return os;
 }
@@ -155,7 +159,7 @@ inline std::ostream& operator<<(std::ostream& os, const options_status_message& 
        << ",series_index=" << msg.fields.series_index.get().value()
        << ",series_seq_num=" << msg.fields.series_seq_num.get().value()
        << ",series_status=\"" << pillar_deepfeed::series_status::to_string(msg.fields.series_status.get().value()) << '"'
-       << ",market_state=\"" << pillar_deepfeed::market_state::to_string(msg.fields.market_state.get().value()) << '"'
+       << ",options_status_market_state=\"" << pillar_deepfeed::options_status_market_state::to_string(msg.fields.options_status_market_state.get().value()) << '"'
        << ",options_status_halt_condition=\"" << pillar_deepfeed::options_status_halt_condition::to_string(msg.fields.options_status_halt_condition.get().value()) << '"'
        ;
     return os;

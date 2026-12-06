@@ -174,7 +174,7 @@ struct extended_hours {
 
 // First Message Sequence Number: Sequence of the first message in the segment
 struct first_message_sequence_number {
-    using type = std::uint64_t;
+    using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
 
@@ -326,7 +326,7 @@ struct message_type {
 
 // Minimum Sequence Number: Minimum sequence number useable by the client, zero returns the latest snapshot available
 struct minimum_sequence_number {
-    using type = std::uint64_t;
+    using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
 
@@ -363,7 +363,7 @@ struct operational_halt_status {
 
 // Order Id: Order ID of new order
 struct order_id {
-    using type = std::uint64_t;
+    using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
 
@@ -376,7 +376,7 @@ struct order_id {
 
 // Order Id Reference: Order ID of the referenced order
 struct order_id_reference {
-    using type = std::uint64_t;
+    using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
 
@@ -417,8 +417,8 @@ struct price {
 // Priority: Order Priority
 struct priority {
     using type = bool;
-    static constexpr std::uint64_t mask = 0x80ULL;
-    static constexpr int shift = 7;
+    static constexpr std::uint64_t mask = 0x1ULL;
+    static constexpr int shift = 0;
 };
 
 // Reason: Reason for the trading status change
@@ -611,7 +611,7 @@ struct size_type {
 
 // Snapshot Length: Length in bytes of the complete Snapshot Response including the Snapshot Start message, all Snapshot Data messages, and the Snapshot End message
 struct snapshot_length {
-    using type = std::uint64_t;
+    using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
 
@@ -624,7 +624,7 @@ struct snapshot_length {
 
 // Snapshot Sequence Number: Sequence at which the snapshot was created
 struct snapshot_sequence_number {
-    using type = std::uint64_t;
+    using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
 
@@ -637,7 +637,7 @@ struct snapshot_sequence_number {
 
 // Stream Offset: Byte offset of the data stream
 struct stream_offset {
-    using type = std::uint64_t;
+    using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
 
@@ -704,7 +704,7 @@ struct timestamp {
 
 // Trade Id: IEX Generated Identifier
 struct trade_id {
-    using type = std::uint64_t;
+    using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
 
@@ -758,8 +758,8 @@ struct unused_5 {
 // Unused 7: Unused
 struct unused_7 {
     using type = std::uint8_t;
-    static constexpr std::uint64_t mask = 0x7FULL;
-    static constexpr int shift = 0;
+    static constexpr std::uint64_t mask = 0xFEULL;
+    static constexpr int shift = 1;
 };
 
 // Version: Version of transport specification

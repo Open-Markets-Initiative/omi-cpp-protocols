@@ -12,7 +12,7 @@ Within a protocol:
 - `types/` — one header per field type
 - `bitfields/` — flag types, each flag a named predicate
 - `structs/` — packet and message headers
-- `messages/` — one header per message, each carrying the `message_type` that selects it
+- `application/messages/`, `session/messages/` — one header per message, each carrying the `message_type` that selects it, under the level its model's Message characteristic states (`messages/` where it states none)
 - `iterators/` — the packet walker: `initialize(data, length)` then `next()` per message
 - `definitions.hpp` — every header above in one include
 
@@ -22,29 +22,29 @@ The extractor and the tests under `tests/binary/modern/` are written against the
 
 | Parser | Protocol Count | Generated Lines |
 | --- | --- | --- |
-| Modern | 102 | 455,482 |
+| Modern | 102 | 459,542 |
 
 | Organization | Protocol Count | Generated Lines |
 | --- | --- | --- |
 | Asx | 1 | 5,204 |
-| B3 | 10 | 86,951 |
-| Bse | 1 | 3,626 |
-| Cboe | 10 | 31,086 |
+| B3 | 10 | 88,253 |
+| Bse | 1 | 3,633 |
+| Cboe | 10 | 31,149 |
 | CixAts | 1 | 1,776 |
-| Cme | 4 | 49,571 |
-| Databento | 3 | 22,030 |
-| Eurex | 4 | 20,584 |
+| Cme | 4 | 50,096 |
+| Databento | 3 | 22,051 |
+| Eurex | 4 | 21,641 |
 | Iex | 10 | 22,497 |
 | Jnx | 3 | 7,941 |
-| Jpx | 2 | 5,544 |
-| Lseg | 2 | 6,193 |
+| Jpx | 2 | 5,846 |
+| Lseg | 2 | 6,344 |
 | Memx | 1 | 1,821 |
-| Miax | 4 | 12,731 |
+| Miax | 4 | 12,733 |
 | Nasdaq | 13 | 52,730 |
-| Nyse | 23 | 77,391 |
+| Nyse | 23 | 77,500 |
 | OtcMarkets | 1 | 4,292 |
-| Siac | 7 | 36,337 |
-| Tmx | 2 | 7,177 |
+| Siac | 7 | 36,844 |
+| Tmx | 2 | 7,191 |
 
 ## Protocols (102)
 

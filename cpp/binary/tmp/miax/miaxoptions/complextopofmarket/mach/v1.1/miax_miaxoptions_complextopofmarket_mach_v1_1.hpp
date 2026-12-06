@@ -1303,7 +1303,7 @@ static_assert(sizeof(compact_complex_top_of_market_offer_message) == compact_com
 // Compact Complex Top Of Market Bid Message: This is the message format that will be used to disseminate each side of the MIAX Complex Top of Market for options with low Net Price and small aggregate MIAX Best Bid or Offer (MBBO) size
 struct compact_complex_top_of_market_bid_message {
     static constexpr std::string_view name = "Compact Complex Top Of Market Bid Message";
-    static constexpr std::size_t size = 13;
+    static constexpr std::size_t size = 15;
     static constexpr bool is_message = true;
 
     // the types of its members, in wire order
@@ -1312,6 +1312,7 @@ struct compact_complex_top_of_market_bid_message {
         strategy_id,
         compact_price,
         compact_size,
+        reserved_2,
         top_of_market_quote_condition>;
 
     // the member of the type asked for
@@ -1323,6 +1324,7 @@ struct compact_complex_top_of_market_bid_message {
     MACHFIELD(strategy_id);
     MACHFIELD(compact_price);
     MACHFIELD(compact_size);
+    MACHFIELD(reserved_2);
     MACHFIELD(top_of_market_quote_condition);
 };
 

@@ -9,6 +9,7 @@
 #include <string>
 #include <string_view>
 
+#include "../common/Decimal.hpp"
 #include "../enums/AuctionType.hpp"
 #include "../messages/Message.hpp"
 
@@ -27,7 +28,7 @@ class AuctionUpdateMessage : public Message {
     static constexpr std::size_t wire_size = 45;
 
     AuctionUpdateMessage() = default;
-    AuctionUpdateMessage(std::chrono::nanoseconds time_offset, const std::string& symbol_long, AuctionType auction_type, std::uint64_t reference_price, std::uint32_t buy_shares, std::uint32_t sell_shares, std::uint64_t indicative_price, std::uint64_t auction_only_price);
+    AuctionUpdateMessage(std::chrono::nanoseconds time_offset, const std::string& symbol_long, AuctionType auction_type, Decimal reference_price, std::uint32_t buy_shares, std::uint32_t sell_shares, Decimal indicative_price, Decimal auction_only_price);
 
     // Time Offset: Nanosecond offset from last unit timestamp
     std::chrono::nanoseconds time_offset() const;
@@ -43,8 +44,8 @@ class AuctionUpdateMessage : public Message {
     void set_auction_type(AuctionType value);
 
     // Reference Price: Collared price at which the periodic auction would trade
-    std::uint64_t reference_price() const;
-    void set_reference_price(std::uint64_t value);
+    Decimal reference_price() const;
+    void set_reference_price(Decimal value);
 
     // Buy Shares: Paired size of eligible periodic auction orders at the Reference Price
     std::uint32_t buy_shares() const;
@@ -55,12 +56,12 @@ class AuctionUpdateMessage : public Message {
     void set_sell_shares(std::uint32_t value);
 
     // Indicative Price: N/A. Populated with zero
-    std::uint64_t indicative_price() const;
-    void set_indicative_price(std::uint64_t value);
+    Decimal indicative_price() const;
+    void set_indicative_price(Decimal value);
 
     // Auction Only Price: N/A. Populated with zero
-    std::uint64_t auction_only_price() const;
-    void set_auction_only_price(std::uint64_t value);
+    Decimal auction_only_price() const;
+    void set_auction_only_price(Decimal value);
 
     // Message
     MessageCode type() const override;
@@ -80,11 +81,11 @@ class AuctionUpdateMessage : public Message {
     std::chrono::nanoseconds time_offset_{};
     std::string symbol_long_{};
     AuctionType auction_type_{};
-    std::uint64_t reference_price_{};
+    Decimal reference_price_{ 0, -4 };
     std::uint32_t buy_shares_{};
     std::uint32_t sell_shares_{};
-    std::uint64_t indicative_price_{};
-    std::uint64_t auction_only_price_{};
+    Decimal indicative_price_{ 0, -4 };
+    Decimal auction_only_price_{ 0, -4 };
 };
 
 } // namespace cboe::bzxequities::multicastdepthofbook::pitch::v2_41_29

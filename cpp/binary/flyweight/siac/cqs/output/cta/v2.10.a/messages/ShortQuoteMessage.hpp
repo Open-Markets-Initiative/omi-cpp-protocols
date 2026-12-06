@@ -37,7 +37,7 @@ class ShortQuoteMessage {
     std::span<const std::byte> bytes() const noexcept { return bytes_; }
 
     // the bytes every ShortQuoteMessage has, which a reader checks before it views them
-    static constexpr std::size_t minimum_size = 43;
+    static constexpr std::size_t minimum_size = 37;
     std::size_t encoded_size() const { return national_best_bid_and_offer_short_appendage_end(); }
 
     ParticipantId participant_id() const { return static_cast<ParticipantId>(wire::read_char(at(0))); }
@@ -50,24 +50,24 @@ class ShortQuoteMessage {
 
     std::int64_t participant_reference_number() const { return wire::read_i64_be(at(14)); }
 
-    std::string_view security_symbol() const { return view::text(at(22), 11, ' '); }
+    std::string_view security_symbol_5() const { return view::text(at(22), 5, ' '); }
 
-    Decimal bid_price_short() const { return Decimal(static_cast<std::int64_t>(wire::read_u16_be(at(33))), -2); }
+    Decimal bid_price_short() const { return Decimal(static_cast<std::int64_t>(wire::read_u16_be(at(27))), -2); }
 
-    std::uint16_t bid_size_short() const { return wire::read_u16_be(at(35)); }
+    std::uint16_t bid_size_short() const { return wire::read_u16_be(at(29)); }
 
-    Decimal offer_price_short() const { return Decimal(static_cast<std::int64_t>(wire::read_u16_be(at(37))), -2); }
+    Decimal offer_price_short() const { return Decimal(static_cast<std::int64_t>(wire::read_u16_be(at(31))), -2); }
 
-    std::uint16_t offer_size_short() const { return wire::read_u16_be(at(39)); }
+    std::uint16_t offer_size_short() const { return wire::read_u16_be(at(33)); }
 
-    PrimaryListingMarketParticipantId primary_listing_market_participant_id() const { return static_cast<PrimaryListingMarketParticipantId>(wire::read_char(at(41))); }
+    PrimaryListingMarketParticipantId primary_listing_market_participant_id() const { return static_cast<PrimaryListingMarketParticipantId>(wire::read_char(at(35))); }
 
-    NationalBboIndicator national_bbo_indicator() const { return static_cast<NationalBboIndicator>(wire::read_char(at(42))); }
+    NationalBboIndicator national_bbo_indicator() const { return static_cast<NationalBboIndicator>(wire::read_char(at(36))); }
 
     std::optional<NationalBestBidLongAppendage> national_best_bid_long_appendage() const {
         if (!(static_cast<char>(national_bbo_indicator()) == 'Q')) { return std::nullopt; }
-        wire::require("ShortQuoteMessage", 43 + NationalBestBidLongAppendage::minimum_size, bytes_.size());
-        return NationalBestBidLongAppendage{ bytes_.subspan(43) };
+        wire::require("ShortQuoteMessage", 37 + NationalBestBidLongAppendage::minimum_size, bytes_.size());
+        return NationalBestBidLongAppendage{ bytes_.subspan(37) };
     }
 
     std::optional<NationalBestOfferLongAppendage> national_best_offer_long_appendage() const {
@@ -112,8 +112,8 @@ class ShortQuoteMessage {
         out << transaction_id();
         out << ", participant_reference_number=";
         out << participant_reference_number();
-        out << ", security_symbol=";
-        print::text(out, security_symbol());
+        out << ", security_symbol_5=";
+        print::text(out, security_symbol_5());
         out << ", bid_price_short=";
         out << bid_price_short();
         out << ", bid_size_short=";
@@ -143,7 +143,7 @@ class ShortQuoteMessage {
 
   private:
     const std::byte* at(std::size_t offset) const noexcept { return bytes_.data() + offset; }
-    std::size_t national_best_bid_long_appendage_end() const { return 43 + (national_best_bid_long_appendage() ? national_best_bid_long_appendage()->encoded_size() : 0); }
+    std::size_t national_best_bid_long_appendage_end() const { return 37 + (national_best_bid_long_appendage() ? national_best_bid_long_appendage()->encoded_size() : 0); }
     std::size_t national_best_offer_long_appendage_end() const { return national_best_bid_long_appendage_end() + (national_best_offer_long_appendage() ? national_best_offer_long_appendage()->encoded_size() : 0); }
     std::size_t national_best_bid_and_offer_long_appendage_end() const { return national_best_offer_long_appendage_end() + (national_best_bid_and_offer_long_appendage() ? national_best_bid_and_offer_long_appendage()->encoded_size() : 0); }
     std::size_t national_best_bid_short_appendage_end() const { return national_best_bid_and_offer_long_appendage_end() + (national_best_bid_short_appendage() ? national_best_bid_short_appendage()->encoded_size() : 0); }

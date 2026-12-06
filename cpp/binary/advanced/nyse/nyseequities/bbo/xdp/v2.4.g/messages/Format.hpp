@@ -180,7 +180,7 @@ inline std::ostream& operator<<(std::ostream& os, const security_status_message&
        << ",time=" << (msg.fields.time.get().has_value() ? std::to_string(msg.fields.time.get().value()) : std::string_view("null"))
        << ",ssr_state=\"" << msg.fields.ssr_state.get().value() << '"'
        << ",market_state=\"" << msg.fields.market_state.get().value() << '"'
-       << ",session_state=\"" << msg.fields.session_state.get().value() << '"'
+       << ",session_state=\"" << (msg.fields.session_state.get().has_value() ? std::string(1, msg.fields.session_state.get().value()) : std::string_view("null")) << '"'
        ;
     return os;
 }

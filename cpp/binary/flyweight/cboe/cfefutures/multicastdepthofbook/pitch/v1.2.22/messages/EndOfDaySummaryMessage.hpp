@@ -40,13 +40,13 @@ class EndOfDaySummaryMessage {
 
     std::uint32_t open_interest() const { return wire::read_u32_le(at(14)); }
 
-    Decimal high_price() const { return Decimal(static_cast<std::int64_t>(wire::read_u64_le(at(18))), -4); }
+    Decimal high_price() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(18))), -4); }
 
-    Decimal low_price() const { return Decimal(static_cast<std::int64_t>(wire::read_u64_le(at(26))), -4); }
+    Decimal low_price() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(26))), -4); }
 
-    Decimal open_price() const { return Decimal(static_cast<std::int64_t>(wire::read_u64_le(at(34))), -4); }
+    Decimal open_price() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(34))), -4); }
 
-    Decimal close_price() const { return Decimal(static_cast<std::int64_t>(wire::read_u64_le(at(42))), -4); }
+    Decimal close_price() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(42))), -4); }
 
     std::uint32_t total_volume() const { return wire::read_u32_le(at(50)); }
 

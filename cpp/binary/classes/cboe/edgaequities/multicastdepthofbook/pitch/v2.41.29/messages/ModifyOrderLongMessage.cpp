@@ -7,8 +7,8 @@
 
 namespace cboe::edgaequities::multicastdepthofbook::pitch::v2_41_29 {
 
-ModifyOrderLongMessage::ModifyOrderLongMessage(std::chrono::nanoseconds time_offset, std::uint64_t order_id, std::uint32_t quantity, Decimal price, const ModifyOrderFlags& modify_order_flags)
-  : time_offset_(time_offset), order_id_(order_id), quantity_(quantity), price_(price), modify_order_flags_(modify_order_flags) {}
+ModifyOrderLongMessage::ModifyOrderLongMessage(std::chrono::nanoseconds time_offset, std::uint64_t order_id, std::uint32_t quantity, Decimal price, const ModifyFlags& modify_flags)
+  : time_offset_(time_offset), order_id_(order_id), quantity_(quantity), price_(price), modify_flags_(modify_flags) {}
 
 std::chrono::nanoseconds ModifyOrderLongMessage::time_offset() const { return time_offset_; }
 void ModifyOrderLongMessage::set_time_offset(std::chrono::nanoseconds value) { time_offset_ = value; }
@@ -22,9 +22,9 @@ void ModifyOrderLongMessage::set_quantity(std::uint32_t value) { quantity_ = val
 Decimal ModifyOrderLongMessage::price() const { return price_; }
 void ModifyOrderLongMessage::set_price(Decimal value) { price_ = value; }
 
-const ModifyOrderFlags& ModifyOrderLongMessage::modify_order_flags() const { return modify_order_flags_; }
-ModifyOrderFlags& ModifyOrderLongMessage::modify_order_flags() { return modify_order_flags_; }
-void ModifyOrderLongMessage::set_modify_order_flags(const ModifyOrderFlags& value) { modify_order_flags_ = value; }
+const ModifyFlags& ModifyOrderLongMessage::modify_flags() const { return modify_flags_; }
+ModifyFlags& ModifyOrderLongMessage::modify_flags() { return modify_flags_; }
+void ModifyOrderLongMessage::set_modify_flags(const ModifyFlags& value) { modify_flags_ = value; }
 
 MessageCode ModifyOrderLongMessage::type() const { return message_type; }
 
@@ -46,7 +46,7 @@ std::size_t ModifyOrderLongMessage::decode(const std::byte* data, std::size_t le
     price_ = Decimal(static_cast<std::int64_t>(wire::read_u64_le(data + offset)), -4);
     offset += 8;
 
-    offset += modify_order_flags_.decode(data + offset, length - offset);
+    offset += modify_flags_.decode(data + offset, length - offset);
 
     return offset;
 }
@@ -67,7 +67,7 @@ std::size_t ModifyOrderLongMessage::encode(std::byte* data, std::size_t capacity
     wire::write_u64_le(data + offset, static_cast<std::uint64_t>(price_.mantissa()));
     offset += 8;
 
-    offset += modify_order_flags_.encode(data + offset, capacity - offset);
+    offset += modify_flags_.encode(data + offset, capacity - offset);
 
     return offset;
 }
@@ -94,8 +94,8 @@ void ModifyOrderLongMessage::print(std::ostream& out) const {
     out << quantity_;
     out << ", price=";
     out << price_;
-    out << ", modify_order_flags=";
-    modify_order_flags_.print(out);
+    out << ", modify_flags=";
+    modify_flags_.print(out);
     out << '}';
 }
 
@@ -109,7 +109,7 @@ bool ModifyOrderLongMessage::operator==(const ModifyOrderLongMessage& other) con
         && order_id_ == other.order_id_
         && quantity_ == other.quantity_
         && price_ == other.price_
-        && modify_order_flags_ == other.modify_order_flags_;
+        && modify_flags_ == other.modify_flags_;
 }
 
 bool ModifyOrderLongMessage::operator!=(const ModifyOrderLongMessage& other) const {

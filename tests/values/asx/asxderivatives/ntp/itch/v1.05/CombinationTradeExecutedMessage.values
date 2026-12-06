@@ -18,9 +18,9 @@ packet.messages.message[0].payload.combinationtradeexecutedmessage.buyertradeabl
 packet.messages.message[0].payload.combinationtradeexecutedmessage.buyerside = S
 packet.messages.message[0].payload.combinationtradeexecutedmessage.buyerorderid = 0
 packet.messages.message[0].payload.combinationtradeexecutedmessage.buyercombinationtradeid = 0
-packet.messages.message[0].payload.combinationtradeexecutedmessage.buyerparticipantid = 
+packet.messages.message[0].payload.combinationtradeexecutedmessage.buyerparticipantid = (null)
 packet.messages.message[0].payload.combinationtradeexecutedmessage.sellertradeableinstrumentid = 77046
 packet.messages.message[0].payload.combinationtradeexecutedmessage.sellerside = B
 packet.messages.message[0].payload.combinationtradeexecutedmessage.sellerorderid = 6574548375914430465
 packet.messages.message[0].payload.combinationtradeexecutedmessage.sellercombinationtradeid = 6574550498567798785
-packet.messages.message[0].payload.combinationtradeexecutedmessage.sellerparticipantid = 
+packet.messages.message[0].payload.combinationtradeexecutedmessage.sellerparticipantid = (null)

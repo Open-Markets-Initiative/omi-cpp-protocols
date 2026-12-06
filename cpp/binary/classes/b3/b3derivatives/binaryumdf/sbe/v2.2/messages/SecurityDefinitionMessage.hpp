@@ -29,6 +29,7 @@
 #include "../enums/SecurityMatchType.hpp"
 #include "../enums/SecurityType.hpp"
 #include "../enums/SecurityUpdateAction.hpp"
+#include "../enums/SecurityValidityTimestamp.hpp"
 #include "../enums/SettlDate.hpp"
 #include "../enums/StartDate.hpp"
 #include "../messages/Message.hpp"
@@ -50,7 +51,7 @@ class SecurityDefinitionMessage : public Message {
     static constexpr MessageCode message_type = TemplateId::SecurityDefinitionMessage;
 
     SecurityDefinitionMessage() = default;
-    SecurityDefinitionMessage(std::uint64_t security_id, const std::string& security_exchange, SecurityIdSource security_id_source, const std::string& security_group, const std::string& symbol, SecurityUpdateAction security_update_action, SecurityType security_type, std::uint16_t security_sub_type, std::uint32_t tot_no_related_sym, std::optional<Decimal> min_price_increment, std::optional<Decimal> strike_price, std::optional<Decimal> contract_multiplier, std::optional<Decimal> price_divisor, std::optional<std::int64_t> security_validity_timestamp, std::optional<std::uint64_t> no_shares_issued, std::optional<std::uint64_t> clearing_house_id, std::optional<std::int64_t> min_order_qty, std::optional<std::int64_t> max_order_qty, std::optional<std::int64_t> min_lot_size, std::optional<std::int64_t> min_trade_vol, std::optional<std::uint32_t> corporate_action_event_id, IssueDate issue_date, std::optional<MaturityDate> maturity_date, const std::string& country_of_issue, std::optional<StartDate> start_date, std::optional<EndDate> end_date, std::optional<std::uint16_t> settl_type, std::optional<SettlDate> settl_date, std::optional<DatedDate> dated_date, const std::string& isin_number, const std::string& asset, const std::string& cfi_code, const MaturityMonthYear& maturity_month_year, const ContractSettlMonth& contract_settl_month, const std::string& currency, const std::string& strike_currency, const std::string& settl_currency, const std::string& security_strategy_type, std::optional<LotType> lot_type, std::optional<std::uint8_t> tick_size_denominator, Product product, std::optional<ExerciseStyle> exercise_style, std::optional<PutOrCall> put_or_call, std::optional<PriceTypeOptional> price_type_optional, std::optional<std::uint8_t> market_segment_id, std::optional<GovernanceIndicator> governance_indicator, std::optional<SecurityMatchType> security_match_type, std::optional<LastFragment> last_fragment, std::optional<MultiLegModel> multi_leg_model, std::optional<MultiLegPriceMethod> multi_leg_price_method, std::optional<std::int64_t> min_cross_qty, std::optional<ImpliedMarketIndicator> implied_market_indicator, std::optional<OptPayoutType> opt_payout_type, const UnderlyingsGroups& underlyings_groups, const LegsGroups& legs_groups, const InstrAttribsGroups& instr_attribs_groups, const SecurityDesc& security_desc);
+    SecurityDefinitionMessage(std::uint64_t security_id, const std::string& security_exchange, SecurityIdSource security_id_source, const std::string& security_group, const std::string& symbol, SecurityUpdateAction security_update_action, SecurityType security_type, std::uint16_t security_sub_type, std::uint32_t tot_no_related_sym, std::optional<Decimal> min_price_increment, std::optional<Decimal> strike_price, std::optional<Decimal> contract_multiplier, std::optional<Decimal> price_divisor, std::optional<SecurityValidityTimestamp> security_validity_timestamp, std::optional<std::uint64_t> no_shares_issued, std::optional<std::uint64_t> clearing_house_id, std::optional<std::int64_t> min_order_qty, std::optional<std::int64_t> max_order_qty, std::optional<std::int64_t> min_lot_size, std::optional<std::int64_t> min_trade_vol, std::optional<std::uint32_t> corporate_action_event_id, IssueDate issue_date, std::optional<MaturityDate> maturity_date, const std::string& country_of_issue, std::optional<StartDate> start_date, std::optional<EndDate> end_date, std::optional<std::uint16_t> settl_type, std::optional<SettlDate> settl_date, std::optional<DatedDate> dated_date, const std::string& isin_number, const std::string& asset, const std::string& cfi_code, const MaturityMonthYear& maturity_month_year, const ContractSettlMonth& contract_settl_month, const std::string& currency, const std::string& strike_currency, const std::string& settl_currency, const std::string& security_strategy_type, std::optional<LotType> lot_type, std::optional<std::uint8_t> tick_size_denominator, Product product, std::optional<ExerciseStyle> exercise_style, std::optional<PutOrCall> put_or_call, std::optional<PriceTypeOptional> price_type_optional, std::optional<std::uint8_t> market_segment_id, std::optional<GovernanceIndicator> governance_indicator, std::optional<SecurityMatchType> security_match_type, std::optional<LastFragment> last_fragment, std::optional<MultiLegModel> multi_leg_model, std::optional<MultiLegPriceMethod> multi_leg_price_method, std::optional<std::int64_t> min_cross_qty, std::optional<ImpliedMarketIndicator> implied_market_indicator, std::optional<OptPayoutType> opt_payout_type, const UnderlyingsGroups& underlyings_groups, const LegsGroups& legs_groups, const InstrAttribsGroups& instr_attribs_groups, const SecurityDesc& security_desc);
 
     // Security Id: securityID
     std::uint64_t security_id() const;
@@ -108,8 +109,8 @@ class SecurityDefinitionMessage : public Message {
     void set_price_divisor(std::optional<Decimal> value);
 
     // Security Validity Timestamp: securityValidityTimestamp
-    std::optional<std::int64_t> security_validity_timestamp() const;
-    void set_security_validity_timestamp(std::optional<std::int64_t> value);
+    std::optional<SecurityValidityTimestamp> security_validity_timestamp() const;
+    void set_security_validity_timestamp(std::optional<SecurityValidityTimestamp> value);
 
     // No Shares Issued: noSharesIssued
     std::optional<std::uint64_t> no_shares_issued() const;
@@ -325,7 +326,7 @@ class SecurityDefinitionMessage : public Message {
     std::optional<Decimal> strike_price_{};
     std::optional<Decimal> contract_multiplier_{};
     std::optional<Decimal> price_divisor_{};
-    std::optional<std::int64_t> security_validity_timestamp_{};
+    std::optional<SecurityValidityTimestamp> security_validity_timestamp_{};
     std::optional<std::uint64_t> no_shares_issued_{};
     std::optional<std::uint64_t> clearing_house_id_{};
     std::optional<std::int64_t> min_order_qty_{};

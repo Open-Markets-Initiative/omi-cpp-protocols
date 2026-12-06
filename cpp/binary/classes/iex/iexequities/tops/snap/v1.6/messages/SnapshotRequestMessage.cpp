@@ -7,7 +7,7 @@
 
 namespace iex::iexequities::tops::snap::v1_6 {
 
-SnapshotRequestMessage::SnapshotRequestMessage(const std::string& authentication_token, std::uint32_t channel_id, std::uint32_t session_id, std::uint64_t minimum_sequence_number)
+SnapshotRequestMessage::SnapshotRequestMessage(const std::string& authentication_token, std::uint32_t channel_id, std::uint32_t session_id, std::int64_t minimum_sequence_number)
   : authentication_token_(authentication_token), channel_id_(channel_id), session_id_(session_id), minimum_sequence_number_(minimum_sequence_number) {}
 
 const std::string& SnapshotRequestMessage::authentication_token() const { return authentication_token_; }
@@ -20,8 +20,8 @@ void SnapshotRequestMessage::set_channel_id(std::uint32_t value) { channel_id_ =
 std::uint32_t SnapshotRequestMessage::session_id() const { return session_id_; }
 void SnapshotRequestMessage::set_session_id(std::uint32_t value) { session_id_ = value; }
 
-std::uint64_t SnapshotRequestMessage::minimum_sequence_number() const { return minimum_sequence_number_; }
-void SnapshotRequestMessage::set_minimum_sequence_number(std::uint64_t value) { minimum_sequence_number_ = value; }
+std::int64_t SnapshotRequestMessage::minimum_sequence_number() const { return minimum_sequence_number_; }
+void SnapshotRequestMessage::set_minimum_sequence_number(std::int64_t value) { minimum_sequence_number_ = value; }
 
 MessageCode SnapshotRequestMessage::type() const { return message_type; }
 
@@ -40,7 +40,7 @@ std::size_t SnapshotRequestMessage::decode(const std::byte* data, std::size_t le
     session_id_ = wire::read_u32_le(data + offset);
     offset += 4;
 
-    minimum_sequence_number_ = wire::read_u64_le(data + offset);
+    minimum_sequence_number_ = wire::read_i64_le(data + offset);
     offset += 8;
 
     return offset;
@@ -59,7 +59,7 @@ std::size_t SnapshotRequestMessage::encode(std::byte* data, std::size_t capacity
     wire::write_u32_le(data + offset, static_cast<std::uint32_t>(session_id_));
     offset += 4;
 
-    wire::write_u64_le(data + offset, static_cast<std::uint64_t>(minimum_sequence_number_));
+    wire::write_i64_le(data + offset, static_cast<std::int64_t>(minimum_sequence_number_));
     offset += 8;
 
     return offset;

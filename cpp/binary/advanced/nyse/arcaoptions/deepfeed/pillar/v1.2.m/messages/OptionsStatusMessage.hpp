@@ -8,7 +8,7 @@
 #include "../types/SeriesIndex.hpp"
 #include "../types/SeriesSeqNum.hpp"
 #include "../types/SeriesStatus.hpp"
-#include "../types/MarketState.hpp"
+#include "../types/OptionsStatusMarketState.hpp"
 #include "../types/OptionsStatusHaltCondition.hpp"
 
 namespace nyse::arcaoptions::deepfeed::pillar::v1_2_m {
@@ -26,7 +26,7 @@ struct options_status_message {
         pillar_deepfeed::series_index series_index;
         pillar_deepfeed::series_seq_num series_seq_num;
         pillar_deepfeed::series_status series_status;
-        pillar_deepfeed::market_state market_state;
+        pillar_deepfeed::options_status_market_state options_status_market_state;
         pillar_deepfeed::options_status_halt_condition options_status_halt_condition;
     };
 
@@ -52,7 +52,7 @@ static_assert(offsetof(options_status_message::fields_type, source_time_ns) == 4
 static_assert(offsetof(options_status_message::fields_type, series_index) == 8, "unexpected offset of options_status_message::fields_type::series_index");
 static_assert(offsetof(options_status_message::fields_type, series_seq_num) == 12, "unexpected offset of options_status_message::fields_type::series_seq_num");
 static_assert(offsetof(options_status_message::fields_type, series_status) == 16, "unexpected offset of options_status_message::fields_type::series_status");
-static_assert(offsetof(options_status_message::fields_type, market_state) == 17, "unexpected offset of options_status_message::fields_type::market_state");
+static_assert(offsetof(options_status_message::fields_type, options_status_market_state) == 17, "unexpected offset of options_status_message::fields_type::options_status_market_state");
 static_assert(offsetof(options_status_message::fields_type, options_status_halt_condition) == 18, "unexpected offset of options_status_message::fields_type::options_status_halt_condition");
 static_assert(sizeof(options_status_message::fields_type) == 19, "unexpected sizeof options_status_message::fields_type");
 static_assert(sizeof(options_status_message) == sizeof(pillar_deepfeed::message_header) + 19, "unexpected sizeof options_status_message");

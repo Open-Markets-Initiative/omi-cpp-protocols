@@ -178,15 +178,28 @@ struct counterparty_participant_id {
 
 // Decimals In Nominal Value: Number of decimals in Nominal Value
 struct decimals_in_nominal_value {
-    using type = std::uint16_t;
+    enum class type : std::uint16_t {
+        zero_decimals = 0,
+        one_decimals = 1,
+        two_decimals = 2,
+        three_decimals = 3,
+        four_decimals = 4,
+        five_decimals = 5,
+        six_decimals = 6,
+        seven_decimals = 7,
+        eight_decimals = 8,
+        nine_decimals = 9,
+    };
+
     static constexpr std::size_t size = 2;
     static constexpr std::endian order = std::endian::big;
 
-    constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
+    constexpr type value() const noexcept { return static_cast<type>(raw()); }
     constexpr operator type() const noexcept { return value(); }
+    constexpr std::underlying_type_t<type> raw() const noexcept { return tmp::ordered<order>(value_); }
 
   protected:
-    type value_;
+    std::underlying_type_t<type> value_;
 };
 
 // Decimals In Price: Number of decimals in price (256=fractions)
@@ -204,15 +217,28 @@ struct decimals_in_price {
 
 // Decimals In Strike Price
 struct decimals_in_strike_price {
-    using type = std::uint16_t;
+    enum class type : std::uint16_t {
+        zero_decimals = 0,
+        one_decimals = 1,
+        two_decimals = 2,
+        three_decimals = 3,
+        four_decimals = 4,
+        five_decimals = 5,
+        six_decimals = 6,
+        seven_decimals = 7,
+        eight_decimals = 8,
+        nine_decimals = 9,
+    };
+
     static constexpr std::size_t size = 2;
     static constexpr std::endian order = std::endian::big;
 
-    constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
+    constexpr type value() const noexcept { return static_cast<type>(raw()); }
     constexpr operator type() const noexcept { return value(); }
+    constexpr std::underlying_type_t<type> raw() const noexcept { return tmp::ordered<order>(value_); }
 
   protected:
-    type value_;
+    std::underlying_type_t<type> value_;
 };
 
 // Equilibrium Price
@@ -220,6 +246,7 @@ struct equilibrium_price {
     using type = std::int32_t;
     static constexpr std::size_t size = 4;
     static constexpr std::endian order = std::endian::big;
+    static constexpr type no_value = static_cast<type>(-2147483648LL);
 
     constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
     constexpr operator type() const noexcept { return value(); }
@@ -656,6 +683,7 @@ struct price {
     using type = std::int32_t;
     static constexpr std::size_t size = 4;
     static constexpr std::endian order = std::endian::big;
+    static constexpr type no_value = static_cast<type>(-2147483648LL);
 
     constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
     constexpr operator type() const noexcept { return value(); }
@@ -669,6 +697,7 @@ struct price_from {
     using type = std::int32_t;
     static constexpr std::size_t size = 4;
     static constexpr std::endian order = std::endian::big;
+    static constexpr type no_value = static_cast<type>(-2147483648LL);
 
     constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
     constexpr operator type() const noexcept { return value(); }
@@ -689,6 +718,7 @@ struct price_to {
     using type = std::int32_t;
     static constexpr std::size_t size = 4;
     static constexpr std::endian order = std::endian::big;
+    static constexpr type no_value = static_cast<type>(-2147483648LL);
 
     constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
     constexpr operator type() const noexcept { return value(); }
@@ -850,6 +880,7 @@ struct strike_price {
     using type = std::int32_t;
     static constexpr std::size_t size = 4;
     static constexpr std::endian order = std::endian::big;
+    static constexpr type no_value = static_cast<type>(-2147483648LL);
 
     constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
     constexpr operator type() const noexcept { return value(); }
@@ -889,6 +920,7 @@ struct trade_price {
     using type = std::int32_t;
     static constexpr std::size_t size = 4;
     static constexpr std::endian order = std::endian::big;
+    static constexpr type no_value = static_cast<type>(-2147483648LL);
 
     constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
     constexpr operator type() const noexcept { return value(); }

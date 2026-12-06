@@ -9,15 +9,15 @@ namespace nyse::arcaoptions::deepfeed::pillar::v1_2_m {
 
 // The reason why the request was rejected.
 enum class Status : char {
-    MessageWasAccepted = '0',                                            // Message Was Accepted
-    RejectedDueToAnInvalidSourceId = '1',                                // Rejected Due To An Invalid Source Id
-    RejectedDueToMaximumSequenceRange = '3',                             // Rejected Due To Maximum Sequence Range
-    RejectedDueToMaximumRequestInADay = '4',                             // Rejected Due To Maximum Request In A Day
-    RejectedDueToMaximumNumberOfRefreshRequestsInADay = '5',             // Rejected Due To Maximum Number Of Refresh Requests In A Day
-    RejectedRequestMessageSeqNumTtlIsTooOld = '6',                       // Rejected Request Message Seq Num Ttl Is Too Old
-    RejectedDueToAnInvalidChannelId = '7',                               // Rejected Due To An Invalid Channel Id
-    RejectedDueToAnInvalidProductId = '8',                               // Rejected Due To An Invalid Product Id
-    RejectedDueToInvalidMsgTypeOrMismatchBetweenMsgTypeAndMsgSize = '9', // Rejected Due To Invalid Msg Type Or Mismatch Between Msg Type And Msg Size
+    MessageWasAccepted = '0',                                                                          // Message Was Accepted
+    RejectedDueToAnInvalidSourceId = '1',                                                              // Rejected Due To An Invalid Source Id
+    RejectedDueToMaximumSequenceRange = '3',                                                           // Rejected Due To Maximum Sequence Range
+    RejectedDueToMaximumRequestInADay = '4',                                                           // Rejected Due To Maximum Request In A Day
+    RejectedDueToMaximumNumberOfRefreshRequestsInADay = '5',                                           // Rejected Due To Maximum Number Of Refresh Requests In A Day
+    RejectedRequestMessageSeqNumTtlTimeToLiveIsTooOldUseRefreshToRecoverCurrentStateIfNecessary = '6', // Rejected Request Message Seq Num Ttl Time To Live Is Too Old Use Refresh To Recover Current State If Necessary
+    RejectedDueToAnInvalidChannelId = '7',                                                             // Rejected Due To An Invalid Channel Id
+    RejectedDueToAnInvalidProductId = '8',                                                             // Rejected Due To An Invalid Product Id
+    RejectedDueTo1InvalidMsgTypeOr2MismatchBetweenMsgTypeAndMsgSize = '9',                             // Rejected Due To 1 Invalid Msg Type Or 2 Mismatch Between Msg Type And Msg Size
 };
 
 // The documented name of a code, or empty for one the specification does not list

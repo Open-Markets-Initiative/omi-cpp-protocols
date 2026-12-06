@@ -126,7 +126,6 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.securitystatusmessage.time"] = ((*message).time().has_value() ? canonical::number((*(*message).time())) : canonical::absent());
             values[entry + ".payload.securitystatusmessage.ssrstate"] = canonical::text(canonical::character((*message).ssr_state()), '\0', false);
             values[entry + ".payload.securitystatusmessage.marketstate"] = canonical::text(canonical::character((*message).market_state()), '\0', false);
-            values[entry + ".payload.securitystatusmessage.sessionstate"] = canonical::text(canonical::character((*message).session_state()), '\0', false);
         } else if (const auto* message = dynamic_cast<const protocol::RefreshHeaderMessage*>(each.message())) {
             values[entry + ".payload"] = "packet.message.payload.refreshheadermessage";
             values[entry + ".payload.refreshheadermessage.currentrefreshpkt"] = canonical::number((*message).current_refresh_pkt());

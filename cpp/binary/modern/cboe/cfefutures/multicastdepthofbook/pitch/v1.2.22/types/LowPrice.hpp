@@ -13,18 +13,18 @@ struct LowPrice {
     static constexpr std::size_t size =  8;
     static constexpr std::size_t precision = 4;
     static constexpr double denominator = 10000;
-    using type = std::uint64_t;
+    using type = std::int64_t;
 
     // default constructor
     constexpr LowPrice()
      : value{ 0 } {}
 
     // constructor for LowPrice field
-    constexpr explicit LowPrice(const std::uint64_t value)
+    constexpr explicit LowPrice(const std::int64_t value)
      : value{ value } {}
 
     // get underlying integer of LowPrice field
-    [[nodiscard]] std::uint64_t integer() const {
+    [[nodiscard]] std::int64_t integer() const {
         return value;
     }
 
@@ -34,6 +34,6 @@ struct LowPrice {
     }
 
   protected:
-    std::uint64_t value;
+    std::int64_t value;
 };
 }

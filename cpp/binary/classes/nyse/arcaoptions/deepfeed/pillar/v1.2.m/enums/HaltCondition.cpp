@@ -11,14 +11,14 @@ std::string_view to_string(HaltCondition value) {
         case HaltCondition::NewsPending: return "News Pending";
         case HaltCondition::LuldPause: return "Luld Pause";
         case HaltCondition::EquipmentChangeover: return "Equipment Changeover";
-        case HaltCondition::AdditionalInformationRequested: return "Additional Information Requested";
+        case HaltCondition::SipOutageMaterialSipLatencyOrExtraordinaryMarketActivity: return "Sip Outage Material Sip Latency Or Extraordinary Market Activity";
         case HaltCondition::RegulatoryConcern: return "Regulatory Concern";
         case HaltCondition::MergerEffective: return "Merger Effective";
-        case HaltCondition::EtfComponentPricesNotAvailable: return "Etf Component Prices Not Available";
+        case HaltCondition::EtfIivEtfComponentsPricesNotAvailable: return "ETF IIV / ETF Components Prices Not Available";
         case HaltCondition::CorporateAction: return "Corporate Action";
         case HaltCondition::NewSecurityOffering: return "New Security Offering";
-        case HaltCondition::IntradayIndicativeValueNotAvailable: return "Intraday Indicative Value Not Available";
-        case HaltCondition::Suspend: return "Suspend";
+        case HaltCondition::PrimaryListingExchangeDiscretionaryHalt: return "Primary Listing Exchange Discretionary Halt";
+        case HaltCondition::SuspendOperationalHalt: return "Suspend Operational Halt";
         case HaltCondition::MarketWideCircuitBreakerHaltLevel1: return "Market Wide Circuit Breaker Halt Level 1";
         case HaltCondition::MarketWideCircuitBreakerHaltLevel2: return "Market Wide Circuit Breaker Halt Level 2";
         case HaltCondition::MarketWideCircuitBreakerHaltLevel3: return "Market Wide Circuit Breaker Halt Level 3";

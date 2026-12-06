@@ -275,7 +275,7 @@ struct extension_number {
 
 // First Message Sequence Number: Sequence of the first message in the segment
 struct first_message_sequence_number {
-    using type = std::uint64_t;
+    using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
 
@@ -686,7 +686,7 @@ struct size_type {
 
 // Stream Offset: Byte offset of the data stream
 struct stream_offset {
-    using type = std::uint64_t;
+    using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
 
@@ -760,7 +760,7 @@ struct timestamp {
 
 // Trade Id: IEX Generated Identifier
 struct trade_id {
-    using type = std::uint64_t;
+    using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
 

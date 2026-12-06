@@ -59,8 +59,8 @@ static_assert(offsetof(underlying_value_bid_and_offer_message::fields_type, rese
 static_assert(offsetof(underlying_value_bid_and_offer_message::fields_type, index_value_denominator_code) == 15, "unexpected offset of underlying_value_bid_and_offer_message::fields_type::index_value_denominator_code");
 static_assert(offsetof(underlying_value_bid_and_offer_message::fields_type, bid_index_value) == 16, "unexpected offset of underlying_value_bid_and_offer_message::fields_type::bid_index_value");
 static_assert(offsetof(underlying_value_bid_and_offer_message::fields_type, offer_index_value) == 20, "unexpected offset of underlying_value_bid_and_offer_message::fields_type::offer_index_value");
-static_assert(sizeof(underlying_value_bid_and_offer_message::fields_type) == 28, "unexpected sizeof underlying_value_bid_and_offer_message::fields_type");
-static_assert(sizeof(underlying_value_bid_and_offer_message) == sizeof(obi_output::message_header) + sizeof(obi_output::underlying_value_message_type) + 28, "unexpected sizeof underlying_value_bid_and_offer_message");
+static_assert(sizeof(underlying_value_bid_and_offer_message::fields_type) == 24, "unexpected sizeof underlying_value_bid_and_offer_message::fields_type");
+static_assert(sizeof(underlying_value_bid_and_offer_message) == sizeof(obi_output::message_header) + sizeof(obi_output::underlying_value_message_type) + 24, "unexpected sizeof underlying_value_bid_and_offer_message");
 
 #pragma pack(pop)
 }

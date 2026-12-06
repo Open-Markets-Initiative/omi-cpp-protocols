@@ -256,7 +256,7 @@ struct Reader {
         values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.messageid"] = canonical::number(message.fields.message_id.get().value());
         values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.transactionid"] = canonical::number(message.fields.transaction_id.get().value());
         values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.participantreferencenumber"] = canonical::number(message.fields.participant_reference_number.get().value());
-        values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.securitysymbol"] = canonical::text(std::string(message.fields.security_symbol.get().value()), ' ', false);
+        values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.securitysymbol5"] = canonical::text(std::string(message.fields.security_symbol_5.get().value()), ' ', false);
         values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.bidpriceshort"] = canonical::scaled(message.fields.bid_price_short.get().value(), -2);
         values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.bidsizeshort"] = canonical::number(message.fields.bid_size_short.get().value());
         values[entry + ".categorypayload.quotemessage.quotemessagepayload.shortquotemessage.offerpriceshort"] = canonical::scaled(message.fields.offer_price_short.get().value(), -2);

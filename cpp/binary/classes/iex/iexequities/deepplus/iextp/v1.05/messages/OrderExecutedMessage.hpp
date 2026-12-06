@@ -26,7 +26,7 @@ class OrderExecutedMessage : public Message {
     static constexpr std::size_t wire_size = 45;
 
     OrderExecutedMessage() = default;
-    OrderExecutedMessage(const SaleConditionFlags& sale_condition_flags, std::chrono::nanoseconds timestamp, const std::string& symbol, std::uint64_t order_id_reference, std::uint32_t size, Decimal price, std::uint64_t trade_id);
+    OrderExecutedMessage(const SaleConditionFlags& sale_condition_flags, std::chrono::nanoseconds timestamp, const std::string& symbol, std::int64_t order_id_reference, std::uint32_t size, Decimal price, std::int64_t trade_id);
 
     // Sale Condition Flags: Sale Condition Flags
     const SaleConditionFlags& sale_condition_flags() const;
@@ -43,8 +43,8 @@ class OrderExecutedMessage : public Message {
     void set_symbol(const std::string& value);
 
     // Order Id Reference: Order ID of the referenced order
-    std::uint64_t order_id_reference() const;
-    void set_order_id_reference(std::uint64_t value);
+    std::int64_t order_id_reference() const;
+    void set_order_id_reference(std::int64_t value);
 
     // Size: Quoted size
     std::uint32_t size() const;
@@ -55,8 +55,8 @@ class OrderExecutedMessage : public Message {
     void set_price(Decimal value);
 
     // Trade Id: IEX Generated Identifier
-    std::uint64_t trade_id() const;
-    void set_trade_id(std::uint64_t value);
+    std::int64_t trade_id() const;
+    void set_trade_id(std::int64_t value);
 
     // Message
     MessageCode type() const override;
@@ -76,10 +76,10 @@ class OrderExecutedMessage : public Message {
     SaleConditionFlags sale_condition_flags_{};
     std::chrono::nanoseconds timestamp_{};
     std::string symbol_{};
-    std::uint64_t order_id_reference_{};
+    std::int64_t order_id_reference_{};
     std::uint32_t size_{};
     Decimal price_{ 0, -4 };
-    std::uint64_t trade_id_{};
+    std::int64_t trade_id_{};
 };
 
 } // namespace iex::iexequities::deepplus::iextp::v1_05

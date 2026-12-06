@@ -13,18 +13,18 @@ struct SettlementPrice {
     static constexpr std::size_t size =  8;
     static constexpr std::size_t precision = 4;
     static constexpr double denominator = 10000;
-    using type = std::uint64_t;
+    using type = std::int64_t;
 
     // default constructor
     constexpr SettlementPrice()
      : value{ 0 } {}
 
     // constructor for SettlementPrice field
-    constexpr explicit SettlementPrice(const std::uint64_t value)
+    constexpr explicit SettlementPrice(const std::int64_t value)
      : value{ value } {}
 
     // get underlying integer of SettlementPrice field
-    [[nodiscard]] std::uint64_t integer() const {
+    [[nodiscard]] std::int64_t integer() const {
         return value;
     }
 
@@ -34,6 +34,6 @@ struct SettlementPrice {
     }
 
   protected:
-    std::uint64_t value;
+    std::int64_t value;
 };
 }

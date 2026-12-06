@@ -36,7 +36,7 @@ class ModifyOrderLongMessage {
 
     std::uint32_t quantity_long() const { return wire::read_u32_le(at(12)); }
 
-    Decimal price_long() const { return Decimal(static_cast<std::int64_t>(wire::read_u64_le(at(16))), -4); }
+    Decimal price_long() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(16))), -4); }
 
     void print(std::ostream& out) const {
         out << "ModifyOrderLongMessage{";

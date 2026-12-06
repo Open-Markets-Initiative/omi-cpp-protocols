@@ -220,7 +220,7 @@ canonical::Listing read(const packet::Frame& frame) {
                 values[entry + ".categorypayload.quotemessage.quotemessagepayload.longquotemessage.primarylistingmarketparticipantid"] = canonical::text(canonical::character(message_2->primary_listing_market_participant_id.get()), {std::string_view(" ", 1)});
                 values[entry + ".categorypayload.quotemessage.quotemessagepayload.longquotemessage.financialstatusindicator"] = canonical::text(canonical::character(message_2->financial_status_indicator.get()));
                 values[entry + ".categorypayload.quotemessage.quotemessagepayload.longquotemessage.sipgeneratedmessageidentifier"] = canonical::text(canonical::character(message_2->sip_generated_message_identifier.get()), {std::string_view(" ", 1)});
-                values[entry + ".categorypayload.quotemessage.quotemessagepayload.longquotemessage.luldindicator"] = canonical::text(canonical::character(message_2->luld_indicator.get()));
+                values[entry + ".categorypayload.quotemessage.quotemessagepayload.longquotemessage.luldindicator"] = canonical::text(canonical::character(message_2->luld_indicator.get()), {std::string_view(" ", 1)});
                 values[entry + ".categorypayload.quotemessage.quotemessagepayload.longquotemessage.nationalbboluldindicator"] = canonical::text(canonical::character(message_2->national_bbo_luld_indicator.get()), {std::string_view(" ", 1)});
                 values[entry + ".categorypayload.quotemessage.quotemessagepayload.longquotemessage.nationalbboindicator"] = canonical::text(canonical::character(message_2->national_bbo_indicator.get()), {std::string_view(" ", 1)});
             } else if (message->quote_message_type.get() == 'Q') {

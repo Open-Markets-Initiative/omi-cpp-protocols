@@ -90,7 +90,7 @@ inline std::ostream& operator<<(std::ostream& os, const symbol_mapping_message& 
     os << "feed_symbol=\"" << msg.fields.feed_symbol.get_trimmed().value() << '"'
        << ",osi_symbol=\"" << msg.fields.osi_symbol.get_trimmed().value() << '"'
        << ",symbol_condition=\"" << pitch_complex::symbol_condition::to_string(msg.fields.symbol_condition.get().value()) << '"'
-       << ",underlying=\"" << msg.fields.underlying.get_trimmed().value() << '"'
+       << ",underlying=\"" << (msg.fields.underlying.get_trimmed().has_value() ? msg.fields.underlying.get_trimmed().value() : std::string_view("null")) << '"'
        ;
     return os;
 }
@@ -124,9 +124,9 @@ inline std::ostream& operator<<(std::ostream& os, const add_order_expanded_messa
        << ",quantity=" << msg.fields.quantity.get().value()
        << ",complex_instrument_id_8=\"" << msg.fields.complex_instrument_id_8.get_trimmed().value() << '"'
        << ",price=" << msg.fields.price.get().value()
-       << ",participant_id=\"" << msg.fields.participant_id.get_trimmed().value() << '"'
+       << ",participant_id=\"" << (msg.fields.participant_id.get_trimmed().has_value() ? msg.fields.participant_id.get_trimmed().value() : std::string_view("null")) << '"'
        << ",customer_indicator=\"" << pitch_complex::customer_indicator::to_string(msg.fields.customer_indicator.get().value()) << '"'
-       << ",client_id=\"" << msg.fields.client_id.get_trimmed().value() << '"'
+       << ",client_id=\"" << (msg.fields.client_id.get_trimmed().has_value() ? msg.fields.client_id.get_trimmed().value() : std::string_view("null")) << '"'
        ;
     return os;
 }
@@ -229,9 +229,9 @@ inline std::ostream& operator<<(std::ostream& os, const auction_notification_mes
        << ",price=" << msg.fields.price.get().value()
        << ",quantity=" << msg.fields.quantity.get().value()
        << ",customer_indicator=\"" << pitch_complex::customer_indicator::to_string(msg.fields.customer_indicator.get().value()) << '"'
-       << ",participant_id=\"" << msg.fields.participant_id.get_trimmed().value() << '"'
+       << ",participant_id=\"" << (msg.fields.participant_id.get_trimmed().has_value() ? msg.fields.participant_id.get_trimmed().value() : std::string_view("null")) << '"'
        << ",auction_end_offset=" << msg.fields.auction_end_offset.get().value()
-       << ",client_id=\"" << msg.fields.client_id.get_trimmed().value() << '"'
+       << ",client_id=\"" << (msg.fields.client_id.get_trimmed().has_value() ? msg.fields.client_id.get_trimmed().value() : std::string_view("null")) << '"'
        ;
     return os;
 }

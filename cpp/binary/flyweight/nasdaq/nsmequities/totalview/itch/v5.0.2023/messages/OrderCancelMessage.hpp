@@ -39,7 +39,7 @@ class OrderCancelMessage {
 
     std::uint64_t order_reference_number() const { return wire::read_u64_be(at(10)); }
 
-    std::uint32_t canceled_shares() const { return wire::read_u32_be(at(18)); }
+    std::uint32_t cancelled_shares() const { return wire::read_u32_be(at(18)); }
 
     void print(std::ostream& out) const {
         out << "OrderCancelMessage{";
@@ -51,8 +51,8 @@ class OrderCancelMessage {
         calendar::print(out, timestamp().count(), 1, "America/New_York");
         out << ", order_reference_number=";
         out << order_reference_number();
-        out << ", canceled_shares=";
-        out << canceled_shares();
+        out << ", cancelled_shares=";
+        out << cancelled_shares();
         out << '}';
     }
 

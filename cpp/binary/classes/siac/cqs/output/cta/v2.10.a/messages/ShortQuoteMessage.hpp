@@ -34,7 +34,7 @@ class ShortQuoteMessage : public QuoteMessagePayload {
     static constexpr QuoteMessagePayloadCode message_type = QuoteMessageType::ShortQuote;
 
     ShortQuoteMessage() = default;
-    ShortQuoteMessage(ParticipantId participant_id, const Timestamp1& timestamp_1, std::uint8_t message_id, std::uint32_t transaction_id, std::int64_t participant_reference_number, const std::string& security_symbol, Decimal bid_price_short, std::uint16_t bid_size_short, Decimal offer_price_short, std::uint16_t offer_size_short, PrimaryListingMarketParticipantId primary_listing_market_participant_id, NationalBboIndicator national_bbo_indicator, const std::optional<NationalBestBidLongAppendage>& national_best_bid_long_appendage, const std::optional<NationalBestOfferLongAppendage>& national_best_offer_long_appendage, const std::optional<NationalBestBidAndOfferLongAppendage>& national_best_bid_and_offer_long_appendage, const std::optional<NationalBestBidShortAppendage>& national_best_bid_short_appendage, const std::optional<NationalBestOfferShortAppendage>& national_best_offer_short_appendage, const std::optional<NationalBestBidAndOfferShortAppendage>& national_best_bid_and_offer_short_appendage);
+    ShortQuoteMessage(ParticipantId participant_id, const Timestamp1& timestamp_1, std::uint8_t message_id, std::uint32_t transaction_id, std::int64_t participant_reference_number, const std::string& security_symbol_5, Decimal bid_price_short, std::uint16_t bid_size_short, Decimal offer_price_short, std::uint16_t offer_size_short, PrimaryListingMarketParticipantId primary_listing_market_participant_id, NationalBboIndicator national_bbo_indicator, const std::optional<NationalBestBidLongAppendage>& national_best_bid_long_appendage, const std::optional<NationalBestOfferLongAppendage>& national_best_offer_long_appendage, const std::optional<NationalBestBidAndOfferLongAppendage>& national_best_bid_and_offer_long_appendage, const std::optional<NationalBestBidShortAppendage>& national_best_bid_short_appendage, const std::optional<NationalBestOfferShortAppendage>& national_best_offer_short_appendage, const std::optional<NationalBestBidAndOfferShortAppendage>& national_best_bid_and_offer_short_appendage);
 
     // Participant Id: Identifies the Participant or Processor that generated the message
     ParticipantId participant_id() const;
@@ -60,10 +60,10 @@ class ShortQuoteMessage : public QuoteMessagePayload {
     std::int64_t participant_reference_number() const;
     void set_participant_reference_number(std::int64_t value);
 
-    // Security Symbol: Contains the security symbol. Left justified, space-filled
-    const std::string& security_symbol() const;
-    std::string& security_symbol();
-    void set_security_symbol(const std::string& value);
+    // Security Symbol 5: Contains the security symbol. Left justified, space-filled
+    const std::string& security_symbol_5() const;
+    std::string& security_symbol_5();
+    void set_security_symbol_5(const std::string& value);
 
     // Bid Price Short: Represents the highest price a prospective buyer is prepared to pay at
     // a particular time for a security. Has implied 2 decimal places
@@ -144,7 +144,7 @@ class ShortQuoteMessage : public QuoteMessagePayload {
     std::uint8_t message_id_{};
     std::uint32_t transaction_id_{};
     std::int64_t participant_reference_number_{};
-    std::string security_symbol_{};
+    std::string security_symbol_5_{};
     Decimal bid_price_short_{ 0, -2 };
     std::uint16_t bid_size_short_{};
     Decimal offer_price_short_{ 0, -2 };

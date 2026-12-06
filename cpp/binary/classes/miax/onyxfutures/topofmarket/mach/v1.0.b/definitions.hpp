@@ -16,6 +16,7 @@
 #include "enums/PacketType.hpp"
 #include "enums/SettlementCurrency.hpp"
 #include "enums/SettlementPriceTypeCalcMethod.hpp"
+#include "enums/SpreadType.hpp"
 #include "enums/SystemStatus.hpp"
 #include "enums/TradingCollarVariationType.hpp"
 #include "enums/TradingStatus.hpp"

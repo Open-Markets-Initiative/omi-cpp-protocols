@@ -223,7 +223,7 @@ struct close {
 // Closing Only Indicator: Closing Only Indicator.
 struct closing_only_indicator {
     enum class type : char {
-        standard_series = '0',
+        normal_series = '0',
         closing_only_series = '1',
     };
 
@@ -364,6 +364,23 @@ struct end_seq_num {
     type value_;
 };
 
+// Eth Eligible: The Outright series for the underlying symbol is eligible for Extended Trading Sessions. 0 - Not eligible, 1 - Eligible.
+struct eth_eligible {
+    enum class type : std::uint8_t {
+        not_eligible = 0,
+        eligible = 1,
+    };
+
+    static constexpr std::size_t size = 1;
+
+    constexpr type value() const noexcept { return static_cast<type>(raw()); }
+    constexpr operator type() const noexcept { return value(); }
+    constexpr std::underlying_type_t<type> raw() const noexcept { return value_; }
+
+  protected:
+    std::underlying_type_t<type> value_;
+};
+
 // Exchange Code: For listed equity markets, the market where this symbol is listed.
 struct exchange_code {
     enum class type : char {
@@ -411,14 +428,14 @@ struct halt_condition {
         news_pending = 'P',
         luld_pause = 'M',
         equipment_changeover = 'X',
-        additional_information_requested = 'A',
+        sip_outage_material_sip_latency_or_extraordinary_market_activity = 'A',
         regulatory_concern = 'C',
         merger_effective = 'E',
-        etf_component_prices_not_available = 'F',
+        etf_iiv_etf_components_prices_not_available = 'F',
         corporate_action = 'N',
         new_security_offering = 'O',
-        intraday_indicative_value_not_available = 'V',
-        suspend = '6',
+        primary_listing_exchange_discretionary_halt = 'V',
+        suspend_operational_halt = '6',
         market_wide_circuit_breaker_halt_level_1 = '1',
         market_wide_circuit_breaker_halt_level_2 = '2',
         market_wide_circuit_breaker_halt_level_3 = '3',
@@ -515,6 +532,23 @@ struct last_symbol_seq_num {
 
   protected:
     type value_;
+};
+
+// Late Close Eligible: The Outright series for the underlying symbol is eligible for a later Core session close. 0 - Not eligible, 1 - Eligible.
+struct late_close_eligible {
+    enum class type : std::uint8_t {
+        not_eligible = 0,
+        eligible = 1,
+    };
+
+    static constexpr std::size_t size = 1;
+
+    constexpr type value() const noexcept { return static_cast<type>(raw()); }
+    constexpr operator type() const noexcept { return value(); }
+    constexpr std::underlying_type_t<type> raw() const noexcept { return value_; }
+
+  protected:
+    std::underlying_type_t<type> value_;
 };
 
 // Leg Ratio Qty: Leg Ratio. This field will repeat for each leg.
@@ -646,7 +680,7 @@ struct market_state {
         pre_opening = 'P',
         early_session = 'E',
         core_session = 'O',
-        late_session_non_nyse_only = 'L',
+        late_session = 'L',
         closed = 'X',
     };
 
@@ -727,6 +761,19 @@ struct message_type {
 
   protected:
     std::underlying_type_t<type> value_;
+};
+
+// Mpv: The minimum trade price increment for this security on the Pillar equity markets, in 100ths of a cent. Typically 1, or $0.0001, but for some Tick Pilot stocks, can be 500, or $0.05. Only populated for the Top and Deep feeds, not for the Complex feed.
+struct mpv {
+    using type = std::uint16_t;
+    static constexpr std::size_t size = 2;
+    static constexpr std::endian order = std::endian::little;
+
+    constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
+    constexpr operator type() const noexcept { return value(); }
+
+  protected:
+    type value_;
 };
 
 // Nanoseconds: The nanosecond offset from the Send Time
@@ -857,6 +904,26 @@ struct options_status_halt_condition {
     enum class type : char {
         series_not_delayedhalted = '~',
         option_series_is_halted = 'h',
+    };
+
+    static constexpr std::size_t size = 1;
+
+    constexpr type value() const noexcept { return static_cast<type>(raw()); }
+    constexpr operator type() const noexcept { return value(); }
+    constexpr std::underlying_type_t<type> raw() const noexcept { return value_; }
+
+  protected:
+    std::underlying_type_t<type> value_;
+};
+
+// Options Status Market State: The current Market State.
+struct options_status_market_state {
+    enum class type : char {
+        pre_opening = 'P',
+        core_session = 'O',
+        closed = 'X',
+        early_session_eth_eligible_only = 'E',
+        late_session_eth_eligible_only = 'L',
     };
 
     static constexpr std::size_t size = 1;
@@ -1228,19 +1295,6 @@ struct round_lot {
     std::underlying_type_t<type> value_;
 };
 
-// Second Reserved 2: Reserved for future use.
-struct second_reserved_2 {
-    using type = std::uint16_t;
-    static constexpr std::size_t size = 2;
-    static constexpr std::endian order = std::endian::big;
-
-    constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
-    constexpr operator type() const noexcept { return value(); }
-
-  protected:
-    type value_;
-};
-
 // Second Reserved 4: Reserved for future use
 struct second_reserved_4 {
     using type = std::uint32_t;
@@ -1272,7 +1326,8 @@ struct security_status {
     enum class type : char {
         trading_halt = '4',
         resume = '5',
-        suspend = '6',
+        suspend_operational_halt = '6',
+        core_pre_opening_eth_eligible_only = '7',
         short_sale_restriction_activated_day_1 = 'A',
         short_sale_restriction_continued_day_2 = 'C',
         short_sale_restriction_deactivated = 'D',
@@ -1372,9 +1427,12 @@ struct series_status {
         trading_halt = '4',
         resume = '5',
         suspend = '6',
+        core_pre_opening_eth_eligible_only = '7',
         pre_opening = 'P',
         begin_accepting_orders = 'B',
+        early_session_eth_eligible_only = 'E',
         core_session = 'O',
+        late_session_eth_eligible_only = 'L',
         closed = 'X',
     };
 
@@ -1394,6 +1452,7 @@ struct series_type {
         standard = 0,
         flex = 1,
         flex_percentage = 2,
+        binary = 4,
     };
 
     static constexpr std::size_t size = 1;
@@ -1495,12 +1554,13 @@ struct ssr_state {
 struct ssr_triggering_exchange_id {
     enum class type : char {
         nyse_american = 'A',
-        nasdaq_omx_bx = 'B',
+        nasdaq_omx_tx = 'B',
         nyse_national = 'C',
         finra = 'D',
         txse = 'F',
         n24x = 'G',
-        ise = 'I',
+        miax_pearl = 'H',
+        nasdaq_ise = 'I',
         cboe_edga = 'J',
         cboe_edgx = 'K',
         ltse = 'L',
@@ -1510,13 +1570,12 @@ struct ssr_triggering_exchange_id {
         nasdaq = 'Q',
         cts = 'S',
         nasdaq_omx = 'T',
+        memx = 'U',
         iex = 'V',
         cbsx = 'W',
         nasdaq_omx_psx = 'X',
         cboe_byx = 'Y',
         cboe_bzx = 'Z',
-        miax = 'H',
-        memx = 'U',
         no_value_value = ' ',
     };
 
@@ -1551,10 +1610,10 @@ struct status {
         rejected_due_to_maximum_sequence_range = '3',
         rejected_due_to_maximum_request_in_a_day = '4',
         rejected_due_to_maximum_number_of_refresh_requests_in_a_day = '5',
-        rejected_request_message_seq_num_ttl_is_too_old = '6',
+        rejected_request_message_seq_num_ttl_time_to_live_is_too_old_use_refresh_to_recover_current_state_if_necessary = '6',
         rejected_due_to_an_invalid_channel_id = '7',
         rejected_due_to_an_invalid_product_id = '8',
-        rejected_due_to_invalid_msg_type_or_mismatch_between_msg_type_and_msg_size = '9',
+        rejected_due_to_1_invalid_msg_type_or_2_mismatch_between_msg_type_and_msg_size = '9',
     };
 
     static constexpr std::size_t size = 1;
@@ -1625,19 +1684,6 @@ struct system_id {
     static constexpr std::size_t size = 1;
 
     constexpr type value() const noexcept { return value_; }
-    constexpr operator type() const noexcept { return value(); }
-
-  protected:
-    type value_;
-};
-
-// Third Reserved 2: Reserved for future use.
-struct third_reserved_2 {
-    using type = std::uint16_t;
-    static constexpr std::size_t size = 2;
-    static constexpr std::endian order = std::endian::big;
-
-    constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
     constexpr operator type() const noexcept { return value(); }
 
   protected:
@@ -1798,6 +1844,19 @@ struct underlying_symbol {
 
   protected:
     std::array<char, 11> value_;
+};
+
+// Unit Of Trade: The Unit of Trade in shares for this security on the Pillar equity markets. Valid values are 1, 10, 50 and 100. Only populated for the Top and Deep feeds, not for the Complex feed.
+struct unit_of_trade {
+    using type = std::uint16_t;
+    static constexpr std::size_t size = 2;
+    static constexpr std::endian order = std::endian::little;
+
+    constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
+    constexpr operator type() const noexcept { return value(); }
+
+  protected:
+    type value_;
 };
 
 // Upper Collar: Legal width bid for option
@@ -2580,7 +2639,7 @@ struct options_status_message {
         series_index,
         series_seq_num,
         series_status,
-        market_state,
+        options_status_market_state,
         options_status_halt_condition>;
 
     // the member of the type asked for
@@ -2593,7 +2652,7 @@ struct options_status_message {
     PILLARFIELD(series_index);
     PILLARFIELD(series_seq_num);
     PILLARFIELD(series_status);
-    PILLARFIELD(market_state);
+    PILLARFIELD(options_status_market_state);
     PILLARFIELD(options_status_halt_condition);
 };
 
@@ -2740,9 +2799,10 @@ struct symbol_index_mapping_message {
         prev_close_volume,
         price_resolution,
         round_lot,
-        reserved_2,
-        second_reserved_2,
-        third_reserved_2>;
+        mpv,
+        unit_of_trade,
+        late_close_eligible,
+        eth_eligible>;
 
     // the member of the type asked for
     template <typename Field>
@@ -2762,9 +2822,10 @@ struct symbol_index_mapping_message {
     PILLARFIELD(prev_close_volume);
     PILLARFIELD(price_resolution);
     PILLARFIELD(round_lot);
-    PILLARFIELD(reserved_2);
-    PILLARFIELD(second_reserved_2);
-    PILLARFIELD(third_reserved_2);
+    PILLARFIELD(mpv);
+    PILLARFIELD(unit_of_trade);
+    PILLARFIELD(late_close_eligible);
+    PILLARFIELD(eth_eligible);
 };
 
 static_assert(sizeof(symbol_index_mapping_message) == symbol_index_mapping_message::size, "symbol_index_mapping_message lies over its bytes exactly");

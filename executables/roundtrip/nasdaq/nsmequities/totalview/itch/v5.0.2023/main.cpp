@@ -267,7 +267,7 @@ std::unique_ptr<protocol::PacketMessage> build_PayloadOrderCancelMessage() {
     message->set_tracking_number(static_cast<std::uint16_t>(2));
     message->set_timestamp(std::chrono::nanoseconds{3});
     message->set_order_reference_number(static_cast<std::uint64_t>(4));
-    message->set_canceled_shares(static_cast<std::uint32_t>(5));
+    message->set_cancelled_shares(static_cast<std::uint32_t>(5));
     return message;
 }
 
@@ -995,8 +995,8 @@ int check_PayloadOrderCancelMessage(const protocol::PacketMessage* read) {
         std::printf("FAIL PayloadOrderCancelMessage: order_reference_number does not read as it was written\n");
         ++failures;
     }
-    if (!(message->canceled_shares() == static_cast<std::uint32_t>(5))) {
-        std::printf("FAIL PayloadOrderCancelMessage: canceled_shares does not read as it was written\n");
+    if (!(message->cancelled_shares() == static_cast<std::uint32_t>(5))) {
+        std::printf("FAIL PayloadOrderCancelMessage: cancelled_shares does not read as it was written\n");
         ++failures;
     }
     return failures;

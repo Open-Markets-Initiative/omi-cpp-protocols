@@ -3,6 +3,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <optional>
 #include "../cache/Required.hpp"
 
 namespace jpx::osederivatives::geniuminet::itch::v5_0_6 {
@@ -12,19 +13,21 @@ struct equilibrium_price {
 
     static constexpr const char* name = "equilibrium_price";
     static constexpr std::size_t size = 4;
-    static constexpr bool is_optional = false;
+    static constexpr bool is_optional = true;
+    static constexpr std::int32_t null_value = -2147483648;
 
-    using result_type = required<std::int32_t>;
+    using result_type = std::optional<std::int32_t>;
     using storage_type = result_type;
 
-    constexpr equilibrium_price()
-     : value{ 0 } {}
+    equilibrium_price()
+     : value{ static_cast<std::int32_t>(__builtin_bswap32(null_value)) } {}
 
     equilibrium_price(std::int32_t v)
      : value{ static_cast<std::int32_t>(__builtin_bswap32(v)) } {}
 
     [[nodiscard]] result_type get() const {
-        return result_type{static_cast<std::int32_t>(__builtin_bswap32(value))};
+        auto host = static_cast<std::int32_t>(__builtin_bswap32(value));
+        return host == null_value ? std::nullopt : result_type{host};
     }
 
     void set(std::int32_t v) {
@@ -35,7 +38,11 @@ struct equilibrium_price {
         if (value.has_value())
             set(value.value());
         else
-            set(0);
+            set(null_value);
+    }
+
+    void set_null() {
+        value = static_cast<std::int32_t>(__builtin_bswap32(null_value));
     }
 
   protected:

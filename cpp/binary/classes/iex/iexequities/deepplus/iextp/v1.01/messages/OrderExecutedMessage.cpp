@@ -7,7 +7,7 @@
 
 namespace iex::iexequities::deepplus::iextp::v1_01 {
 
-OrderExecutedMessage::OrderExecutedMessage(const SaleConditionFlags& sale_condition_flags, std::chrono::nanoseconds timestamp, const std::string& symbol, std::uint64_t order_id_reference, std::uint32_t size, Decimal price, std::uint64_t trade_id)
+OrderExecutedMessage::OrderExecutedMessage(const SaleConditionFlags& sale_condition_flags, std::chrono::nanoseconds timestamp, const std::string& symbol, std::int64_t order_id_reference, std::uint32_t size, Decimal price, std::int64_t trade_id)
   : sale_condition_flags_(sale_condition_flags), timestamp_(timestamp), symbol_(symbol), order_id_reference_(order_id_reference), size_(size), price_(price), trade_id_(trade_id) {}
 
 const SaleConditionFlags& OrderExecutedMessage::sale_condition_flags() const { return sale_condition_flags_; }
@@ -21,8 +21,8 @@ const std::string& OrderExecutedMessage::symbol() const { return symbol_; }
 std::string& OrderExecutedMessage::symbol() { return symbol_; }
 void OrderExecutedMessage::set_symbol(const std::string& value) { symbol_ = value; }
 
-std::uint64_t OrderExecutedMessage::order_id_reference() const { return order_id_reference_; }
-void OrderExecutedMessage::set_order_id_reference(std::uint64_t value) { order_id_reference_ = value; }
+std::int64_t OrderExecutedMessage::order_id_reference() const { return order_id_reference_; }
+void OrderExecutedMessage::set_order_id_reference(std::int64_t value) { order_id_reference_ = value; }
 
 std::uint32_t OrderExecutedMessage::size() const { return size_; }
 void OrderExecutedMessage::set_size(std::uint32_t value) { size_ = value; }
@@ -30,8 +30,8 @@ void OrderExecutedMessage::set_size(std::uint32_t value) { size_ = value; }
 Decimal OrderExecutedMessage::price() const { return price_; }
 void OrderExecutedMessage::set_price(Decimal value) { price_ = value; }
 
-std::uint64_t OrderExecutedMessage::trade_id() const { return trade_id_; }
-void OrderExecutedMessage::set_trade_id(std::uint64_t value) { trade_id_ = value; }
+std::int64_t OrderExecutedMessage::trade_id() const { return trade_id_; }
+void OrderExecutedMessage::set_trade_id(std::int64_t value) { trade_id_ = value; }
 
 MessageCode OrderExecutedMessage::type() const { return message_type; }
 
@@ -49,7 +49,7 @@ std::size_t OrderExecutedMessage::decode(const std::byte* data, std::size_t leng
     symbol_ = wire::read_text(data + offset, 8, ' ');
     offset += 8;
 
-    order_id_reference_ = wire::read_u64_le(data + offset);
+    order_id_reference_ = wire::read_i64_le(data + offset);
     offset += 8;
 
     size_ = wire::read_u32_le(data + offset);
@@ -58,7 +58,7 @@ std::size_t OrderExecutedMessage::decode(const std::byte* data, std::size_t leng
     price_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -4);
     offset += 8;
 
-    trade_id_ = wire::read_u64_le(data + offset);
+    trade_id_ = wire::read_i64_le(data + offset);
     offset += 8;
 
     return offset;
@@ -76,7 +76,7 @@ std::size_t OrderExecutedMessage::encode(std::byte* data, std::size_t capacity) 
     wire::write_text(data + offset, 8, ' ', symbol_);
     offset += 8;
 
-    wire::write_u64_le(data + offset, static_cast<std::uint64_t>(order_id_reference_));
+    wire::write_i64_le(data + offset, static_cast<std::int64_t>(order_id_reference_));
     offset += 8;
 
     wire::write_u32_le(data + offset, static_cast<std::uint32_t>(size_));
@@ -85,7 +85,7 @@ std::size_t OrderExecutedMessage::encode(std::byte* data, std::size_t capacity) 
     wire::write_i64_le(data + offset, static_cast<std::int64_t>(price_.mantissa()));
     offset += 8;
 
-    wire::write_u64_le(data + offset, static_cast<std::uint64_t>(trade_id_));
+    wire::write_i64_le(data + offset, static_cast<std::int64_t>(trade_id_));
     offset += 8;
 
     return offset;

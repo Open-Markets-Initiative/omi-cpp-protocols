@@ -14,4 +14,4 @@ packet.messages.message[0].payload.addordershortmessage.sideindicator = B
 packet.messages.message[0].payload.addordershortmessage.quantityshort = 100
 packet.messages.message[0].payload.addordershortmessage.symbolshort = UBR
 packet.messages.message[0].payload.addordershortmessage.priceshort = 24.1
-packet.messages.message[0].payload.addordershortmessage.addorderflags.display = 1
+packet.messages.message[0].payload.addordershortmessage.addflags.display = 1

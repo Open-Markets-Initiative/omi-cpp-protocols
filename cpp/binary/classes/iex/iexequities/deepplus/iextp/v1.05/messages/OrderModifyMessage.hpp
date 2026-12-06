@@ -27,7 +27,7 @@ class OrderModifyMessage : public Message {
     static constexpr std::size_t wire_size = 37;
 
     OrderModifyMessage() = default;
-    OrderModifyMessage(const ModifyFlags& modify_flags, std::chrono::nanoseconds timestamp, const std::string& symbol, std::uint64_t order_id_reference, std::uint32_t size, Decimal price);
+    OrderModifyMessage(const ModifyFlags& modify_flags, std::chrono::nanoseconds timestamp, const std::string& symbol, std::int64_t order_id_reference, std::uint32_t size, Decimal price);
 
     // Modify Flags: Modify Flags
     const ModifyFlags& modify_flags() const;
@@ -44,8 +44,8 @@ class OrderModifyMessage : public Message {
     void set_symbol(const std::string& value);
 
     // Order Id Reference: Order ID of the referenced order
-    std::uint64_t order_id_reference() const;
-    void set_order_id_reference(std::uint64_t value);
+    std::int64_t order_id_reference() const;
+    void set_order_id_reference(std::int64_t value);
 
     // Size: Quoted size
     std::uint32_t size() const;
@@ -73,7 +73,7 @@ class OrderModifyMessage : public Message {
     ModifyFlags modify_flags_{};
     std::chrono::nanoseconds timestamp_{};
     std::string symbol_{};
-    std::uint64_t order_id_reference_{};
+    std::int64_t order_id_reference_{};
     std::uint32_t size_{};
     Decimal price_{ 0, -4 };
 };

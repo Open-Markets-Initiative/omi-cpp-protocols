@@ -67,15 +67,85 @@ class EquityAndIndexEndOfDaySummaryMessage {
 
     PremiumPriceDenominatorCode premium_price_denominator_code() const { return static_cast<PremiumPriceDenominatorCode>(wire::read_char(at(31))); }
 
-    std::int32_t open_price() const { return wire::read_i32_be(at(32)); }
+    // the exponent premium_price_denominator_code states, or 0 for a code it does not state
+    static constexpr int open_price_exponent(char code) {
+        switch (code) {
+            case 'A': return -1;
+            case 'B': return -2;
+            case 'C': return -3;
+            case 'D': return -4;
+            case 'E': return -5;
+            case 'F': return -6;
+            case 'G': return -7;
+            case 'I': return 0;
+            default: return 0;
+        }
+    }
+    Decimal open_price() const { return Decimal(static_cast<std::int64_t>(wire::read_i32_be(at(32))), open_price_exponent(static_cast<char>(premium_price_denominator_code()))); }
 
-    std::int32_t high_price() const { return wire::read_i32_be(at(36)); }
+    // the exponent premium_price_denominator_code states, or 0 for a code it does not state
+    static constexpr int high_price_exponent(char code) {
+        switch (code) {
+            case 'A': return -1;
+            case 'B': return -2;
+            case 'C': return -3;
+            case 'D': return -4;
+            case 'E': return -5;
+            case 'F': return -6;
+            case 'G': return -7;
+            case 'I': return 0;
+            default: return 0;
+        }
+    }
+    Decimal high_price() const { return Decimal(static_cast<std::int64_t>(wire::read_i32_be(at(36))), high_price_exponent(static_cast<char>(premium_price_denominator_code()))); }
 
-    std::int32_t low_price() const { return wire::read_i32_be(at(40)); }
+    // the exponent premium_price_denominator_code states, or 0 for a code it does not state
+    static constexpr int low_price_exponent(char code) {
+        switch (code) {
+            case 'A': return -1;
+            case 'B': return -2;
+            case 'C': return -3;
+            case 'D': return -4;
+            case 'E': return -5;
+            case 'F': return -6;
+            case 'G': return -7;
+            case 'I': return 0;
+            default: return 0;
+        }
+    }
+    Decimal low_price() const { return Decimal(static_cast<std::int64_t>(wire::read_i32_be(at(40))), low_price_exponent(static_cast<char>(premium_price_denominator_code()))); }
 
-    std::int32_t last_price() const { return wire::read_i32_be(at(44)); }
+    // the exponent premium_price_denominator_code states, or 0 for a code it does not state
+    static constexpr int last_price_exponent(char code) {
+        switch (code) {
+            case 'A': return -1;
+            case 'B': return -2;
+            case 'C': return -3;
+            case 'D': return -4;
+            case 'E': return -5;
+            case 'F': return -6;
+            case 'G': return -7;
+            case 'I': return 0;
+            default: return 0;
+        }
+    }
+    Decimal last_price() const { return Decimal(static_cast<std::int64_t>(wire::read_i32_be(at(44))), last_price_exponent(static_cast<char>(premium_price_denominator_code()))); }
 
-    std::int32_t net_change() const { return wire::read_i32_be(at(48)); }
+    // the exponent premium_price_denominator_code states, or 0 for a code it does not state
+    static constexpr int net_change_exponent(char code) {
+        switch (code) {
+            case 'A': return -1;
+            case 'B': return -2;
+            case 'C': return -3;
+            case 'D': return -4;
+            case 'E': return -5;
+            case 'F': return -6;
+            case 'G': return -7;
+            case 'I': return 0;
+            default: return 0;
+        }
+    }
+    Decimal net_change() const { return Decimal(static_cast<std::int64_t>(wire::read_i32_be(at(48))), net_change_exponent(static_cast<char>(premium_price_denominator_code()))); }
 
     UnderlyingPriceDenominatorCode underlying_price_denominator_code() const { return static_cast<UnderlyingPriceDenominatorCode>(wire::read_char(at(52))); }
 
@@ -96,9 +166,37 @@ class EquityAndIndexEndOfDaySummaryMessage {
     }
     Decimal underlying_price() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_be(at(53))), underlying_price_exponent(static_cast<char>(underlying_price_denominator_code()))); }
 
-    std::int32_t bid_price() const { return wire::read_i32_be(at(61)); }
+    // the exponent premium_price_denominator_code states, or 0 for a code it does not state
+    static constexpr int bid_price_exponent(char code) {
+        switch (code) {
+            case 'A': return -1;
+            case 'B': return -2;
+            case 'C': return -3;
+            case 'D': return -4;
+            case 'E': return -5;
+            case 'F': return -6;
+            case 'G': return -7;
+            case 'I': return 0;
+            default: return 0;
+        }
+    }
+    Decimal bid_price() const { return Decimal(static_cast<std::int64_t>(wire::read_i32_be(at(61))), bid_price_exponent(static_cast<char>(premium_price_denominator_code()))); }
 
-    std::int32_t offer_price() const { return wire::read_i32_be(at(65)); }
+    // the exponent premium_price_denominator_code states, or 0 for a code it does not state
+    static constexpr int offer_price_exponent(char code) {
+        switch (code) {
+            case 'A': return -1;
+            case 'B': return -2;
+            case 'C': return -3;
+            case 'D': return -4;
+            case 'E': return -5;
+            case 'F': return -6;
+            case 'G': return -7;
+            case 'I': return 0;
+            default: return 0;
+        }
+    }
+    Decimal offer_price() const { return Decimal(static_cast<std::int64_t>(wire::read_i32_be(at(65))), offer_price_exponent(static_cast<char>(premium_price_denominator_code()))); }
 
     void print(std::ostream& out) const {
         out << "EquityAndIndexEndOfDaySummaryMessage{";

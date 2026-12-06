@@ -13,13 +13,10 @@
 #include "../enums/ParticipantId.hpp"
 #include "../structs/Timestamp1.hpp"
 #include "../enums/InstrumentType.hpp"
-#include "../structs/SaleCondition4.hpp"
 #include "../common/Decimal.hpp"
-#include "../enums/StopStockIndicator.hpp"
-#include "../enums/TradeThroughExemptIndicator.hpp"
-#include "../enums/ShortSaleRestrictionIndicator.hpp"
+#include "../structs/CorrectedPriorDayTradeDateAndTime.hpp"
 #include "../enums/TradeReportingFacilityId.hpp"
-#include "../structs/PriorDayTradeDateAndTime.hpp"
+#include "../structs/OriginalPriorDayTradeDateAndTime.hpp"
 
 namespace siac::cts::output::cta::v2_11_b {
 
@@ -35,9 +32,9 @@ class FractionalPriorDayTradeCorrectionMessage {
     std::span<const std::byte> bytes() const noexcept { return bytes_; }
 
     // the bytes every FractionalPriorDayTradeCorrectionMessage has, which a reader checks before it views them
-    static constexpr std::size_t minimum_size = 67;
-    static constexpr std::size_t fixed_size = 67;
-    std::size_t encoded_size() const { return 67; }
+    static constexpr std::size_t minimum_size = 99;
+    static constexpr std::size_t fixed_size = 99;
+    std::size_t encoded_size() const { return 99; }
 
     ParticipantId participant_id() const { return static_cast<ParticipantId>(wire::read_char(at(0))); }
 
@@ -53,23 +50,39 @@ class FractionalPriorDayTradeCorrectionMessage {
 
     InstrumentType instrument_type() const { return static_cast<InstrumentType>(wire::read_char(at(33))); }
 
-    SaleCondition4 sale_condition_4() const { return SaleCondition4{ bytes_.subspan(34) }; }
+    std::string_view corrected_sale_condition() const { return view::text(at(34), 4, ' '); }
 
-    Decimal trade_price() const { return Decimal(static_cast<std::int64_t>(wire::read_u64_be(at(38))), -6); }
+    Decimal corrected_trade_price() const { return Decimal(static_cast<std::int64_t>(wire::read_u64_be(at(38))), -6); }
 
-    Decimal fractional_trade_volume() const { return Decimal(static_cast<std::int64_t>(wire::read_u64_be(at(46))), -6); }
+    Decimal corrected_fractional_trade_volume() const { return Decimal(static_cast<std::int64_t>(wire::read_u64_be(at(46))), -6); }
 
-    std::uint8_t sellers_sale_days() const { return wire::read_u8(at(54)); }
+    std::uint8_t corrected_sellers_sale_days() const { return wire::read_u8(at(54)); }
 
-    StopStockIndicator stop_stock_indicator() const { return static_cast<StopStockIndicator>(wire::read_char(at(55))); }
+    char corrected_stop_stock_indicator() const { return wire::read_char(at(55)); }
 
-    TradeThroughExemptIndicator trade_through_exempt_indicator() const { return static_cast<TradeThroughExemptIndicator>(wire::read_char(at(56))); }
+    char corrected_trade_through_exempt_indicator() const { return wire::read_char(at(56)); }
 
-    ShortSaleRestrictionIndicator short_sale_restriction_indicator() const { return static_cast<ShortSaleRestrictionIndicator>(wire::read_char(at(57))); }
+    char corrected_short_sale_restriction_indicator() const { return wire::read_char(at(57)); }
 
-    TradeReportingFacilityId trade_reporting_facility_id() const { return static_cast<TradeReportingFacilityId>(wire::read_char(at(58))); }
+    CorrectedPriorDayTradeDateAndTime corrected_prior_day_trade_date_and_time() const { return CorrectedPriorDayTradeDateAndTime{ bytes_.subspan(58) }; }
 
-    PriorDayTradeDateAndTime prior_day_trade_date_and_time() const { return PriorDayTradeDateAndTime{ bytes_.subspan(59) }; }
+    TradeReportingFacilityId trade_reporting_facility_id() const { return static_cast<TradeReportingFacilityId>(wire::read_char(at(66))); }
+
+    std::string_view original_sale_condition() const { return view::text(at(67), 4, ' '); }
+
+    Decimal original_trade_price() const { return Decimal(static_cast<std::int64_t>(wire::read_u64_be(at(71))), -6); }
+
+    Decimal original_fractional_trade_volume() const { return Decimal(static_cast<std::int64_t>(wire::read_u64_be(at(79))), -6); }
+
+    std::uint8_t original_sellers_sale_days() const { return wire::read_u8(at(87)); }
+
+    char original_stop_stock_indicator() const { return wire::read_char(at(88)); }
+
+    char original_trade_through_exempt_indicator() const { return wire::read_char(at(89)); }
+
+    char original_short_sale_restriction_indicator() const { return wire::read_char(at(90)); }
+
+    OriginalPriorDayTradeDateAndTime original_prior_day_trade_date_and_time() const { return OriginalPriorDayTradeDateAndTime{ bytes_.subspan(91) }; }
 
     void print(std::ostream& out) const {
         out << "FractionalPriorDayTradeCorrectionMessage{";
@@ -87,24 +100,40 @@ class FractionalPriorDayTradeCorrectionMessage {
         print::text(out, security_symbol());
         out << ", instrument_type=";
         out << instrument_type();
-        out << ", sale_condition_4=";
-        sale_condition_4().print(out);
-        out << ", trade_price=";
-        out << trade_price();
-        out << ", fractional_trade_volume=";
-        out << fractional_trade_volume();
-        out << ", sellers_sale_days=";
-        out << static_cast<int>(sellers_sale_days());
-        out << ", stop_stock_indicator=";
-        out << stop_stock_indicator();
-        out << ", trade_through_exempt_indicator=";
-        out << trade_through_exempt_indicator();
-        out << ", short_sale_restriction_indicator=";
-        out << short_sale_restriction_indicator();
+        out << ", corrected_sale_condition=";
+        print::text(out, corrected_sale_condition());
+        out << ", corrected_trade_price=";
+        out << corrected_trade_price();
+        out << ", corrected_fractional_trade_volume=";
+        out << corrected_fractional_trade_volume();
+        out << ", corrected_sellers_sale_days=";
+        out << static_cast<int>(corrected_sellers_sale_days());
+        out << ", corrected_stop_stock_indicator=";
+        print::character(out, corrected_stop_stock_indicator());
+        out << ", corrected_trade_through_exempt_indicator=";
+        print::character(out, corrected_trade_through_exempt_indicator());
+        out << ", corrected_short_sale_restriction_indicator=";
+        print::character(out, corrected_short_sale_restriction_indicator());
+        out << ", corrected_prior_day_trade_date_and_time=";
+        corrected_prior_day_trade_date_and_time().print(out);
         out << ", trade_reporting_facility_id=";
         out << trade_reporting_facility_id();
-        out << ", prior_day_trade_date_and_time=";
-        prior_day_trade_date_and_time().print(out);
+        out << ", original_sale_condition=";
+        print::text(out, original_sale_condition());
+        out << ", original_trade_price=";
+        out << original_trade_price();
+        out << ", original_fractional_trade_volume=";
+        out << original_fractional_trade_volume();
+        out << ", original_sellers_sale_days=";
+        out << static_cast<int>(original_sellers_sale_days());
+        out << ", original_stop_stock_indicator=";
+        print::character(out, original_stop_stock_indicator());
+        out << ", original_trade_through_exempt_indicator=";
+        print::character(out, original_trade_through_exempt_indicator());
+        out << ", original_short_sale_restriction_indicator=";
+        print::character(out, original_short_sale_restriction_indicator());
+        out << ", original_prior_day_trade_date_and_time=";
+        original_prior_day_trade_date_and_time().print(out);
         out << '}';
     }
 

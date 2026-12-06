@@ -12,6 +12,7 @@ enum class SeriesType : std::uint8_t {
     Standard = 0,       // Standard
     Flex = 1,           // Flex
     FlexPercentage = 2, // Flex Percentage
+    Binary = 4,         // Binary
 };
 
 // The documented name of a code, or empty for one the specification does not list

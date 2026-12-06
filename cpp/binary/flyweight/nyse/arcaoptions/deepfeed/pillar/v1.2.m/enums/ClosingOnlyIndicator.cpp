@@ -5,7 +5,7 @@ namespace nyse::arcaoptions::deepfeed::pillar::v1_2_m {
 
 std::string_view to_string(ClosingOnlyIndicator value) {
     switch (value) {
-        case ClosingOnlyIndicator::StandardSeries: return "Standard Series";
+        case ClosingOnlyIndicator::NormalSeries: return "Normal Series";
         case ClosingOnlyIndicator::ClosingOnlySeries: return "Closing Only Series";
         default: return {};
     }

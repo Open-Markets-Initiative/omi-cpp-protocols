@@ -16,7 +16,7 @@
 #include "../types/CorrectedStopStockIndicator.hpp"
 #include "../types/CorrectedTradeThroughExemptIndicator.hpp"
 #include "../types/CorrectedShortSaleRestrictionIndicator.hpp"
-#include "../structs/CorrectedPriorDayTradeDateAndTime.hpp"
+#include "../types/CorrectedPriorDayTradeDateAndTimeOptional.hpp"
 #include "../types/TradeReportingFacilityId.hpp"
 #include "../types/OriginalSaleCondition.hpp"
 #include "../types/OriginalTradePrice.hpp"
@@ -25,7 +25,7 @@
 #include "../types/OriginalStopStockIndicator.hpp"
 #include "../types/OriginalTradeThroughExemptIndicator.hpp"
 #include "../types/OriginalShortSaleRestrictionIndicator.hpp"
-#include "../structs/OriginalPriorDayTradeDateAndTime.hpp"
+#include "../types/OriginalPriorDayTradeDateAndTimeOptional.hpp"
 #include "../types/MessageLength.hpp"
 #include "../types/MessageCategory.hpp"
 #include "../types/PriorDayMessageType.hpp"
@@ -54,7 +54,7 @@ struct prior_day_trade_correction_message {
         cta_output::corrected_stop_stock_indicator corrected_stop_stock_indicator;
         cta_output::corrected_trade_through_exempt_indicator corrected_trade_through_exempt_indicator;
         cta_output::corrected_short_sale_restriction_indicator corrected_short_sale_restriction_indicator;
-        cta_output::corrected_prior_day_trade_date_and_time corrected_prior_day_trade_date_and_time;
+        cta_output::corrected_prior_day_trade_date_and_time_optional corrected_prior_day_trade_date_and_time;
         cta_output::trade_reporting_facility_id trade_reporting_facility_id;
         cta_output::original_sale_condition original_sale_condition;
         cta_output::original_trade_price original_trade_price;
@@ -63,7 +63,7 @@ struct prior_day_trade_correction_message {
         cta_output::original_stop_stock_indicator original_stop_stock_indicator;
         cta_output::original_trade_through_exempt_indicator original_trade_through_exempt_indicator;
         cta_output::original_short_sale_restriction_indicator original_short_sale_restriction_indicator;
-        cta_output::original_prior_day_trade_date_and_time original_prior_day_trade_date_and_time;
+        cta_output::original_prior_day_trade_date_and_time_optional original_prior_day_trade_date_and_time;
     };
 
     // Transport framing: message size precedes the SBE header on the wire

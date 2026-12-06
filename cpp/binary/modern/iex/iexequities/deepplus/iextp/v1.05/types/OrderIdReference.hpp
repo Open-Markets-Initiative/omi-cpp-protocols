@@ -11,22 +11,22 @@ struct OrderIdReference {
 
     static constexpr const char* name = "Order Id Reference";
     static constexpr std::size_t size =  8;
-    using type = std::uint64_t;
+    using type = std::int64_t;
 
     // default constructor
     constexpr OrderIdReference()
      : value{ 0 } {}
 
     // standard constructor
-    constexpr explicit OrderIdReference(const std::uint64_t value)
+    constexpr explicit OrderIdReference(const std::int64_t value)
      : value{ value } {}
 
     // get value of OrderIdReference field
-    [[nodiscard]] std::uint64_t get() const {
+    [[nodiscard]] std::int64_t get() const {
         return value;
     }
 
   protected:
-    std::uint64_t value;
+    std::int64_t value;
 };
 }

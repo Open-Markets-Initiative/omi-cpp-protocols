@@ -64,7 +64,7 @@ struct Reader {
         values[entry + ".payload.addorderlongmessage.quantity"] = canonical::number(message.fields.quantity.get().value());
         values[entry + ".payload.addorderlongmessage.symbolshort"] = canonical::text(std::string(message.fields.symbol_short.get().value()), ' ', false);
         values[entry + ".payload.addorderlongmessage.price"] = canonical::scaled(message.fields.price.get().value(), -4);
-        values[entry + ".payload.addorderlongmessage.addorderflags.display"] = canonical::number(static_cast<std::uint64_t>(message.fields.add_order_flags.has_display()));
+        values[entry + ".payload.addorderlongmessage.addflags.display"] = canonical::number(static_cast<std::uint64_t>(message.fields.add_flags.has_display()));
     }
 
     void on_message(const protocol::add_order_short_message& message, std::uint64_t, const protocol::packet_header&) {
@@ -78,7 +78,7 @@ struct Reader {
         values[entry + ".payload.addordershortmessage.quantityshort"] = canonical::number(message.fields.quantity_short.get().value());
         values[entry + ".payload.addordershortmessage.symbolshort"] = canonical::text(std::string(message.fields.symbol_short.get().value()), ' ', false);
         values[entry + ".payload.addordershortmessage.priceshort"] = canonical::scaled(message.fields.price_short.get().value(), -2);
-        values[entry + ".payload.addordershortmessage.addorderflags.display"] = canonical::number(static_cast<std::uint64_t>(message.fields.add_order_flags.has_display()));
+        values[entry + ".payload.addordershortmessage.addflags.display"] = canonical::number(static_cast<std::uint64_t>(message.fields.add_flags.has_display()));
     }
 
     void on_message(const protocol::add_order_expanded_message& message, std::uint64_t, const protocol::packet_header&) {
@@ -92,9 +92,7 @@ struct Reader {
         values[entry + ".payload.addorderexpandedmessage.quantity"] = canonical::number(message.fields.quantity.get().value());
         values[entry + ".payload.addorderexpandedmessage.symbollong"] = canonical::text(std::string(message.fields.symbol_long.get().value()), ' ', false);
         values[entry + ".payload.addorderexpandedmessage.price"] = canonical::scaled(message.fields.price.get().value(), -4);
-        values[entry + ".payload.addorderexpandedmessage.addorderflags.display"] = canonical::number(static_cast<std::uint64_t>(message.fields.add_order_flags.has_display()));
-        values[entry + ".payload.addorderexpandedmessage.participantid"] = canonical::text(std::string(message.fields.participant_id.get().value()), ' ', false);
-        values[entry + ".payload.addorderexpandedmessage.customerindicator"] = canonical::text(canonical::character(message.fields.customer_indicator.get().value()), ' ', false);
+        values[entry + ".payload.addorderexpandedmessage.addflags.display"] = canonical::number(static_cast<std::uint64_t>(message.fields.add_flags.has_display()));
     }
 
     void on_message(const protocol::order_executed_message& message, std::uint64_t, const protocol::packet_header&) {
@@ -150,8 +148,8 @@ struct Reader {
         values[entry + ".payload.modifyorderlongmessage.orderid"] = canonical::number(message.fields.order_id.get().value());
         values[entry + ".payload.modifyorderlongmessage.quantity"] = canonical::number(message.fields.quantity.get().value());
         values[entry + ".payload.modifyorderlongmessage.price"] = canonical::scaled(message.fields.price.get().value(), -4);
-        values[entry + ".payload.modifyorderlongmessage.modifyorderflags.display"] = canonical::number(static_cast<std::uint64_t>(message.fields.modify_order_flags.has_display()));
-        values[entry + ".payload.modifyorderlongmessage.modifyorderflags.priority"] = canonical::number(static_cast<std::uint64_t>(message.fields.modify_order_flags.has_priority()));
+        values[entry + ".payload.modifyorderlongmessage.modifyflags.display"] = canonical::number(static_cast<std::uint64_t>(message.fields.modify_flags.has_display()));
+        values[entry + ".payload.modifyorderlongmessage.modifyflags.priority"] = canonical::number(static_cast<std::uint64_t>(message.fields.modify_flags.has_priority()));
     }
 
     void on_message(const protocol::modify_order_short_message& message, std::uint64_t, const protocol::packet_header&) {
@@ -163,8 +161,8 @@ struct Reader {
         values[entry + ".payload.modifyordershortmessage.orderid"] = canonical::number(message.fields.order_id.get().value());
         values[entry + ".payload.modifyordershortmessage.quantityshort"] = canonical::number(message.fields.quantity_short.get().value());
         values[entry + ".payload.modifyordershortmessage.priceshort"] = canonical::scaled(message.fields.price_short.get().value(), -2);
-        values[entry + ".payload.modifyordershortmessage.modifyorderflags.display"] = canonical::number(static_cast<std::uint64_t>(message.fields.modify_order_flags.has_display()));
-        values[entry + ".payload.modifyordershortmessage.modifyorderflags.priority"] = canonical::number(static_cast<std::uint64_t>(message.fields.modify_order_flags.has_priority()));
+        values[entry + ".payload.modifyordershortmessage.modifyflags.display"] = canonical::number(static_cast<std::uint64_t>(message.fields.modify_flags.has_display()));
+        values[entry + ".payload.modifyordershortmessage.modifyflags.priority"] = canonical::number(static_cast<std::uint64_t>(message.fields.modify_flags.has_priority()));
     }
 
     void on_message(const protocol::delete_order_message& message, std::uint64_t, const protocol::packet_header&) {

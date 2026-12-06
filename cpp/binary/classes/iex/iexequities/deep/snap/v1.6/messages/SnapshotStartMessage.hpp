@@ -23,12 +23,12 @@ class SnapshotStartMessage : public Message {
     static constexpr std::size_t wire_size = 8;
 
     SnapshotStartMessage() = default;
-    SnapshotStartMessage(std::uint64_t snapshot_length);
+    SnapshotStartMessage(std::int64_t snapshot_length);
 
     // Snapshot Length: Length in bytes of the complete Snapshot Response including the
     // Snapshot Start message, all Snapshot Data messages, and the Snapshot End message
-    std::uint64_t snapshot_length() const;
-    void set_snapshot_length(std::uint64_t value);
+    std::int64_t snapshot_length() const;
+    void set_snapshot_length(std::int64_t value);
 
     // Message
     MessageCode type() const override;
@@ -45,7 +45,7 @@ class SnapshotStartMessage : public Message {
     bool operator!=(const SnapshotStartMessage& other) const;
 
   private:
-    std::uint64_t snapshot_length_{};
+    std::int64_t snapshot_length_{};
 };
 
 } // namespace iex::iexequities::deep::snap::v1_6

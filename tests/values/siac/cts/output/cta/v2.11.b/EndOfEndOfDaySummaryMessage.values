@@ -25,7 +25,7 @@ packet.message[0].categorypayload.summarymessage.summarymessagepayload.fractiona
 packet.message[0].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.securitysymbol = JBS
 packet.message[0].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.instrumenttype = 0
 packet.message[0].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.summaryparticipantid = P
-packet.message[0].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.previousclosepricedate = 0
+packet.message[0].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.previousclosepricedate = (null)
 packet.message[0].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.lastprice = 17.545
 packet.message[0].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.highprice = 17.66
 packet.message[0].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.lowprice = 17.425
@@ -47,7 +47,7 @@ packet.message[1].categorypayload.summarymessage.summarymessagepayload.fractiona
 packet.message[1].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.securitysymbol = JBS
 packet.message[1].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.instrumenttype = 0
 packet.message[1].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.summaryparticipantid = T
-packet.message[1].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.previousclosepricedate = 0
+packet.message[1].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.previousclosepricedate = (null)
 packet.message[1].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.lastprice = 17.545
 packet.message[1].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.highprice = 17.66
 packet.message[1].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.lowprice = 17.425
@@ -69,7 +69,7 @@ packet.message[2].categorypayload.summarymessage.summarymessagepayload.fractiona
 packet.message[2].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.securitysymbol = JBS
 packet.message[2].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.instrumenttype = 0
 packet.message[2].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.summaryparticipantid = U
-packet.message[2].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.previousclosepricedate = 0
+packet.message[2].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.previousclosepricedate = (null)
 packet.message[2].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.lastprice = 17.55
 packet.message[2].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.highprice = 17.65
 packet.message[2].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.lowprice = 17.43
@@ -91,7 +91,7 @@ packet.message[3].categorypayload.summarymessage.summarymessagepayload.fractiona
 packet.message[3].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.securitysymbol = JBS
 packet.message[3].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.instrumenttype = 0
 packet.message[3].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.summaryparticipantid = V
-packet.message[3].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.previousclosepricedate = 0
+packet.message[3].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.previousclosepricedate = (null)
 packet.message[3].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.lastprice = 17.545
 packet.message[3].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.highprice = 17.64
 packet.message[3].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.lowprice = 17.425
@@ -113,7 +113,7 @@ packet.message[4].categorypayload.summarymessage.summarymessagepayload.fractiona
 packet.message[4].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.securitysymbol = JBS
 packet.message[4].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.instrumenttype = 0
 packet.message[4].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.summaryparticipantid = X
-packet.message[4].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.previousclosepricedate = 0
+packet.message[4].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.previousclosepricedate = (null)
 packet.message[4].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.lastprice = 17.54
 packet.message[4].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.highprice = 17.65
 packet.message[4].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.lowprice = 17.46
@@ -135,7 +135,7 @@ packet.message[5].categorypayload.summarymessage.summarymessagepayload.fractiona
 packet.message[5].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.securitysymbol = JBS
 packet.message[5].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.instrumenttype = 0
 packet.message[5].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.summaryparticipantid = Y
-packet.message[5].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.previousclosepricedate = 0
+packet.message[5].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.previousclosepricedate = (null)
 packet.message[5].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.lastprice = 17.55
 packet.message[5].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.highprice = 17.635
 packet.message[5].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.lowprice = 17.43
@@ -157,7 +157,7 @@ packet.message[6].categorypayload.summarymessage.summarymessagepayload.fractiona
 packet.message[6].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.securitysymbol = JBS
 packet.message[6].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.instrumenttype = 0
 packet.message[6].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.summaryparticipantid = Z
-packet.message[6].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.previousclosepricedate = 0
+packet.message[6].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.previousclosepricedate = (null)
 packet.message[6].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.lastprice = 17.545
 packet.message[6].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.highprice = 17.63
 packet.message[6].categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.lowprice = 17.425

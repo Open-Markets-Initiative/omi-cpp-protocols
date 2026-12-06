@@ -15,6 +15,7 @@
 #include "../enums/SecurityUpdateAction.hpp"
 #include "../enums/SecurityType.hpp"
 #include "../common/Decimal.hpp"
+#include "../enums/SecurityValidityTimestamp.hpp"
 #include "../enums/IssueDate.hpp"
 #include "../enums/MaturityDate.hpp"
 #include "../enums/StartDate.hpp"
@@ -81,7 +82,7 @@ class SecurityDefinitionMessage {
 
     std::optional<Decimal> price_divisor() const { return wire::nullable_decimal(wire::read_i64_le(at(68)), static_cast<std::int64_t>(-9223372036854775807LL - 1), -8); }
 
-    std::optional<std::int64_t> security_validity_timestamp() const { return wire::nullable(wire::read_i64_le(at(76)), static_cast<std::int64_t>(-9223372036854775807LL - 1)); }
+    std::optional<SecurityValidityTimestamp> security_validity_timestamp() const { return wire::nullable_enum<SecurityValidityTimestamp>(wire::read_i64_le(at(76)), static_cast<std::int64_t>(-9223372036854775807LL - 1)); }
 
     std::optional<std::uint64_t> no_shares_issued() const { return wire::nullable(wire::read_u64_le(at(84)), static_cast<std::uint64_t>(0ULL)); }
 

@@ -559,8 +559,8 @@ struct buy_sell_indicator {
     std::underlying_type_t<type> value_;
 };
 
-// Canceled Shares: The number of shares being removed from the display size of the order as the result of a cancellation.
-struct canceled_shares {
+// Cancelled Shares: The number of shares being removed from the display size of the order as the result of a cancellation.
+struct cancelled_shares {
     using type = std::uint32_t;
     static constexpr std::size_t size = 4;
     static constexpr std::endian order = std::endian::big;
@@ -1953,7 +1953,7 @@ struct order_cancel_message {
         tracking_number,
         timestamp,
         order_reference_number,
-        canceled_shares>;
+        cancelled_shares>;
 
     // the member of the type asked for
     template <typename Field>
@@ -1964,7 +1964,7 @@ struct order_cancel_message {
     ITCHFIELD(tracking_number);
     ITCHFIELD(timestamp);
     ITCHFIELD(order_reference_number);
-    ITCHFIELD(canceled_shares);
+    ITCHFIELD(cancelled_shares);
 };
 
 static_assert(sizeof(order_cancel_message) == order_cancel_message::size, "order_cancel_message lies over its bytes exactly");
@@ -2371,7 +2371,7 @@ struct stock_directory_message {
 
 static_assert(sizeof(stock_directory_message) == stock_directory_message::size, "stock_directory_message lies over its bytes exactly");
 
-// System Event Message: Reflects the number of seconds past midnight that the Timestamp message was generated.
+// System Event Message: The system event message type is used to signal a market or data feed handler event.
 struct system_event_message {
     static constexpr std::string_view name = "System Event Message";
     static constexpr std::size_t size = 11;

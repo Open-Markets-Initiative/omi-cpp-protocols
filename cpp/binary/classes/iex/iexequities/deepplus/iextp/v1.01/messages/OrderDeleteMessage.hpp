@@ -25,7 +25,7 @@ class OrderDeleteMessage : public Message {
     static constexpr std::size_t wire_size = 25;
 
     OrderDeleteMessage() = default;
-    OrderDeleteMessage(const std::array<std::byte, 1>& reserved_1, std::chrono::nanoseconds timestamp, const std::string& symbol, std::uint64_t order_id_reference);
+    OrderDeleteMessage(const std::array<std::byte, 1>& reserved_1, std::chrono::nanoseconds timestamp, const std::string& symbol, std::int64_t order_id_reference);
 
     // Reserved 1: Reserved for future use
     const std::array<std::byte, 1>& reserved_1() const;
@@ -42,8 +42,8 @@ class OrderDeleteMessage : public Message {
     void set_symbol(const std::string& value);
 
     // Order Id Reference: Order ID of the referenced order
-    std::uint64_t order_id_reference() const;
-    void set_order_id_reference(std::uint64_t value);
+    std::int64_t order_id_reference() const;
+    void set_order_id_reference(std::int64_t value);
 
     // Message
     MessageCode type() const override;
@@ -63,7 +63,7 @@ class OrderDeleteMessage : public Message {
     std::array<std::byte, 1> reserved_1_{};
     std::chrono::nanoseconds timestamp_{};
     std::string symbol_{};
-    std::uint64_t order_id_reference_{};
+    std::int64_t order_id_reference_{};
 };
 
 } // namespace iex::iexequities::deepplus::iextp::v1_01

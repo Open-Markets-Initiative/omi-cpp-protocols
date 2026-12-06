@@ -322,8 +322,7 @@ inline std::ostream& operator<<(std::ostream& os, const prior_day_trade_correcti
        << ",corrected_trade.stop_stock_indicator=\"" << cta_output::stop_stock_indicator::to_string(msg.fields.corrected_trade.stop_stock_indicator.get().value()) << '"'
        << ",corrected_trade.trade_through_exempt_indicator=\"" << cta_output::trade_through_exempt_indicator::to_string(msg.fields.corrected_trade.trade_through_exempt_indicator.get().value()) << '"'
        << ",corrected_trade.short_sale_restriction_indicator=\"" << cta_output::short_sale_restriction_indicator::to_string(msg.fields.corrected_trade.short_sale_restriction_indicator.get().value()) << '"'
-       << ",corrected_trade.prior_day_trade_date_and_time.seconds=" << msg.fields.corrected_trade.prior_day_trade_date_and_time.seconds.get().value()
-       << ",corrected_trade.prior_day_trade_date_and_time.nanoseconds=" << msg.fields.corrected_trade.prior_day_trade_date_and_time.nanoseconds.get().value()
+       << ",corrected_trade.prior_day_trade_date_and_time=" << (msg.fields.corrected_trade.prior_day_trade_date_and_time.get().has_value() ? std::to_string(msg.fields.corrected_trade.prior_day_trade_date_and_time.get().value()) : std::string_view("null"))
        << ",trade_reporting_facility_id=\"" << cta_output::trade_reporting_facility_id::to_string(msg.fields.trade_reporting_facility_id.get().value()) << '"'
        << ",original_trade.sale_conditions.category_1=\"" << msg.fields.original_trade.sale_conditions.category_1.get().value() << '"'
        << ",original_trade.sale_conditions.category_2=\"" << cta_output::category_2::to_string(msg.fields.original_trade.sale_conditions.category_2.get().value()) << '"'
@@ -335,8 +334,7 @@ inline std::ostream& operator<<(std::ostream& os, const prior_day_trade_correcti
        << ",original_trade.stop_stock_indicator=\"" << cta_output::stop_stock_indicator::to_string(msg.fields.original_trade.stop_stock_indicator.get().value()) << '"'
        << ",original_trade.trade_through_exempt_indicator=\"" << cta_output::trade_through_exempt_indicator::to_string(msg.fields.original_trade.trade_through_exempt_indicator.get().value()) << '"'
        << ",original_trade.short_sale_restriction_indicator=\"" << cta_output::short_sale_restriction_indicator::to_string(msg.fields.original_trade.short_sale_restriction_indicator.get().value()) << '"'
-       << ",original_trade.prior_day_trade_date_and_time.seconds=" << msg.fields.original_trade.prior_day_trade_date_and_time.seconds.get().value()
-       << ",original_trade.prior_day_trade_date_and_time.nanoseconds=" << msg.fields.original_trade.prior_day_trade_date_and_time.nanoseconds.get().value()
+       << ",original_trade.prior_day_trade_date_and_time=" << (msg.fields.original_trade.prior_day_trade_date_and_time.get().has_value() ? std::to_string(msg.fields.original_trade.prior_day_trade_date_and_time.get().value()) : std::string_view("null"))
        ;
     return os;
 }
@@ -360,8 +358,7 @@ inline std::ostream& operator<<(std::ostream& os, const prior_day_trade_message&
        << ",trade_through_exempt_indicator=\"" << cta_output::trade_through_exempt_indicator::to_string(msg.fields.trade_through_exempt_indicator.get().value()) << '"'
        << ",short_sale_restriction_indicator=\"" << cta_output::short_sale_restriction_indicator::to_string(msg.fields.short_sale_restriction_indicator.get().value()) << '"'
        << ",trade_reporting_facility_id=\"" << cta_output::trade_reporting_facility_id::to_string(msg.fields.trade_reporting_facility_id.get().value()) << '"'
-       << ",prior_day_trade_date_and_time.seconds=" << msg.fields.prior_day_trade_date_and_time.seconds.get().value()
-       << ",prior_day_trade_date_and_time.nanoseconds=" << msg.fields.prior_day_trade_date_and_time.nanoseconds.get().value()
+       << ",prior_day_trade_date_and_time=" << (msg.fields.prior_day_trade_date_and_time.get().has_value() ? std::to_string(msg.fields.prior_day_trade_date_and_time.get().value()) : std::string_view("null"))
        ;
     return os;
 }
@@ -385,8 +382,7 @@ inline std::ostream& operator<<(std::ostream& os, const prior_day_trade_cancel_e
        << ",trade_through_exempt_indicator=\"" << cta_output::trade_through_exempt_indicator::to_string(msg.fields.trade_through_exempt_indicator.get().value()) << '"'
        << ",short_sale_restriction_indicator=\"" << cta_output::short_sale_restriction_indicator::to_string(msg.fields.short_sale_restriction_indicator.get().value()) << '"'
        << ",trade_reporting_facility_id=\"" << cta_output::trade_reporting_facility_id::to_string(msg.fields.trade_reporting_facility_id.get().value()) << '"'
-       << ",prior_day_trade_date_and_time.seconds=" << msg.fields.prior_day_trade_date_and_time.seconds.get().value()
-       << ",prior_day_trade_date_and_time.nanoseconds=" << msg.fields.prior_day_trade_date_and_time.nanoseconds.get().value()
+       << ",prior_day_trade_date_and_time=" << (msg.fields.prior_day_trade_date_and_time.get().has_value() ? std::to_string(msg.fields.prior_day_trade_date_and_time.get().value()) : std::string_view("null"))
        << ",cancel_error_action=\"" << cta_output::cancel_error_action::to_string(msg.fields.cancel_error_action.get().value()) << '"'
        ;
     return os;
@@ -506,8 +502,7 @@ inline std::ostream& operator<<(std::ostream& os, const trade_correction_message
        << ",corrected_trade.stop_stock_indicator=\"" << cta_output::stop_stock_indicator::to_string(msg.fields.corrected_trade.stop_stock_indicator.get().value()) << '"'
        << ",corrected_trade.trade_through_exempt_indicator=\"" << cta_output::trade_through_exempt_indicator::to_string(msg.fields.corrected_trade.trade_through_exempt_indicator.get().value()) << '"'
        << ",corrected_trade.short_sale_restriction_indicator=\"" << cta_output::short_sale_restriction_indicator::to_string(msg.fields.corrected_trade.short_sale_restriction_indicator.get().value()) << '"'
-       << ",corrected_trade.prior_day_trade_date_and_time.seconds=" << msg.fields.corrected_trade.prior_day_trade_date_and_time.seconds.get().value()
-       << ",corrected_trade.prior_day_trade_date_and_time.nanoseconds=" << msg.fields.corrected_trade.prior_day_trade_date_and_time.nanoseconds.get().value()
+       << ",corrected_trade.prior_day_trade_date_and_time=" << (msg.fields.corrected_trade.prior_day_trade_date_and_time.get().has_value() ? std::to_string(msg.fields.corrected_trade.prior_day_trade_date_and_time.get().value()) : std::string_view("null"))
        << ",trade_reporting_facility_id=\"" << cta_output::trade_reporting_facility_id::to_string(msg.fields.trade_reporting_facility_id.get().value()) << '"'
        << ",timestamp_2=" << (msg.fields.timestamp_2.get().has_value() ? std::to_string(msg.fields.timestamp_2.get().value()) : std::string_view("null"))
        << ",original_participant_reference_number=" << msg.fields.original_participant_reference_number.get().value()
@@ -521,8 +516,7 @@ inline std::ostream& operator<<(std::ostream& os, const trade_correction_message
        << ",original_trade.stop_stock_indicator=\"" << cta_output::stop_stock_indicator::to_string(msg.fields.original_trade.stop_stock_indicator.get().value()) << '"'
        << ",original_trade.trade_through_exempt_indicator=\"" << cta_output::trade_through_exempt_indicator::to_string(msg.fields.original_trade.trade_through_exempt_indicator.get().value()) << '"'
        << ",original_trade.short_sale_restriction_indicator=\"" << cta_output::short_sale_restriction_indicator::to_string(msg.fields.original_trade.short_sale_restriction_indicator.get().value()) << '"'
-       << ",original_trade.prior_day_trade_date_and_time.seconds=" << msg.fields.original_trade.prior_day_trade_date_and_time.seconds.get().value()
-       << ",original_trade.prior_day_trade_date_and_time.nanoseconds=" << msg.fields.original_trade.prior_day_trade_date_and_time.nanoseconds.get().value()
+       << ",original_trade.prior_day_trade_date_and_time=" << (msg.fields.original_trade.prior_day_trade_date_and_time.get().has_value() ? std::to_string(msg.fields.original_trade.prior_day_trade_date_and_time.get().value()) : std::string_view("null"))
        << ",primary_listing_market_participant_id=\"" << cta_output::primary_listing_market_participant_id::to_string(msg.fields.primary_listing_market_participant_id.get().value()) << '"'
        << ",financial_status_indicator=\"" << cta_output::financial_status_indicator::to_string(msg.fields.financial_status_indicator.get().value()) << '"'
        << ",consolidated_data.previous_close_price_date=" << msg.fields.consolidated_data.previous_close_price_date.get().value()

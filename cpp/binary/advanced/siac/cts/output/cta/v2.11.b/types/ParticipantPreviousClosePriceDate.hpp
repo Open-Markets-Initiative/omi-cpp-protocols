@@ -3,6 +3,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <optional>
 #include "../cache/Required.hpp"
 
 namespace siac::cts::output::cta::v2_11_b {
@@ -12,19 +13,21 @@ struct participant_previous_close_price_date {
 
     static constexpr const char* name = "participant_previous_close_price_date";
     static constexpr std::size_t size = 4;
-    static constexpr bool is_optional = false;
+    static constexpr bool is_optional = true;
+    static constexpr std::uint32_t null_value = 0;
 
-    using result_type = required<std::uint32_t>;
+    using result_type = std::optional<std::uint32_t>;
     using storage_type = result_type;
 
-    constexpr participant_previous_close_price_date()
-     : value{ 0 } {}
+    participant_previous_close_price_date()
+     : value{ static_cast<std::uint32_t>(__builtin_bswap32(null_value)) } {}
 
     participant_previous_close_price_date(std::uint32_t v)
      : value{ static_cast<std::uint32_t>(__builtin_bswap32(v)) } {}
 
     [[nodiscard]] result_type get() const {
-        return result_type{static_cast<std::uint32_t>(__builtin_bswap32(value))};
+        auto host = static_cast<std::uint32_t>(__builtin_bswap32(value));
+        return host == null_value ? std::nullopt : result_type{host};
     }
 
     void set(std::uint32_t v) {
@@ -35,7 +38,11 @@ struct participant_previous_close_price_date {
         if (value.has_value())
             set(value.value());
         else
-            set(0);
+            set(null_value);
+    }
+
+    void set_null() {
+        value = static_cast<std::uint32_t>(__builtin_bswap32(null_value));
     }
 
   protected:

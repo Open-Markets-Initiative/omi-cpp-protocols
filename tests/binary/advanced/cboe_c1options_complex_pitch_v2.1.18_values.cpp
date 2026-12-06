@@ -89,7 +89,6 @@ struct Reader {
         values[entry + ".payload.symbolmappingmessage.feedsymbol"] = canonical::text(std::string(message.fields.feed_symbol.get().value()), ' ', false);
         values[entry + ".payload.symbolmappingmessage.osisymbol"] = canonical::text(std::string(message.fields.osi_symbol.get().value()), ' ', false);
         values[entry + ".payload.symbolmappingmessage.symbolcondition"] = canonical::text(canonical::character(message.fields.symbol_condition.get().value()), ' ', false);
-        values[entry + ".payload.symbolmappingmessage.underlying"] = canonical::text(std::string(message.fields.underlying.get().value()), ' ', false);
     }
 
     void on_message(const protocol::add_order_long_message& message, std::uint64_t, const protocol::packet_header&) {
@@ -129,9 +128,7 @@ struct Reader {
         values[entry + ".payload.addorderexpandedmessage.quantity"] = canonical::number(message.fields.quantity.get().value());
         values[entry + ".payload.addorderexpandedmessage.complexinstrumentid8"] = canonical::text(std::string(message.fields.complex_instrument_id_8.get().value()), ' ', false);
         values[entry + ".payload.addorderexpandedmessage.price"] = canonical::scaled(message.fields.price.get().value(), -4);
-        values[entry + ".payload.addorderexpandedmessage.participantid"] = canonical::text(std::string(message.fields.participant_id.get().value()), ' ', false);
         values[entry + ".payload.addorderexpandedmessage.customerindicator"] = canonical::text(canonical::character(message.fields.customer_indicator.get().value()), ' ', false);
-        values[entry + ".payload.addorderexpandedmessage.clientid"] = canonical::text(std::string(message.fields.client_id.get().value()), ' ', false);
     }
 
     void on_message(const protocol::order_executed_message& message, std::uint64_t, const protocol::packet_header&) {
@@ -254,9 +251,7 @@ struct Reader {
         values[entry + ".payload.auctionnotificationmessage.price"] = canonical::scaled(message.fields.price.get().value(), -4);
         values[entry + ".payload.auctionnotificationmessage.quantity"] = canonical::number(message.fields.quantity.get().value());
         values[entry + ".payload.auctionnotificationmessage.customerindicator"] = canonical::text(canonical::character(message.fields.customer_indicator.get().value()), ' ', false);
-        values[entry + ".payload.auctionnotificationmessage.participantid"] = canonical::text(std::string(message.fields.participant_id.get().value()), ' ', false);
         values[entry + ".payload.auctionnotificationmessage.auctionendoffset"] = canonical::number(message.fields.auction_end_offset.get().value());
-        values[entry + ".payload.auctionnotificationmessage.clientid"] = canonical::text(std::string(message.fields.client_id.get().value()), ' ', false);
     }
 
     void on_message(const protocol::auction_cancel_message& message, std::uint64_t, const protocol::packet_header&) {

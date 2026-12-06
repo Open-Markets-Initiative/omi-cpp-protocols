@@ -288,7 +288,7 @@ struct extension_number {
 
 // First Message Sequence Number: Sequence of the first message in the segment
 struct first_message_sequence_number {
-    using type = std::uint64_t;
+    using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
 
@@ -503,7 +503,7 @@ struct message_type {
 
 // Minimum Sequence Number: Minimum sequence number useable by the client, zero returns the latest snapshot available
 struct minimum_sequence_number {
-    using type = std::uint64_t;
+    using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
 
@@ -780,7 +780,7 @@ struct size_type {
 
 // Snapshot Length: Length in bytes of the complete Snapshot Response including the Snapshot Start message, all Snapshot Data messages, and the Snapshot End message
 struct snapshot_length {
-    using type = std::uint64_t;
+    using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
 
@@ -793,7 +793,7 @@ struct snapshot_length {
 
 // Snapshot Sequence Number: Sequence at which the snapshot was created
 struct snapshot_sequence_number {
-    using type = std::uint64_t;
+    using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
 
@@ -806,7 +806,7 @@ struct snapshot_sequence_number {
 
 // Stream Offset: Byte offset of the data stream
 struct stream_offset {
-    using type = std::uint64_t;
+    using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
 
@@ -880,7 +880,7 @@ struct timestamp {
 
 // Trade Id: IEX Generated Identifier
 struct trade_id {
-    using type = std::uint64_t;
+    using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
 

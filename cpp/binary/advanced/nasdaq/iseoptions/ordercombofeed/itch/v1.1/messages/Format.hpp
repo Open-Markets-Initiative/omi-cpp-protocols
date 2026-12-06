@@ -82,9 +82,9 @@ inline std::ostream& operator<<(std::ostream& os, const complex_strategy_order_o
        << ",exec_flag=\"" << itch_ordercombofeed::exec_flag::to_string(msg.fields.exec_flag.get().value()) << '"'
        << ",order_capacity=\"" << itch_ordercombofeed::order_capacity::to_string(msg.fields.order_capacity.get().value()) << '"'
        << ",scope=\"" << itch_ordercombofeed::scope::to_string(msg.fields.scope.get().value()) << '"'
-       << ",owner_id=\"" << msg.fields.owner_id.get_trimmed().value() << '"'
-       << ",giveup=\"" << msg.fields.giveup.get_trimmed().value() << '"'
-       << ",cmta=\"" << msg.fields.cmta.get_trimmed().value() << '"'
+       << ",owner_id=\"" << (msg.fields.owner_id.get_trimmed().has_value() ? msg.fields.owner_id.get_trimmed().value() : std::string_view("null")) << '"'
+       << ",giveup=\"" << (msg.fields.giveup.get_trimmed().has_value() ? msg.fields.giveup.get_trimmed().value() : std::string_view("null")) << '"'
+       << ",cmta=\"" << (msg.fields.cmta.get_trimmed().has_value() ? msg.fields.cmta.get_trimmed().value() : std::string_view("null")) << '"'
        ;
     return os;
 }
@@ -100,9 +100,9 @@ inline std::ostream& operator<<(std::ostream& os, const complex_strategy_auction
        << ",exec_flag=\"" << itch_ordercombofeed::exec_flag::to_string(msg.fields.exec_flag.get().value()) << '"'
        << ",order_capacity=\"" << itch_ordercombofeed::order_capacity::to_string(msg.fields.order_capacity.get().value()) << '"'
        << ",scope=\"" << itch_ordercombofeed::scope::to_string(msg.fields.scope.get().value()) << '"'
-       << ",owner_id=\"" << msg.fields.owner_id.get_trimmed().value() << '"'
-       << ",giveup=\"" << msg.fields.giveup.get_trimmed().value() << '"'
-       << ",cmta=\"" << msg.fields.cmta.get_trimmed().value() << '"'
+       << ",owner_id=\"" << (msg.fields.owner_id.get_trimmed().has_value() ? msg.fields.owner_id.get_trimmed().value() : std::string_view("null")) << '"'
+       << ",giveup=\"" << (msg.fields.giveup.get_trimmed().has_value() ? msg.fields.giveup.get_trimmed().value() : std::string_view("null")) << '"'
+       << ",cmta=\"" << (msg.fields.cmta.get_trimmed().has_value() ? msg.fields.cmta.get_trimmed().value() : std::string_view("null")) << '"'
        << ",auction_event=\"" << itch_ordercombofeed::auction_event::to_string(msg.fields.auction_event.get().value()) << '"'
        << ",auction_type=\"" << itch_ordercombofeed::auction_type::to_string(msg.fields.auction_type.get().value()) << '"'
        << ",number_of_responses=" << static_cast<unsigned>(msg.fields.number_of_responses.get().value())

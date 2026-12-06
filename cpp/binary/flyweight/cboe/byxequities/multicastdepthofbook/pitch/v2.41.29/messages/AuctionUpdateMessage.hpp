@@ -12,6 +12,7 @@
 #include "../common/Print.hpp"
 #include "../common/View.hpp"
 #include "../enums/AuctionType.hpp"
+#include "../common/Decimal.hpp"
 
 namespace cboe::byxequities::multicastdepthofbook::pitch::v2_41_29 {
 
@@ -38,15 +39,15 @@ class AuctionUpdateMessage {
 
     AuctionType auction_type() const { return static_cast<AuctionType>(wire::read_char(at(12))); }
 
-    std::uint64_t reference_price() const { return wire::read_u64_le(at(13)); }
+    Decimal reference_price() const { return Decimal(static_cast<std::int64_t>(wire::read_u64_le(at(13))), -4); }
 
     std::uint32_t buy_shares() const { return wire::read_u32_le(at(21)); }
 
     std::uint32_t sell_shares() const { return wire::read_u32_le(at(25)); }
 
-    std::uint64_t indicative_price() const { return wire::read_u64_le(at(29)); }
+    Decimal indicative_price() const { return Decimal(static_cast<std::int64_t>(wire::read_u64_le(at(29))), -4); }
 
-    std::uint64_t auction_only_price() const { return wire::read_u64_le(at(37)); }
+    Decimal auction_only_price() const { return Decimal(static_cast<std::int64_t>(wire::read_u64_le(at(37))), -4); }
 
     void print(std::ostream& out) const {
         out << "AuctionUpdateMessage{";

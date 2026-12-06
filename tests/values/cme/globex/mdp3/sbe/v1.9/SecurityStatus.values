@@ -1,0 +1,26 @@
+# Cme.Globex.Mdp3.Sbe.v1.9 SecurityStatus: canonical values, read by the model
+datagram 0
+udppacket.binarypacketheader.packetsequencenumber = 3896
+udppacket.binarypacketheader.sendingtime = 1689544800018487637
+udppacket.mdp3message[0].messageheader.messagesize = 40
+udppacket.mdp3message[0].messageheader.simplebinaryheader.blocklength = 30
+udppacket.mdp3message[0].messageheader.simplebinaryheader.templateid = 30
+udppacket.mdp3message[0].messageheader.simplebinaryheader.schemaid = 1
+udppacket.mdp3message[0].messageheader.simplebinaryheader.version = 9
+udppacket.mdp3message[0].payload = udppacket.mdp3message.payload.mktdatamessage
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload = udppacket.mdp3message.payload.mktdatamessage.mktdatapayload.securitystatus
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.securitystatus.transacttime = 1689544800000000000
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.securitystatus.securitygroup = ES
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.securitystatus.asset = 
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.securitystatus.securityidoptional = (null)
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.securitystatus.tradedate = 19555
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.securitystatus.matcheventindicator.lasttrademsg = 0
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.securitystatus.matcheventindicator.lastvolumemsg = 0
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.securitystatus.matcheventindicator.lastquotemsg = 0
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.securitystatus.matcheventindicator.laststatsmsg = 0
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.securitystatus.matcheventindicator.lastimpliedmsg = 0
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.securitystatus.matcheventindicator.recoverymsg = 0
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.securitystatus.matcheventindicator.endofevent = 0
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.securitystatus.securitytradingstatus = 15
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.securitystatus.haltreason = 0
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.securitystatus.securitytradingevent = 0

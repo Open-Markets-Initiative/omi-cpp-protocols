@@ -9,7 +9,7 @@ namespace nyse::arcaoptions::deepfeed::pillar::v1_2_m {
 
 // Closing Only Indicator.
 enum class ClosingOnlyIndicator : char {
-    StandardSeries = '0',    // Standard Series
+    NormalSeries = '0',      // Normal Series
     ClosingOnlySeries = '1', // Closing Only Series
 };
 

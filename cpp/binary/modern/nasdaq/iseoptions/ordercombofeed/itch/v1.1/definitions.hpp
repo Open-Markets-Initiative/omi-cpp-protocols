@@ -4,15 +4,15 @@
 #include "structs/PacketHeader.hpp"
 #include "structs/MessageHeader.hpp"
 
-#include "messages/SystemEventMessage.hpp"
-#include "messages/ComplexStrategyDirectoryMessage.hpp"
-#include "messages/StrategyTradingActionMessage.hpp"
-#include "messages/StrategyOpenClosedMessage.hpp"
-#include "messages/ComplexStrategyOrderOnBookMessage.hpp"
-#include "messages/ComplexStrategyAuctionMessage.hpp"
+#include "application/messages/SystemEventMessage.hpp"
+#include "application/messages/ComplexStrategyDirectoryMessage.hpp"
+#include "application/messages/StrategyTradingActionMessage.hpp"
+#include "application/messages/StrategyOpenClosedMessage.hpp"
+#include "application/messages/ComplexStrategyOrderOnBookMessage.hpp"
+#include "application/messages/ComplexStrategyAuctionMessage.hpp"
 
-#include "actions/Heartbeat.hpp"
-#include "actions/EndOfSession.hpp"
+#include "session/messages/Heartbeat.hpp"
+#include "session/messages/EndOfSession.hpp"
 
 #include "iterators/AuctionResponseIterator.hpp"
 #include "iterators/LegInformationIterator.hpp"

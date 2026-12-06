@@ -42,7 +42,7 @@ class TradeReportMessage {
 
     Decimal price() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(21))), -4); }
 
-    std::uint64_t trade_id() const { return wire::read_u64_le(at(29)); }
+    std::int64_t trade_id() const { return wire::read_i64_le(at(29)); }
 
     std::span<const std::byte, 4> reserved_4() const { return bytes_.subspan(37).template first<4>(); }
 

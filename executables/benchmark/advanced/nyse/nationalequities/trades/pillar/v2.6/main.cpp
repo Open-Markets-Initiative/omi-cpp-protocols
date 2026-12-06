@@ -106,7 +106,6 @@ struct Reader {
         checksum += (message.fields.time.get().has_value() ? bench::digest(message.fields.time.get().value()) : std::uint64_t{0});
         checksum += bench::digest(message.fields.ssr_state.get().value());
         checksum += bench::digest(message.fields.market_state.get().value());
-        checksum += bench::digest(message.fields.session_state.get().value());
     }
 
     void on_message(const protocol::retransmission_request_message& message, std::uint64_t, const protocol::packet_header&) {

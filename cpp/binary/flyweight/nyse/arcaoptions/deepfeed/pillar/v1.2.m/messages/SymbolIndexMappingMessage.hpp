@@ -16,6 +16,8 @@
 #include "../enums/SecurityType.hpp"
 #include "../enums/PriceResolution.hpp"
 #include "../enums/RoundLot.hpp"
+#include "../enums/LateCloseEligible.hpp"
+#include "../enums/EthEligible.hpp"
 
 namespace nyse::arcaoptions::deepfeed::pillar::v1_2_m {
 
@@ -61,11 +63,13 @@ class SymbolIndexMappingMessage {
 
     RoundLot round_lot() const { return static_cast<RoundLot>(wire::read_char(at(33))); }
 
-    std::span<const std::byte, 2> reserved_2() const { return bytes_.subspan(34).template first<2>(); }
+    std::uint16_t mpv() const { return wire::read_u16_le(at(34)); }
 
-    std::span<const std::byte, 2> second_reserved_2() const { return bytes_.subspan(36).template first<2>(); }
+    std::uint16_t unit_of_trade() const { return wire::read_u16_le(at(36)); }
 
-    std::span<const std::byte, 2> third_reserved_2() const { return bytes_.subspan(38).template first<2>(); }
+    LateCloseEligible late_close_eligible() const { return static_cast<LateCloseEligible>(wire::read_u8(at(38))); }
+
+    EthEligible eth_eligible() const { return static_cast<EthEligible>(wire::read_u8(at(39))); }
 
     void print(std::ostream& out) const {
         out << "SymbolIndexMappingMessage{";
@@ -95,12 +99,14 @@ class SymbolIndexMappingMessage {
         out << price_resolution();
         out << ", round_lot=";
         out << round_lot();
-        out << ", reserved_2=";
-        print::hex(out, reserved_2().data(), reserved_2().size());
-        out << ", second_reserved_2=";
-        print::hex(out, second_reserved_2().data(), second_reserved_2().size());
-        out << ", third_reserved_2=";
-        print::hex(out, third_reserved_2().data(), third_reserved_2().size());
+        out << ", mpv=";
+        out << mpv();
+        out << ", unit_of_trade=";
+        out << unit_of_trade();
+        out << ", late_close_eligible=";
+        out << late_close_eligible();
+        out << ", eth_eligible=";
+        out << eth_eligible();
         out << '}';
     }
 

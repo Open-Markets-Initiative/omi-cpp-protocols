@@ -42,9 +42,9 @@ class IextpHeader {
 
     std::uint16_t message_count() const { return wire::read_u16_le(at(14)); }
 
-    std::uint64_t stream_offset() const { return wire::read_u64_le(at(16)); }
+    std::int64_t stream_offset() const { return wire::read_i64_le(at(16)); }
 
-    std::uint64_t first_message_sequence_number() const { return wire::read_u64_le(at(24)); }
+    std::int64_t first_message_sequence_number() const { return wire::read_i64_le(at(24)); }
 
     std::chrono::nanoseconds send_time() const { return std::chrono::nanoseconds(static_cast<std::int64_t>(wire::read_u64_le(at(32)))); }
 

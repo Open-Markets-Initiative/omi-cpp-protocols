@@ -28,7 +28,7 @@ class TradeReportMessage : public Message {
     static constexpr std::size_t wire_size = 41;
 
     TradeReportMessage() = default;
-    TradeReportMessage(const SaleConditionFlags& sale_condition_flags, std::chrono::nanoseconds timestamp, const std::string& symbol, std::uint32_t size, Decimal price, std::uint64_t trade_id, const std::array<std::byte, 4>& reserved_4);
+    TradeReportMessage(const SaleConditionFlags& sale_condition_flags, std::chrono::nanoseconds timestamp, const std::string& symbol, std::uint32_t size, Decimal price, std::int64_t trade_id, const std::array<std::byte, 4>& reserved_4);
 
     // Sale Condition Flags: Sale Condition Flags
     const SaleConditionFlags& sale_condition_flags() const;
@@ -53,8 +53,8 @@ class TradeReportMessage : public Message {
     void set_price(Decimal value);
 
     // Trade Id: IEX Generated Identifier. Trade ID is also
-    std::uint64_t trade_id() const;
-    void set_trade_id(std::uint64_t value);
+    std::int64_t trade_id() const;
+    void set_trade_id(std::int64_t value);
 
     // Reserved 4: Reserved bytes
     const std::array<std::byte, 4>& reserved_4() const;
@@ -81,7 +81,7 @@ class TradeReportMessage : public Message {
     std::string symbol_{};
     std::uint32_t size_{};
     Decimal price_{ 0, -4 };
-    std::uint64_t trade_id_{};
+    std::int64_t trade_id_{};
     std::array<std::byte, 4> reserved_4_{};
 };
 

@@ -28,7 +28,7 @@ class SnapshotStartMessage {
     static constexpr std::size_t fixed_size = 8;
     std::size_t encoded_size() const { return 8; }
 
-    std::uint64_t snapshot_length() const { return wire::read_u64_le(at(0)); }
+    std::int64_t snapshot_length() const { return wire::read_i64_le(at(0)); }
 
     void print(std::ostream& out) const {
         out << "SnapshotStartMessage{";

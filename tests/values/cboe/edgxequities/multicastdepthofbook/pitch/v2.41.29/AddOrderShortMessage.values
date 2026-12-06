@@ -14,4 +14,4 @@ packet.messages.message[0].payload.addordershortmessage.sideindicator = S
 packet.messages.message[0].payload.addordershortmessage.quantityshort = 100
 packet.messages.message[0].payload.addordershortmessage.symbolshort = IWM
 packet.messages.message[0].payload.addordershortmessage.priceshort = 185.05
-packet.messages.message[0].payload.addordershortmessage.addorderflags.display = 1
+packet.messages.message[0].payload.addordershortmessage.addflags.display = 1

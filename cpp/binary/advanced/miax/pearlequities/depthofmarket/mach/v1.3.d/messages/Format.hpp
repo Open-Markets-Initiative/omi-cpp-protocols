@@ -110,7 +110,7 @@ inline std::ostream& operator<<(std::ostream& os, const add_order_message& msg) 
        << ",order_side=\"" << mach_depthofmarket::order_side::to_string(msg.fields.order_side.get().value()) << '"'
        << ",price=" << msg.fields.price.get().value()
        << ",size=" << msg.fields.size.get().value()
-       << ",attributable_id=\"" << msg.fields.attributable_id.get_trimmed().value() << '"'
+       << ",attributable_id=\"" << (msg.fields.attributable_id.get_trimmed().has_value() ? msg.fields.attributable_id.get_trimmed().value() : std::string_view("null")) << '"'
        ;
     return os;
 }

@@ -16,7 +16,8 @@ struct security_status {
     enum class enum_type : char {
         trading_halt = '4',
         resume = '5',
-        suspend = '6',
+        suspend_operational_halt = '6',
+        core_pre_opening_eth_eligible_only = '7',
         short_sale_restriction_activated_day_1 = 'A',
         short_sale_restriction_continued_day_2 = 'C',
         short_sale_restriction_deactivated = 'D',
@@ -30,9 +31,10 @@ struct security_status {
         pre_opening_price_indication = 'G'
     };
 
-    static constexpr std::array<std::pair<std::string_view, enum_type>, 14> from_string_map = {{
+    static constexpr std::array<std::pair<std::string_view, enum_type>, 15> from_string_map = {{
         {"Begin Accepting Orders", enum_type::begin_accepting_orders},
         {"Closed", enum_type::closed},
+        {"Core Pre Opening Eth Eligible Only", enum_type::core_pre_opening_eth_eligible_only},
         {"Core Session", enum_type::core_session},
         {"Early Session", enum_type::early_session},
         {"Halt Resume Price Indication", enum_type::halt_resume_price_indication},
@@ -43,7 +45,7 @@ struct security_status {
         {"Short Sale Restriction Activated Day 1", enum_type::short_sale_restriction_activated_day_1},
         {"Short Sale Restriction Continued Day 2", enum_type::short_sale_restriction_continued_day_2},
         {"Short Sale Restriction Deactivated", enum_type::short_sale_restriction_deactivated},
-        {"Suspend", enum_type::suspend},
+        {"Suspend Operational Halt", enum_type::suspend_operational_halt},
         {"Trading Halt", enum_type::trading_halt}
     }};
 
@@ -51,7 +53,8 @@ struct security_status {
         switch (value) {
             case enum_type::trading_halt: return "Trading Halt";
             case enum_type::resume: return "Resume";
-            case enum_type::suspend: return "Suspend";
+            case enum_type::suspend_operational_halt: return "Suspend Operational Halt";
+            case enum_type::core_pre_opening_eth_eligible_only: return "Core Pre Opening Eth Eligible Only";
             case enum_type::short_sale_restriction_activated_day_1: return "Short Sale Restriction Activated Day 1";
             case enum_type::short_sale_restriction_continued_day_2: return "Short Sale Restriction Continued Day 2";
             case enum_type::short_sale_restriction_deactivated: return "Short Sale Restriction Deactivated";

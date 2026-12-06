@@ -9,7 +9,9 @@
 #include <string>
 #include <string_view>
 
+#include "../enums/EthEligible.hpp"
 #include "../enums/ExchangeCode.hpp"
+#include "../enums/LateCloseEligible.hpp"
 #include "../enums/MarketId.hpp"
 #include "../enums/PriceResolution.hpp"
 #include "../enums/PriceScaleCode.hpp"
@@ -31,7 +33,7 @@ class SymbolIndexMappingMessage : public Message {
     static constexpr std::size_t wire_size = 40;
 
     SymbolIndexMappingMessage() = default;
-    SymbolIndexMappingMessage(std::uint32_t symbol_index, const std::string& symbol, const std::array<std::byte, 1>& reserved_1, MarketId market_id, std::uint8_t system_id, ExchangeCode exchange_code, PriceScaleCode price_scale_code, SecurityType security_type, std::uint16_t lot_size, std::uint32_t prev_close_price, std::uint32_t prev_close_volume, PriceResolution price_resolution, RoundLot round_lot, const std::array<std::byte, 2>& reserved_2, const std::array<std::byte, 2>& second_reserved_2, const std::array<std::byte, 2>& third_reserved_2);
+    SymbolIndexMappingMessage(std::uint32_t symbol_index, const std::string& symbol, const std::array<std::byte, 1>& reserved_1, MarketId market_id, std::uint8_t system_id, ExchangeCode exchange_code, PriceScaleCode price_scale_code, SecurityType security_type, std::uint16_t lot_size, std::uint32_t prev_close_price, std::uint32_t prev_close_volume, PriceResolution price_resolution, RoundLot round_lot, std::uint16_t mpv, std::uint16_t unit_of_trade, LateCloseEligible late_close_eligible, EthEligible eth_eligible);
 
     // Symbol Index: The unique ID of this symbol for all products within this market.
     std::uint32_t symbol_index() const;
@@ -88,20 +90,27 @@ class SymbolIndexMappingMessage : public Message {
     RoundLot round_lot() const;
     void set_round_lot(RoundLot value);
 
-    // Reserved 2: Reserved for Future use
-    const std::array<std::byte, 2>& reserved_2() const;
-    std::array<std::byte, 2>& reserved_2();
-    void set_reserved_2(const std::array<std::byte, 2>& value);
+    // Mpv: The minimum trade price increment for this security on the Pillar equity markets,
+    // in 100ths of a cent. Typically 1, or $0.0001, but for some Tick Pilot stocks, can be
+    // 500, or $0.05. Only populated for the Top and Deep feeds, not for the Complex feed.
+    std::uint16_t mpv() const;
+    void set_mpv(std::uint16_t value);
 
-    // Second Reserved 2: Reserved for future use.
-    const std::array<std::byte, 2>& second_reserved_2() const;
-    std::array<std::byte, 2>& second_reserved_2();
-    void set_second_reserved_2(const std::array<std::byte, 2>& value);
+    // Unit Of Trade: The Unit of Trade in shares for this security on the Pillar equity
+    // markets. Valid values are 1, 10, 50 and 100. Only populated for the Top and Deep feeds,
+    // not for the Complex feed.
+    std::uint16_t unit_of_trade() const;
+    void set_unit_of_trade(std::uint16_t value);
 
-    // Third Reserved 2: Reserved for future use.
-    const std::array<std::byte, 2>& third_reserved_2() const;
-    std::array<std::byte, 2>& third_reserved_2();
-    void set_third_reserved_2(const std::array<std::byte, 2>& value);
+    // Late Close Eligible: The Outright series for the underlying symbol is eligible for a
+    // later Core session close. 0 - Not eligible, 1 - Eligible.
+    LateCloseEligible late_close_eligible() const;
+    void set_late_close_eligible(LateCloseEligible value);
+
+    // Eth Eligible: The Outright series for the underlying symbol is eligible for Extended
+    // Trading Sessions. 0 - Not eligible, 1 - Eligible.
+    EthEligible eth_eligible() const;
+    void set_eth_eligible(EthEligible value);
 
     // Message
     MessageCode type() const override;
@@ -131,9 +140,10 @@ class SymbolIndexMappingMessage : public Message {
     std::uint32_t prev_close_volume_{};
     PriceResolution price_resolution_{};
     RoundLot round_lot_{};
-    std::array<std::byte, 2> reserved_2_{};
-    std::array<std::byte, 2> second_reserved_2_{};
-    std::array<std::byte, 2> third_reserved_2_{};
+    std::uint16_t mpv_{};
+    std::uint16_t unit_of_trade_{};
+    LateCloseEligible late_close_eligible_{};
+    EthEligible eth_eligible_{};
 };
 
 } // namespace nyse::arcaoptions::deepfeed::pillar::v1_2_m

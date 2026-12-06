@@ -42,14 +42,14 @@ packet.message[0].categorypayload.trademessage.trademessagepayload.fractionaltra
 packet.message[0].categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.shortsalerestrictionindicator =  
 packet.message[0].categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.primarylistingmarketparticipantid = N
 packet.message[0].categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.financialstatusindicator = 0
-packet.message[0].categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.consolidatedpreviousclosepricedate = 0
+packet.message[0].categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.consolidatedpreviousclosepricedate = (null)
 packet.message[0].categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.consolidatedlastparticipantid = V
 packet.message[0].categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.consolidatedlastprice = 28.47
 packet.message[0].categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.consolidatedhighprice = 28.48
 packet.message[0].categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.consolidatedlowprice = 28.13
 packet.message[0].categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.consolidatedfractionaltotalvolume = 122168.040893
 packet.message[0].categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.consolidatedtick = 4
-packet.message[0].categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.participantpreviousclosepricedate = 0
+packet.message[0].categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.participantpreviousclosepricedate = (null)
 packet.message[0].categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.participantlastprice = 28.47
 packet.message[0].categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.participanthighprice = 28.47
 packet.message[0].categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.participantlowprice = 28.13

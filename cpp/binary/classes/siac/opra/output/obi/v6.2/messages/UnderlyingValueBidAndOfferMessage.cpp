@@ -7,7 +7,7 @@
 
 namespace siac::opra::output::obi::v6_2 {
 
-UnderlyingValueBidAndOfferMessage::UnderlyingValueBidAndOfferMessage(char message_indicator, std::uint32_t transaction_id, std::uint32_t participant_reference_number, const std::string& security_symbol, const std::array<std::byte, 1>& reserved_1, IndexValueDenominatorCode index_value_denominator_code, std::int32_t bid_index_value, std::int64_t offer_index_value)
+UnderlyingValueBidAndOfferMessage::UnderlyingValueBidAndOfferMessage(char message_indicator, std::uint32_t transaction_id, std::uint32_t participant_reference_number, const std::string& security_symbol, const std::array<std::byte, 1>& reserved_1, IndexValueDenominatorCode index_value_denominator_code, Decimal bid_index_value, Decimal offer_index_value)
   : message_indicator_(message_indicator), transaction_id_(transaction_id), participant_reference_number_(participant_reference_number), security_symbol_(security_symbol), reserved_1_(reserved_1), index_value_denominator_code_(index_value_denominator_code), bid_index_value_(bid_index_value), offer_index_value_(offer_index_value) {}
 
 char UnderlyingValueBidAndOfferMessage::message_indicator() const { return message_indicator_; }
@@ -30,11 +30,37 @@ void UnderlyingValueBidAndOfferMessage::set_reserved_1(const std::array<std::byt
 IndexValueDenominatorCode UnderlyingValueBidAndOfferMessage::index_value_denominator_code() const { return index_value_denominator_code_; }
 void UnderlyingValueBidAndOfferMessage::set_index_value_denominator_code(IndexValueDenominatorCode value) { index_value_denominator_code_ = value; }
 
-std::int32_t UnderlyingValueBidAndOfferMessage::bid_index_value() const { return bid_index_value_; }
-void UnderlyingValueBidAndOfferMessage::set_bid_index_value(std::int32_t value) { bid_index_value_ = value; }
+Decimal UnderlyingValueBidAndOfferMessage::bid_index_value() const { return bid_index_value_; }
+void UnderlyingValueBidAndOfferMessage::set_bid_index_value(Decimal value) { bid_index_value_ = value; }
+int UnderlyingValueBidAndOfferMessage::bid_index_value_exponent(char code) {
+    switch (code) {
+        case 'A': return -1;
+        case 'B': return -2;
+        case 'C': return -3;
+        case 'D': return -4;
+        case 'E': return -5;
+        case 'F': return -6;
+        case 'G': return -7;
+        case 'I': return 0;
+        default: return 0;
+    }
+}
 
-std::int64_t UnderlyingValueBidAndOfferMessage::offer_index_value() const { return offer_index_value_; }
-void UnderlyingValueBidAndOfferMessage::set_offer_index_value(std::int64_t value) { offer_index_value_ = value; }
+Decimal UnderlyingValueBidAndOfferMessage::offer_index_value() const { return offer_index_value_; }
+void UnderlyingValueBidAndOfferMessage::set_offer_index_value(Decimal value) { offer_index_value_ = value; }
+int UnderlyingValueBidAndOfferMessage::offer_index_value_exponent(char code) {
+    switch (code) {
+        case 'A': return -1;
+        case 'B': return -2;
+        case 'C': return -3;
+        case 'D': return -4;
+        case 'E': return -5;
+        case 'F': return -6;
+        case 'G': return -7;
+        case 'I': return 0;
+        default: return 0;
+    }
+}
 
 UnderlyingValueMessagePayloadCode UnderlyingValueBidAndOfferMessage::type() const { return message_type; }
 
@@ -62,11 +88,11 @@ std::size_t UnderlyingValueBidAndOfferMessage::decode(const std::byte* data, std
     index_value_denominator_code_ = static_cast<IndexValueDenominatorCode>(wire::read_char(data + offset));
     offset += 1;
 
-    bid_index_value_ = wire::read_i32_be(data + offset);
+    bid_index_value_ = Decimal(static_cast<std::int64_t>(wire::read_i32_be(data + offset)), bid_index_value_exponent(static_cast<char>(index_value_denominator_code_)));
     offset += 4;
 
-    offer_index_value_ = wire::read_i64_be(data + offset);
-    offset += 8;
+    offer_index_value_ = Decimal(static_cast<std::int64_t>(wire::read_i32_be(data + offset)), offer_index_value_exponent(static_cast<char>(index_value_denominator_code_)));
+    offset += 4;
 
     return offset;
 }
@@ -93,11 +119,11 @@ std::size_t UnderlyingValueBidAndOfferMessage::encode(std::byte* data, std::size
     wire::write_char(data + offset, static_cast<char>(index_value_denominator_code_));
     offset += 1;
 
-    wire::write_i32_be(data + offset, static_cast<std::int32_t>(bid_index_value_));
+    wire::write_i32_be(data + offset, static_cast<std::int32_t>(bid_index_value_.mantissa()));
     offset += 4;
 
-    wire::write_i64_be(data + offset, static_cast<std::int64_t>(offer_index_value_));
-    offset += 8;
+    wire::write_i32_be(data + offset, static_cast<std::int32_t>(offer_index_value_.mantissa()));
+    offset += 4;
 
     return offset;
 }

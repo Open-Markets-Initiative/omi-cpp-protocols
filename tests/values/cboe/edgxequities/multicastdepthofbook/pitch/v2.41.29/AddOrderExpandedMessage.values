@@ -14,6 +14,6 @@ packet.messages.message[0].payload.addorderexpandedmessage.sideindicator = B
 packet.messages.message[0].payload.addorderexpandedmessage.quantity = 1
 packet.messages.message[0].payload.addorderexpandedmessage.symbollong = ARKG
 packet.messages.message[0].payload.addorderexpandedmessage.price = 29.31
-packet.messages.message[0].payload.addorderexpandedmessage.addorderflags.display = 1
+packet.messages.message[0].payload.addorderexpandedmessage.addflags.display = 1
 packet.messages.message[0].payload.addorderexpandedmessage.participantid = RTAL
 packet.messages.message[0].payload.addorderexpandedmessage.customerindicator = R

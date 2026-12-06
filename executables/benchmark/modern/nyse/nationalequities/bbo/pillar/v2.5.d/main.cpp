@@ -87,7 +87,6 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += (static_cast<std::uint32_t>(message->time.get()) != 0x0U ? bench::digest(message->time.get()) : std::uint64_t{0});
             checksum += bench::digest(message->ssr_state.get());
             checksum += bench::digest(message->market_state.get());
-            checksum += bench::digest(message->session_state.get());
         } else if (iterator.message_type == protocol::RetransmissionRequestMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::RetransmissionRequestMessage::parse(iterator.message);
             checksum += bench::digest(message->begin_seq_num.get());

@@ -279,7 +279,7 @@ inline std::ostream& operator<<(std::ostream& os, const long_quote_message& msg)
        << ",primary_listing_market_participant_id=\"" << cta_output::primary_listing_market_participant_id::to_string(msg.fields.primary_listing_market_participant_id.get().value()) << '"'
        << ",financial_status_indicator=\"" << cta_output::financial_status_indicator::to_string(msg.fields.financial_status_indicator.get().value()) << '"'
        << ",sip_generated_message_identifier=\"" << cta_output::sip_generated_message_identifier::to_string(msg.fields.sip_generated_message_identifier.get().value()) << '"'
-       << ",luld_indicator=\"" << msg.fields.luld_indicator.get().value() << '"'
+       << ",luld_indicator=\"" << cta_output::luld_indicator::to_string(msg.fields.luld_indicator.get().value()) << '"'
        << ",national_bbo_luld_indicator=\"" << cta_output::national_bbo_luld_indicator::to_string(msg.fields.national_bbo_luld_indicator.get().value()) << '"'
        << ",national_bbo_indicator=\"" << cta_output::national_bbo_indicator::to_string(msg.fields.national_bbo_indicator.get().value()) << '"'
        ;

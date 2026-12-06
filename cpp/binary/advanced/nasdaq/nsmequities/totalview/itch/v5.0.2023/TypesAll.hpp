@@ -64,7 +64,7 @@
 #include "types/MatchNumber.hpp"
 #include "types/Printable.hpp"
 #include "types/ExecutionPrice.hpp"
-#include "types/CanceledShares.hpp"
+#include "types/CancelledShares.hpp"
 #include "types/OriginalOrderReferenceNumber.hpp"
 #include "types/NewOrderReferenceNumber.hpp"
 #include "types/CrossShares.hpp"

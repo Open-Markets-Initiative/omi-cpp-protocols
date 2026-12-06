@@ -66,7 +66,6 @@ struct DataHandler {
         checksum += bench::digest(message.order_side());
         checksum += bench::digest(message.price().mantissa());
         checksum += bench::digest(message.size());
-        checksum += bench::digest(message.attributable_id());
     }
 
     void on(const protocol::ModifyOrderMessage& message) {

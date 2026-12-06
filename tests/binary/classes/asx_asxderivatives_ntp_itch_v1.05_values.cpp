@@ -178,7 +178,6 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.orderexecutedmessage.executedquantity"] = canonical::number((*message).executed_quantity());
             values[entry + ".payload.orderexecutedmessage.tradeprice"] = canonical::scaled((*message).trade_price().mantissa(), (*message).trade_price().exponent());
             values[entry + ".payload.orderexecutedmessage.combinationtradeid"] = canonical::number((*message).combination_trade_id());
-            values[entry + ".payload.orderexecutedmessage.counterpartyid"] = canonical::text(std::string((*message).counter_party_id()), ' ', false, {std::string_view("   ", 3), std::string_view("", 0)});
         } else if (const auto* message = dynamic_cast<const protocol::AuctionOrderExecutedMessage*>(each.message())) {
             values[entry + ".payload"] = "packet.messages.message.payload.auctionorderexecutedmessage";
             values[entry + ".payload.auctionorderexecutedmessage.nanoseconds"] = canonical::number((*message).nanoseconds());
@@ -245,8 +244,6 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.tradeexecutedmessage.executedquantity"] = canonical::number((*message).executed_quantity());
             values[entry + ".payload.tradeexecutedmessage.tradeprice"] = canonical::scaled((*message).trade_price().mantissa(), (*message).trade_price().exponent());
             values[entry + ".payload.tradeexecutedmessage.combinationtradeid"] = canonical::number((*message).combination_trade_id());
-            values[entry + ".payload.tradeexecutedmessage.participantidbuyer"] = canonical::text(std::string((*message).participant_id_buyer()), ' ', false, {std::string_view("   ", 3), std::string_view("", 0)});
-            values[entry + ".payload.tradeexecutedmessage.participantidseller"] = canonical::text(std::string((*message).participant_id_seller()), ' ', false, {std::string_view("   ", 3), std::string_view("", 0)});
         } else if (const auto* message = dynamic_cast<const protocol::CombinationTradeExecutedMessage*>(each.message())) {
             values[entry + ".payload"] = "packet.messages.message.payload.combinationtradeexecutedmessage";
             values[entry + ".payload.combinationtradeexecutedmessage.nanoseconds"] = canonical::number((*message).nanoseconds());
@@ -260,12 +257,10 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.combinationtradeexecutedmessage.buyerside"] = canonical::text(canonical::character((*message).buyer_side()), ' ', false);
             values[entry + ".payload.combinationtradeexecutedmessage.buyerorderid"] = canonical::number((*message).buyer_order_id());
             values[entry + ".payload.combinationtradeexecutedmessage.buyercombinationtradeid"] = canonical::number((*message).buyer_combination_trade_id());
-            values[entry + ".payload.combinationtradeexecutedmessage.buyerparticipantid"] = canonical::text(std::string((*message).buyer_participant_id()), ' ', false, {std::string_view("   ", 3), std::string_view("", 0)});
             values[entry + ".payload.combinationtradeexecutedmessage.sellertradeableinstrumentid"] = canonical::number((*message).seller_tradeable_instrument_id());
             values[entry + ".payload.combinationtradeexecutedmessage.sellerside"] = canonical::text(canonical::character((*message).seller_side()), ' ', false);
             values[entry + ".payload.combinationtradeexecutedmessage.sellerorderid"] = canonical::number((*message).seller_order_id());
             values[entry + ".payload.combinationtradeexecutedmessage.sellercombinationtradeid"] = canonical::number((*message).seller_combination_trade_id());
-            values[entry + ".payload.combinationtradeexecutedmessage.sellerparticipantid"] = canonical::text(std::string((*message).seller_participant_id()), ' ', false, {std::string_view("   ", 3), std::string_view("", 0)});
         } else if (const auto* message = dynamic_cast<const protocol::TradeCancellationMessage*>(each.message())) {
             values[entry + ".payload"] = "packet.messages.message.payload.tradecancellationmessage";
             values[entry + ".payload.tradecancellationmessage.nanoseconds"] = canonical::number((*message).nanoseconds());

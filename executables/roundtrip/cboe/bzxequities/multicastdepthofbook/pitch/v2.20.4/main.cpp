@@ -277,11 +277,11 @@ std::unique_ptr<protocol::Message> build_AuctionUpdateMessage() {
     message->set_time_offset(std::chrono::nanoseconds{1});
     message->set_stock_symbol(std::string("CDE"));
     message->set_auction_type(protocol::AuctionType::IpoAuction);
-    message->set_reference_price(static_cast<std::uint64_t>(4));
+    message->set_reference_price(protocol::Decimal(4, -4));
     message->set_buy_shares(static_cast<std::uint32_t>(5));
     message->set_sell_shares(static_cast<std::uint32_t>(6));
-    message->set_indicative_price(static_cast<std::uint64_t>(7));
-    message->set_auction_only_price(static_cast<std::uint64_t>(8));
+    message->set_indicative_price(protocol::Decimal(7, -4));
+    message->set_auction_only_price(protocol::Decimal(8, -4));
     return message;
 }
 
@@ -914,7 +914,7 @@ int check_AuctionUpdateMessage(const protocol::Message* read) {
         std::printf("FAIL AuctionUpdateMessage: auction_type does not read as it was written\n");
         ++failures;
     }
-    if (!(message->reference_price() == static_cast<std::uint64_t>(4))) {
+    if (!(message->reference_price() == protocol::Decimal(4, -4))) {
         std::printf("FAIL AuctionUpdateMessage: reference_price does not read as it was written\n");
         ++failures;
     }
@@ -926,11 +926,11 @@ int check_AuctionUpdateMessage(const protocol::Message* read) {
         std::printf("FAIL AuctionUpdateMessage: sell_shares does not read as it was written\n");
         ++failures;
     }
-    if (!(message->indicative_price() == static_cast<std::uint64_t>(7))) {
+    if (!(message->indicative_price() == protocol::Decimal(7, -4))) {
         std::printf("FAIL AuctionUpdateMessage: indicative_price does not read as it was written\n");
         ++failures;
     }
-    if (!(message->auction_only_price() == static_cast<std::uint64_t>(8))) {
+    if (!(message->auction_only_price() == protocol::Decimal(8, -4))) {
         std::printf("FAIL AuctionUpdateMessage: auction_only_price does not read as it was written\n");
         ++failures;
     }

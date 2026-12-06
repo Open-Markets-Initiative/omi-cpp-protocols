@@ -64,7 +64,7 @@ struct Reader {
         values[entry + ".payload.orderbookdirectory.nominalvalue"] = canonical::number(message.fields.nominal_value.get().value());
         values[entry + ".payload.orderbookdirectory.numberoflegs"] = canonical::number(message.fields.number_of_legs.get().value());
         values[entry + ".payload.orderbookdirectory.underlyingorderbookid"] = canonical::number(message.fields.underlying_orderbook_id.get().value());
-        values[entry + ".payload.orderbookdirectory.strikeprice"] = canonical::number(message.fields.strike_price.get().value());
+        values[entry + ".payload.orderbookdirectory.strikeprice"] = (message.fields.strike_price.get().has_value() ? canonical::number(message.fields.strike_price.get().value()) : canonical::absent());
         values[entry + ".payload.orderbookdirectory.expirationdate"] = canonical::number(message.fields.expiration_date.get().value());
         values[entry + ".payload.orderbookdirectory.decimalsinstrikeprice"] = canonical::number(message.fields.decimals_in_strike_price.get().value());
         values[entry + ".payload.orderbookdirectory.putorcall"] = canonical::number(message.fields.put_or_call.get().value());
@@ -90,8 +90,8 @@ struct Reader {
         values[entry + ".payload.ticksizetableentry.nanoseconds"] = canonical::number(message.fields.nanoseconds.get().value());
         values[entry + ".payload.ticksizetableentry.orderbookid"] = canonical::number(message.fields.order_book_id.get().value());
         values[entry + ".payload.ticksizetableentry.ticksize"] = canonical::number(message.fields.tick_size.get().value());
-        values[entry + ".payload.ticksizetableentry.pricefrom"] = canonical::number(message.fields.price_from.get().value());
-        values[entry + ".payload.ticksizetableentry.priceto"] = canonical::number(message.fields.price_to.get().value());
+        values[entry + ".payload.ticksizetableentry.pricefrom"] = (message.fields.price_from.get().has_value() ? canonical::number(message.fields.price_from.get().value()) : canonical::absent());
+        values[entry + ".payload.ticksizetableentry.priceto"] = (message.fields.price_to.get().has_value() ? canonical::number(message.fields.price_to.get().value()) : canonical::absent());
     }
 
     void on_message(const protocol::system_event_message& message, std::uint64_t, const protocol::packet_header&) {
@@ -121,10 +121,9 @@ struct Reader {
         values[entry + ".payload.addordernompid.nanoseconds"] = canonical::number(message.fields.nanoseconds.get().value());
         values[entry + ".payload.addordernompid.orderid"] = canonical::number(message.fields.order_id.get().value());
         values[entry + ".payload.addordernompid.orderbookid"] = canonical::number(message.fields.order_book_id.get().value());
-        values[entry + ".payload.addordernompid.side"] = canonical::text(canonical::character(message.fields.side.get().value()), ' ', false);
         values[entry + ".payload.addordernompid.orderbookposition"] = canonical::number(message.fields.order_book_position.get().value());
         values[entry + ".payload.addordernompid.quantity"] = canonical::number(message.fields.quantity.get().value());
-        values[entry + ".payload.addordernompid.price"] = canonical::number(message.fields.price.get().value());
+        values[entry + ".payload.addordernompid.price"] = (message.fields.price.get().has_value() ? canonical::number(message.fields.price.get().value()) : canonical::absent());
         values[entry + ".payload.addordernompid.orderattributes.force"] = canonical::number(static_cast<std::uint64_t>(message.fields.order_attributes.has_force()));
         values[entry + ".payload.addordernompid.orderattributes.shortsell"] = canonical::number(static_cast<std::uint64_t>(message.fields.order_attributes.has_short_sell()));
         values[entry + ".payload.addordernompid.orderattributes.marketbid"] = canonical::number(static_cast<std::uint64_t>(message.fields.order_attributes.has_market_bid()));
@@ -142,10 +141,9 @@ struct Reader {
         values[entry + ".payload.addorderwithmpid.nanoseconds"] = canonical::number(message.fields.nanoseconds.get().value());
         values[entry + ".payload.addorderwithmpid.orderid"] = canonical::number(message.fields.order_id.get().value());
         values[entry + ".payload.addorderwithmpid.orderbookid"] = canonical::number(message.fields.order_book_id.get().value());
-        values[entry + ".payload.addorderwithmpid.side"] = canonical::text(canonical::character(message.fields.side.get().value()), ' ', false);
         values[entry + ".payload.addorderwithmpid.orderbookposition"] = canonical::number(message.fields.order_book_position.get().value());
         values[entry + ".payload.addorderwithmpid.quantity"] = canonical::number(message.fields.quantity.get().value());
-        values[entry + ".payload.addorderwithmpid.price"] = canonical::number(message.fields.price.get().value());
+        values[entry + ".payload.addorderwithmpid.price"] = (message.fields.price.get().has_value() ? canonical::number(message.fields.price.get().value()) : canonical::absent());
         values[entry + ".payload.addorderwithmpid.orderattributes.force"] = canonical::number(static_cast<std::uint64_t>(message.fields.order_attributes.has_force()));
         values[entry + ".payload.addorderwithmpid.orderattributes.shortsell"] = canonical::number(static_cast<std::uint64_t>(message.fields.order_attributes.has_short_sell()));
         values[entry + ".payload.addorderwithmpid.orderattributes.marketbid"] = canonical::number(static_cast<std::uint64_t>(message.fields.order_attributes.has_market_bid()));
@@ -164,12 +162,9 @@ struct Reader {
         values[entry + ".payload.orderexecutedmessage.nanoseconds"] = canonical::number(message.fields.nanoseconds.get().value());
         values[entry + ".payload.orderexecutedmessage.orderid"] = canonical::number(message.fields.order_id.get().value());
         values[entry + ".payload.orderexecutedmessage.orderbookid"] = canonical::number(message.fields.order_book_id.get().value());
-        values[entry + ".payload.orderexecutedmessage.side"] = canonical::text(canonical::character(message.fields.side.get().value()), ' ', false);
         values[entry + ".payload.orderexecutedmessage.executedquantity"] = canonical::number(message.fields.executed_quantity.get().value());
         values[entry + ".payload.orderexecutedmessage.matchid"] = canonical::number(message.fields.match_id.get().value());
         values[entry + ".payload.orderexecutedmessage.combogroupid"] = canonical::number(message.fields.combo_group_id.get().value());
-        values[entry + ".payload.orderexecutedmessage.participantidowner"] = canonical::text(std::string(message.fields.participant_id_owner.get().value()), ' ', false);
-        values[entry + ".payload.orderexecutedmessage.participantidcounterparty"] = canonical::text(std::string(message.fields.participant_id_counterparty.get().value()), ' ', false);
     }
 
     void on_message(const protocol::order_executed_with_price_message& message, std::uint64_t, const protocol::packet_header&) {
@@ -180,13 +175,10 @@ struct Reader {
         values[entry + ".payload.orderexecutedwithpricemessage.nanoseconds"] = canonical::number(message.fields.nanoseconds.get().value());
         values[entry + ".payload.orderexecutedwithpricemessage.orderid"] = canonical::number(message.fields.order_id.get().value());
         values[entry + ".payload.orderexecutedwithpricemessage.orderbookid"] = canonical::number(message.fields.order_book_id.get().value());
-        values[entry + ".payload.orderexecutedwithpricemessage.side"] = canonical::text(canonical::character(message.fields.side.get().value()), ' ', false);
         values[entry + ".payload.orderexecutedwithpricemessage.executedquantity"] = canonical::number(message.fields.executed_quantity.get().value());
         values[entry + ".payload.orderexecutedwithpricemessage.matchid"] = canonical::number(message.fields.match_id.get().value());
         values[entry + ".payload.orderexecutedwithpricemessage.combogroupid"] = canonical::number(message.fields.combo_group_id.get().value());
-        values[entry + ".payload.orderexecutedwithpricemessage.ownerparticipantid"] = canonical::text(std::string(message.fields.owner_participant_id.get().value()), ' ', false);
-        values[entry + ".payload.orderexecutedwithpricemessage.counterpartyparticipantid"] = canonical::text(std::string(message.fields.counterparty_participant_id.get().value()), ' ', false);
-        values[entry + ".payload.orderexecutedwithpricemessage.tradeprice"] = canonical::number(message.fields.trade_price.get().value());
+        values[entry + ".payload.orderexecutedwithpricemessage.tradeprice"] = (message.fields.trade_price.get().has_value() ? canonical::number(message.fields.trade_price.get().value()) : canonical::absent());
         values[entry + ".payload.orderexecutedwithpricemessage.occurredatcross"] = canonical::text(canonical::character(message.fields.occurred_at_cross.get().value()), ' ', false);
         values[entry + ".payload.orderexecutedwithpricemessage.printable"] = canonical::text(canonical::character(message.fields.printable.get().value()), ' ', false);
     }
@@ -199,10 +191,9 @@ struct Reader {
         values[entry + ".payload.orderreplacemessage.nanoseconds"] = canonical::number(message.fields.nanoseconds.get().value());
         values[entry + ".payload.orderreplacemessage.orderid"] = canonical::number(message.fields.order_id.get().value());
         values[entry + ".payload.orderreplacemessage.orderbookid"] = canonical::number(message.fields.order_book_id.get().value());
-        values[entry + ".payload.orderreplacemessage.side"] = canonical::text(canonical::character(message.fields.side.get().value()), ' ', false);
         values[entry + ".payload.orderreplacemessage.neworderbookposition"] = canonical::number(message.fields.new_orderbook_position.get().value());
         values[entry + ".payload.orderreplacemessage.quantity"] = canonical::number(message.fields.quantity.get().value());
-        values[entry + ".payload.orderreplacemessage.price"] = canonical::number(message.fields.price.get().value());
+        values[entry + ".payload.orderreplacemessage.price"] = (message.fields.price.get().has_value() ? canonical::number(message.fields.price.get().value()) : canonical::absent());
         values[entry + ".payload.orderreplacemessage.orderattributes.force"] = canonical::number(static_cast<std::uint64_t>(message.fields.order_attributes.has_force()));
         values[entry + ".payload.orderreplacemessage.orderattributes.shortsell"] = canonical::number(static_cast<std::uint64_t>(message.fields.order_attributes.has_short_sell()));
         values[entry + ".payload.orderreplacemessage.orderattributes.marketbid"] = canonical::number(static_cast<std::uint64_t>(message.fields.order_attributes.has_market_bid()));
@@ -219,7 +210,6 @@ struct Reader {
         values[entry + ".payload.orderdeletemessage.nanoseconds"] = canonical::number(message.fields.nanoseconds.get().value());
         values[entry + ".payload.orderdeletemessage.orderid"] = canonical::number(message.fields.order_id.get().value());
         values[entry + ".payload.orderdeletemessage.orderbookid"] = canonical::number(message.fields.order_book_id.get().value());
-        values[entry + ".payload.orderdeletemessage.side"] = canonical::text(canonical::character(message.fields.side.get().value()), ' ', false);
     }
 
     void on_message(const protocol::trade_message& message, std::uint64_t, const protocol::packet_header&) {
@@ -230,12 +220,9 @@ struct Reader {
         values[entry + ".payload.trademessage.nanoseconds"] = canonical::number(message.fields.nanoseconds.get().value());
         values[entry + ".payload.trademessage.matchid"] = canonical::number(message.fields.match_id.get().value());
         values[entry + ".payload.trademessage.combogroupid"] = canonical::number(message.fields.combo_group_id.get().value());
-        values[entry + ".payload.trademessage.side"] = canonical::text(canonical::character(message.fields.side.get().value()), ' ', false);
         values[entry + ".payload.trademessage.quantity"] = canonical::number(message.fields.quantity.get().value());
         values[entry + ".payload.trademessage.orderbookid"] = canonical::number(message.fields.order_book_id.get().value());
-        values[entry + ".payload.trademessage.tradeprice"] = canonical::number(message.fields.trade_price.get().value());
-        values[entry + ".payload.trademessage.ownerparticipantid"] = canonical::text(std::string(message.fields.owner_participant_id.get().value()), ' ', false);
-        values[entry + ".payload.trademessage.counterpartyparticipantid"] = canonical::text(std::string(message.fields.counterparty_participant_id.get().value()), ' ', false);
+        values[entry + ".payload.trademessage.tradeprice"] = (message.fields.trade_price.get().has_value() ? canonical::number(message.fields.trade_price.get().value()) : canonical::absent());
         values[entry + ".payload.trademessage.printable"] = canonical::text(canonical::character(message.fields.printable.get().value()), ' ', false);
         values[entry + ".payload.trademessage.occurredatcross"] = canonical::text(canonical::character(message.fields.occurred_at_cross.get().value()), ' ', false);
     }
@@ -249,7 +236,7 @@ struct Reader {
         values[entry + ".payload.equilibriumpriceupdate.orderbookid"] = canonical::number(message.fields.order_book_id.get().value());
         values[entry + ".payload.equilibriumpriceupdate.availablebidquantityatequilibriumprice"] = canonical::number(message.fields.available_bid_quantity_at_equilibrium_price.get().value());
         values[entry + ".payload.equilibriumpriceupdate.availableaskquantityatequilibriumprice"] = canonical::number(message.fields.available_ask_quantity_at_equilibrium_price.get().value());
-        values[entry + ".payload.equilibriumpriceupdate.equilibriumprice"] = canonical::number(message.fields.equilibrium_price.get().value());
+        values[entry + ".payload.equilibriumpriceupdate.equilibriumprice"] = (message.fields.equilibrium_price.get().has_value() ? canonical::number(message.fields.equilibrium_price.get().value()) : canonical::absent());
     }
 };
 

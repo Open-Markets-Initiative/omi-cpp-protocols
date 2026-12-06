@@ -186,7 +186,9 @@ struct best_bid_participant_id {
         options_price_reporting_authority = 'O',
         miax_pearl = 'P',
         nasdaq_options_market = 'Q',
+        sphr = 'S',
         nasdaq_bx_options = 'T',
+        memx = 'U',
         cboe_c_2_options = 'W',
         nasdaq_phlx = 'X',
         cboe_bzx_options_exchange = 'Z',
@@ -268,7 +270,9 @@ struct best_offer_participant_id {
         options_price_reporting_authority = 'O',
         miax_pearl = 'P',
         nasdaq_options_market = 'Q',
+        sphr = 'S',
         nasdaq_bx_options = 'T',
+        memx = 'U',
         cboe_c_2_options = 'W',
         nasdaq_phlx = 'X',
         cboe_bzx_options_exchange = 'Z',
@@ -496,17 +500,29 @@ struct equity_and_index_last_sale_message_type {
         opnl = 'H',
         auto_value = 'I',
         reop = 'J',
-        ajst = 'K',
-        sprd = 'L',
-        stdl = 'M',
-        stpd = 'N',
-        cstp = 'O',
-        bwrt = 'P',
-        cmbo = 'Q',
-        spim = 'R',
         isoi = 'S',
-        bnmt = 'T',
-        xmpt = 'X',
+        slan = 'a',
+        slai = 'b',
+        slcn = 'c',
+        scli = 'd',
+        slft = 'e',
+        mlet = 'f',
+        mlat = 'g',
+        mlct = 'h',
+        mlft = 'i',
+        mesl = 'j',
+        tlat = 'k',
+        masl = 'l',
+        mfsl = 'm',
+        tlet = 'n',
+        tlct = 'o',
+        tlft = 'p',
+        tesl = 'q',
+        tasl = 'r',
+        tfsl = 's',
+        cbmo = 't',
+        mctp = 'u',
+        exht = 'v',
     };
 
     static constexpr std::size_t size = 1;
@@ -788,8 +804,8 @@ struct net_change {
 
 // Offer Index Value: The Offer Index Value represents the value of the index’s calculation formula using the current Offer values of the component securities.
 struct offer_index_value {
-    using type = std::int64_t;
-    static constexpr std::size_t size = 8;
+    using type = std::int32_t;
+    static constexpr std::size_t size = 4;
     static constexpr std::endian order = std::endian::big;
 
     constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
@@ -1062,7 +1078,12 @@ struct security_symbol_short {
 struct session_indicator {
     enum class type : std::uint8_t {
         regular = 0,
-        pre_market = 88,
+        sunday_into_monday = 1,
+        monday_into_tuesday = 2,
+        tuesday_into_wednesday = 3,
+        wednesday_into_thursday = 4,
+        thursday_into_friday = 5,
+        generated_by_opra = 88,
     };
 
     static constexpr std::size_t size = 1;
@@ -1264,7 +1285,7 @@ struct volume {
 // Underlying Value Bid And Offer Message
 struct underlying_value_bid_and_offer_message {
     static constexpr std::string_view name = "Underlying Value Bid And Offer Message";
-    static constexpr std::size_t size = 28;
+    static constexpr std::size_t size = 24;
     static constexpr bool is_message = true;
 
     // the types of its members, in wire order

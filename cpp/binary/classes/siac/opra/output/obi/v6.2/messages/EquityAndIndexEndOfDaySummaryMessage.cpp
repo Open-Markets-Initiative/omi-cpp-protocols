@@ -7,7 +7,7 @@
 
 namespace siac::opra::output::obi::v6_2 {
 
-EquityAndIndexEndOfDaySummaryMessage::EquityAndIndexEndOfDaySummaryMessage(char message_indicator, std::uint32_t transaction_id, std::uint32_t participant_reference_number, const std::string& security_symbol, const std::array<std::byte, 1>& reserved_1, const ExpirationBlock& expiration_block, StrikePriceDenominatorCode strike_price_denominator_code, Decimal strike_price, std::uint32_t volume, std::uint32_t open_interest_volume, PremiumPriceDenominatorCode premium_price_denominator_code, std::int32_t open_price, std::int32_t high_price, std::int32_t low_price, std::int32_t last_price, std::int32_t net_change, UnderlyingPriceDenominatorCode underlying_price_denominator_code, Decimal underlying_price, std::int32_t bid_price, std::int32_t offer_price)
+EquityAndIndexEndOfDaySummaryMessage::EquityAndIndexEndOfDaySummaryMessage(char message_indicator, std::uint32_t transaction_id, std::uint32_t participant_reference_number, const std::string& security_symbol, const std::array<std::byte, 1>& reserved_1, const ExpirationBlock& expiration_block, StrikePriceDenominatorCode strike_price_denominator_code, Decimal strike_price, std::uint32_t volume, std::uint32_t open_interest_volume, PremiumPriceDenominatorCode premium_price_denominator_code, Decimal open_price, Decimal high_price, Decimal low_price, Decimal last_price, Decimal net_change, UnderlyingPriceDenominatorCode underlying_price_denominator_code, Decimal underlying_price, Decimal bid_price, Decimal offer_price)
   : message_indicator_(message_indicator), transaction_id_(transaction_id), participant_reference_number_(participant_reference_number), security_symbol_(security_symbol), reserved_1_(reserved_1), expiration_block_(expiration_block), strike_price_denominator_code_(strike_price_denominator_code), strike_price_(strike_price), volume_(volume), open_interest_volume_(open_interest_volume), premium_price_denominator_code_(premium_price_denominator_code), open_price_(open_price), high_price_(high_price), low_price_(low_price), last_price_(last_price), net_change_(net_change), underlying_price_denominator_code_(underlying_price_denominator_code), underlying_price_(underlying_price), bid_price_(bid_price), offer_price_(offer_price) {}
 
 char EquityAndIndexEndOfDaySummaryMessage::message_indicator() const { return message_indicator_; }
@@ -57,20 +57,85 @@ void EquityAndIndexEndOfDaySummaryMessage::set_open_interest_volume(std::uint32_
 PremiumPriceDenominatorCode EquityAndIndexEndOfDaySummaryMessage::premium_price_denominator_code() const { return premium_price_denominator_code_; }
 void EquityAndIndexEndOfDaySummaryMessage::set_premium_price_denominator_code(PremiumPriceDenominatorCode value) { premium_price_denominator_code_ = value; }
 
-std::int32_t EquityAndIndexEndOfDaySummaryMessage::open_price() const { return open_price_; }
-void EquityAndIndexEndOfDaySummaryMessage::set_open_price(std::int32_t value) { open_price_ = value; }
+Decimal EquityAndIndexEndOfDaySummaryMessage::open_price() const { return open_price_; }
+void EquityAndIndexEndOfDaySummaryMessage::set_open_price(Decimal value) { open_price_ = value; }
+int EquityAndIndexEndOfDaySummaryMessage::open_price_exponent(char code) {
+    switch (code) {
+        case 'A': return -1;
+        case 'B': return -2;
+        case 'C': return -3;
+        case 'D': return -4;
+        case 'E': return -5;
+        case 'F': return -6;
+        case 'G': return -7;
+        case 'I': return 0;
+        default: return 0;
+    }
+}
 
-std::int32_t EquityAndIndexEndOfDaySummaryMessage::high_price() const { return high_price_; }
-void EquityAndIndexEndOfDaySummaryMessage::set_high_price(std::int32_t value) { high_price_ = value; }
+Decimal EquityAndIndexEndOfDaySummaryMessage::high_price() const { return high_price_; }
+void EquityAndIndexEndOfDaySummaryMessage::set_high_price(Decimal value) { high_price_ = value; }
+int EquityAndIndexEndOfDaySummaryMessage::high_price_exponent(char code) {
+    switch (code) {
+        case 'A': return -1;
+        case 'B': return -2;
+        case 'C': return -3;
+        case 'D': return -4;
+        case 'E': return -5;
+        case 'F': return -6;
+        case 'G': return -7;
+        case 'I': return 0;
+        default: return 0;
+    }
+}
 
-std::int32_t EquityAndIndexEndOfDaySummaryMessage::low_price() const { return low_price_; }
-void EquityAndIndexEndOfDaySummaryMessage::set_low_price(std::int32_t value) { low_price_ = value; }
+Decimal EquityAndIndexEndOfDaySummaryMessage::low_price() const { return low_price_; }
+void EquityAndIndexEndOfDaySummaryMessage::set_low_price(Decimal value) { low_price_ = value; }
+int EquityAndIndexEndOfDaySummaryMessage::low_price_exponent(char code) {
+    switch (code) {
+        case 'A': return -1;
+        case 'B': return -2;
+        case 'C': return -3;
+        case 'D': return -4;
+        case 'E': return -5;
+        case 'F': return -6;
+        case 'G': return -7;
+        case 'I': return 0;
+        default: return 0;
+    }
+}
 
-std::int32_t EquityAndIndexEndOfDaySummaryMessage::last_price() const { return last_price_; }
-void EquityAndIndexEndOfDaySummaryMessage::set_last_price(std::int32_t value) { last_price_ = value; }
+Decimal EquityAndIndexEndOfDaySummaryMessage::last_price() const { return last_price_; }
+void EquityAndIndexEndOfDaySummaryMessage::set_last_price(Decimal value) { last_price_ = value; }
+int EquityAndIndexEndOfDaySummaryMessage::last_price_exponent(char code) {
+    switch (code) {
+        case 'A': return -1;
+        case 'B': return -2;
+        case 'C': return -3;
+        case 'D': return -4;
+        case 'E': return -5;
+        case 'F': return -6;
+        case 'G': return -7;
+        case 'I': return 0;
+        default: return 0;
+    }
+}
 
-std::int32_t EquityAndIndexEndOfDaySummaryMessage::net_change() const { return net_change_; }
-void EquityAndIndexEndOfDaySummaryMessage::set_net_change(std::int32_t value) { net_change_ = value; }
+Decimal EquityAndIndexEndOfDaySummaryMessage::net_change() const { return net_change_; }
+void EquityAndIndexEndOfDaySummaryMessage::set_net_change(Decimal value) { net_change_ = value; }
+int EquityAndIndexEndOfDaySummaryMessage::net_change_exponent(char code) {
+    switch (code) {
+        case 'A': return -1;
+        case 'B': return -2;
+        case 'C': return -3;
+        case 'D': return -4;
+        case 'E': return -5;
+        case 'F': return -6;
+        case 'G': return -7;
+        case 'I': return 0;
+        default: return 0;
+    }
+}
 
 UnderlyingPriceDenominatorCode EquityAndIndexEndOfDaySummaryMessage::underlying_price_denominator_code() const { return underlying_price_denominator_code_; }
 void EquityAndIndexEndOfDaySummaryMessage::set_underlying_price_denominator_code(UnderlyingPriceDenominatorCode value) { underlying_price_denominator_code_ = value; }
@@ -92,11 +157,37 @@ int EquityAndIndexEndOfDaySummaryMessage::underlying_price_exponent(char code) {
     }
 }
 
-std::int32_t EquityAndIndexEndOfDaySummaryMessage::bid_price() const { return bid_price_; }
-void EquityAndIndexEndOfDaySummaryMessage::set_bid_price(std::int32_t value) { bid_price_ = value; }
+Decimal EquityAndIndexEndOfDaySummaryMessage::bid_price() const { return bid_price_; }
+void EquityAndIndexEndOfDaySummaryMessage::set_bid_price(Decimal value) { bid_price_ = value; }
+int EquityAndIndexEndOfDaySummaryMessage::bid_price_exponent(char code) {
+    switch (code) {
+        case 'A': return -1;
+        case 'B': return -2;
+        case 'C': return -3;
+        case 'D': return -4;
+        case 'E': return -5;
+        case 'F': return -6;
+        case 'G': return -7;
+        case 'I': return 0;
+        default: return 0;
+    }
+}
 
-std::int32_t EquityAndIndexEndOfDaySummaryMessage::offer_price() const { return offer_price_; }
-void EquityAndIndexEndOfDaySummaryMessage::set_offer_price(std::int32_t value) { offer_price_ = value; }
+Decimal EquityAndIndexEndOfDaySummaryMessage::offer_price() const { return offer_price_; }
+void EquityAndIndexEndOfDaySummaryMessage::set_offer_price(Decimal value) { offer_price_ = value; }
+int EquityAndIndexEndOfDaySummaryMessage::offer_price_exponent(char code) {
+    switch (code) {
+        case 'A': return -1;
+        case 'B': return -2;
+        case 'C': return -3;
+        case 'D': return -4;
+        case 'E': return -5;
+        case 'F': return -6;
+        case 'G': return -7;
+        case 'I': return 0;
+        default: return 0;
+    }
+}
 
 EquityAndIndexEndOfDaySummaryMessagePayloadCode EquityAndIndexEndOfDaySummaryMessage::type() const { return message_type; }
 
@@ -138,19 +229,19 @@ std::size_t EquityAndIndexEndOfDaySummaryMessage::decode(const std::byte* data, 
     premium_price_denominator_code_ = static_cast<PremiumPriceDenominatorCode>(wire::read_char(data + offset));
     offset += 1;
 
-    open_price_ = wire::read_i32_be(data + offset);
+    open_price_ = Decimal(static_cast<std::int64_t>(wire::read_i32_be(data + offset)), open_price_exponent(static_cast<char>(premium_price_denominator_code_)));
     offset += 4;
 
-    high_price_ = wire::read_i32_be(data + offset);
+    high_price_ = Decimal(static_cast<std::int64_t>(wire::read_i32_be(data + offset)), high_price_exponent(static_cast<char>(premium_price_denominator_code_)));
     offset += 4;
 
-    low_price_ = wire::read_i32_be(data + offset);
+    low_price_ = Decimal(static_cast<std::int64_t>(wire::read_i32_be(data + offset)), low_price_exponent(static_cast<char>(premium_price_denominator_code_)));
     offset += 4;
 
-    last_price_ = wire::read_i32_be(data + offset);
+    last_price_ = Decimal(static_cast<std::int64_t>(wire::read_i32_be(data + offset)), last_price_exponent(static_cast<char>(premium_price_denominator_code_)));
     offset += 4;
 
-    net_change_ = wire::read_i32_be(data + offset);
+    net_change_ = Decimal(static_cast<std::int64_t>(wire::read_i32_be(data + offset)), net_change_exponent(static_cast<char>(premium_price_denominator_code_)));
     offset += 4;
 
     underlying_price_denominator_code_ = static_cast<UnderlyingPriceDenominatorCode>(wire::read_char(data + offset));
@@ -159,10 +250,10 @@ std::size_t EquityAndIndexEndOfDaySummaryMessage::decode(const std::byte* data, 
     underlying_price_ = Decimal(static_cast<std::int64_t>(wire::read_i64_be(data + offset)), underlying_price_exponent(static_cast<char>(underlying_price_denominator_code_)));
     offset += 8;
 
-    bid_price_ = wire::read_i32_be(data + offset);
+    bid_price_ = Decimal(static_cast<std::int64_t>(wire::read_i32_be(data + offset)), bid_price_exponent(static_cast<char>(premium_price_denominator_code_)));
     offset += 4;
 
-    offer_price_ = wire::read_i32_be(data + offset);
+    offer_price_ = Decimal(static_cast<std::int64_t>(wire::read_i32_be(data + offset)), offer_price_exponent(static_cast<char>(premium_price_denominator_code_)));
     offset += 4;
 
     return offset;
@@ -204,19 +295,19 @@ std::size_t EquityAndIndexEndOfDaySummaryMessage::encode(std::byte* data, std::s
     wire::write_char(data + offset, static_cast<char>(premium_price_denominator_code_));
     offset += 1;
 
-    wire::write_i32_be(data + offset, static_cast<std::int32_t>(open_price_));
+    wire::write_i32_be(data + offset, static_cast<std::int32_t>(open_price_.mantissa()));
     offset += 4;
 
-    wire::write_i32_be(data + offset, static_cast<std::int32_t>(high_price_));
+    wire::write_i32_be(data + offset, static_cast<std::int32_t>(high_price_.mantissa()));
     offset += 4;
 
-    wire::write_i32_be(data + offset, static_cast<std::int32_t>(low_price_));
+    wire::write_i32_be(data + offset, static_cast<std::int32_t>(low_price_.mantissa()));
     offset += 4;
 
-    wire::write_i32_be(data + offset, static_cast<std::int32_t>(last_price_));
+    wire::write_i32_be(data + offset, static_cast<std::int32_t>(last_price_.mantissa()));
     offset += 4;
 
-    wire::write_i32_be(data + offset, static_cast<std::int32_t>(net_change_));
+    wire::write_i32_be(data + offset, static_cast<std::int32_t>(net_change_.mantissa()));
     offset += 4;
 
     wire::write_char(data + offset, static_cast<char>(underlying_price_denominator_code_));
@@ -225,10 +316,10 @@ std::size_t EquityAndIndexEndOfDaySummaryMessage::encode(std::byte* data, std::s
     wire::write_i64_be(data + offset, static_cast<std::int64_t>(underlying_price_.mantissa()));
     offset += 8;
 
-    wire::write_i32_be(data + offset, static_cast<std::int32_t>(bid_price_));
+    wire::write_i32_be(data + offset, static_cast<std::int32_t>(bid_price_.mantissa()));
     offset += 4;
 
-    wire::write_i32_be(data + offset, static_cast<std::int32_t>(offer_price_));
+    wire::write_i32_be(data + offset, static_cast<std::int32_t>(offer_price_.mantissa()));
     offset += 4;
 
     return offset;

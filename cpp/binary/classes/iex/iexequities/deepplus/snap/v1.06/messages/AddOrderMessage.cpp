@@ -7,7 +7,7 @@
 
 namespace iex::iexequities::deepplus::snap::v1_06 {
 
-AddOrderMessage::AddOrderMessage(Side side, std::chrono::nanoseconds timestamp, const std::string& symbol, std::uint64_t order_id, std::uint32_t size, Decimal price)
+AddOrderMessage::AddOrderMessage(Side side, std::chrono::nanoseconds timestamp, const std::string& symbol, std::int64_t order_id, std::uint32_t size, Decimal price)
   : side_(side), timestamp_(timestamp), symbol_(symbol), order_id_(order_id), size_(size), price_(price) {}
 
 Side AddOrderMessage::side() const { return side_; }
@@ -20,8 +20,8 @@ const std::string& AddOrderMessage::symbol() const { return symbol_; }
 std::string& AddOrderMessage::symbol() { return symbol_; }
 void AddOrderMessage::set_symbol(const std::string& value) { symbol_ = value; }
 
-std::uint64_t AddOrderMessage::order_id() const { return order_id_; }
-void AddOrderMessage::set_order_id(std::uint64_t value) { order_id_ = value; }
+std::int64_t AddOrderMessage::order_id() const { return order_id_; }
+void AddOrderMessage::set_order_id(std::int64_t value) { order_id_ = value; }
 
 std::uint32_t AddOrderMessage::size() const { return size_; }
 void AddOrderMessage::set_size(std::uint32_t value) { size_ = value; }
@@ -46,7 +46,7 @@ std::size_t AddOrderMessage::decode(const std::byte* data, std::size_t length) {
     symbol_ = wire::read_text(data + offset, 8, ' ');
     offset += 8;
 
-    order_id_ = wire::read_u64_le(data + offset);
+    order_id_ = wire::read_i64_le(data + offset);
     offset += 8;
 
     size_ = wire::read_u32_le(data + offset);
@@ -71,7 +71,7 @@ std::size_t AddOrderMessage::encode(std::byte* data, std::size_t capacity) const
     wire::write_text(data + offset, 8, ' ', symbol_);
     offset += 8;
 
-    wire::write_u64_le(data + offset, static_cast<std::uint64_t>(order_id_));
+    wire::write_i64_le(data + offset, static_cast<std::int64_t>(order_id_));
     offset += 8;
 
     wire::write_u32_le(data + offset, static_cast<std::uint32_t>(size_));

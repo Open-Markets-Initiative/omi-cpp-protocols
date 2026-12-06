@@ -22,7 +22,9 @@ enum class BestBidParticipantId : char {
     OptionsPriceReportingAuthority = 'O',       // Options Price Reporting Authority
     MiaxPearl = 'P',                            // Miax Pearl
     NasdaqOptionsMarket = 'Q',                  // Nasdaq Options Market
+    Sphr = 'S',                                 // Sphr
     NasdaqBxOptions = 'T',                      // Nasdaq Bx Options
+    Memx = 'U',                                 // Memx
     CboeC2Options = 'W',                        // Cboe C 2 Options
     NasdaqPhlx = 'X',                           // Nasdaq Phlx
     CboeBzxOptionsExchange = 'Z',               // Cboe Bzx Options Exchange

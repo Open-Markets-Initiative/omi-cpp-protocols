@@ -214,7 +214,7 @@ struct QuoteMessagePayloadHandler {
         values[entry + ".categorypayload.quotemessage.quotemessagepayload.longquotemessage.primarylistingmarketparticipantid"] = canonical::text(canonical::character(message.primary_listing_market_participant_id()), {std::string_view(" ", 1)});
         values[entry + ".categorypayload.quotemessage.quotemessagepayload.longquotemessage.financialstatusindicator"] = canonical::text(canonical::character(message.financial_status_indicator()));
         values[entry + ".categorypayload.quotemessage.quotemessagepayload.longquotemessage.sipgeneratedmessageidentifier"] = canonical::text(canonical::character(message.sip_generated_message_identifier()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.quotemessage.quotemessagepayload.longquotemessage.luldindicator"] = canonical::text(canonical::character(message.luld_indicator()));
+        values[entry + ".categorypayload.quotemessage.quotemessagepayload.longquotemessage.luldindicator"] = canonical::text(canonical::character(message.luld_indicator()), {std::string_view(" ", 1)});
         values[entry + ".categorypayload.quotemessage.quotemessagepayload.longquotemessage.nationalbboluldindicator"] = canonical::text(canonical::character(message.national_bbo_luld_indicator()), {std::string_view(" ", 1)});
         values[entry + ".categorypayload.quotemessage.quotemessagepayload.longquotemessage.nationalbboindicator"] = canonical::text(canonical::character(message.national_bbo_indicator()), {std::string_view(" ", 1)});
     }

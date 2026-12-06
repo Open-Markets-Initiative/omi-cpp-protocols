@@ -7,8 +7,8 @@
 
 namespace miax::miaxoptions::complextopofmarket::mach::v1_1 {
 
-CompactComplexTopOfMarketBidMessage::CompactComplexTopOfMarketBidMessage(std::chrono::nanoseconds nanoseconds, std::uint32_t strategy_id, Decimal compact_price, std::uint16_t compact_size, TopOfMarketQuoteCondition top_of_market_quote_condition)
-  : nanoseconds_(nanoseconds), strategy_id_(strategy_id), compact_price_(compact_price), compact_size_(compact_size), top_of_market_quote_condition_(top_of_market_quote_condition) {}
+CompactComplexTopOfMarketBidMessage::CompactComplexTopOfMarketBidMessage(std::chrono::nanoseconds nanoseconds, std::uint32_t strategy_id, Decimal compact_price, std::uint16_t compact_size, const std::array<std::byte, 2>& reserved_2, TopOfMarketQuoteCondition top_of_market_quote_condition)
+  : nanoseconds_(nanoseconds), strategy_id_(strategy_id), compact_price_(compact_price), compact_size_(compact_size), reserved_2_(reserved_2), top_of_market_quote_condition_(top_of_market_quote_condition) {}
 
 std::chrono::nanoseconds CompactComplexTopOfMarketBidMessage::nanoseconds() const { return nanoseconds_; }
 void CompactComplexTopOfMarketBidMessage::set_nanoseconds(std::chrono::nanoseconds value) { nanoseconds_ = value; }
@@ -21,6 +21,10 @@ void CompactComplexTopOfMarketBidMessage::set_compact_price(Decimal value) { com
 
 std::uint16_t CompactComplexTopOfMarketBidMessage::compact_size() const { return compact_size_; }
 void CompactComplexTopOfMarketBidMessage::set_compact_size(std::uint16_t value) { compact_size_ = value; }
+
+const std::array<std::byte, 2>& CompactComplexTopOfMarketBidMessage::reserved_2() const { return reserved_2_; }
+std::array<std::byte, 2>& CompactComplexTopOfMarketBidMessage::reserved_2() { return reserved_2_; }
+void CompactComplexTopOfMarketBidMessage::set_reserved_2(const std::array<std::byte, 2>& value) { reserved_2_ = value; }
 
 TopOfMarketQuoteCondition CompactComplexTopOfMarketBidMessage::top_of_market_quote_condition() const { return top_of_market_quote_condition_; }
 void CompactComplexTopOfMarketBidMessage::set_top_of_market_quote_condition(TopOfMarketQuoteCondition value) { top_of_market_quote_condition_ = value; }
@@ -45,6 +49,9 @@ std::size_t CompactComplexTopOfMarketBidMessage::decode(const std::byte* data, s
     compact_size_ = wire::read_u16_le(data + offset);
     offset += 2;
 
+    wire::read_bytes(data + offset, reserved_2_.data(), 2);
+    offset += 2;
+
     top_of_market_quote_condition_ = static_cast<TopOfMarketQuoteCondition>(wire::read_char(data + offset));
     offset += 1;
 
@@ -65,6 +72,9 @@ std::size_t CompactComplexTopOfMarketBidMessage::encode(std::byte* data, std::si
     offset += 2;
 
     wire::write_u16_le(data + offset, static_cast<std::uint16_t>(compact_size_));
+    offset += 2;
+
+    wire::write_bytes(data + offset, reserved_2_.data(), 2);
     offset += 2;
 
     wire::write_char(data + offset, static_cast<char>(top_of_market_quote_condition_));
@@ -95,6 +105,8 @@ void CompactComplexTopOfMarketBidMessage::print(std::ostream& out) const {
     out << compact_price_;
     out << ", compact_size=";
     out << compact_size_;
+    out << ", reserved_2=";
+    print::hex(out, reserved_2_.data(), reserved_2_.size());
     out << ", top_of_market_quote_condition=";
     out << top_of_market_quote_condition_;
     out << '}';
@@ -110,6 +122,7 @@ bool CompactComplexTopOfMarketBidMessage::operator==(const CompactComplexTopOfMa
         && strategy_id_ == other.strategy_id_
         && compact_price_ == other.compact_price_
         && compact_size_ == other.compact_size_
+        && reserved_2_ == other.reserved_2_
         && top_of_market_quote_condition_ == other.top_of_market_quote_condition_;
 }
 

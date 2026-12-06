@@ -9,7 +9,7 @@
 #include "../types/Quantity.hpp"
 #include "../types/SymbolLong.hpp"
 #include "../types/Price.hpp"
-#include "../types/AddOrderFlags.hpp"
+#include "../types/AddFlags.hpp"
 #include "../types/ParticipantId.hpp"
 #include "../types/CustomerIndicator.hpp"
 
@@ -29,7 +29,7 @@ struct add_order_expanded_message {
         pitch_multicastdepthofbook::quantity quantity;
         pitch_multicastdepthofbook::symbol_long symbol_long;
         pitch_multicastdepthofbook::price price;
-        pitch_multicastdepthofbook::add_order_flags add_order_flags;
+        pitch_multicastdepthofbook::add_flags add_flags;
         pitch_multicastdepthofbook::participant_id participant_id;
         pitch_multicastdepthofbook::customer_indicator customer_indicator;
     };
@@ -57,7 +57,7 @@ static_assert(offsetof(add_order_expanded_message::fields_type, side_indicator) 
 static_assert(offsetof(add_order_expanded_message::fields_type, quantity) == 13, "unexpected offset of add_order_expanded_message::fields_type::quantity");
 static_assert(offsetof(add_order_expanded_message::fields_type, symbol_long) == 17, "unexpected offset of add_order_expanded_message::fields_type::symbol_long");
 static_assert(offsetof(add_order_expanded_message::fields_type, price) == 25, "unexpected offset of add_order_expanded_message::fields_type::price");
-static_assert(offsetof(add_order_expanded_message::fields_type, add_order_flags) == 33, "unexpected offset of add_order_expanded_message::fields_type::add_order_flags");
+static_assert(offsetof(add_order_expanded_message::fields_type, add_flags) == 33, "unexpected offset of add_order_expanded_message::fields_type::add_flags");
 static_assert(offsetof(add_order_expanded_message::fields_type, participant_id) == 34, "unexpected offset of add_order_expanded_message::fields_type::participant_id");
 static_assert(offsetof(add_order_expanded_message::fields_type, customer_indicator) == 38, "unexpected offset of add_order_expanded_message::fields_type::customer_indicator");
 static_assert(sizeof(add_order_expanded_message::fields_type) == 39, "unexpected sizeof add_order_expanded_message::fields_type");

@@ -16,9 +16,10 @@
 #include "../types/PrevCloseVolume.hpp"
 #include "../types/PriceResolution.hpp"
 #include "../types/RoundLot.hpp"
-#include "../types/Reserved2.hpp"
-#include "../types/SecondReserved2.hpp"
-#include "../types/ThirdReserved2.hpp"
+#include "../types/Mpv.hpp"
+#include "../types/UnitOfTrade.hpp"
+#include "../types/LateCloseEligible.hpp"
+#include "../types/EthEligible.hpp"
 
 namespace nyse::arcaoptions::deepfeed::pillar::v1_2_m {
 
@@ -43,9 +44,10 @@ struct symbol_index_mapping_message {
         pillar_deepfeed::prev_close_volume prev_close_volume;
         pillar_deepfeed::price_resolution price_resolution;
         pillar_deepfeed::round_lot round_lot;
-        pillar_deepfeed::reserved_2 reserved_2;
-        pillar_deepfeed::second_reserved_2 second_reserved_2;
-        pillar_deepfeed::third_reserved_2 third_reserved_2;
+        pillar_deepfeed::mpv mpv;
+        pillar_deepfeed::unit_of_trade unit_of_trade;
+        pillar_deepfeed::late_close_eligible late_close_eligible;
+        pillar_deepfeed::eth_eligible eth_eligible;
     };
 
     pillar_deepfeed::message_header header = {std::uint16_t(sizeof(pillar_deepfeed::message_header) + sizeof(fields_type)), message_type::enum_type::symbol_index_mapping_message};
@@ -78,9 +80,10 @@ static_assert(offsetof(symbol_index_mapping_message::fields_type, prev_close_pri
 static_assert(offsetof(symbol_index_mapping_message::fields_type, prev_close_volume) == 28, "unexpected offset of symbol_index_mapping_message::fields_type::prev_close_volume");
 static_assert(offsetof(symbol_index_mapping_message::fields_type, price_resolution) == 32, "unexpected offset of symbol_index_mapping_message::fields_type::price_resolution");
 static_assert(offsetof(symbol_index_mapping_message::fields_type, round_lot) == 33, "unexpected offset of symbol_index_mapping_message::fields_type::round_lot");
-static_assert(offsetof(symbol_index_mapping_message::fields_type, reserved_2) == 34, "unexpected offset of symbol_index_mapping_message::fields_type::reserved_2");
-static_assert(offsetof(symbol_index_mapping_message::fields_type, second_reserved_2) == 36, "unexpected offset of symbol_index_mapping_message::fields_type::second_reserved_2");
-static_assert(offsetof(symbol_index_mapping_message::fields_type, third_reserved_2) == 38, "unexpected offset of symbol_index_mapping_message::fields_type::third_reserved_2");
+static_assert(offsetof(symbol_index_mapping_message::fields_type, mpv) == 34, "unexpected offset of symbol_index_mapping_message::fields_type::mpv");
+static_assert(offsetof(symbol_index_mapping_message::fields_type, unit_of_trade) == 36, "unexpected offset of symbol_index_mapping_message::fields_type::unit_of_trade");
+static_assert(offsetof(symbol_index_mapping_message::fields_type, late_close_eligible) == 38, "unexpected offset of symbol_index_mapping_message::fields_type::late_close_eligible");
+static_assert(offsetof(symbol_index_mapping_message::fields_type, eth_eligible) == 39, "unexpected offset of symbol_index_mapping_message::fields_type::eth_eligible");
 static_assert(sizeof(symbol_index_mapping_message::fields_type) == 40, "unexpected sizeof symbol_index_mapping_message::fields_type");
 static_assert(sizeof(symbol_index_mapping_message) == sizeof(pillar_deepfeed::message_header) + 40, "unexpected sizeof symbol_index_mapping_message");
 

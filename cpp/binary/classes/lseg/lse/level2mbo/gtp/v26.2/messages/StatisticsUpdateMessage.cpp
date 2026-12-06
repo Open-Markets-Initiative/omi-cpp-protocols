@@ -60,7 +60,7 @@ std::size_t StatisticsUpdateMessage::decode(const std::byte* data, std::size_t l
     statistic_type_ = static_cast<StatisticType>(wire::read_u16_le(data + offset));
     offset += 2;
 
-    statistic_price_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -8);
+    statistic_price_ = Decimal(static_cast<std::int64_t>(wire::read_sm64_le(data + offset)), -8);
     offset += 8;
 
     statistic_size_ = Decimal(static_cast<std::int64_t>(wire::read_u64_le(data + offset)), -8);
@@ -97,7 +97,7 @@ std::size_t StatisticsUpdateMessage::encode(std::byte* data, std::size_t capacit
     wire::write_u16_le(data + offset, static_cast<std::uint16_t>(statistic_type_));
     offset += 2;
 
-    wire::write_i64_le(data + offset, static_cast<std::int64_t>(statistic_price_.mantissa()));
+    wire::write_sm64_le(data + offset, static_cast<std::int64_t>(statistic_price_.mantissa()));
     offset += 8;
 
     wire::write_u64_le(data + offset, static_cast<std::uint64_t>(statistic_size_.mantissa()));

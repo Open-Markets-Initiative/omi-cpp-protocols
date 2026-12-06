@@ -11,4 +11,4 @@ packet.messages.message[0].payload.ordercancelmessage.stocklocate = 11051
 packet.messages.message[0].payload.ordercancelmessage.trackingnumber = 0
 packet.messages.message[0].payload.ordercancelmessage.timestamp = 14400038816400
 packet.messages.message[0].payload.ordercancelmessage.orderreferencenumber = 4604
-packet.messages.message[0].payload.ordercancelmessage.canceledshares = 100
+packet.messages.message[0].payload.ordercancelmessage.cancelledshares = 100

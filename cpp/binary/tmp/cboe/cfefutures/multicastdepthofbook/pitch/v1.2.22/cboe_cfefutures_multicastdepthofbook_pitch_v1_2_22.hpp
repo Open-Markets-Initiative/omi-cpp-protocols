@@ -495,7 +495,7 @@ struct canceled_quantity_short {
 
 // Close Price: The last trade on the day (in any session) will set the Close Price for the day (valid only if Total Volume > 0). Block and ECRP trades (Trade Condition=B or E) do not update Close Price.
 struct close_price {
-    using type = std::uint64_t;
+    using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
     static constexpr int exponent = -4;
@@ -626,7 +626,7 @@ struct futures_symbol {
 
 // High Price: The higher of highest bid price and highest trade price for the day. Block and ECRP trades (Trade Condition=B or E) do not update High Price.
 struct high_price {
-    using type = std::uint64_t;
+    using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
     static constexpr int exponent = -4;
@@ -754,7 +754,7 @@ struct listing_state {
 
 // Low Price: The lower of lowest offer price and lowest trade price for the day. Block and ECRP trades (Trade Condition=B or E) do not update Low Price.
 struct low_price {
-    using type = std::uint64_t;
+    using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
     static constexpr int exponent = -4;
@@ -782,7 +782,7 @@ struct low_price_valid {
 
 // Lower Price Limit
 struct lower_price_limit {
-    using type = std::uint64_t;
+    using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
     static constexpr int exponent = -4;
@@ -918,7 +918,7 @@ struct open_interest {
 
 // Open Price: The first trade on the day (in any session) will set the Open Price for the day (valid only if Total Volume > 0). Block and ECRP trades (Trade Condition=B or E) do not update Open Price.
 struct open_price {
-    using type = std::uint64_t;
+    using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
     static constexpr int exponent = -4;
@@ -945,7 +945,7 @@ struct order_id {
 
 // Price Increment: Minimum Price Increment.
 struct price_increment {
-    using type = std::uint64_t;
+    using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
     static constexpr int exponent = -4;
@@ -959,7 +959,7 @@ struct price_increment {
 
 // Price Long: The limit order price.
 struct price_long {
-    using type = std::uint64_t;
+    using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
     static constexpr int exponent = -4;
@@ -973,7 +973,7 @@ struct price_long {
 
 // Price Short: The limit order price.
 struct price_short {
-    using type = std::uint16_t;
+    using type = std::int16_t;
     static constexpr std::size_t size = 2;
     static constexpr std::endian order = std::endian::little;
     static constexpr int exponent = -2;
@@ -1091,7 +1091,7 @@ struct sequence {
 
 // Settlement Price
 struct settlement_price {
-    using type = std::uint64_t;
+    using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
     static constexpr int exponent = -4;
@@ -1256,7 +1256,7 @@ struct unit_timestamp {
 
 // Upper Price Limit
 struct upper_price_limit {
-    using type = std::uint64_t;
+    using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
     static constexpr int exponent = -4;

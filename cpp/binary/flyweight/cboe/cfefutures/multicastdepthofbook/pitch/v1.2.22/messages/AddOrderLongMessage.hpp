@@ -41,7 +41,7 @@ class AddOrderLongMessage {
 
     std::string_view symbol() const { return view::text(at(17), 6, ' '); }
 
-    Decimal price_long() const { return Decimal(static_cast<std::int64_t>(wire::read_u64_le(at(23))), -4); }
+    Decimal price_long() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(23))), -4); }
 
     void print(std::ostream& out) const {
         out << "AddOrderLongMessage{";

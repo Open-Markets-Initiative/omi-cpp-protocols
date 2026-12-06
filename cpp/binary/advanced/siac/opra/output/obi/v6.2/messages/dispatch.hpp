@@ -77,17 +77,29 @@ std::size_t dispatch(Handler& handler, const std::byte* buffer, std::size_t leng
                 case equity_and_index_last_sale_message_type::enum_type::opnl:
                 case equity_and_index_last_sale_message_type::enum_type::auto_value:
                 case equity_and_index_last_sale_message_type::enum_type::reop:
-                case equity_and_index_last_sale_message_type::enum_type::ajst:
-                case equity_and_index_last_sale_message_type::enum_type::sprd:
-                case equity_and_index_last_sale_message_type::enum_type::stdl:
-                case equity_and_index_last_sale_message_type::enum_type::stpd:
-                case equity_and_index_last_sale_message_type::enum_type::cstp:
-                case equity_and_index_last_sale_message_type::enum_type::bwrt:
-                case equity_and_index_last_sale_message_type::enum_type::cmbo:
-                case equity_and_index_last_sale_message_type::enum_type::spim:
                 case equity_and_index_last_sale_message_type::enum_type::isoi:
-                case equity_and_index_last_sale_message_type::enum_type::bnmt:
-                case equity_and_index_last_sale_message_type::enum_type::xmpt: {
+                case equity_and_index_last_sale_message_type::enum_type::slan:
+                case equity_and_index_last_sale_message_type::enum_type::slai:
+                case equity_and_index_last_sale_message_type::enum_type::slcn:
+                case equity_and_index_last_sale_message_type::enum_type::scli:
+                case equity_and_index_last_sale_message_type::enum_type::slft:
+                case equity_and_index_last_sale_message_type::enum_type::mlet:
+                case equity_and_index_last_sale_message_type::enum_type::mlat:
+                case equity_and_index_last_sale_message_type::enum_type::mlct:
+                case equity_and_index_last_sale_message_type::enum_type::mlft:
+                case equity_and_index_last_sale_message_type::enum_type::mesl:
+                case equity_and_index_last_sale_message_type::enum_type::tlat:
+                case equity_and_index_last_sale_message_type::enum_type::masl:
+                case equity_and_index_last_sale_message_type::enum_type::mfsl:
+                case equity_and_index_last_sale_message_type::enum_type::tlet:
+                case equity_and_index_last_sale_message_type::enum_type::tlct:
+                case equity_and_index_last_sale_message_type::enum_type::tlft:
+                case equity_and_index_last_sale_message_type::enum_type::tesl:
+                case equity_and_index_last_sale_message_type::enum_type::tasl:
+                case equity_and_index_last_sale_message_type::enum_type::tfsl:
+                case equity_and_index_last_sale_message_type::enum_type::cbmo:
+                case equity_and_index_last_sale_message_type::enum_type::mctp:
+                case equity_and_index_last_sale_message_type::enum_type::exht: {
                     const auto* msg = equity_and_index_last_sale_message::parse(buffer);
                     handler.on_message(*msg, packet_receive_time, transport);
                     return sizeof(equity_and_index_last_sale_message);

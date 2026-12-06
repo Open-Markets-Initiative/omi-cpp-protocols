@@ -24,7 +24,7 @@ class SnapshotRequestMessage : public Message {
     static constexpr std::size_t wire_size = 56;
 
     SnapshotRequestMessage() = default;
-    SnapshotRequestMessage(const std::string& authentication_token, std::uint32_t channel_id, std::uint32_t session_id, std::uint64_t minimum_sequence_number);
+    SnapshotRequestMessage(const std::string& authentication_token, std::uint32_t channel_id, std::uint32_t session_id, std::int64_t minimum_sequence_number);
 
     // Authentication Token: Token supplied by Iex Market Ops, left justified and space padded
     // on the right
@@ -42,8 +42,8 @@ class SnapshotRequestMessage : public Message {
 
     // Minimum Sequence Number: Minimum sequence number useable by the client, zero returns the
     // latest snapshot available
-    std::uint64_t minimum_sequence_number() const;
-    void set_minimum_sequence_number(std::uint64_t value);
+    std::int64_t minimum_sequence_number() const;
+    void set_minimum_sequence_number(std::int64_t value);
 
     // Message
     MessageCode type() const override;
@@ -63,7 +63,7 @@ class SnapshotRequestMessage : public Message {
     std::string authentication_token_{};
     std::uint32_t channel_id_{};
     std::uint32_t session_id_{};
-    std::uint64_t minimum_sequence_number_{};
+    std::int64_t minimum_sequence_number_{};
 };
 
 } // namespace iex::iexequities::tops::snap::v1_6

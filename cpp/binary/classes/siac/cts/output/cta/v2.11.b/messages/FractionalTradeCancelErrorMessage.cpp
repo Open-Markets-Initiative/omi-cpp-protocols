@@ -7,7 +7,7 @@
 
 namespace siac::cts::output::cta::v2_11_b {
 
-FractionalTradeCancelErrorMessage::FractionalTradeCancelErrorMessage(ParticipantId participant_id, const Timestamp1& timestamp_1, std::uint8_t message_id, std::uint32_t transaction_id, std::int64_t participant_reference_number, const std::string& security_symbol, InstrumentType instrument_type, const SaleCondition4& sale_condition_4, Decimal trade_price, Decimal fractional_trade_volume, std::uint8_t sellers_sale_days, StopStockIndicator stop_stock_indicator, TradeThroughExemptIndicator trade_through_exempt_indicator, TradeReportingFacilityId trade_reporting_facility_id, std::int64_t original_participant_reference_number, const Timestamp2& timestamp_2, CancelErrorAction cancel_error_action, ShortSaleRestrictionIndicator short_sale_restriction_indicator, PrimaryListingMarketParticipantId primary_listing_market_participant_id, FinancialStatusIndicator financial_status_indicator, std::uint32_t consolidated_previous_close_price_date, char consolidated_last_participant_id, Decimal consolidated_last_price, Decimal consolidated_high_price, Decimal consolidated_low_price, Decimal consolidated_fractional_total_volume, char consolidated_tick, std::uint32_t participant_previous_close_price_date, Decimal participant_last_price, Decimal participant_high_price, Decimal participant_low_price, Decimal participant_open_price, Decimal participant_fractional_total_volume, char participant_tick)
+FractionalTradeCancelErrorMessage::FractionalTradeCancelErrorMessage(ParticipantId participant_id, const Timestamp1& timestamp_1, std::uint8_t message_id, std::uint32_t transaction_id, std::int64_t participant_reference_number, const std::string& security_symbol, InstrumentType instrument_type, const SaleCondition4& sale_condition_4, Decimal trade_price, Decimal fractional_trade_volume, std::uint8_t sellers_sale_days, StopStockIndicator stop_stock_indicator, TradeThroughExemptIndicator trade_through_exempt_indicator, TradeReportingFacilityId trade_reporting_facility_id, std::int64_t original_participant_reference_number, const Timestamp2& timestamp_2, CancelErrorAction cancel_error_action, ShortSaleRestrictionIndicator short_sale_restriction_indicator, PrimaryListingMarketParticipantId primary_listing_market_participant_id, FinancialStatusIndicator financial_status_indicator, std::optional<std::chrono::seconds> consolidated_previous_close_price_date, char consolidated_last_participant_id, Decimal consolidated_last_price, Decimal consolidated_high_price, Decimal consolidated_low_price, Decimal consolidated_fractional_total_volume, char consolidated_tick, std::optional<std::chrono::seconds> participant_previous_close_price_date, Decimal participant_last_price, Decimal participant_high_price, Decimal participant_low_price, Decimal participant_open_price, Decimal participant_fractional_total_volume, char participant_tick)
   : participant_id_(participant_id), timestamp_1_(timestamp_1), message_id_(message_id), transaction_id_(transaction_id), participant_reference_number_(participant_reference_number), security_symbol_(security_symbol), instrument_type_(instrument_type), sale_condition_4_(sale_condition_4), trade_price_(trade_price), fractional_trade_volume_(fractional_trade_volume), sellers_sale_days_(sellers_sale_days), stop_stock_indicator_(stop_stock_indicator), trade_through_exempt_indicator_(trade_through_exempt_indicator), trade_reporting_facility_id_(trade_reporting_facility_id), original_participant_reference_number_(original_participant_reference_number), timestamp_2_(timestamp_2), cancel_error_action_(cancel_error_action), short_sale_restriction_indicator_(short_sale_restriction_indicator), primary_listing_market_participant_id_(primary_listing_market_participant_id), financial_status_indicator_(financial_status_indicator), consolidated_previous_close_price_date_(consolidated_previous_close_price_date), consolidated_last_participant_id_(consolidated_last_participant_id), consolidated_last_price_(consolidated_last_price), consolidated_high_price_(consolidated_high_price), consolidated_low_price_(consolidated_low_price), consolidated_fractional_total_volume_(consolidated_fractional_total_volume), consolidated_tick_(consolidated_tick), participant_previous_close_price_date_(participant_previous_close_price_date), participant_last_price_(participant_last_price), participant_high_price_(participant_high_price), participant_low_price_(participant_low_price), participant_open_price_(participant_open_price), participant_fractional_total_volume_(participant_fractional_total_volume), participant_tick_(participant_tick) {}
 
 ParticipantId FractionalTradeCancelErrorMessage::participant_id() const { return participant_id_; }
@@ -74,8 +74,8 @@ void FractionalTradeCancelErrorMessage::set_primary_listing_market_participant_i
 FinancialStatusIndicator FractionalTradeCancelErrorMessage::financial_status_indicator() const { return financial_status_indicator_; }
 void FractionalTradeCancelErrorMessage::set_financial_status_indicator(FinancialStatusIndicator value) { financial_status_indicator_ = value; }
 
-std::uint32_t FractionalTradeCancelErrorMessage::consolidated_previous_close_price_date() const { return consolidated_previous_close_price_date_; }
-void FractionalTradeCancelErrorMessage::set_consolidated_previous_close_price_date(std::uint32_t value) { consolidated_previous_close_price_date_ = value; }
+std::optional<std::chrono::seconds> FractionalTradeCancelErrorMessage::consolidated_previous_close_price_date() const { return consolidated_previous_close_price_date_; }
+void FractionalTradeCancelErrorMessage::set_consolidated_previous_close_price_date(std::optional<std::chrono::seconds> value) { consolidated_previous_close_price_date_ = value; }
 
 char FractionalTradeCancelErrorMessage::consolidated_last_participant_id() const { return consolidated_last_participant_id_; }
 void FractionalTradeCancelErrorMessage::set_consolidated_last_participant_id(char value) { consolidated_last_participant_id_ = value; }
@@ -95,8 +95,8 @@ void FractionalTradeCancelErrorMessage::set_consolidated_fractional_total_volume
 char FractionalTradeCancelErrorMessage::consolidated_tick() const { return consolidated_tick_; }
 void FractionalTradeCancelErrorMessage::set_consolidated_tick(char value) { consolidated_tick_ = value; }
 
-std::uint32_t FractionalTradeCancelErrorMessage::participant_previous_close_price_date() const { return participant_previous_close_price_date_; }
-void FractionalTradeCancelErrorMessage::set_participant_previous_close_price_date(std::uint32_t value) { participant_previous_close_price_date_ = value; }
+std::optional<std::chrono::seconds> FractionalTradeCancelErrorMessage::participant_previous_close_price_date() const { return participant_previous_close_price_date_; }
+void FractionalTradeCancelErrorMessage::set_participant_previous_close_price_date(std::optional<std::chrono::seconds> value) { participant_previous_close_price_date_ = value; }
 
 Decimal FractionalTradeCancelErrorMessage::participant_last_price() const { return participant_last_price_; }
 void FractionalTradeCancelErrorMessage::set_participant_last_price(Decimal value) { participant_last_price_ = value; }
@@ -181,7 +181,7 @@ std::size_t FractionalTradeCancelErrorMessage::decode(const std::byte* data, std
     financial_status_indicator_ = static_cast<FinancialStatusIndicator>(wire::read_char(data + offset));
     offset += 1;
 
-    consolidated_previous_close_price_date_ = wire::read_u32_be(data + offset);
+    consolidated_previous_close_price_date_ = wire::nullable_duration<std::chrono::seconds>(wire::read_u32_be(data + offset), static_cast<std::uint32_t>(0ULL));
     offset += 4;
 
     consolidated_last_participant_id_ = wire::read_char(data + offset);
@@ -202,7 +202,7 @@ std::size_t FractionalTradeCancelErrorMessage::decode(const std::byte* data, std
     consolidated_tick_ = wire::read_char(data + offset);
     offset += 1;
 
-    participant_previous_close_price_date_ = wire::read_u32_be(data + offset);
+    participant_previous_close_price_date_ = wire::nullable_duration<std::chrono::seconds>(wire::read_u32_be(data + offset), static_cast<std::uint32_t>(0ULL));
     offset += 4;
 
     participant_last_price_ = Decimal(static_cast<std::int64_t>(wire::read_u64_be(data + offset)), -6);
@@ -287,7 +287,7 @@ std::size_t FractionalTradeCancelErrorMessage::encode(std::byte* data, std::size
     wire::write_char(data + offset, static_cast<char>(financial_status_indicator_));
     offset += 1;
 
-    wire::write_u32_be(data + offset, static_cast<std::uint32_t>(consolidated_previous_close_price_date_));
+    wire::write_u32_be(data + offset, consolidated_previous_close_price_date_ ? static_cast<std::uint32_t>(consolidated_previous_close_price_date_->count()) : static_cast<std::uint32_t>(0ULL));
     offset += 4;
 
     wire::write_char(data + offset, consolidated_last_participant_id_);
@@ -308,7 +308,7 @@ std::size_t FractionalTradeCancelErrorMessage::encode(std::byte* data, std::size
     wire::write_char(data + offset, consolidated_tick_);
     offset += 1;
 
-    wire::write_u32_be(data + offset, static_cast<std::uint32_t>(participant_previous_close_price_date_));
+    wire::write_u32_be(data + offset, participant_previous_close_price_date_ ? static_cast<std::uint32_t>(participant_previous_close_price_date_->count()) : static_cast<std::uint32_t>(0ULL));
     offset += 4;
 
     wire::write_u64_be(data + offset, static_cast<std::uint64_t>(participant_last_price_.mantissa()));
@@ -387,7 +387,7 @@ void FractionalTradeCancelErrorMessage::print(std::ostream& out) const {
     out << ", financial_status_indicator=";
     out << financial_status_indicator_;
     out << ", consolidated_previous_close_price_date=";
-    out << consolidated_previous_close_price_date_;
+    print::optional_duration(out, consolidated_previous_close_price_date_);
     out << ", consolidated_last_participant_id=";
     print::character(out, consolidated_last_participant_id_);
     out << ", consolidated_last_price=";
@@ -401,7 +401,7 @@ void FractionalTradeCancelErrorMessage::print(std::ostream& out) const {
     out << ", consolidated_tick=";
     print::character(out, consolidated_tick_);
     out << ", participant_previous_close_price_date=";
-    out << participant_previous_close_price_date_;
+    print::optional_duration(out, participant_previous_close_price_date_);
     out << ", participant_last_price=";
     out << participant_last_price_;
     out << ", participant_high_price=";

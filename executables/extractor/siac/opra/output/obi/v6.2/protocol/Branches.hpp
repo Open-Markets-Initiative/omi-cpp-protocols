@@ -19,7 +19,7 @@ inline const char* name(std::uint64_t id) {
         case 113ull: return "ShortEquityAndIndexQuoteCategory";
         case 287762808864ull: return "AdministrativeMessage";
         case 309237645392ull: return "ControlMessage";
-        case 416611827800ull: return "EquityAndIndexLastSaleMessage";
+        case 416611827830ull: return "EquityAndIndexLastSaleMessage";
         case 429496729632ull: return "OpenInterestMessage";
         case 438086664224ull: return "EquityAndIndexEndOfDaySummaryMessage";
         case 459561500761ull: return "LongEquityAndIndexQuoteMessage";

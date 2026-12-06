@@ -41,7 +41,7 @@ class AddOrderShortMessage {
 
     std::string_view symbol() const { return view::text(at(15), 6, ' '); }
 
-    Decimal price_short() const { return Decimal(static_cast<std::int64_t>(wire::read_u16_le(at(21))), -2); }
+    Decimal price_short() const { return Decimal(static_cast<std::int64_t>(wire::read_i16_le(at(21))), -2); }
 
     void print(std::ostream& out) const {
         out << "AddOrderShortMessage{";

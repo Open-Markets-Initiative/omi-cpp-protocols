@@ -94,8 +94,8 @@ inline std::ostream& operator<<(std::ostream& os, const add_order_expanded_messa
        << ",expanded_symbol=\"" << msg.fields.expanded_symbol.get_trimmed().value() << '"'
        << ",long_price=" << msg.fields.long_price.get().value()
        << ",add_flags=" << static_cast<unsigned>(msg.fields.add_flags.get().value())
-       << ",participant_id=\"" << msg.fields.participant_id.get_trimmed().value() << '"'
-       << ",customer_indicator=\"" << pitch_multicastdepthofbook::customer_indicator::to_string(msg.fields.customer_indicator.get().value()) << '"'
+       << ",participant_id=\"" << (msg.fields.participant_id.get_trimmed().has_value() ? msg.fields.participant_id.get_trimmed().value() : std::string_view("null")) << '"'
+       << ",customer_indicator=\"" << (msg.fields.customer_indicator.get().has_value() ? pitch_multicastdepthofbook::customer_indicator::to_string(msg.fields.customer_indicator.get().value()) : std::string_view("null")) << '"'
        ;
     return os;
 }
@@ -265,8 +265,8 @@ inline std::ostream& operator<<(std::ostream& os, const auction_notification_mes
        << ",side_indicator=\"" << pitch_multicastdepthofbook::side_indicator::to_string(msg.fields.side_indicator.get().value()) << '"'
        << ",long_price=" << msg.fields.long_price.get().value()
        << ",contracts=" << msg.fields.contracts.get().value()
-       << ",customer_indicator=\"" << pitch_multicastdepthofbook::customer_indicator::to_string(msg.fields.customer_indicator.get().value()) << '"'
-       << ",participant_id=\"" << msg.fields.participant_id.get_trimmed().value() << '"'
+       << ",customer_indicator=\"" << (msg.fields.customer_indicator.get().has_value() ? pitch_multicastdepthofbook::customer_indicator::to_string(msg.fields.customer_indicator.get().value()) : std::string_view("null")) << '"'
+       << ",participant_id=\"" << (msg.fields.participant_id.get_trimmed().has_value() ? msg.fields.participant_id.get_trimmed().value() : std::string_view("null")) << '"'
        << ",auction_end_offset=" << msg.fields.auction_end_offset.get().value()
        ;
     return os;

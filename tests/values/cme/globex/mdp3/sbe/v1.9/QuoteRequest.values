@@ -1,0 +1,27 @@
+# Cme.Globex.Mdp3.Sbe.v1.9 QuoteRequest: canonical values, read by the model
+datagram 0
+udppacket.binarypacketheader.packetsequencenumber = 25674
+udppacket.binarypacketheader.sendingtime = 1689544807899307930
+udppacket.mdp3message[0].messageheader.messagesize = 80
+udppacket.mdp3message[0].messageheader.simplebinaryheader.blocklength = 35
+udppacket.mdp3message[0].messageheader.simplebinaryheader.templateid = 39
+udppacket.mdp3message[0].messageheader.simplebinaryheader.schemaid = 1
+udppacket.mdp3message[0].messageheader.simplebinaryheader.version = 9
+udppacket.mdp3message[0].payload = udppacket.mdp3message.payload.mktdatamessage
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload = udppacket.mdp3message.payload.mktdatamessage.mktdatapayload.quoterequest
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.quoterequest.transacttime = 1689544807897912577
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.quoterequest.quotereqid = 5810055334
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.quoterequest.matcheventindicator.lasttrademsg = 0
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.quoterequest.matcheventindicator.lastvolumemsg = 0
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.quoterequest.matcheventindicator.lastquotemsg = 0
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.quoterequest.matcheventindicator.laststatsmsg = 0
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.quoterequest.matcheventindicator.lastimpliedmsg = 0
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.quoterequest.matcheventindicator.recoverymsg = 0
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.quoterequest.matcheventindicator.endofevent = 1
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.quoterequest.relatedsymgroups.groupsize.blocklength = 32
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.quoterequest.relatedsymgroups.groupsize.numingroup = 1
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.quoterequest.relatedsymgroups.relatedsymgroup[0].symbol = UD:T$: GN 2892911
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.quoterequest.relatedsymgroups.relatedsymgroup[0].securityid = 2892911
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.quoterequest.relatedsymgroups.relatedsymgroup[0].orderqty = (null)
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.quoterequest.relatedsymgroups.relatedsymgroup[0].quotetype = 1
+udppacket.mdp3message[0].payload.mktdatamessage.mktdatapayload.quoterequest.relatedsymgroups.relatedsymgroup[0].side = (null)

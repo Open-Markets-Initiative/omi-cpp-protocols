@@ -27,7 +27,7 @@ class TradeMessage : public IexTpMessageData {
     static constexpr std::size_t wire_size = 37;
 
     TradeMessage() = default;
-    TradeMessage(const SaleConditionFlags& sale_condition_flags, std::chrono::nanoseconds timestamp, const std::string& symbol, std::uint32_t size, Decimal price, std::uint64_t trade_id);
+    TradeMessage(const SaleConditionFlags& sale_condition_flags, std::chrono::nanoseconds timestamp, const std::string& symbol, std::uint32_t size, Decimal price, std::int64_t trade_id);
 
     // Sale Condition Flags: Sale Condition Flags
     const SaleConditionFlags& sale_condition_flags() const;
@@ -52,8 +52,8 @@ class TradeMessage : public IexTpMessageData {
     void set_price(Decimal value);
 
     // Trade Id: IEX Generated Identifier
-    std::uint64_t trade_id() const;
-    void set_trade_id(std::uint64_t value);
+    std::int64_t trade_id() const;
+    void set_trade_id(std::int64_t value);
 
     // IexTpMessageData
     IexTpMessageDataCode type() const override;
@@ -75,7 +75,7 @@ class TradeMessage : public IexTpMessageData {
     std::string symbol_{};
     std::uint32_t size_{};
     Decimal price_{ 0, -4 };
-    std::uint64_t trade_id_{};
+    std::int64_t trade_id_{};
 };
 
 } // namespace iex::iexequities::deepplus::snap::v1_06

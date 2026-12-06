@@ -126,7 +126,7 @@ std::unique_ptr<protocol::Message> build_DeprecatedSecurityDefinitionMessage() {
     message->set_strike_price(protocol::Decimal(11, -4));
     message->set_contract_multiplier(protocol::Decimal(12, -8));
     message->set_price_divisor(protocol::Decimal(13, -8));
-    message->set_security_validity_timestamp(static_cast<std::int64_t>(14));
+    message->set_security_validity_timestamp(protocol::SecurityValidityTimestamp::NoEndDate);
     message->set_no_shares_issued(static_cast<std::uint64_t>(15));
     message->set_clearing_house_id(static_cast<std::uint64_t>(16));
     message->set_min_order_qty(static_cast<std::int64_t>(17));
@@ -718,7 +718,7 @@ int check_DeprecatedSecurityDefinitionMessage(const protocol::Message* read) {
         std::printf("FAIL DeprecatedSecurityDefinitionMessage: price_divisor does not read as it was written\n");
         ++failures;
     }
-    if (!(message->security_validity_timestamp() == static_cast<std::int64_t>(14))) {
+    if (!(message->security_validity_timestamp() == protocol::SecurityValidityTimestamp::NoEndDate)) {
         std::printf("FAIL DeprecatedSecurityDefinitionMessage: security_validity_timestamp does not read as it was written\n");
         ++failures;
     }

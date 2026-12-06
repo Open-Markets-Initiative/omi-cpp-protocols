@@ -7,7 +7,8 @@ std::string_view to_string(SecurityStatus value) {
     switch (value) {
         case SecurityStatus::TradingHalt: return "Trading Halt";
         case SecurityStatus::Resume: return "Resume";
-        case SecurityStatus::Suspend: return "Suspend";
+        case SecurityStatus::SuspendOperationalHalt: return "Suspend Operational Halt";
+        case SecurityStatus::CorePreOpeningEthEligibleOnly: return "Core Pre Opening Eth Eligible Only";
         case SecurityStatus::ShortSaleRestrictionActivatedDay1: return "Short Sale Restriction Activated Day 1";
         case SecurityStatus::ShortSaleRestrictionContinuedDay2: return "Short Sale Restriction Continued Day 2";
         case SecurityStatus::ShortSaleRestrictionDeactivated: return "Short Sale Restriction Deactivated";

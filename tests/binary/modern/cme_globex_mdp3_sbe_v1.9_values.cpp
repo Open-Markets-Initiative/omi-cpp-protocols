@@ -97,9 +97,14 @@ int check(const char* name, const char* capture, const char* expected) {
 int main() {
     std::printf("== Cme.Globex.Mdp3.Sbe.v1.9 (modern values)\n");
     int failures = 0;
+    failures += check("AdminHeartbeat", "Cme/Globex.Mdp3.Sbe.v1.9/AdminHeartbeat.pcap", "cme/globex/mdp3/sbe/v1.9/AdminHeartbeat.values");
     failures += check("MdIncrementalRefreshBook", "Cme/Globex.Mdp3.Sbe.v1.9/MdIncrementalRefreshBook.pcap", "cme/globex/mdp3/sbe/v1.9/MdIncrementalRefreshBook.values");
+    failures += check("MdIncrementalRefreshLimitsBanding", "Cme/Globex.Mdp3.Sbe.v1.9/MdIncrementalRefreshLimitsBanding.pcap", "cme/globex/mdp3/sbe/v1.9/MdIncrementalRefreshLimitsBanding.values");
     failures += check("MdIncrementalRefreshOrderBook", "Cme/Globex.Mdp3.Sbe.v1.9/MdIncrementalRefreshOrderBook.pcap", "cme/globex/mdp3/sbe/v1.9/MdIncrementalRefreshOrderBook.values");
+    failures += check("MdIncrementalRefreshSessionStatistics", "Cme/Globex.Mdp3.Sbe.v1.9/MdIncrementalRefreshSessionStatistics.pcap", "cme/globex/mdp3/sbe/v1.9/MdIncrementalRefreshSessionStatistics.values");
     failures += check("MdIncrementalRefreshTradeSummary", "Cme/Globex.Mdp3.Sbe.v1.9/MdIncrementalRefreshTradeSummary.pcap", "cme/globex/mdp3/sbe/v1.9/MdIncrementalRefreshTradeSummary.values");
     failures += check("MdIncrementalRefreshVolume", "Cme/Globex.Mdp3.Sbe.v1.9/MdIncrementalRefreshVolume.pcap", "cme/globex/mdp3/sbe/v1.9/MdIncrementalRefreshVolume.values");
+    failures += check("QuoteRequest", "Cme/Globex.Mdp3.Sbe.v1.9/QuoteRequest.pcap", "cme/globex/mdp3/sbe/v1.9/QuoteRequest.values");
+    failures += check("SecurityStatus", "Cme/Globex.Mdp3.Sbe.v1.9/SecurityStatus.pcap", "cme/globex/mdp3/sbe/v1.9/SecurityStatus.values");
     return failures == 0 ? 0 : 1;
 }

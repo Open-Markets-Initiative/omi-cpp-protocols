@@ -64,7 +64,7 @@ inline std::ostream& operator<<(std::ostream& os, const add_order_long_message& 
        << ",quantity=" << msg.fields.quantity.get().value()
        << ",symbol_short=\"" << msg.fields.symbol_short.get_trimmed().value() << '"'
        << ",price=" << msg.fields.price.get().value()
-       << ",add_order_flags=" << static_cast<unsigned>(msg.fields.add_order_flags.get().value())
+       << ",add_flags=" << static_cast<unsigned>(msg.fields.add_flags.get().value())
        ;
     return os;
 }
@@ -76,7 +76,7 @@ inline std::ostream& operator<<(std::ostream& os, const add_order_short_message&
        << ",quantity_short=" << msg.fields.quantity_short.get().value()
        << ",symbol_short=\"" << msg.fields.symbol_short.get_trimmed().value() << '"'
        << ",price_short=" << msg.fields.price_short.get().value()
-       << ",add_order_flags=" << static_cast<unsigned>(msg.fields.add_order_flags.get().value())
+       << ",add_flags=" << static_cast<unsigned>(msg.fields.add_flags.get().value())
        ;
     return os;
 }
@@ -88,9 +88,9 @@ inline std::ostream& operator<<(std::ostream& os, const add_order_expanded_messa
        << ",quantity=" << msg.fields.quantity.get().value()
        << ",symbol_long=\"" << msg.fields.symbol_long.get_trimmed().value() << '"'
        << ",price=" << msg.fields.price.get().value()
-       << ",add_order_flags=" << static_cast<unsigned>(msg.fields.add_order_flags.get().value())
-       << ",participant_id=\"" << msg.fields.participant_id.get_trimmed().value() << '"'
-       << ",customer_indicator=\"" << msg.fields.customer_indicator.get().value() << '"'
+       << ",add_flags=" << static_cast<unsigned>(msg.fields.add_flags.get().value())
+       << ",participant_id=\"" << (msg.fields.participant_id.get_trimmed().has_value() ? msg.fields.participant_id.get_trimmed().value() : std::string_view("null")) << '"'
+       << ",customer_indicator=\"" << (msg.fields.customer_indicator.get().has_value() ? std::string(1, msg.fields.customer_indicator.get().value()) : std::string_view("null")) << '"'
        ;
     return os;
 }
@@ -136,7 +136,7 @@ inline std::ostream& operator<<(std::ostream& os, const modify_order_long_messag
        << ",order_id=" << msg.fields.order_id.get().value()
        << ",quantity=" << msg.fields.quantity.get().value()
        << ",price=" << msg.fields.price.get().value()
-       << ",modify_order_flags=" << static_cast<unsigned>(msg.fields.modify_order_flags.get().value())
+       << ",modify_flags=" << static_cast<unsigned>(msg.fields.modify_flags.get().value())
        ;
     return os;
 }
@@ -146,7 +146,7 @@ inline std::ostream& operator<<(std::ostream& os, const modify_order_short_messa
        << ",order_id=" << msg.fields.order_id.get().value()
        << ",quantity_short=" << msg.fields.quantity_short.get().value()
        << ",price_short=" << msg.fields.price_short.get().value()
-       << ",modify_order_flags=" << static_cast<unsigned>(msg.fields.modify_order_flags.get().value())
+       << ",modify_flags=" << static_cast<unsigned>(msg.fields.modify_flags.get().value())
        ;
     return os;
 }

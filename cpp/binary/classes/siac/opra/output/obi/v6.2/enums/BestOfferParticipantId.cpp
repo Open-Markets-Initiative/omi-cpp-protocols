@@ -18,7 +18,9 @@ std::string_view to_string(BestOfferParticipantId value) {
         case BestOfferParticipantId::OptionsPriceReportingAuthority: return "Options Price Reporting Authority";
         case BestOfferParticipantId::MiaxPearl: return "Miax Pearl";
         case BestOfferParticipantId::NasdaqOptionsMarket: return "Nasdaq Options Market";
+        case BestOfferParticipantId::Sphr: return "Sphr";
         case BestOfferParticipantId::NasdaqBxOptions: return "Nasdaq Bx Options";
+        case BestOfferParticipantId::Memx: return "Memx";
         case BestOfferParticipantId::CboeC2Options: return "Cboe C 2 Options";
         case BestOfferParticipantId::NasdaqPhlx: return "Nasdaq Phlx";
         case BestOfferParticipantId::CboeBzxOptionsExchange: return "Cboe Bzx Options Exchange";

@@ -7,11 +7,11 @@
 
 namespace iex::iexequities::deepplus::snap::v1_06 {
 
-SnapshotStartMessage::SnapshotStartMessage(std::uint64_t snapshot_length)
+SnapshotStartMessage::SnapshotStartMessage(std::int64_t snapshot_length)
   : snapshot_length_(snapshot_length) {}
 
-std::uint64_t SnapshotStartMessage::snapshot_length() const { return snapshot_length_; }
-void SnapshotStartMessage::set_snapshot_length(std::uint64_t value) { snapshot_length_ = value; }
+std::int64_t SnapshotStartMessage::snapshot_length() const { return snapshot_length_; }
+void SnapshotStartMessage::set_snapshot_length(std::int64_t value) { snapshot_length_ = value; }
 
 MessageCode SnapshotStartMessage::type() const { return message_type; }
 
@@ -21,7 +21,7 @@ std::size_t SnapshotStartMessage::decode(const std::byte* data, std::size_t leng
     std::size_t offset = 0;
     wire::require("SnapshotStartMessage", wire_size, length);
 
-    snapshot_length_ = wire::read_u64_le(data + offset);
+    snapshot_length_ = wire::read_i64_le(data + offset);
     offset += 8;
 
     return offset;
@@ -31,7 +31,7 @@ std::size_t SnapshotStartMessage::encode(std::byte* data, std::size_t capacity) 
     std::size_t offset = 0;
     wire::require_capacity("SnapshotStartMessage", wire_size, capacity);
 
-    wire::write_u64_le(data + offset, static_cast<std::uint64_t>(snapshot_length_));
+    wire::write_i64_le(data + offset, static_cast<std::int64_t>(snapshot_length_));
     offset += 8;
 
     return offset;

@@ -99,15 +99,15 @@ struct EquityAndIndexEndOfDaySummaryMessagePayloadHandler {
         checksum += bench::digest(message.volume());
         checksum += bench::digest(message.open_interest_volume());
         checksum += bench::digest(message.premium_price_denominator_code());
-        checksum += bench::digest(message.open_price());
-        checksum += bench::digest(message.high_price());
-        checksum += bench::digest(message.low_price());
-        checksum += bench::digest(message.last_price());
-        checksum += bench::digest(message.net_change());
+        checksum += bench::digest(message.open_price().mantissa());
+        checksum += bench::digest(message.high_price().mantissa());
+        checksum += bench::digest(message.low_price().mantissa());
+        checksum += bench::digest(message.last_price().mantissa());
+        checksum += bench::digest(message.net_change().mantissa());
         checksum += bench::digest(message.underlying_price_denominator_code());
         checksum += bench::digest(message.underlying_price().mantissa());
-        checksum += bench::digest(message.bid_price());
-        checksum += bench::digest(message.offer_price());
+        checksum += bench::digest(message.bid_price().mantissa());
+        checksum += bench::digest(message.offer_price().mantissa());
     }
 };
 
@@ -126,9 +126,9 @@ struct LongEquityAndIndexQuoteMessagePayloadHandler {
         checksum += bench::digest(message.strike_price_denominator_code());
         checksum += bench::digest(message.strike_price().mantissa());
         checksum += bench::digest(message.premium_price_denominator_code());
-        checksum += bench::digest(message.bid_price());
+        checksum += bench::digest(message.bid_price().mantissa());
         checksum += bench::digest(message.bid_size());
-        checksum += bench::digest(message.offer_price());
+        checksum += bench::digest(message.offer_price().mantissa());
         checksum += bench::digest(message.offer_size());
     }
 };
@@ -172,8 +172,8 @@ struct UnderlyingValueMessagePayloadHandler {
         checksum += bench::digest(message.participant_reference_number());
         checksum += bench::digest(message.security_symbol());
         checksum += bench::digest(message.index_value_denominator_code());
-        checksum += bench::digest(message.bid_index_value());
-        checksum += bench::digest(message.offer_index_value());
+        checksum += bench::digest(message.bid_index_value().mantissa());
+        checksum += bench::digest(message.offer_index_value().mantissa());
     }
 };
 

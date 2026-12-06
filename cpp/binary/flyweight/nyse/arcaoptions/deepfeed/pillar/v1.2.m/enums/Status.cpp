@@ -10,10 +10,10 @@ std::string_view to_string(Status value) {
         case Status::RejectedDueToMaximumSequenceRange: return "Rejected Due To Maximum Sequence Range";
         case Status::RejectedDueToMaximumRequestInADay: return "Rejected Due To Maximum Request In A Day";
         case Status::RejectedDueToMaximumNumberOfRefreshRequestsInADay: return "Rejected Due To Maximum Number Of Refresh Requests In A Day";
-        case Status::RejectedRequestMessageSeqNumTtlIsTooOld: return "Rejected Request Message Seq Num Ttl Is Too Old";
+        case Status::RejectedRequestMessageSeqNumTtlTimeToLiveIsTooOldUseRefreshToRecoverCurrentStateIfNecessary: return "Rejected Request Message Seq Num Ttl Time To Live Is Too Old Use Refresh To Recover Current State If Necessary";
         case Status::RejectedDueToAnInvalidChannelId: return "Rejected Due To An Invalid Channel Id";
         case Status::RejectedDueToAnInvalidProductId: return "Rejected Due To An Invalid Product Id";
-        case Status::RejectedDueToInvalidMsgTypeOrMismatchBetweenMsgTypeAndMsgSize: return "Rejected Due To Invalid Msg Type Or Mismatch Between Msg Type And Msg Size";
+        case Status::RejectedDueTo1InvalidMsgTypeOr2MismatchBetweenMsgTypeAndMsgSize: return "Rejected Due To 1 Invalid Msg Type Or 2 Mismatch Between Msg Type And Msg Size";
         default: return {};
     }
 }

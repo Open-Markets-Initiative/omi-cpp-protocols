@@ -43,7 +43,7 @@ std::size_t SettlementMessage::decode(const std::byte* data, std::size_t length)
     trade_date_ = wire::read_u32_le(data + offset);
     offset += 4;
 
-    settlement_price_ = Decimal(static_cast<std::int64_t>(wire::read_u64_le(data + offset)), -4);
+    settlement_price_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -4);
     offset += 8;
 
     issue_ = static_cast<Issue>(wire::read_char(data + offset));
@@ -65,7 +65,7 @@ std::size_t SettlementMessage::encode(std::byte* data, std::size_t capacity) con
     wire::write_u32_le(data + offset, static_cast<std::uint32_t>(trade_date_));
     offset += 4;
 
-    wire::write_u64_le(data + offset, static_cast<std::uint64_t>(settlement_price_.mantissa()));
+    wire::write_i64_le(data + offset, static_cast<std::int64_t>(settlement_price_.mantissa()));
     offset += 8;
 
     wire::write_char(data + offset, static_cast<char>(issue_));

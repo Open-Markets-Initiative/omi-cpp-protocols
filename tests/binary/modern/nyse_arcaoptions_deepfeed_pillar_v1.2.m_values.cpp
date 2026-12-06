@@ -66,6 +66,10 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.symbolindexmappingmessage.prevclosevolume"] = canonical::number(message->prev_close_volume.get());
             values[entry + ".payload.symbolindexmappingmessage.priceresolution"] = canonical::number(message->price_resolution.get());
             values[entry + ".payload.symbolindexmappingmessage.roundlot"] = canonical::text(canonical::character(message->round_lot.get()), '\0', false);
+            values[entry + ".payload.symbolindexmappingmessage.mpv"] = canonical::number(message->mpv.get());
+            values[entry + ".payload.symbolindexmappingmessage.unitoftrade"] = canonical::number(message->unit_of_trade.get());
+            values[entry + ".payload.symbolindexmappingmessage.latecloseeligible"] = canonical::number(message->late_close_eligible.get());
+            values[entry + ".payload.symbolindexmappingmessage.etheligible"] = canonical::number(message->eth_eligible.get());
         } else if (iterator.message_type == protocol::SymbolClearMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.symbolclearmessage";
             [[maybe_unused]] const auto* message = protocol::SymbolClearMessage::parse(iterator.message);
@@ -114,7 +118,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.optionsstatusmessage.seriesindex"] = canonical::number(message->series_index.get());
             values[entry + ".payload.optionsstatusmessage.seriesseqnum"] = canonical::number(message->series_seq_num.get());
             values[entry + ".payload.optionsstatusmessage.seriesstatus"] = canonical::text(canonical::character(message->series_status.get()), '\0', false);
-            values[entry + ".payload.optionsstatusmessage.marketstate"] = canonical::text(canonical::character(message->market_state.get()), '\0', false);
+            values[entry + ".payload.optionsstatusmessage.optionsstatusmarketstate"] = canonical::text(canonical::character(message->options_status_market_state.get()), '\0', false);
             values[entry + ".payload.optionsstatusmessage.optionsstatushaltcondition"] = canonical::text(canonical::character(message->options_status_halt_condition.get()), '\0', false);
         } else if (iterator.message_type == protocol::ComplexSeriesIndexMappingMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.complexseriesindexmappingmessage";

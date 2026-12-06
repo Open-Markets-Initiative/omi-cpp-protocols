@@ -68,16 +68,16 @@ std::size_t EndOfDaySummaryMessage::decode(const std::byte* data, std::size_t le
     open_interest_ = wire::read_u32_le(data + offset);
     offset += 4;
 
-    high_price_ = Decimal(static_cast<std::int64_t>(wire::read_u64_le(data + offset)), -4);
+    high_price_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -4);
     offset += 8;
 
-    low_price_ = Decimal(static_cast<std::int64_t>(wire::read_u64_le(data + offset)), -4);
+    low_price_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -4);
     offset += 8;
 
-    open_price_ = Decimal(static_cast<std::int64_t>(wire::read_u64_le(data + offset)), -4);
+    open_price_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -4);
     offset += 8;
 
-    close_price_ = Decimal(static_cast<std::int64_t>(wire::read_u64_le(data + offset)), -4);
+    close_price_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -4);
     offset += 8;
 
     total_volume_ = wire::read_u32_le(data + offset);
@@ -110,16 +110,16 @@ std::size_t EndOfDaySummaryMessage::encode(std::byte* data, std::size_t capacity
     wire::write_u32_le(data + offset, static_cast<std::uint32_t>(open_interest_));
     offset += 4;
 
-    wire::write_u64_le(data + offset, static_cast<std::uint64_t>(high_price_.mantissa()));
+    wire::write_i64_le(data + offset, static_cast<std::int64_t>(high_price_.mantissa()));
     offset += 8;
 
-    wire::write_u64_le(data + offset, static_cast<std::uint64_t>(low_price_.mantissa()));
+    wire::write_i64_le(data + offset, static_cast<std::int64_t>(low_price_.mantissa()));
     offset += 8;
 
-    wire::write_u64_le(data + offset, static_cast<std::uint64_t>(open_price_.mantissa()));
+    wire::write_i64_le(data + offset, static_cast<std::int64_t>(open_price_.mantissa()));
     offset += 8;
 
-    wire::write_u64_le(data + offset, static_cast<std::uint64_t>(close_price_.mantissa()));
+    wire::write_i64_le(data + offset, static_cast<std::int64_t>(close_price_.mantissa()));
     offset += 8;
 
     wire::write_u32_le(data + offset, static_cast<std::uint32_t>(total_volume_));

@@ -9,11 +9,11 @@ namespace nyse::arcaoptions::deepfeed::pillar::v1_2_m {
 
 // The current Market State.
 enum class MarketState : char {
-    PreOpening = 'P',             // Pre Opening
-    EarlySession = 'E',           // Early Session
-    CoreSession = 'O',            // Core Session
-    LateSessionNonNyseOnly = 'L', // Late Session Non Nyse Only
-    Closed = 'X',                 // Closed
+    PreOpening = 'P',   // Pre Opening
+    EarlySession = 'E', // Early Session
+    CoreSession = 'O',  // Core Session
+    LateSession = 'L',  // Late Session
+    Closed = 'X',       // Closed
 };
 
 // The documented name of a code, or empty for one the specification does not list

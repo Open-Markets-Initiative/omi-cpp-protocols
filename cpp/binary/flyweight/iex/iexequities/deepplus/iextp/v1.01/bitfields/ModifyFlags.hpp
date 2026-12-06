@@ -28,7 +28,7 @@ class ModifyFlags {
 
     std::uint8_t raw() const { return wire::read_u8(bytes_.data()); }
 
-    bool priority() const { return (raw() & static_cast<std::uint8_t>(0x80)) != 0; }
+    bool priority() const { return (raw() & static_cast<std::uint8_t>(0x1)) != 0; }
 
     void print(std::ostream& out) const {
         out << "ModifyFlags{";

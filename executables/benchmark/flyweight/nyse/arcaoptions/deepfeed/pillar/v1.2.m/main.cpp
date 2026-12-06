@@ -74,6 +74,10 @@ struct Reader {
         checksum += bench::digest(message.prev_close_volume());
         checksum += bench::digest(message.price_resolution());
         checksum += bench::digest(message.round_lot());
+        checksum += bench::digest(message.mpv());
+        checksum += bench::digest(message.unit_of_trade());
+        checksum += bench::digest(message.late_close_eligible());
+        checksum += bench::digest(message.eth_eligible());
     }
 
     void on(const protocol::SymbolClearMessage& message) {
@@ -126,7 +130,7 @@ struct Reader {
         checksum += bench::digest(message.series_index());
         checksum += bench::digest(message.series_seq_num());
         checksum += bench::digest(message.series_status());
-        checksum += bench::digest(message.market_state());
+        checksum += bench::digest(message.options_status_market_state());
         checksum += bench::digest(message.options_status_halt_condition());
     }
 

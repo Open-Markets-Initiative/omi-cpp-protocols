@@ -11,7 +11,8 @@ namespace nyse::arcaoptions::deepfeed::pillar::v1_2_m {
 enum class SecurityStatus : char {
     TradingHalt = '4',                       // Trading Halt
     Resume = '5',                            // Resume
-    Suspend = '6',                           // Suspend
+    SuspendOperationalHalt = '6',            // Suspend Operational Halt
+    CorePreOpeningEthEligibleOnly = '7',     // Core Pre Opening Eth Eligible Only
     ShortSaleRestrictionActivatedDay1 = 'A', // Short Sale Restriction Activated Day 1
     ShortSaleRestrictionContinuedDay2 = 'C', // Short Sale Restriction Continued Day 2
     ShortSaleRestrictionDeactivated = 'D',   // Short Sale Restriction Deactivated

@@ -88,7 +88,6 @@ struct Reader {
         values[entry + ".payload.addorderexpandedmessage.symbollong"] = canonical::text(std::string(message.symbol_long()), ' ', false);
         values[entry + ".payload.addorderexpandedmessage.pricelong"] = canonical::scaled(message.price_long().mantissa(), message.price_long().exponent());
         values[entry + ".payload.addorderexpandedmessage.addflags.display"] = canonical::number(static_cast<std::uint64_t>(message.add_flags().display()));
-        values[entry + ".payload.addorderexpandedmessage.participantid"] = canonical::text(std::string(message.participant_id()), ' ', false);
     }
 
     void on(const protocol::OrderExecutedMessage& message) {
@@ -228,11 +227,11 @@ struct Reader {
         values[entry + ".payload.auctionupdatemessage.timeoffset"] = canonical::number(message.time_offset());
         values[entry + ".payload.auctionupdatemessage.stocksymbol"] = canonical::text(std::string(message.stock_symbol()), ' ', false);
         values[entry + ".payload.auctionupdatemessage.auctiontype"] = canonical::text(canonical::character(message.auction_type()), ' ', false);
-        values[entry + ".payload.auctionupdatemessage.referenceprice"] = canonical::number(message.reference_price());
+        values[entry + ".payload.auctionupdatemessage.referenceprice"] = canonical::scaled(message.reference_price().mantissa(), message.reference_price().exponent());
         values[entry + ".payload.auctionupdatemessage.buyshares"] = canonical::number(message.buy_shares());
         values[entry + ".payload.auctionupdatemessage.sellshares"] = canonical::number(message.sell_shares());
-        values[entry + ".payload.auctionupdatemessage.indicativeprice"] = canonical::number(message.indicative_price());
-        values[entry + ".payload.auctionupdatemessage.auctiononlyprice"] = canonical::number(message.auction_only_price());
+        values[entry + ".payload.auctionupdatemessage.indicativeprice"] = canonical::scaled(message.indicative_price().mantissa(), message.indicative_price().exponent());
+        values[entry + ".payload.auctionupdatemessage.auctiononlyprice"] = canonical::scaled(message.auction_only_price().mantissa(), message.auction_only_price().exponent());
     }
 
     void on(const protocol::AuctionSummaryMessage& message) {

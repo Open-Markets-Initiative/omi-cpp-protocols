@@ -9,7 +9,7 @@
 #include "../types/StopStockIndicator.hpp"
 #include "../types/TradeThroughExemptIndicator.hpp"
 #include "../types/ShortSaleRestrictionIndicator.hpp"
-#include "../structs/PriorDayTradeDateAndTime.hpp"
+#include "../types/PriorDayTradeDateAndTimeOptional.hpp"
 
 namespace siac::cts::output::cta::v2_9 {
 

@@ -35,7 +35,7 @@ class SnapshotRequestMessage {
 
     std::uint32_t session_id() const { return wire::read_u32_le(at(44)); }
 
-    std::uint64_t minimum_sequence_number() const { return wire::read_u64_le(at(48)); }
+    std::int64_t minimum_sequence_number() const { return wire::read_i64_le(at(48)); }
 
     void print(std::ostream& out) const {
         out << "SnapshotRequestMessage{";

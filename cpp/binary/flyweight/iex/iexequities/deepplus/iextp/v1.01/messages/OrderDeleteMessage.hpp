@@ -35,7 +35,7 @@ class OrderDeleteMessage {
 
     std::string_view symbol() const { return view::text(at(9), 8, ' '); }
 
-    std::uint64_t order_id_reference() const { return wire::read_u64_le(at(17)); }
+    std::int64_t order_id_reference() const { return wire::read_i64_le(at(17)); }
 
     void print(std::ostream& out) const {
         out << "OrderDeleteMessage{";

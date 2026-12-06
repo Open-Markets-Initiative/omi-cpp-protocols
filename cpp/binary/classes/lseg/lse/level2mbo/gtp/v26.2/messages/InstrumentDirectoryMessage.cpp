@@ -118,10 +118,10 @@ std::size_t InstrumentDirectoryMessage::decode(const std::byte* data, std::size_
     wire::read_bytes(data + offset, reserved_8_.data(), 8);
     offset += 8;
 
-    dynamic_circuit_breaker_tolerances_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -8);
+    dynamic_circuit_breaker_tolerances_ = Decimal(static_cast<std::int64_t>(wire::read_sm64_le(data + offset)), -8);
     offset += 8;
 
-    static_circuit_breaker_tolerances_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -8);
+    static_circuit_breaker_tolerances_ = Decimal(static_cast<std::int64_t>(wire::read_sm64_le(data + offset)), -8);
     offset += 8;
 
     segment_ = wire::read_text(data + offset, 6, ' ');
@@ -142,7 +142,7 @@ std::size_t InstrumentDirectoryMessage::decode(const std::byte* data, std::size_
     wire::read_bytes(data + offset, reserved_4_.data(), 4);
     offset += 4;
 
-    average_daily_turnover_adt_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -4);
+    average_daily_turnover_adt_ = Decimal(static_cast<std::int64_t>(wire::read_sm64_le(data + offset)), -4);
     offset += 8;
 
     wire::read_bytes(data + offset, second_reserved_8_.data(), 8);
@@ -187,10 +187,10 @@ std::size_t InstrumentDirectoryMessage::encode(std::byte* data, std::size_t capa
     wire::write_bytes(data + offset, reserved_8_.data(), 8);
     offset += 8;
 
-    wire::write_i64_le(data + offset, static_cast<std::int64_t>(dynamic_circuit_breaker_tolerances_.mantissa()));
+    wire::write_sm64_le(data + offset, static_cast<std::int64_t>(dynamic_circuit_breaker_tolerances_.mantissa()));
     offset += 8;
 
-    wire::write_i64_le(data + offset, static_cast<std::int64_t>(static_circuit_breaker_tolerances_.mantissa()));
+    wire::write_sm64_le(data + offset, static_cast<std::int64_t>(static_circuit_breaker_tolerances_.mantissa()));
     offset += 8;
 
     wire::write_text(data + offset, 6, ' ', segment_);
@@ -211,7 +211,7 @@ std::size_t InstrumentDirectoryMessage::encode(std::byte* data, std::size_t capa
     wire::write_bytes(data + offset, reserved_4_.data(), 4);
     offset += 4;
 
-    wire::write_i64_le(data + offset, static_cast<std::int64_t>(average_daily_turnover_adt_.mantissa()));
+    wire::write_sm64_le(data + offset, static_cast<std::int64_t>(average_daily_turnover_adt_.mantissa()));
     offset += 8;
 
     wire::write_bytes(data + offset, second_reserved_8_.data(), 8);

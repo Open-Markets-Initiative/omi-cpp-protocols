@@ -12,6 +12,7 @@
 #include "../common/Print.hpp"
 #include "../common/View.hpp"
 #include "../enums/UnderlyingAssetType.hpp"
+#include "../enums/SpreadType.hpp"
 #include "../enums/Exchange.hpp"
 #include "../enums/InstrumentIdSource.hpp"
 #include "../enums/InstrumentType.hpp"
@@ -50,7 +51,7 @@ class ComplexInstrumentDefinitionMessage {
 
     std::string_view product_group_code() const { return view::text(at(17), 6, ' '); }
 
-    char spread_type() const { return wire::read_char(at(23)); }
+    SpreadType spread_type() const { return static_cast<SpreadType>(wire::read_char(at(23))); }
 
     std::string_view exchange() const { return view::text(at(24), 4, ' '); }
 
@@ -97,7 +98,7 @@ class ComplexInstrumentDefinitionMessage {
         out << ", product_group_code=";
         print::text(out, product_group_code());
         out << ", spread_type=";
-        print::character(out, spread_type());
+        out << spread_type();
         out << ", exchange=";
         print::text(out, exchange());
         out << ", instrument_id_source=";

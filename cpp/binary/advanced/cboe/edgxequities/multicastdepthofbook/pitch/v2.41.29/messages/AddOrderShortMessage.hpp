@@ -9,7 +9,7 @@
 #include "../types/QuantityShort.hpp"
 #include "../types/SymbolShort.hpp"
 #include "../types/PriceShort.hpp"
-#include "../types/AddOrderFlags.hpp"
+#include "../types/AddFlags.hpp"
 
 namespace cboe::edgxequities::multicastdepthofbook::pitch::v2_41_29 {
 
@@ -27,7 +27,7 @@ struct add_order_short_message {
         pitch_multicastdepthofbook::quantity_short quantity_short;
         pitch_multicastdepthofbook::symbol_short symbol_short;
         pitch_multicastdepthofbook::price_short price_short;
-        pitch_multicastdepthofbook::add_order_flags add_order_flags;
+        pitch_multicastdepthofbook::add_flags add_flags;
     };
 
     pitch_multicastdepthofbook::message_header header = {std::uint16_t(sizeof(pitch_multicastdepthofbook::message_header) + sizeof(fields_type)), message_type::enum_type::add_order_short_message};
@@ -53,7 +53,7 @@ static_assert(offsetof(add_order_short_message::fields_type, side_indicator) == 
 static_assert(offsetof(add_order_short_message::fields_type, quantity_short) == 13, "unexpected offset of add_order_short_message::fields_type::quantity_short");
 static_assert(offsetof(add_order_short_message::fields_type, symbol_short) == 15, "unexpected offset of add_order_short_message::fields_type::symbol_short");
 static_assert(offsetof(add_order_short_message::fields_type, price_short) == 21, "unexpected offset of add_order_short_message::fields_type::price_short");
-static_assert(offsetof(add_order_short_message::fields_type, add_order_flags) == 23, "unexpected offset of add_order_short_message::fields_type::add_order_flags");
+static_assert(offsetof(add_order_short_message::fields_type, add_flags) == 23, "unexpected offset of add_order_short_message::fields_type::add_flags");
 static_assert(sizeof(add_order_short_message::fields_type) == 24, "unexpected sizeof add_order_short_message::fields_type");
 static_assert(sizeof(add_order_short_message) == sizeof(pitch_multicastdepthofbook::message_header) + 24, "unexpected sizeof add_order_short_message");
 

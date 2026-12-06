@@ -11,13 +11,10 @@
 #include "../common/Decimal.hpp"
 #include "../enums/InstrumentType.hpp"
 #include "../enums/ParticipantId.hpp"
-#include "../enums/ShortSaleRestrictionIndicator.hpp"
-#include "../enums/StopStockIndicator.hpp"
 #include "../enums/TradeReportingFacilityId.hpp"
-#include "../enums/TradeThroughExemptIndicator.hpp"
 #include "../messages/PriorDayMessagePayload.hpp"
-#include "../structs/PriorDayTradeDateAndTime.hpp"
-#include "../structs/SaleCondition4.hpp"
+#include "../structs/CorrectedPriorDayTradeDateAndTime.hpp"
+#include "../structs/OriginalPriorDayTradeDateAndTime.hpp"
 #include "../structs/Timestamp1.hpp"
 
 namespace siac::cts::output::cta::v2_11_b {
@@ -31,10 +28,10 @@ class FractionalPriorDayTradeCorrectionMessage : public PriorDayMessagePayload {
     // The code that selects this message
     static constexpr PriorDayMessagePayloadCode message_type = PriorDayMessageType::FractionalPriorDayTradeCorrection;
     // Bytes of this message on the wire
-    static constexpr std::size_t wire_size = 67;
+    static constexpr std::size_t wire_size = 99;
 
     FractionalPriorDayTradeCorrectionMessage() = default;
-    FractionalPriorDayTradeCorrectionMessage(ParticipantId participant_id, const Timestamp1& timestamp_1, std::uint8_t message_id, std::uint32_t transaction_id, std::int64_t participant_reference_number, const std::string& security_symbol, InstrumentType instrument_type, const SaleCondition4& sale_condition_4, Decimal trade_price, Decimal fractional_trade_volume, std::uint8_t sellers_sale_days, StopStockIndicator stop_stock_indicator, TradeThroughExemptIndicator trade_through_exempt_indicator, ShortSaleRestrictionIndicator short_sale_restriction_indicator, TradeReportingFacilityId trade_reporting_facility_id, const PriorDayTradeDateAndTime& prior_day_trade_date_and_time);
+    FractionalPriorDayTradeCorrectionMessage(ParticipantId participant_id, const Timestamp1& timestamp_1, std::uint8_t message_id, std::uint32_t transaction_id, std::int64_t participant_reference_number, const std::string& security_symbol, InstrumentType instrument_type, const std::string& corrected_sale_condition, Decimal corrected_trade_price, Decimal corrected_fractional_trade_volume, std::uint8_t corrected_sellers_sale_days, char corrected_stop_stock_indicator, char corrected_trade_through_exempt_indicator, char corrected_short_sale_restriction_indicator, const CorrectedPriorDayTradeDateAndTime& corrected_prior_day_trade_date_and_time, TradeReportingFacilityId trade_reporting_facility_id, const std::string& original_sale_condition, Decimal original_trade_price, Decimal original_fractional_trade_volume, std::uint8_t original_sellers_sale_days, char original_stop_stock_indicator, char original_trade_through_exempt_indicator, char original_short_sale_restriction_indicator, const OriginalPriorDayTradeDateAndTime& original_prior_day_trade_date_and_time);
 
     // Participant Id: Identifies the Participant or Processor that initiated the message
     ParticipantId participant_id() const;
@@ -67,48 +64,84 @@ class FractionalPriorDayTradeCorrectionMessage : public PriorDayMessagePayload {
     InstrumentType instrument_type() const;
     void set_instrument_type(InstrumentType value);
 
-    // Sale Condition 4: Sale Condition 4
-    const SaleCondition4& sale_condition_4() const;
-    SaleCondition4& sale_condition_4();
-    void set_sale_condition_4(const SaleCondition4& value);
+    // Corrected Sale Condition: Corrected sale condition associated with a trade
+    const std::string& corrected_sale_condition() const;
+    std::string& corrected_sale_condition();
+    void set_corrected_sale_condition(const std::string& value);
 
-    // Trade Price: Represents the monetary value of an individual share of security at the
-    // time of the trade. Has implied 6 decimal places
-    Decimal trade_price() const;
-    void set_trade_price(Decimal value);
+    // Corrected Trade Price: Corrected monetary value of an individual share of security. Has
+    // implied 6 decimal places
+    Decimal corrected_trade_price() const;
+    void set_corrected_trade_price(Decimal value);
 
-    // Fractional Trade Volume: Contains the total number of shares which traded in a single
-    // transaction for an individual security. Has implied 6 decimal places
-    Decimal fractional_trade_volume() const;
-    void set_fractional_trade_volume(Decimal value);
+    // Corrected Fractional Trade Volume: Corrected total number of shares which traded in a
+    // single transaction. Has implied 6 decimal places
+    Decimal corrected_fractional_trade_volume() const;
+    void set_corrected_fractional_trade_volume(Decimal value);
 
-    // Sellers Sale Days: Specifies the number of days that may elapse before delivery of the
-    // security. Allowed values 2 through 60 days
-    std::uint8_t sellers_sale_days() const;
-    void set_sellers_sale_days(std::uint8_t value);
+    // Corrected Sellers Sale Days: Corrected number of days that may elapse before delivery of
+    // the security
+    std::uint8_t corrected_sellers_sale_days() const;
+    void set_corrected_sellers_sale_days(std::uint8_t value);
 
-    // Stop Stock Indicator: Identifies whether the transaction constituted a stopped order
-    StopStockIndicator stop_stock_indicator() const;
-    void set_stop_stock_indicator(StopStockIndicator value);
+    // Corrected Stop Stock Indicator: Corrected stop stock indicator
+    char corrected_stop_stock_indicator() const;
+    void set_corrected_stop_stock_indicator(char value);
 
-    // Trade Through Exempt Indicator: Denotes whether or not a trade is exempt (Rule 611)
-    TradeThroughExemptIndicator trade_through_exempt_indicator() const;
-    void set_trade_through_exempt_indicator(TradeThroughExemptIndicator value);
+    // Corrected Trade Through Exempt Indicator: Corrected trade through exempt indicator
+    char corrected_trade_through_exempt_indicator() const;
+    void set_corrected_trade_through_exempt_indicator(char value);
 
-    // Short Sale Restriction Indicator: Identifies whether or not a Short Sale Restriction is
-    // in effect for a security
-    ShortSaleRestrictionIndicator short_sale_restriction_indicator() const;
-    void set_short_sale_restriction_indicator(ShortSaleRestrictionIndicator value);
+    // Corrected Short Sale Restriction Indicator: Corrected short sale restriction indicator
+    char corrected_short_sale_restriction_indicator() const;
+    void set_corrected_short_sale_restriction_indicator(char value);
+
+    // Corrected Prior Day Trade Date and Time: The corrected prior day trade date and time
+    const CorrectedPriorDayTradeDateAndTime& corrected_prior_day_trade_date_and_time() const;
+    CorrectedPriorDayTradeDateAndTime& corrected_prior_day_trade_date_and_time();
+    void set_corrected_prior_day_trade_date_and_time(const CorrectedPriorDayTradeDateAndTime& value);
 
     // Trade Reporting Facility Id: Identifies the Participant with whom a Trade Reporting
     // Facility (TRF) has been formed. Space-filled
     TradeReportingFacilityId trade_reporting_facility_id() const;
     void set_trade_reporting_facility_id(TradeReportingFacilityId value);
 
-    // Prior Day Trade Date and Time: The date and time the prior day trade was executed
-    const PriorDayTradeDateAndTime& prior_day_trade_date_and_time() const;
-    PriorDayTradeDateAndTime& prior_day_trade_date_and_time();
-    void set_prior_day_trade_date_and_time(const PriorDayTradeDateAndTime& value);
+    // Original Sale Condition: Original sale condition associated with a trade
+    const std::string& original_sale_condition() const;
+    std::string& original_sale_condition();
+    void set_original_sale_condition(const std::string& value);
+
+    // Original Trade Price: Original monetary value of an individual share of security. Has
+    // implied 6 decimal places
+    Decimal original_trade_price() const;
+    void set_original_trade_price(Decimal value);
+
+    // Original Fractional Trade Volume: Original total number of shares which traded in a
+    // single transaction. Has implied 6 decimal places
+    Decimal original_fractional_trade_volume() const;
+    void set_original_fractional_trade_volume(Decimal value);
+
+    // Original Sellers Sale Days: Original number of days that may elapse before delivery of
+    // the security
+    std::uint8_t original_sellers_sale_days() const;
+    void set_original_sellers_sale_days(std::uint8_t value);
+
+    // Original Stop Stock Indicator: Original stop stock indicator
+    char original_stop_stock_indicator() const;
+    void set_original_stop_stock_indicator(char value);
+
+    // Original Trade Through Exempt Indicator: Original trade through exempt indicator
+    char original_trade_through_exempt_indicator() const;
+    void set_original_trade_through_exempt_indicator(char value);
+
+    // Original Short Sale Restriction Indicator: Original short sale restriction indicator
+    char original_short_sale_restriction_indicator() const;
+    void set_original_short_sale_restriction_indicator(char value);
+
+    // Original Prior Day Trade Date and Time: The original prior day trade date and time
+    const OriginalPriorDayTradeDateAndTime& original_prior_day_trade_date_and_time() const;
+    OriginalPriorDayTradeDateAndTime& original_prior_day_trade_date_and_time();
+    void set_original_prior_day_trade_date_and_time(const OriginalPriorDayTradeDateAndTime& value);
 
     // PriorDayMessagePayload
     PriorDayMessagePayloadCode type() const override;
@@ -132,15 +165,23 @@ class FractionalPriorDayTradeCorrectionMessage : public PriorDayMessagePayload {
     std::int64_t participant_reference_number_{};
     std::string security_symbol_{};
     InstrumentType instrument_type_{};
-    SaleCondition4 sale_condition_4_{};
-    Decimal trade_price_{ 0, -6 };
-    Decimal fractional_trade_volume_{ 0, -6 };
-    std::uint8_t sellers_sale_days_{};
-    StopStockIndicator stop_stock_indicator_{};
-    TradeThroughExemptIndicator trade_through_exempt_indicator_{};
-    ShortSaleRestrictionIndicator short_sale_restriction_indicator_{};
+    std::string corrected_sale_condition_{};
+    Decimal corrected_trade_price_{ 0, -6 };
+    Decimal corrected_fractional_trade_volume_{ 0, -6 };
+    std::uint8_t corrected_sellers_sale_days_{};
+    char corrected_stop_stock_indicator_{};
+    char corrected_trade_through_exempt_indicator_{};
+    char corrected_short_sale_restriction_indicator_{};
+    CorrectedPriorDayTradeDateAndTime corrected_prior_day_trade_date_and_time_{};
     TradeReportingFacilityId trade_reporting_facility_id_{};
-    PriorDayTradeDateAndTime prior_day_trade_date_and_time_{};
+    std::string original_sale_condition_{};
+    Decimal original_trade_price_{ 0, -6 };
+    Decimal original_fractional_trade_volume_{ 0, -6 };
+    std::uint8_t original_sellers_sale_days_{};
+    char original_stop_stock_indicator_{};
+    char original_trade_through_exempt_indicator_{};
+    char original_short_sale_restriction_indicator_{};
+    OriginalPriorDayTradeDateAndTime original_prior_day_trade_date_and_time_{};
 };
 
 } // namespace siac::cts::output::cta::v2_11_b

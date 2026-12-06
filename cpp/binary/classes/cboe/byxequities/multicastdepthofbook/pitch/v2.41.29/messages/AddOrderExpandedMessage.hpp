@@ -9,7 +9,7 @@
 #include <string>
 #include <string_view>
 
-#include "../bitfields/AddOrderFlags.hpp"
+#include "../bitfields/AddFlags.hpp"
 #include "../common/Decimal.hpp"
 #include "../enums/SideIndicator.hpp"
 #include "../messages/Message.hpp"
@@ -28,7 +28,7 @@ class AddOrderExpandedMessage : public Message {
     static constexpr std::size_t wire_size = 39;
 
     AddOrderExpandedMessage() = default;
-    AddOrderExpandedMessage(std::chrono::nanoseconds time_offset, std::uint64_t order_id, SideIndicator side_indicator, std::uint32_t quantity, const std::string& symbol_long, Decimal price, const AddOrderFlags& add_order_flags, const std::string& participant_id, char customer_indicator);
+    AddOrderExpandedMessage(std::chrono::nanoseconds time_offset, std::uint64_t order_id, SideIndicator side_indicator, std::uint32_t quantity, const std::string& symbol_long, Decimal price, const AddFlags& add_flags, const std::string& participant_id, char customer_indicator);
 
     // Time Offset: Nanosecond offset from last unit timestamp
     std::chrono::nanoseconds time_offset() const;
@@ -56,10 +56,10 @@ class AddOrderExpandedMessage : public Message {
     Decimal price() const;
     void set_price(Decimal value);
 
-    // Add Order Flags: Add Order Flags
-    const AddOrderFlags& add_order_flags() const;
-    AddOrderFlags& add_order_flags();
-    void set_add_order_flags(const AddOrderFlags& value);
+    // Add Flags: Add Flags
+    const AddFlags& add_flags() const;
+    AddFlags& add_flags();
+    void set_add_flags(const AddFlags& value);
 
     // Participant Id: Optionally specified. If specified the Executing Broker of firm
     // attributed to this quote.
@@ -92,7 +92,7 @@ class AddOrderExpandedMessage : public Message {
     std::uint32_t quantity_{};
     std::string symbol_long_{};
     Decimal price_{ 0, -4 };
-    AddOrderFlags add_order_flags_{};
+    AddFlags add_flags_{};
     std::string participant_id_{};
     char customer_indicator_{};
 };

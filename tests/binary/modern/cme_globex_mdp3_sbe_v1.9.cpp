@@ -86,9 +86,15 @@ void expect(const char* name, const char* relative, Matches matches) {
 
 int main() {
     std::printf("== Cme.Globex.Mdp3.Sbe.v1.9 (modern)\n");
+    expect<protocol::Mdp3MessageIterator>("AdminHeartbeat", "Cme/Globex.Mdp3.Sbe.v1.9/AdminHeartbeat.pcap", [](const protocol::Mdp3MessageIterator& iterator) { return iterator.schema_id == 1 && iterator.template_id == 12; });
     expect<protocol::Mdp3MessageIterator>("MdIncrementalRefreshBook", "Cme/Globex.Mdp3.Sbe.v1.9/MdIncrementalRefreshBook.pcap", [](const protocol::Mdp3MessageIterator& iterator) { return iterator.schema_id == 1 && iterator.template_id == protocol::MdIncrementalRefreshBook::message_type; });
+    expect<protocol::Mdp3MessageIterator>("MdIncrementalRefreshLimitsBanding", "Cme/Globex.Mdp3.Sbe.v1.9/MdIncrementalRefreshLimitsBanding.pcap", [](const protocol::Mdp3MessageIterator& iterator) { return iterator.schema_id == 1 && iterator.template_id == protocol::MdIncrementalRefreshLimitsBanding::message_type; });
     expect<protocol::Mdp3MessageIterator>("MdIncrementalRefreshOrderBook", "Cme/Globex.Mdp3.Sbe.v1.9/MdIncrementalRefreshOrderBook.pcap", [](const protocol::Mdp3MessageIterator& iterator) { return iterator.schema_id == 1 && iterator.template_id == protocol::MdIncrementalRefreshOrderBook::message_type; });
+    expect<protocol::Mdp3MessageIterator>("MdIncrementalRefreshSessionStatistics", "Cme/Globex.Mdp3.Sbe.v1.9/MdIncrementalRefreshSessionStatistics.pcap", [](const protocol::Mdp3MessageIterator& iterator) { return iterator.schema_id == 1 && iterator.template_id == protocol::MdIncrementalRefreshSessionStatistics::message_type; });
     expect<protocol::Mdp3MessageIterator>("MdIncrementalRefreshTradeSummary", "Cme/Globex.Mdp3.Sbe.v1.9/MdIncrementalRefreshTradeSummary.pcap", [](const protocol::Mdp3MessageIterator& iterator) { return iterator.schema_id == 1 && iterator.template_id == protocol::MdIncrementalRefreshTradeSummary::message_type; });
     expect<protocol::Mdp3MessageIterator>("MdIncrementalRefreshVolume", "Cme/Globex.Mdp3.Sbe.v1.9/MdIncrementalRefreshVolume.pcap", [](const protocol::Mdp3MessageIterator& iterator) { return iterator.schema_id == 1 && iterator.template_id == protocol::MdIncrementalRefreshVolume::message_type; });
+    expect<protocol::Mdp3MessageIterator>("MdInstrumentDefinitionSpread", "Cme/Globex.Mdp3.Sbe.v1.9/MdInstrumentDefinitionSpread.pcap", [](const protocol::Mdp3MessageIterator& iterator) { return iterator.schema_id == 1 && iterator.template_id == protocol::MdInstrumentDefinitionSpread::message_type; });
+    expect<protocol::Mdp3MessageIterator>("QuoteRequest", "Cme/Globex.Mdp3.Sbe.v1.9/QuoteRequest.pcap", [](const protocol::Mdp3MessageIterator& iterator) { return iterator.schema_id == 1 && iterator.template_id == protocol::QuoteRequest::message_type; });
+    expect<protocol::Mdp3MessageIterator>("SecurityStatus", "Cme/Globex.Mdp3.Sbe.v1.9/SecurityStatus.pcap", [](const protocol::Mdp3MessageIterator& iterator) { return iterator.schema_id == 1 && iterator.template_id == protocol::SecurityStatus::message_type; });
     return failures == 0 ? 0 : 1;
 }
