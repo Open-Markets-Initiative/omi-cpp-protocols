@@ -16,7 +16,7 @@ struct opening_underlying_market_code {
     enum class enum_type : char {
         nyse_amex = 'A',
         nasdaq_omx_bx = 'B',
-        nse = 'C',
+        nse_india = 'C',
         finra_adf = 'D',
         market_independent = 'E',
         ise = 'I',
@@ -47,7 +47,7 @@ struct opening_underlying_market_code {
         {"Nasdaq Omx Cta", enum_type::nasdaq_omx_cta},
         {"Nasdaq Omx Phlx", enum_type::nasdaq_omx_phlx},
         {"Nasdaq Omx Utp", enum_type::nasdaq_omx_utp},
-        {"Nse", enum_type::nse},
+        {"Nse India", enum_type::nse_india},
         {"Nyse Amex", enum_type::nyse_amex},
         {"Nyse Arca", enum_type::nyse_arca},
         {"Nyse Euronext", enum_type::nyse_euronext}
@@ -57,7 +57,7 @@ struct opening_underlying_market_code {
         switch (value) {
             case enum_type::nyse_amex: return "Nyse Amex";
             case enum_type::nasdaq_omx_bx: return "Nasdaq Omx Bx";
-            case enum_type::nse: return "Nse";
+            case enum_type::nse_india: return "Nse India";
             case enum_type::finra_adf: return "Finra Adf";
             case enum_type::market_independent: return "Market Independent";
             case enum_type::ise: return "Ise";

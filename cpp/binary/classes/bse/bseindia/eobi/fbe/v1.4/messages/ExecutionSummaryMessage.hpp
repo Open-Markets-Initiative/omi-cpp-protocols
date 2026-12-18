@@ -91,7 +91,7 @@ class ExecutionSummaryMessage : public Message {
     AggressorSide aggressor_side_{};
     std::optional<TradeCondition> trade_condition_{};
     std::array<std::byte, 6> pad_6_{};
-    Decimal last_px_{ 0, -6 };
+    Decimal last_px_{ 0, -8 };
     std::optional<std::int64_t> resting_hidden_qty_{};
 };
 

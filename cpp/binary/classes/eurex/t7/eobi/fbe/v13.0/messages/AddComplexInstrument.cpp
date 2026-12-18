@@ -63,7 +63,7 @@ std::size_t AddComplexInstrument::decode(const std::byte* data, std::size_t leng
     transact_time_ = wire::nullable_duration<std::chrono::nanoseconds>(wire::read_u64_le(data + offset), static_cast<std::uint64_t>(0xFFFFFFFFFFFFFFFFULL));
     offset += 8;
 
-    security_desc_ = wire::read_text(data + offset, 40, ' ');
+    security_desc_ = wire::read_text(data + offset, 40, '\0');
     offset += 40;
 
     security_sub_type_ = wire::nullable(wire::read_i32_le(data + offset), static_cast<std::int32_t>(0x80000000LL));
@@ -107,7 +107,7 @@ std::size_t AddComplexInstrument::encode(std::byte* data, std::size_t capacity) 
     wire::write_u64_le(data + offset, transact_time_ ? static_cast<std::uint64_t>(transact_time_->count()) : static_cast<std::uint64_t>(0xFFFFFFFFFFFFFFFFULL));
     offset += 8;
 
-    wire::write_text(data + offset, 40, ' ', security_desc_);
+    wire::write_text(data + offset, 40, '\0', security_desc_);
     offset += 40;
 
     wire::write_i32_le(data + offset, security_sub_type_.value_or(static_cast<std::int32_t>(0x80000000LL)));

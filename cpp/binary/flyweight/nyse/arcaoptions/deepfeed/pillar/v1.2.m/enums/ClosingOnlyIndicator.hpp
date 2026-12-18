@@ -7,7 +7,8 @@
 
 namespace nyse::arcaoptions::deepfeed::pillar::v1_2_m {
 
-// Closing Only Indicator.
+// Closing Only Indicator. NYSE Options Select - for intraday added series, this field will be
+// zeroed out.
 enum class ClosingOnlyIndicator : char {
     NormalSeries = '0',      // Normal Series
     ClosingOnlySeries = '1', // Closing Only Series

@@ -7,7 +7,7 @@
 
 namespace jnx::jnxequities::pts::itch::v1_7 {
 
-OrderAddedWithoutAttributesMessage::OrderAddedWithoutAttributesMessage(std::chrono::nanoseconds nanoseconds, std::uint64_t order_number, BuySellIndicator buy_sell_indicator, std::uint32_t quantity, std::uint32_t orderbook_id, const std::string& group, Decimal price)
+OrderAddedWithoutAttributesMessage::OrderAddedWithoutAttributesMessage(std::chrono::nanoseconds nanoseconds, std::uint64_t order_number, BuySellIndicator buy_sell_indicator, std::uint32_t quantity, std::uint32_t orderbook_id, const std::string& group, std::optional<Decimal> price)
   : nanoseconds_(nanoseconds), order_number_(order_number), buy_sell_indicator_(buy_sell_indicator), quantity_(quantity), orderbook_id_(orderbook_id), group_(group), price_(price) {}
 
 std::chrono::nanoseconds OrderAddedWithoutAttributesMessage::nanoseconds() const { return nanoseconds_; }
@@ -29,8 +29,8 @@ const std::string& OrderAddedWithoutAttributesMessage::group() const { return gr
 std::string& OrderAddedWithoutAttributesMessage::group() { return group_; }
 void OrderAddedWithoutAttributesMessage::set_group(const std::string& value) { group_ = value; }
 
-Decimal OrderAddedWithoutAttributesMessage::price() const { return price_; }
-void OrderAddedWithoutAttributesMessage::set_price(Decimal value) { price_ = value; }
+std::optional<Decimal> OrderAddedWithoutAttributesMessage::price() const { return price_; }
+void OrderAddedWithoutAttributesMessage::set_price(std::optional<Decimal> value) { price_ = value; }
 
 SequencedMessageCode OrderAddedWithoutAttributesMessage::type() const { return message_type; }
 
@@ -58,7 +58,7 @@ std::size_t OrderAddedWithoutAttributesMessage::decode(const std::byte* data, st
     group_ = wire::read_text(data + offset, 4, ' ');
     offset += 4;
 
-    price_ = Decimal(static_cast<std::int64_t>(wire::read_u32_be(data + offset)), -1);
+    price_ = wire::nullable_decimal(wire::read_u32_be(data + offset), static_cast<std::uint32_t>(2147483647ULL), -1);
     offset += 4;
 
     return offset;
@@ -86,7 +86,7 @@ std::size_t OrderAddedWithoutAttributesMessage::encode(std::byte* data, std::siz
     wire::write_text(data + offset, 4, ' ', group_);
     offset += 4;
 
-    wire::write_u32_be(data + offset, static_cast<std::uint32_t>(price_.mantissa()));
+    wire::write_u32_be(data + offset, price_ ? static_cast<std::uint32_t>(price_->mantissa()) : static_cast<std::uint32_t>(2147483647ULL));
     offset += 4;
 
     return offset;
@@ -119,7 +119,7 @@ void OrderAddedWithoutAttributesMessage::print(std::ostream& out) const {
     out << ", group=";
     print::text(out, group_);
     out << ", price=";
-    out << price_;
+    print::optional(out, price_);
     out << '}';
 }
 

@@ -7,7 +7,7 @@
 
 namespace jnx::jnxequities::pts::itch::v1_7 {
 
-UdpPayloadOrderReplacedMessage::UdpPayloadOrderReplacedMessage(std::chrono::nanoseconds nanoseconds, std::uint64_t original_order_number, std::uint64_t new_order_number, std::uint32_t quantity, Decimal price)
+UdpPayloadOrderReplacedMessage::UdpPayloadOrderReplacedMessage(std::chrono::nanoseconds nanoseconds, std::uint64_t original_order_number, std::uint64_t new_order_number, std::uint32_t quantity, std::optional<Decimal> price)
   : nanoseconds_(nanoseconds), original_order_number_(original_order_number), new_order_number_(new_order_number), quantity_(quantity), price_(price) {}
 
 std::chrono::nanoseconds UdpPayloadOrderReplacedMessage::nanoseconds() const { return nanoseconds_; }
@@ -22,8 +22,8 @@ void UdpPayloadOrderReplacedMessage::set_new_order_number(std::uint64_t value) {
 std::uint32_t UdpPayloadOrderReplacedMessage::quantity() const { return quantity_; }
 void UdpPayloadOrderReplacedMessage::set_quantity(std::uint32_t value) { quantity_ = value; }
 
-Decimal UdpPayloadOrderReplacedMessage::price() const { return price_; }
-void UdpPayloadOrderReplacedMessage::set_price(Decimal value) { price_ = value; }
+std::optional<Decimal> UdpPayloadOrderReplacedMessage::price() const { return price_; }
+void UdpPayloadOrderReplacedMessage::set_price(std::optional<Decimal> value) { price_ = value; }
 
 PacketMessageCode UdpPayloadOrderReplacedMessage::type() const { return message_type; }
 
@@ -45,7 +45,7 @@ std::size_t UdpPayloadOrderReplacedMessage::decode(const std::byte* data, std::s
     quantity_ = wire::read_u32_be(data + offset);
     offset += 4;
 
-    price_ = Decimal(static_cast<std::int64_t>(wire::read_u32_be(data + offset)), -1);
+    price_ = wire::nullable_decimal(wire::read_u32_be(data + offset), static_cast<std::uint32_t>(2147483647ULL), -1);
     offset += 4;
 
     return offset;
@@ -67,7 +67,7 @@ std::size_t UdpPayloadOrderReplacedMessage::encode(std::byte* data, std::size_t 
     wire::write_u32_be(data + offset, static_cast<std::uint32_t>(quantity_));
     offset += 4;
 
-    wire::write_u32_be(data + offset, static_cast<std::uint32_t>(price_.mantissa()));
+    wire::write_u32_be(data + offset, price_ ? static_cast<std::uint32_t>(price_->mantissa()) : static_cast<std::uint32_t>(2147483647ULL));
     offset += 4;
 
     return offset;
@@ -96,7 +96,7 @@ void UdpPayloadOrderReplacedMessage::print(std::ostream& out) const {
     out << ", quantity=";
     out << quantity_;
     out << ", price=";
-    out << price_;
+    print::optional(out, price_);
     out << '}';
 }
 

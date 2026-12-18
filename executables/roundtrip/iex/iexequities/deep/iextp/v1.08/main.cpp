@@ -208,7 +208,7 @@ std::unique_ptr<protocol::Message> build_AuctionInformationMessage() {
     message->set_indicative_clearing_price(protocol::Decimal(6, -4));
     message->set_imbalance_shares(static_cast<std::uint32_t>(7));
     message->set_imbalance_side(protocol::ImbalanceSide::None);
-    message->set_extension_number('J');
+    message->set_extension_number(static_cast<std::uint8_t>(9));
     message->set_scheduled_auction_time(std::chrono::seconds{10});
     message->set_auction_book_clearing_price(protocol::Decimal(11, -4));
     message->set_collar_reference_price(protocol::Decimal(12, -4));
@@ -659,7 +659,7 @@ int check_AuctionInformationMessage(const protocol::Message* read) {
         std::printf("FAIL AuctionInformationMessage: imbalance_side does not read as it was written\n");
         ++failures;
     }
-    if (!(message->extension_number() == 'J')) {
+    if (!(message->extension_number() == static_cast<std::uint8_t>(9))) {
         std::printf("FAIL AuctionInformationMessage: extension_number does not read as it was written\n");
         ++failures;
     }

@@ -15,6 +15,8 @@
 #include "OfficialPriceMessage.hpp"
 #include "TradeBreakMessage.hpp"
 #include "AuctionInformationMessage.hpp"
+#include "../structs/IextpHeader.hpp"
+#include "../structs/MessageHeader.hpp"
 
 namespace iex::iexequities::tops::iextp::v1_66 {
 

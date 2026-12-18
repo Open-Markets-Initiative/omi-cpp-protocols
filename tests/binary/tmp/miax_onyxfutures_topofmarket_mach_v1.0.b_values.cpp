@@ -322,6 +322,7 @@ struct Reader {
     canonical::Listing values;
     std::size_t index = 0;
     std::string entry;
+    std::size_t instrument_leg_index = 0;
 
     // a type this test prints no values of
     template <typename T>
@@ -329,6 +330,7 @@ struct Reader {
 
     void operator()(const protocol::mach_packet_header& header) {
         entry = "packet.machmessage[" + std::to_string(index++) + "]";
+        instrument_leg_index = 0;
         if constexpr (requires { header.template get<protocol::sequence_number>(); }) { values[entry + ".machpacketheader.sequencenumber"] = canonical::number(header.template get<protocol::sequence_number>().value()); }
         if constexpr (requires { header.template get<protocol::packet_length>(); }) { values[entry + ".machpacketheader.packetlength"] = canonical::number(header.template get<protocol::packet_length>().value()); }
         if constexpr (requires { header.template get<protocol::packet_type>(); }) { values[entry + ".machpacketheader.packettype"] = canonical::number(header.template get<protocol::packet_type>().value()); }
@@ -337,6 +339,119 @@ struct Reader {
 
     void operator()(const protocol::application_message&) {
         values[entry + ".payload"] = "packet.machmessage.payload.applicationmessage";
+    }
+
+    void operator()(const protocol::application_message_section_1& section) {
+        if constexpr (requires { section.template get<protocol::message_type>(); }) { values[entry + ".payload.applicationmessage.messagetype"] = canonical::number(section.template get<protocol::message_type>().value()); }
+    }
+
+    void operator()(const protocol::simple_instrument_definition_message& message) {
+        values[entry + ".payload.applicationmessage.data"] = "packet.machmessage.payload.applicationmessage.data.simpleinstrumentdefinitionmessage";
+        if constexpr (requires { message.template get<protocol::timestamp>(); }) { values[entry + ".payload.applicationmessage.data.simpleinstrumentdefinitionmessage.timestamp"] = canonical::number(message.template get<protocol::timestamp>().value()); }
+        if constexpr (requires { message.template get<protocol::instrument_id>(); }) { values[entry + ".payload.applicationmessage.data.simpleinstrumentdefinitionmessage.instrumentid"] = canonical::number(message.template get<protocol::instrument_id>().value()); }
+        if constexpr (requires { message.template get<protocol::underlying_asset_type>(); }) { values[entry + ".payload.applicationmessage.data.simpleinstrumentdefinitionmessage.underlyingassettype"] = canonical::text(canonical::character(message.template get<protocol::underlying_asset_type>().value()), ' ', false); }
+        if constexpr (requires { message.template get<protocol::underlying_asset>(); }) { values[entry + ".payload.applicationmessage.data.simpleinstrumentdefinitionmessage.underlyingasset"] = canonical::text(std::string(message.template get<protocol::underlying_asset>().value()), ' ', false); }
+        if constexpr (requires { message.template get<protocol::product_group_code>(); }) { values[entry + ".payload.applicationmessage.data.simpleinstrumentdefinitionmessage.productgroupcode"] = canonical::text(std::string(message.template get<protocol::product_group_code>().value()), ' ', false); }
+        if constexpr (requires { message.template get<protocol::exchange>(); }) { values[entry + ".payload.applicationmessage.data.simpleinstrumentdefinitionmessage.exchange"] = canonical::text(std::string(message.template get<protocol::exchange>().value()), ' ', false); }
+        if constexpr (requires { message.template get<protocol::instrument_id_source>(); }) { values[entry + ".payload.applicationmessage.data.simpleinstrumentdefinitionmessage.instrumentidsource"] = canonical::text(canonical::character(message.template get<protocol::instrument_id_source>().value()), ' ', false); }
+        if constexpr (requires { message.template get<protocol::instrument_type>(); }) { values[entry + ".payload.applicationmessage.data.simpleinstrumentdefinitionmessage.instrumenttype"] = canonical::text(canonical::character(message.template get<protocol::instrument_type>().value()), ' ', false); }
+        if constexpr (requires { message.template get<protocol::maturity_month_year>(); }) { values[entry + ".payload.applicationmessage.data.simpleinstrumentdefinitionmessage.maturitymonthyear"] = canonical::number(message.template get<protocol::maturity_month_year>().value()); }
+        if constexpr (requires { message.template get<protocol::currency>(); }) { values[entry + ".payload.applicationmessage.data.simpleinstrumentdefinitionmessage.currency"] = canonical::text(canonical::character(message.template get<protocol::currency>().value()), ' ', false); }
+        if constexpr (requires { message.template get<protocol::settlement_currency>(); }) { values[entry + ".payload.applicationmessage.data.simpleinstrumentdefinitionmessage.settlementcurrency"] = canonical::text(canonical::character(message.template get<protocol::settlement_currency>().value()), ' ', false); }
+        if constexpr (requires { message.template get<protocol::match_algorithm>(); }) { values[entry + ".payload.applicationmessage.data.simpleinstrumentdefinitionmessage.matchalgorithm"] = canonical::text(canonical::character(message.template get<protocol::match_algorithm>().value()), ' ', false); }
+        if constexpr (requires { message.template get<protocol::minimum_size>(); }) { values[entry + ".payload.applicationmessage.data.simpleinstrumentdefinitionmessage.minimumsize"] = canonical::number(message.template get<protocol::minimum_size>().value()); }
+        if constexpr (requires { message.template get<protocol::maximum_size>(); }) { values[entry + ".payload.applicationmessage.data.simpleinstrumentdefinitionmessage.maximumsize"] = canonical::number(message.template get<protocol::maximum_size>().value()); }
+        if constexpr (requires { message.template get<protocol::tick>(); }) { values[entry + ".payload.applicationmessage.data.simpleinstrumentdefinitionmessage.tick"] = canonical::scaled(message.template get<protocol::tick>().value(), -9); }
+        if constexpr (requires { message.template get<protocol::unit_of_measure>(); }) { values[entry + ".payload.applicationmessage.data.simpleinstrumentdefinitionmessage.unitofmeasure"] = canonical::text(std::string(message.template get<protocol::unit_of_measure>().value()), ' ', false); }
+        if constexpr (requires { message.template get<protocol::unit_of_measure_quantity>(); }) { values[entry + ".payload.applicationmessage.data.simpleinstrumentdefinitionmessage.unitofmeasurequantity"] = canonical::number(message.template get<protocol::unit_of_measure_quantity>().value()); }
+        if constexpr (requires { message.template get<protocol::settlement_price>(); }) { values[entry + ".payload.applicationmessage.data.simpleinstrumentdefinitionmessage.settlementprice"] = canonical::scaled(message.template get<protocol::settlement_price>().value(), -9); }
+        if constexpr (requires { message.template get<protocol::settlement_price_type_calc_method>(); }) { values[entry + ".payload.applicationmessage.data.simpleinstrumentdefinitionmessage.settlementpricetypecalcmethod"] = canonical::text(canonical::character(message.template get<protocol::settlement_price_type_calc_method>().value()), ' ', false); }
+        if constexpr (requires { message.template get<protocol::total_volume>(); }) { values[entry + ".payload.applicationmessage.data.simpleinstrumentdefinitionmessage.totalvolume"] = canonical::number(message.template get<protocol::total_volume>().value()); }
+        if constexpr (requires { message.template get<protocol::open_interest_quantity>(); }) { values[entry + ".payload.applicationmessage.data.simpleinstrumentdefinitionmessage.openinterestquantity"] = canonical::number(message.template get<protocol::open_interest_quantity>().value()); }
+        if constexpr (requires { message.template get<protocol::high_limit_price>(); }) { values[entry + ".payload.applicationmessage.data.simpleinstrumentdefinitionmessage.highlimitprice"] = canonical::scaled(message.template get<protocol::high_limit_price>().value(), -9); }
+        if constexpr (requires { message.template get<protocol::low_limit_price>(); }) { values[entry + ".payload.applicationmessage.data.simpleinstrumentdefinitionmessage.lowlimitprice"] = canonical::scaled(message.template get<protocol::low_limit_price>().value(), -9); }
+        if constexpr (requires { message.template get<protocol::trading_collar_variation_type>(); }) { values[entry + ".payload.applicationmessage.data.simpleinstrumentdefinitionmessage.tradingcollarvariationtype"] = canonical::text(canonical::character(message.template get<protocol::trading_collar_variation_type>().value()), ' ', false); }
+        if constexpr (requires { message.template get<protocol::trading_collar_variation>(); }) { values[entry + ".payload.applicationmessage.data.simpleinstrumentdefinitionmessage.tradingcollarvariation"] = canonical::scaled(message.template get<protocol::trading_collar_variation>().value(), -9); }
+    }
+
+    void operator()(const protocol::complex_instrument_definition_message&) {
+        values[entry + ".payload.applicationmessage.data"] = "packet.machmessage.payload.applicationmessage.data.complexinstrumentdefinitionmessage";
+    }
+
+    void operator()(const protocol::complex_instrument_definition_message_section_1& section) {
+        if constexpr (requires { section.template get<protocol::timestamp>(); }) { values[entry + ".payload.applicationmessage.data.complexinstrumentdefinitionmessage.timestamp"] = canonical::number(section.template get<protocol::timestamp>().value()); }
+        if constexpr (requires { section.template get<protocol::strategy_id>(); }) { values[entry + ".payload.applicationmessage.data.complexinstrumentdefinitionmessage.strategyid"] = canonical::number(section.template get<protocol::strategy_id>().value()); }
+        if constexpr (requires { section.template get<protocol::underlying_asset_type>(); }) { values[entry + ".payload.applicationmessage.data.complexinstrumentdefinitionmessage.underlyingassettype"] = canonical::text(canonical::character(section.template get<protocol::underlying_asset_type>().value()), ' ', false); }
+        if constexpr (requires { section.template get<protocol::underlying_asset>(); }) { values[entry + ".payload.applicationmessage.data.complexinstrumentdefinitionmessage.underlyingasset"] = canonical::text(std::string(section.template get<protocol::underlying_asset>().value()), ' ', false); }
+        if constexpr (requires { section.template get<protocol::product_group_code>(); }) { values[entry + ".payload.applicationmessage.data.complexinstrumentdefinitionmessage.productgroupcode"] = canonical::text(std::string(section.template get<protocol::product_group_code>().value()), ' ', false); }
+        if constexpr (requires { section.template get<protocol::spread_type>(); }) { values[entry + ".payload.applicationmessage.data.complexinstrumentdefinitionmessage.spreadtype"] = canonical::text(canonical::character(section.template get<protocol::spread_type>().value()), ' ', false); }
+        if constexpr (requires { section.template get<protocol::exchange>(); }) { values[entry + ".payload.applicationmessage.data.complexinstrumentdefinitionmessage.exchange"] = canonical::text(std::string(section.template get<protocol::exchange>().value()), ' ', false); }
+        if constexpr (requires { section.template get<protocol::instrument_id_source>(); }) { values[entry + ".payload.applicationmessage.data.complexinstrumentdefinitionmessage.instrumentidsource"] = canonical::text(canonical::character(section.template get<protocol::instrument_id_source>().value()), ' ', false); }
+        if constexpr (requires { section.template get<protocol::instrument_type>(); }) { values[entry + ".payload.applicationmessage.data.complexinstrumentdefinitionmessage.instrumenttype"] = canonical::text(canonical::character(section.template get<protocol::instrument_type>().value()), ' ', false); }
+        if constexpr (requires { section.template get<protocol::currency>(); }) { values[entry + ".payload.applicationmessage.data.complexinstrumentdefinitionmessage.currency"] = canonical::text(canonical::character(section.template get<protocol::currency>().value()), ' ', false); }
+        if constexpr (requires { section.template get<protocol::settlement_currency>(); }) { values[entry + ".payload.applicationmessage.data.complexinstrumentdefinitionmessage.settlementcurrency"] = canonical::text(canonical::character(section.template get<protocol::settlement_currency>().value()), ' ', false); }
+        if constexpr (requires { section.template get<protocol::match_algorithm>(); }) { values[entry + ".payload.applicationmessage.data.complexinstrumentdefinitionmessage.matchalgorithm"] = canonical::text(canonical::character(section.template get<protocol::match_algorithm>().value()), ' ', false); }
+        if constexpr (requires { section.template get<protocol::minimum_size>(); }) { values[entry + ".payload.applicationmessage.data.complexinstrumentdefinitionmessage.minimumsize"] = canonical::number(section.template get<protocol::minimum_size>().value()); }
+        if constexpr (requires { section.template get<protocol::maximum_size>(); }) { values[entry + ".payload.applicationmessage.data.complexinstrumentdefinitionmessage.maximumsize"] = canonical::number(section.template get<protocol::maximum_size>().value()); }
+        if constexpr (requires { section.template get<protocol::tick>(); }) { values[entry + ".payload.applicationmessage.data.complexinstrumentdefinitionmessage.tick"] = canonical::scaled(section.template get<protocol::tick>().value(), -9); }
+        if constexpr (requires { section.template get<protocol::unit_of_measure>(); }) { values[entry + ".payload.applicationmessage.data.complexinstrumentdefinitionmessage.unitofmeasure"] = canonical::text(std::string(section.template get<protocol::unit_of_measure>().value()), ' ', false); }
+        if constexpr (requires { section.template get<protocol::unit_of_measure_quantity>(); }) { values[entry + ".payload.applicationmessage.data.complexinstrumentdefinitionmessage.unitofmeasurequantity"] = canonical::number(section.template get<protocol::unit_of_measure_quantity>().value()); }
+        if constexpr (requires { section.template get<protocol::trading_collar_variation_type>(); }) { values[entry + ".payload.applicationmessage.data.complexinstrumentdefinitionmessage.tradingcollarvariationtype"] = canonical::text(canonical::character(section.template get<protocol::trading_collar_variation_type>().value()), ' ', false); }
+        if constexpr (requires { section.template get<protocol::trading_collar_variation>(); }) { values[entry + ".payload.applicationmessage.data.complexinstrumentdefinitionmessage.tradingcollarvariation"] = canonical::scaled(section.template get<protocol::trading_collar_variation>().value(), -9); }
+        if constexpr (requires { section.template get<protocol::number_of_legs>(); }) { values[entry + ".payload.applicationmessage.data.complexinstrumentdefinitionmessage.numberoflegs"] = canonical::number(section.template get<protocol::number_of_legs>().value()); }
+    }
+
+    void operator()(const protocol::instrument_leg& read) {
+        const std::string instrument_leg_at = std::string{entry + ".payload.applicationmessage.data.complexinstrumentdefinitionmessage.instrumentleg"} + "[" + std::to_string(instrument_leg_index++) + "]";
+        if constexpr (requires { read.template get<protocol::instrument_id>(); }) { values[instrument_leg_at + ".instrumentid"] = canonical::number(read.template get<protocol::instrument_id>().value()); }
+        if constexpr (requires { read.template get<protocol::leg_ratio_and_side>(); }) { values[instrument_leg_at + ".legratioandside"] = canonical::number(read.template get<protocol::leg_ratio_and_side>().value()); }
+        if constexpr (requires { read.template get<protocol::maturity_month_year>(); }) { values[instrument_leg_at + ".maturitymonthyear"] = canonical::number(read.template get<protocol::maturity_month_year>().value()); }
+    }
+
+    void operator()(const protocol::system_state_message& message) {
+        values[entry + ".payload.applicationmessage.data"] = "packet.machmessage.payload.applicationmessage.data.systemstatemessage";
+        if constexpr (requires { message.template get<protocol::timestamp>(); }) { values[entry + ".payload.applicationmessage.data.systemstatemessage.timestamp"] = canonical::number(message.template get<protocol::timestamp>().value()); }
+        if constexpr (requires { message.template get<protocol::tom_version>(); }) { values[entry + ".payload.applicationmessage.data.systemstatemessage.tomversion"] = canonical::text(std::string(message.template get<protocol::tom_version>().value()), ' ', false); }
+        if constexpr (requires { message.template get<protocol::session_id>(); }) { values[entry + ".payload.applicationmessage.data.systemstatemessage.sessionid"] = canonical::number(message.template get<protocol::session_id>().value()); }
+        if constexpr (requires { message.template get<protocol::system_status>(); }) { values[entry + ".payload.applicationmessage.data.systemstatemessage.systemstatus"] = canonical::text(canonical::character(message.template get<protocol::system_status>().value()), ' ', false); }
+    }
+
+    void operator()(const protocol::instrument_trading_status_notification_message& message) {
+        values[entry + ".payload.applicationmessage.data"] = "packet.machmessage.payload.applicationmessage.data.instrumenttradingstatusnotificationmessage";
+        if constexpr (requires { message.template get<protocol::timestamp>(); }) { values[entry + ".payload.applicationmessage.data.instrumenttradingstatusnotificationmessage.timestamp"] = canonical::number(message.template get<protocol::timestamp>().value()); }
+        if constexpr (requires { message.template get<protocol::instrument_id>(); }) { values[entry + ".payload.applicationmessage.data.instrumenttradingstatusnotificationmessage.instrumentid"] = canonical::number(message.template get<protocol::instrument_id>().value()); }
+        if constexpr (requires { message.template get<protocol::trading_status>(); }) { values[entry + ".payload.applicationmessage.data.instrumenttradingstatusnotificationmessage.tradingstatus"] = canonical::number(message.template get<protocol::trading_status>().value()); }
+        if constexpr (requires { message.template get<protocol::market_state>(); }) { values[entry + ".payload.applicationmessage.data.instrumenttradingstatusnotificationmessage.marketstate"] = canonical::number(message.template get<protocol::market_state>().value()); }
+    }
+
+    void operator()(const protocol::best_bid_and_offer_message& message) {
+        values[entry + ".payload.applicationmessage.data"] = "packet.machmessage.payload.applicationmessage.data.bestbidandoffermessage";
+        if constexpr (requires { message.template get<protocol::timestamp>(); }) { values[entry + ".payload.applicationmessage.data.bestbidandoffermessage.timestamp"] = canonical::number(message.template get<protocol::timestamp>().value()); }
+        if constexpr (requires { message.template get<protocol::instrument_id>(); }) { values[entry + ".payload.applicationmessage.data.bestbidandoffermessage.instrumentid"] = canonical::number(message.template get<protocol::instrument_id>().value()); }
+        if constexpr (requires { message.template get<protocol::mbb_price>(); }) { values[entry + ".payload.applicationmessage.data.bestbidandoffermessage.mbbprice"] = (static_cast<std::uint64_t>(message.template get<protocol::mbb_price>().value()) != 0x0F21F494C589C0001ULL ? canonical::scaled(message.template get<protocol::mbb_price>().value(), -9) : canonical::absent()); }
+        if constexpr (requires { message.template get<protocol::mbb_size>(); }) { values[entry + ".payload.applicationmessage.data.bestbidandoffermessage.mbbsize"] = canonical::number(message.template get<protocol::mbb_size>().value()); }
+        if constexpr (requires { message.template get<protocol::mbo_price>(); }) { values[entry + ".payload.applicationmessage.data.bestbidandoffermessage.mboprice"] = (static_cast<std::uint64_t>(message.template get<protocol::mbo_price>().value()) != 0x0DE0B6B3A763FFFFULL ? canonical::scaled(message.template get<protocol::mbo_price>().value(), -9) : canonical::absent()); }
+        if constexpr (requires { message.template get<protocol::mbo_size>(); }) { values[entry + ".payload.applicationmessage.data.bestbidandoffermessage.mbosize"] = canonical::number(message.template get<protocol::mbo_size>().value()); }
+    }
+
+    void operator()(const protocol::last_sale_message& message) {
+        values[entry + ".payload.applicationmessage.data"] = "packet.machmessage.payload.applicationmessage.data.lastsalemessage";
+        if constexpr (requires { message.template get<protocol::timestamp>(); }) { values[entry + ".payload.applicationmessage.data.lastsalemessage.timestamp"] = canonical::number(message.template get<protocol::timestamp>().value()); }
+        if constexpr (requires { message.template get<protocol::instrument_id>(); }) { values[entry + ".payload.applicationmessage.data.lastsalemessage.instrumentid"] = canonical::number(message.template get<protocol::instrument_id>().value()); }
+        if constexpr (requires { message.template get<protocol::trade_id>(); }) { values[entry + ".payload.applicationmessage.data.lastsalemessage.tradeid"] = canonical::number(message.template get<protocol::trade_id>().value()); }
+        if constexpr (requires { message.template get<protocol::price>(); }) { values[entry + ".payload.applicationmessage.data.lastsalemessage.price"] = canonical::scaled(message.template get<protocol::price>().value(), -9); }
+        if constexpr (requires { message.template get<protocol::size_type>(); }) { values[entry + ".payload.applicationmessage.data.lastsalemessage.size"] = canonical::number(message.template get<protocol::size_type>().value()); }
+    }
+
+    void operator()(const protocol::trade_cancel_message& message) {
+        values[entry + ".payload.applicationmessage.data"] = "packet.machmessage.payload.applicationmessage.data.tradecancelmessage";
+        if constexpr (requires { message.template get<protocol::timestamp>(); }) { values[entry + ".payload.applicationmessage.data.tradecancelmessage.timestamp"] = canonical::number(message.template get<protocol::timestamp>().value()); }
+        if constexpr (requires { message.template get<protocol::trade_date>(); }) { values[entry + ".payload.applicationmessage.data.tradecancelmessage.tradedate"] = canonical::number(message.template get<protocol::trade_date>().value()); }
+        if constexpr (requires { message.template get<protocol::instrument_id>(); }) { values[entry + ".payload.applicationmessage.data.tradecancelmessage.instrumentid"] = canonical::number(message.template get<protocol::instrument_id>().value()); }
+        if constexpr (requires { message.template get<protocol::trade_id>(); }) { values[entry + ".payload.applicationmessage.data.tradecancelmessage.tradeid"] = canonical::number(message.template get<protocol::trade_id>().value()); }
+        if constexpr (requires { message.template get<protocol::correction_number>(); }) { values[entry + ".payload.applicationmessage.data.tradecancelmessage.correctionnumber"] = canonical::number(message.template get<protocol::correction_number>().value()); }
+        if constexpr (requires { message.template get<protocol::price>(); }) { values[entry + ".payload.applicationmessage.data.tradecancelmessage.price"] = canonical::scaled(message.template get<protocol::price>().value(), -9); }
+        if constexpr (requires { message.template get<protocol::size_type>(); }) { values[entry + ".payload.applicationmessage.data.tradecancelmessage.size"] = canonical::number(message.template get<protocol::size_type>().value()); }
     }
 };
 

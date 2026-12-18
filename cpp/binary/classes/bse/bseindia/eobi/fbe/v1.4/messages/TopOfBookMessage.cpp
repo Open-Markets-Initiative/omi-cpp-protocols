@@ -36,10 +36,10 @@ std::size_t TopOfBookMessage::decode(const std::byte* data, std::size_t length) 
     security_id_ = wire::read_i64_le(data + offset);
     offset += 8;
 
-    bid_px_ = wire::nullable_decimal(wire::read_i64_le(data + offset), static_cast<std::int64_t>(0x8000000000000000LL), -6);
+    bid_px_ = wire::nullable_decimal(wire::read_i64_le(data + offset), static_cast<std::int64_t>(0x8000000000000000LL), -8);
     offset += 8;
 
-    offer_px_ = wire::nullable_decimal(wire::read_i64_le(data + offset), static_cast<std::int64_t>(0x8000000000000000LL), -6);
+    offer_px_ = wire::nullable_decimal(wire::read_i64_le(data + offset), static_cast<std::int64_t>(0x8000000000000000LL), -8);
     offset += 8;
 
     return offset;

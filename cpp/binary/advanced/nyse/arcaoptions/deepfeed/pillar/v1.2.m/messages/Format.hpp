@@ -31,7 +31,10 @@
 #include "OptionsCrossTradeMessage.hpp"
 #include "OptionsTradeCancelMessage.hpp"
 #include "OptionsOutrightSeriesSummaryMessage.hpp"
-#include "../json/messages/complex_series_index_mapping_message_json.hpp"
+#include "../structs/PacketHeader.hpp"
+#include "../structs/MessageHeader.hpp"
+#include "../structs/SendTime.hpp"
+#include "../structs/FullRefreshHeader.hpp"
 
 namespace nyse::arcaoptions::deepfeed::pillar::v1_2_m {
 
@@ -92,7 +95,7 @@ inline std::ostream& operator<<(std::ostream& os, const symbol_index_mapping_mes
        << ",market_id=\"" << pillar_deepfeed::market_id::to_string(msg.fields.market_id.get().value()) << '"'
        << ",system_id=" << static_cast<unsigned>(msg.fields.system_id.get().value())
        << ",exchange_code=\"" << pillar_deepfeed::exchange_code::to_string(msg.fields.exchange_code.get().value()) << '"'
-       << ",price_scale_code=\"" << pillar_deepfeed::price_scale_code::to_string(msg.fields.price_scale_code.get().value()) << '"'
+       << ",symbol_price_scale_code=\"" << pillar_deepfeed::symbol_price_scale_code::to_string(msg.fields.symbol_price_scale_code.get().value()) << '"'
        << ",security_type=\"" << pillar_deepfeed::security_type::to_string(msg.fields.security_type.get().value()) << '"'
        << ",lot_size=" << msg.fields.lot_size.get().value()
        << ",prev_close_price=" << msg.fields.prev_close_price.get().value()
@@ -143,7 +146,7 @@ inline std::ostream& operator<<(std::ostream& os, const outright_series_index_ma
        << ",option_symbol_root=\"" << msg.fields.option_symbol_root.get_trimmed().value() << '"'
        << ",underlying_symbol=\"" << msg.fields.underlying_symbol.get_trimmed().value() << '"'
        << ",underlying_index=" << msg.fields.underlying_index.get().value()
-       << ",price_scale_code=\"" << pillar_deepfeed::price_scale_code::to_string(msg.fields.price_scale_code.get().value()) << '"'
+       << ",price_scale_code=" << static_cast<unsigned>(msg.fields.price_scale_code.get().value())
        << ",contract_multiplier=" << msg.fields.contract_multiplier.get().value()
        << ",maturity_date=\"" << msg.fields.maturity_date.get_trimmed().value() << '"'
        << ",put_or_call=\"" << pillar_deepfeed::put_or_call::to_string(msg.fields.put_or_call.get().value()) << '"'
@@ -170,7 +173,6 @@ inline std::ostream& operator<<(std::ostream& os, const complex_series_index_map
        << ",market_id=\"" << pillar_deepfeed::market_id::to_string(msg.fields.market_id.get().value()) << '"'
        << ",system_id=" << static_cast<unsigned>(msg.fields.system_id.get().value())
        << ",no_of_legs=" << msg.fields.no_of_legs.get().value()
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -189,14 +191,6 @@ inline std::ostream& operator<<(std::ostream& os, const refresh_header_message& 
     os << "current_refresh_pkt=" << msg.fields.current_refresh_pkt.get().value()
        << ",total_refresh_pkts=" << msg.fields.total_refresh_pkts.get().value()
        ;
-    {
-        auto desc = msg.describe_appendages();
-        if (desc.has_bid || desc.has_offer) {
-            if (desc.has_bid == false && desc.has_offer == false) {
-                if (auto* a = msg.full_refresh_header()) os << ",full_refresh_header={" << *a << "}";
-            }
-        }
-    }
     return os;
 }
 

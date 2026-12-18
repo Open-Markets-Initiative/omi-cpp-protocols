@@ -16,17 +16,11 @@ struct StatisticsReserved {
     static constexpr std::size_t size = 1;
 
     struct mask {
-        static const type Unused8 = 0xFF;
     };
 
     // default constructor
     constexpr StatisticsReserved()
      : value{ 0 } {}
-
-    // Unused
-    [[nodiscard]] constexpr type Unused8() const {
-        return static_cast<type>((value & mask::Unused8) >> 0);
-    }
 
     // all bits
     [[nodiscard]] constexpr type get() const {

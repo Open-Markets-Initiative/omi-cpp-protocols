@@ -10,7 +10,7 @@
 #include <string_view>
 
 #include "../common/Decimal.hpp"
-#include "../enums/AuctionType.hpp"
+#include "../enums/AuctionSummaryMessageAuctionType.hpp"
 #include "../messages/Message.hpp"
 
 namespace cboe::edgxoptions::multicastdepthofbook::pitch::v2_41_80 {
@@ -30,7 +30,7 @@ class AuctionSummaryMessage : public Message {
     static constexpr std::size_t wire_size = 25;
 
     AuctionSummaryMessage() = default;
-    AuctionSummaryMessage(std::chrono::nanoseconds time_offset, const std::string& stock_symbol, AuctionType auction_type, Decimal price_long, std::uint32_t shares_contracts);
+    AuctionSummaryMessage(std::chrono::nanoseconds time_offset, const std::string& stock_symbol, AuctionSummaryMessageAuctionType auction_type, Decimal price_long, std::uint32_t shares_contracts);
 
     // Time Offset: Nanosecond offset from last unit timestamp.
     std::chrono::nanoseconds time_offset() const;
@@ -41,10 +41,11 @@ class AuctionSummaryMessage : public Message {
     std::string& stock_symbol();
     void set_stock_symbol(const std::string& value);
 
-    // Auction Type: G = GTH Opening (C1 Only), O = RTH Opening (C1 Only), H = Halt Re-Opening,
-    // V = Volatility Opening.
-    AuctionType auction_type() const;
-    void set_auction_type(AuctionType value);
+    // Auction Type: O = Opening Auction (C1 Only), C = Closing Auction, G = GTH Opening (C1
+    // Only), H = Halt Auction, I = IPO Auction, M = Cboe Market Close, V = Volitility Auction,
+    // P = Periodic Auction (BYX Only).
+    AuctionSummaryMessageAuctionType auction_type() const;
+    void set_auction_type(AuctionSummaryMessageAuctionType value);
 
     // Price Long: The limit order price.
     Decimal price_long() const;
@@ -72,7 +73,7 @@ class AuctionSummaryMessage : public Message {
   private:
     std::chrono::nanoseconds time_offset_{};
     std::string stock_symbol_{};
-    AuctionType auction_type_{};
+    AuctionSummaryMessageAuctionType auction_type_{};
     Decimal price_long_{ 0, -4 };
     std::uint32_t shares_contracts_{};
 };

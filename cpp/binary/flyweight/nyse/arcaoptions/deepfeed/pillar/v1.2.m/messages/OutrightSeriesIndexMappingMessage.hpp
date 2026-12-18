@@ -12,7 +12,6 @@
 #include "../common/View.hpp"
 #include "../enums/SeriesType.hpp"
 #include "../enums/MarketId.hpp"
-#include "../enums/PriceScaleCode.hpp"
 #include "../enums/PutOrCall.hpp"
 #include "../enums/ClosingOnlyIndicator.hpp"
 
@@ -48,7 +47,7 @@ class OutrightSeriesIndexMappingMessage {
 
     std::uint32_t underlying_index() const { return wire::read_u32_le(at(25)); }
 
-    PriceScaleCode price_scale_code() const { return static_cast<PriceScaleCode>(wire::read_u8(at(29))); }
+    std::uint8_t price_scale_code() const { return wire::read_u8(at(29)); }
 
     std::uint16_t contract_multiplier() const { return wire::read_u16_le(at(30)); }
 
@@ -79,7 +78,7 @@ class OutrightSeriesIndexMappingMessage {
         out << ", underlying_index=";
         out << underlying_index();
         out << ", price_scale_code=";
-        out << price_scale_code();
+        out << static_cast<int>(price_scale_code());
         out << ", contract_multiplier=";
         out << contract_multiplier();
         out << ", maturity_date=";

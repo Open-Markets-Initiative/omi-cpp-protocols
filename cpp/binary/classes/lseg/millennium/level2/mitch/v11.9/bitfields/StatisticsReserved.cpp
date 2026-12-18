@@ -8,9 +8,6 @@ namespace lseg::millennium::level2::mitch::v11_9 {
 
 StatisticsReserved::StatisticsReserved(std::uint8_t raw) : raw_(raw) {}
 
-std::uint8_t StatisticsReserved::unused_8() const { return static_cast<std::uint8_t>((raw_ & static_cast<std::uint8_t>(0xFF)) >> 0); }
-void StatisticsReserved::set_unused_8(std::uint8_t value) { raw_ = static_cast<std::uint8_t>((raw_ & ~static_cast<std::uint8_t>(0xFF)) | ((static_cast<std::uint8_t>(value) << 0) & static_cast<std::uint8_t>(0xFF))); }
-
 std::uint8_t StatisticsReserved::raw() const { return raw_; }
 void StatisticsReserved::set_raw(std::uint8_t value) { raw_ = value; }
 
@@ -32,8 +29,6 @@ std::size_t StatisticsReserved::encoded_size() const {
 
 void StatisticsReserved::print(std::ostream& out) const {
     out << "StatisticsReserved{";
-    out << "unused_8=";
-    out << static_cast<unsigned long long>(unused_8());
     out << '}';
 }
 

@@ -246,6 +246,8 @@ add_library(protocols_check OBJECT
   checks/jnx_jnxequities_pts_ouch_v1.11_tmp.cpp
   checks/jpx_osederivatives_geniuminet_itch_v5.0.6_advanced.cpp
   checks/jpx_osederivatives_geniuminet_itch_v5.0.6_modern.cpp
+  checks/jpx_osederivatives_geniuminet_itch_v5.0.6_classes.cpp
+  checks/jpx_osederivatives_geniuminet_itch_v5.0.6_flyweight.cpp
   checks/jpx_osederivatives_geniuminet_itch_v5.0.6_tmp.cpp
   checks/jpx_tseequities_marketbyorder_flex_v1.1_advanced.cpp
   checks/jpx_tseequities_marketbyorder_flex_v1.1_modern.cpp
@@ -2269,6 +2271,8 @@ add_library(classes_cboe_edgxoptions_multicastdepthofbook_pitch_v2.41.80 STATIC
   cpp/binary/classes/cboe/edgxoptions/multicastdepthofbook/pitch/v2.41.80/enums/WidthType.cpp
   cpp/binary/classes/cboe/edgxoptions/multicastdepthofbook/pitch/v2.41.80/enums/AuctionType.cpp
   cpp/binary/classes/cboe/edgxoptions/multicastdepthofbook/pitch/v2.41.80/enums/OpeningCondition.cpp
+  cpp/binary/classes/cboe/edgxoptions/multicastdepthofbook/pitch/v2.41.80/enums/AuctionSummaryMessageAuctionType.cpp
+  cpp/binary/classes/cboe/edgxoptions/multicastdepthofbook/pitch/v2.41.80/enums/AuctionNotificationMessageAuctionType.cpp
   cpp/binary/classes/cboe/edgxoptions/multicastdepthofbook/pitch/v2.41.80/enums/Side.cpp
   cpp/binary/classes/cboe/edgxoptions/multicastdepthofbook/pitch/v2.41.80/structs/PacketHeader.cpp
   cpp/binary/classes/cboe/edgxoptions/multicastdepthofbook/pitch/v2.41.80/structs/MessageHeader.cpp
@@ -2320,6 +2324,8 @@ add_library(flyweight_cboe_edgxoptions_multicastdepthofbook_pitch_v2.41.80 STATI
   cpp/binary/flyweight/cboe/edgxoptions/multicastdepthofbook/pitch/v2.41.80/enums/WidthType.cpp
   cpp/binary/flyweight/cboe/edgxoptions/multicastdepthofbook/pitch/v2.41.80/enums/AuctionType.cpp
   cpp/binary/flyweight/cboe/edgxoptions/multicastdepthofbook/pitch/v2.41.80/enums/OpeningCondition.cpp
+  cpp/binary/flyweight/cboe/edgxoptions/multicastdepthofbook/pitch/v2.41.80/enums/AuctionSummaryMessageAuctionType.cpp
+  cpp/binary/flyweight/cboe/edgxoptions/multicastdepthofbook/pitch/v2.41.80/enums/AuctionNotificationMessageAuctionType.cpp
   cpp/binary/flyweight/cboe/edgxoptions/multicastdepthofbook/pitch/v2.41.80/enums/Side.cpp
 )
 target_include_directories(flyweight_cboe_edgxoptions_multicastdepthofbook_pitch_v2.41.80 PUBLIC ${CMAKE_SOURCE_DIR})
@@ -5057,6 +5063,56 @@ add_library(flyweight_jnx_jnxequities_pts_ouch_v1.11 STATIC
 )
 target_include_directories(flyweight_jnx_jnxequities_pts_ouch_v1.11 PUBLIC ${CMAKE_SOURCE_DIR})
 target_precompile_headers(flyweight_jnx_jnxequities_pts_ouch_v1.11 PRIVATE <cstddef> <cstdint> <memory> <ostream> <string> <string_view> <vector>)
+add_library(classes_jpx_osederivatives_geniuminet_itch_v5.0.6 STATIC
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/enums/MessageType.cpp
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/enums/FinancialProduct.cpp
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/enums/DecimalsInNominalValue.cpp
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/enums/DecimalsInStrikePrice.cpp
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/enums/PutOrCall.cpp
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/enums/LegSide.cpp
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/enums/EventCode.cpp
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/enums/Side.cpp
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/enums/LotType.cpp
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/enums/OccurredAtCross.cpp
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/enums/Printable.cpp
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/structs/PacketHeader.cpp
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/structs/MessageHeader.cpp
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/messages/SecondsMessage.cpp
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/messages/OrderBookDirectory.cpp
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/messages/CombinationOrderbookLeg.cpp
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/messages/TickSizeTableEntry.cpp
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/messages/SystemEventMessage.cpp
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/messages/OrderBookStateMessage.cpp
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/bitfields/OrderAttributes.cpp
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/messages/AddOrderNoMpid.cpp
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/messages/AddOrderWithMpid.cpp
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/messages/OrderExecutedMessage.cpp
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/messages/OrderExecutedWithPriceMessage.cpp
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/messages/OrderReplaceMessage.cpp
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/messages/OrderDeleteMessage.cpp
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/messages/TradeMessage.cpp
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/messages/EquilibriumPriceUpdate.cpp
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/messages/UnknownMessage.cpp
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/Factory.cpp
+  cpp/binary/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/Packet.cpp
+)
+target_include_directories(classes_jpx_osederivatives_geniuminet_itch_v5.0.6 PUBLIC ${CMAKE_SOURCE_DIR})
+target_precompile_headers(classes_jpx_osederivatives_geniuminet_itch_v5.0.6 PRIVATE <cstddef> <cstdint> <memory> <ostream> <string> <string_view> <vector>)
+add_library(flyweight_jpx_osederivatives_geniuminet_itch_v5.0.6 STATIC
+  cpp/binary/flyweight/jpx/osederivatives/geniuminet/itch/v5.0.6/enums/MessageType.cpp
+  cpp/binary/flyweight/jpx/osederivatives/geniuminet/itch/v5.0.6/enums/FinancialProduct.cpp
+  cpp/binary/flyweight/jpx/osederivatives/geniuminet/itch/v5.0.6/enums/DecimalsInNominalValue.cpp
+  cpp/binary/flyweight/jpx/osederivatives/geniuminet/itch/v5.0.6/enums/DecimalsInStrikePrice.cpp
+  cpp/binary/flyweight/jpx/osederivatives/geniuminet/itch/v5.0.6/enums/PutOrCall.cpp
+  cpp/binary/flyweight/jpx/osederivatives/geniuminet/itch/v5.0.6/enums/LegSide.cpp
+  cpp/binary/flyweight/jpx/osederivatives/geniuminet/itch/v5.0.6/enums/EventCode.cpp
+  cpp/binary/flyweight/jpx/osederivatives/geniuminet/itch/v5.0.6/enums/Side.cpp
+  cpp/binary/flyweight/jpx/osederivatives/geniuminet/itch/v5.0.6/enums/LotType.cpp
+  cpp/binary/flyweight/jpx/osederivatives/geniuminet/itch/v5.0.6/enums/OccurredAtCross.cpp
+  cpp/binary/flyweight/jpx/osederivatives/geniuminet/itch/v5.0.6/enums/Printable.cpp
+)
+target_include_directories(flyweight_jpx_osederivatives_geniuminet_itch_v5.0.6 PUBLIC ${CMAKE_SOURCE_DIR})
+target_precompile_headers(flyweight_jpx_osederivatives_geniuminet_itch_v5.0.6 PRIVATE <cstddef> <cstdint> <memory> <ostream> <string> <string_view> <vector>)
 add_library(classes_jpx_tseequities_marketbyorder_flex_v1.1 STATIC
   cpp/binary/classes/jpx/tseequities/marketbyorder/flex/v1.1/enums/MessageType.cpp
   cpp/binary/classes/jpx/tseequities/marketbyorder/flex/v1.1/enums/MarketStatus.cpp
@@ -6881,7 +6937,7 @@ add_library(classes_nyse_arcaoptions_deepfeed_pillar_v1.2.m STATIC
   cpp/binary/classes/nyse/arcaoptions/deepfeed/pillar/v1.2.m/enums/MessageType.cpp
   cpp/binary/classes/nyse/arcaoptions/deepfeed/pillar/v1.2.m/enums/MarketId.cpp
   cpp/binary/classes/nyse/arcaoptions/deepfeed/pillar/v1.2.m/enums/ExchangeCode.cpp
-  cpp/binary/classes/nyse/arcaoptions/deepfeed/pillar/v1.2.m/enums/PriceScaleCode.cpp
+  cpp/binary/classes/nyse/arcaoptions/deepfeed/pillar/v1.2.m/enums/SymbolPriceScaleCode.cpp
   cpp/binary/classes/nyse/arcaoptions/deepfeed/pillar/v1.2.m/enums/SecurityType.cpp
   cpp/binary/classes/nyse/arcaoptions/deepfeed/pillar/v1.2.m/enums/PriceResolution.cpp
   cpp/binary/classes/nyse/arcaoptions/deepfeed/pillar/v1.2.m/enums/RoundLot.cpp
@@ -6959,7 +7015,7 @@ add_library(flyweight_nyse_arcaoptions_deepfeed_pillar_v1.2.m STATIC
   cpp/binary/flyweight/nyse/arcaoptions/deepfeed/pillar/v1.2.m/enums/MessageType.cpp
   cpp/binary/flyweight/nyse/arcaoptions/deepfeed/pillar/v1.2.m/enums/MarketId.cpp
   cpp/binary/flyweight/nyse/arcaoptions/deepfeed/pillar/v1.2.m/enums/ExchangeCode.cpp
-  cpp/binary/flyweight/nyse/arcaoptions/deepfeed/pillar/v1.2.m/enums/PriceScaleCode.cpp
+  cpp/binary/flyweight/nyse/arcaoptions/deepfeed/pillar/v1.2.m/enums/SymbolPriceScaleCode.cpp
   cpp/binary/flyweight/nyse/arcaoptions/deepfeed/pillar/v1.2.m/enums/SecurityType.cpp
   cpp/binary/flyweight/nyse/arcaoptions/deepfeed/pillar/v1.2.m/enums/PriceResolution.cpp
   cpp/binary/flyweight/nyse/arcaoptions/deepfeed/pillar/v1.2.m/enums/RoundLot.cpp
@@ -9434,6 +9490,18 @@ target_link_libraries(verify_b3_b3derivatives_binaryumdf_sbe_v1.6 PRIVATE classe
 add_executable(roundtrip_b3_b3derivatives_binaryumdf_sbe_v1.6 executables/roundtrip/b3/b3derivatives/binaryumdf/sbe/v1.6/main.cpp)
 target_include_directories(roundtrip_b3_b3derivatives_binaryumdf_sbe_v1.6 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/roundtrip/b3/b3derivatives/binaryumdf/sbe/v1.6)
 target_link_libraries(roundtrip_b3_b3derivatives_binaryumdf_sbe_v1.6 PRIVATE classes_b3_b3derivatives_binaryumdf_sbe_v1.6)
+add_executable(benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v1.6 executables/benchmark/modern/b3/b3derivatives/binaryumdf/sbe/v1.6/main.cpp)
+target_include_directories(benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v1.6 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/modern/b3/b3derivatives/binaryumdf/sbe/v1.6)
+add_executable(benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v1.6 executables/benchmark/advanced/b3/b3derivatives/binaryumdf/sbe/v1.6/main.cpp)
+target_include_directories(benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v1.6 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/advanced/b3/b3derivatives/binaryumdf/sbe/v1.6)
+add_executable(benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v1.6 executables/benchmark/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/main.cpp)
+target_include_directories(benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v1.6 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/classes/b3/b3derivatives/binaryumdf/sbe/v1.6)
+target_link_libraries(benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v1.6 PRIVATE classes_b3_b3derivatives_binaryumdf_sbe_v1.6)
+add_executable(benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v1.6 executables/benchmark/flyweight/b3/b3derivatives/binaryumdf/sbe/v1.6/main.cpp)
+target_include_directories(benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v1.6 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/flyweight/b3/b3derivatives/binaryumdf/sbe/v1.6)
+target_link_libraries(benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v1.6 PRIVATE flyweight_b3_b3derivatives_binaryumdf_sbe_v1.6)
+add_executable(benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v1.6 executables/benchmark/tmp/b3/b3derivatives/binaryumdf/sbe/v1.6/main.cpp)
+target_include_directories(benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v1.6 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/tmp/b3/b3derivatives/binaryumdf/sbe/v1.6)
 add_executable(statistics_b3_b3derivatives_binaryumdf_sbe_v1.7 executables/statistics/b3/b3derivatives/binaryumdf/sbe/v1.7/main.cpp)
 target_include_directories(statistics_b3_b3derivatives_binaryumdf_sbe_v1.7 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/statistics/b3/b3derivatives/binaryumdf/sbe/v1.7)
 add_executable(extractor_b3_b3derivatives_binaryumdf_sbe_v1.7 executables/extractor/b3/b3derivatives/binaryumdf/sbe/v1.7/main.cpp)
@@ -9447,6 +9515,18 @@ target_link_libraries(verify_b3_b3derivatives_binaryumdf_sbe_v1.7 PRIVATE classe
 add_executable(roundtrip_b3_b3derivatives_binaryumdf_sbe_v1.7 executables/roundtrip/b3/b3derivatives/binaryumdf/sbe/v1.7/main.cpp)
 target_include_directories(roundtrip_b3_b3derivatives_binaryumdf_sbe_v1.7 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/roundtrip/b3/b3derivatives/binaryumdf/sbe/v1.7)
 target_link_libraries(roundtrip_b3_b3derivatives_binaryumdf_sbe_v1.7 PRIVATE classes_b3_b3derivatives_binaryumdf_sbe_v1.7)
+add_executable(benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v1.7 executables/benchmark/modern/b3/b3derivatives/binaryumdf/sbe/v1.7/main.cpp)
+target_include_directories(benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v1.7 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/modern/b3/b3derivatives/binaryumdf/sbe/v1.7)
+add_executable(benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v1.7 executables/benchmark/advanced/b3/b3derivatives/binaryumdf/sbe/v1.7/main.cpp)
+target_include_directories(benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v1.7 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/advanced/b3/b3derivatives/binaryumdf/sbe/v1.7)
+add_executable(benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v1.7 executables/benchmark/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/main.cpp)
+target_include_directories(benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v1.7 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/classes/b3/b3derivatives/binaryumdf/sbe/v1.7)
+target_link_libraries(benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v1.7 PRIVATE classes_b3_b3derivatives_binaryumdf_sbe_v1.7)
+add_executable(benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v1.7 executables/benchmark/flyweight/b3/b3derivatives/binaryumdf/sbe/v1.7/main.cpp)
+target_include_directories(benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v1.7 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/flyweight/b3/b3derivatives/binaryumdf/sbe/v1.7)
+target_link_libraries(benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v1.7 PRIVATE flyweight_b3_b3derivatives_binaryumdf_sbe_v1.7)
+add_executable(benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v1.7 executables/benchmark/tmp/b3/b3derivatives/binaryumdf/sbe/v1.7/main.cpp)
+target_include_directories(benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v1.7 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/tmp/b3/b3derivatives/binaryumdf/sbe/v1.7)
 add_executable(statistics_b3_b3derivatives_binaryumdf_sbe_v1.8 executables/statistics/b3/b3derivatives/binaryumdf/sbe/v1.8/main.cpp)
 target_include_directories(statistics_b3_b3derivatives_binaryumdf_sbe_v1.8 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/statistics/b3/b3derivatives/binaryumdf/sbe/v1.8)
 add_executable(extractor_b3_b3derivatives_binaryumdf_sbe_v1.8 executables/extractor/b3/b3derivatives/binaryumdf/sbe/v1.8/main.cpp)
@@ -9460,6 +9540,18 @@ target_link_libraries(verify_b3_b3derivatives_binaryumdf_sbe_v1.8 PRIVATE classe
 add_executable(roundtrip_b3_b3derivatives_binaryumdf_sbe_v1.8 executables/roundtrip/b3/b3derivatives/binaryumdf/sbe/v1.8/main.cpp)
 target_include_directories(roundtrip_b3_b3derivatives_binaryumdf_sbe_v1.8 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/roundtrip/b3/b3derivatives/binaryumdf/sbe/v1.8)
 target_link_libraries(roundtrip_b3_b3derivatives_binaryumdf_sbe_v1.8 PRIVATE classes_b3_b3derivatives_binaryumdf_sbe_v1.8)
+add_executable(benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v1.8 executables/benchmark/modern/b3/b3derivatives/binaryumdf/sbe/v1.8/main.cpp)
+target_include_directories(benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v1.8 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/modern/b3/b3derivatives/binaryumdf/sbe/v1.8)
+add_executable(benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v1.8 executables/benchmark/advanced/b3/b3derivatives/binaryumdf/sbe/v1.8/main.cpp)
+target_include_directories(benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v1.8 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/advanced/b3/b3derivatives/binaryumdf/sbe/v1.8)
+add_executable(benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v1.8 executables/benchmark/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/main.cpp)
+target_include_directories(benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v1.8 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/classes/b3/b3derivatives/binaryumdf/sbe/v1.8)
+target_link_libraries(benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v1.8 PRIVATE classes_b3_b3derivatives_binaryumdf_sbe_v1.8)
+add_executable(benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v1.8 executables/benchmark/flyweight/b3/b3derivatives/binaryumdf/sbe/v1.8/main.cpp)
+target_include_directories(benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v1.8 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/flyweight/b3/b3derivatives/binaryumdf/sbe/v1.8)
+target_link_libraries(benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v1.8 PRIVATE flyweight_b3_b3derivatives_binaryumdf_sbe_v1.8)
+add_executable(benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v1.8 executables/benchmark/tmp/b3/b3derivatives/binaryumdf/sbe/v1.8/main.cpp)
+target_include_directories(benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v1.8 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/tmp/b3/b3derivatives/binaryumdf/sbe/v1.8)
 add_executable(statistics_b3_b3derivatives_binaryumdf_sbe_v1.9 executables/statistics/b3/b3derivatives/binaryumdf/sbe/v1.9/main.cpp)
 target_include_directories(statistics_b3_b3derivatives_binaryumdf_sbe_v1.9 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/statistics/b3/b3derivatives/binaryumdf/sbe/v1.9)
 add_executable(extractor_b3_b3derivatives_binaryumdf_sbe_v1.9 executables/extractor/b3/b3derivatives/binaryumdf/sbe/v1.9/main.cpp)
@@ -9473,6 +9565,18 @@ target_link_libraries(verify_b3_b3derivatives_binaryumdf_sbe_v1.9 PRIVATE classe
 add_executable(roundtrip_b3_b3derivatives_binaryumdf_sbe_v1.9 executables/roundtrip/b3/b3derivatives/binaryumdf/sbe/v1.9/main.cpp)
 target_include_directories(roundtrip_b3_b3derivatives_binaryumdf_sbe_v1.9 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/roundtrip/b3/b3derivatives/binaryumdf/sbe/v1.9)
 target_link_libraries(roundtrip_b3_b3derivatives_binaryumdf_sbe_v1.9 PRIVATE classes_b3_b3derivatives_binaryumdf_sbe_v1.9)
+add_executable(benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v1.9 executables/benchmark/modern/b3/b3derivatives/binaryumdf/sbe/v1.9/main.cpp)
+target_include_directories(benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v1.9 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/modern/b3/b3derivatives/binaryumdf/sbe/v1.9)
+add_executable(benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v1.9 executables/benchmark/advanced/b3/b3derivatives/binaryumdf/sbe/v1.9/main.cpp)
+target_include_directories(benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v1.9 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/advanced/b3/b3derivatives/binaryumdf/sbe/v1.9)
+add_executable(benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v1.9 executables/benchmark/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/main.cpp)
+target_include_directories(benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v1.9 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/classes/b3/b3derivatives/binaryumdf/sbe/v1.9)
+target_link_libraries(benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v1.9 PRIVATE classes_b3_b3derivatives_binaryumdf_sbe_v1.9)
+add_executable(benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v1.9 executables/benchmark/flyweight/b3/b3derivatives/binaryumdf/sbe/v1.9/main.cpp)
+target_include_directories(benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v1.9 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/flyweight/b3/b3derivatives/binaryumdf/sbe/v1.9)
+target_link_libraries(benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v1.9 PRIVATE flyweight_b3_b3derivatives_binaryumdf_sbe_v1.9)
+add_executable(benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v1.9 executables/benchmark/tmp/b3/b3derivatives/binaryumdf/sbe/v1.9/main.cpp)
+target_include_directories(benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v1.9 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/tmp/b3/b3derivatives/binaryumdf/sbe/v1.9)
 add_executable(statistics_b3_b3derivatives_binaryumdf_sbe_v2.1 executables/statistics/b3/b3derivatives/binaryumdf/sbe/v2.1/main.cpp)
 target_include_directories(statistics_b3_b3derivatives_binaryumdf_sbe_v2.1 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/statistics/b3/b3derivatives/binaryumdf/sbe/v2.1)
 add_executable(extractor_b3_b3derivatives_binaryumdf_sbe_v2.1 executables/extractor/b3/b3derivatives/binaryumdf/sbe/v2.1/main.cpp)
@@ -9486,6 +9590,18 @@ target_link_libraries(verify_b3_b3derivatives_binaryumdf_sbe_v2.1 PRIVATE classe
 add_executable(roundtrip_b3_b3derivatives_binaryumdf_sbe_v2.1 executables/roundtrip/b3/b3derivatives/binaryumdf/sbe/v2.1/main.cpp)
 target_include_directories(roundtrip_b3_b3derivatives_binaryumdf_sbe_v2.1 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/roundtrip/b3/b3derivatives/binaryumdf/sbe/v2.1)
 target_link_libraries(roundtrip_b3_b3derivatives_binaryumdf_sbe_v2.1 PRIVATE classes_b3_b3derivatives_binaryumdf_sbe_v2.1)
+add_executable(benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v2.1 executables/benchmark/modern/b3/b3derivatives/binaryumdf/sbe/v2.1/main.cpp)
+target_include_directories(benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v2.1 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/modern/b3/b3derivatives/binaryumdf/sbe/v2.1)
+add_executable(benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v2.1 executables/benchmark/advanced/b3/b3derivatives/binaryumdf/sbe/v2.1/main.cpp)
+target_include_directories(benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v2.1 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/advanced/b3/b3derivatives/binaryumdf/sbe/v2.1)
+add_executable(benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v2.1 executables/benchmark/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/main.cpp)
+target_include_directories(benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v2.1 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/classes/b3/b3derivatives/binaryumdf/sbe/v2.1)
+target_link_libraries(benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v2.1 PRIVATE classes_b3_b3derivatives_binaryumdf_sbe_v2.1)
+add_executable(benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v2.1 executables/benchmark/flyweight/b3/b3derivatives/binaryumdf/sbe/v2.1/main.cpp)
+target_include_directories(benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v2.1 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/flyweight/b3/b3derivatives/binaryumdf/sbe/v2.1)
+target_link_libraries(benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v2.1 PRIVATE flyweight_b3_b3derivatives_binaryumdf_sbe_v2.1)
+add_executable(benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v2.1 executables/benchmark/tmp/b3/b3derivatives/binaryumdf/sbe/v2.1/main.cpp)
+target_include_directories(benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v2.1 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/tmp/b3/b3derivatives/binaryumdf/sbe/v2.1)
 add_executable(statistics_b3_b3derivatives_binaryumdf_sbe_v2.2 executables/statistics/b3/b3derivatives/binaryumdf/sbe/v2.2/main.cpp)
 target_include_directories(statistics_b3_b3derivatives_binaryumdf_sbe_v2.2 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/statistics/b3/b3derivatives/binaryumdf/sbe/v2.2)
 add_executable(extractor_b3_b3derivatives_binaryumdf_sbe_v2.2 executables/extractor/b3/b3derivatives/binaryumdf/sbe/v2.2/main.cpp)
@@ -9499,6 +9615,18 @@ target_link_libraries(verify_b3_b3derivatives_binaryumdf_sbe_v2.2 PRIVATE classe
 add_executable(roundtrip_b3_b3derivatives_binaryumdf_sbe_v2.2 executables/roundtrip/b3/b3derivatives/binaryumdf/sbe/v2.2/main.cpp)
 target_include_directories(roundtrip_b3_b3derivatives_binaryumdf_sbe_v2.2 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/roundtrip/b3/b3derivatives/binaryumdf/sbe/v2.2)
 target_link_libraries(roundtrip_b3_b3derivatives_binaryumdf_sbe_v2.2 PRIVATE classes_b3_b3derivatives_binaryumdf_sbe_v2.2)
+add_executable(benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v2.2 executables/benchmark/modern/b3/b3derivatives/binaryumdf/sbe/v2.2/main.cpp)
+target_include_directories(benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v2.2 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/modern/b3/b3derivatives/binaryumdf/sbe/v2.2)
+add_executable(benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v2.2 executables/benchmark/advanced/b3/b3derivatives/binaryumdf/sbe/v2.2/main.cpp)
+target_include_directories(benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v2.2 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/advanced/b3/b3derivatives/binaryumdf/sbe/v2.2)
+add_executable(benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v2.2 executables/benchmark/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/main.cpp)
+target_include_directories(benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v2.2 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/classes/b3/b3derivatives/binaryumdf/sbe/v2.2)
+target_link_libraries(benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v2.2 PRIVATE classes_b3_b3derivatives_binaryumdf_sbe_v2.2)
+add_executable(benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v2.2 executables/benchmark/flyweight/b3/b3derivatives/binaryumdf/sbe/v2.2/main.cpp)
+target_include_directories(benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v2.2 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/flyweight/b3/b3derivatives/binaryumdf/sbe/v2.2)
+target_link_libraries(benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v2.2 PRIVATE flyweight_b3_b3derivatives_binaryumdf_sbe_v2.2)
+add_executable(benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v2.2 executables/benchmark/tmp/b3/b3derivatives/binaryumdf/sbe/v2.2/main.cpp)
+target_include_directories(benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v2.2 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/tmp/b3/b3derivatives/binaryumdf/sbe/v2.2)
 add_executable(statistics_b3_b3derivatives_binaryumdf_sbe_v2.3 executables/statistics/b3/b3derivatives/binaryumdf/sbe/v2.3/main.cpp)
 target_include_directories(statistics_b3_b3derivatives_binaryumdf_sbe_v2.3 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/statistics/b3/b3derivatives/binaryumdf/sbe/v2.3)
 add_executable(extractor_b3_b3derivatives_binaryumdf_sbe_v2.3 executables/extractor/b3/b3derivatives/binaryumdf/sbe/v2.3/main.cpp)
@@ -9512,6 +9640,18 @@ target_link_libraries(verify_b3_b3derivatives_binaryumdf_sbe_v2.3 PRIVATE classe
 add_executable(roundtrip_b3_b3derivatives_binaryumdf_sbe_v2.3 executables/roundtrip/b3/b3derivatives/binaryumdf/sbe/v2.3/main.cpp)
 target_include_directories(roundtrip_b3_b3derivatives_binaryumdf_sbe_v2.3 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/roundtrip/b3/b3derivatives/binaryumdf/sbe/v2.3)
 target_link_libraries(roundtrip_b3_b3derivatives_binaryumdf_sbe_v2.3 PRIVATE classes_b3_b3derivatives_binaryumdf_sbe_v2.3)
+add_executable(benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v2.3 executables/benchmark/modern/b3/b3derivatives/binaryumdf/sbe/v2.3/main.cpp)
+target_include_directories(benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v2.3 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/modern/b3/b3derivatives/binaryumdf/sbe/v2.3)
+add_executable(benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v2.3 executables/benchmark/advanced/b3/b3derivatives/binaryumdf/sbe/v2.3/main.cpp)
+target_include_directories(benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v2.3 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/advanced/b3/b3derivatives/binaryumdf/sbe/v2.3)
+add_executable(benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v2.3 executables/benchmark/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/main.cpp)
+target_include_directories(benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v2.3 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/classes/b3/b3derivatives/binaryumdf/sbe/v2.3)
+target_link_libraries(benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v2.3 PRIVATE classes_b3_b3derivatives_binaryumdf_sbe_v2.3)
+add_executable(benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v2.3 executables/benchmark/flyweight/b3/b3derivatives/binaryumdf/sbe/v2.3/main.cpp)
+target_include_directories(benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v2.3 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/flyweight/b3/b3derivatives/binaryumdf/sbe/v2.3)
+target_link_libraries(benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v2.3 PRIVATE flyweight_b3_b3derivatives_binaryumdf_sbe_v2.3)
+add_executable(benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v2.3 executables/benchmark/tmp/b3/b3derivatives/binaryumdf/sbe/v2.3/main.cpp)
+target_include_directories(benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v2.3 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/tmp/b3/b3derivatives/binaryumdf/sbe/v2.3)
 add_executable(statistics_b3_b3derivatives_binaryentrypoint_sbe_v8.0 executables/statistics/b3/b3derivatives/binaryentrypoint/sbe/v8.0/main.cpp)
 target_include_directories(statistics_b3_b3derivatives_binaryentrypoint_sbe_v8.0 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/statistics/b3/b3derivatives/binaryentrypoint/sbe/v8.0)
 add_executable(extractor_b3_b3derivatives_binaryentrypoint_sbe_v8.0 executables/extractor/b3/b3derivatives/binaryentrypoint/sbe/v8.0/main.cpp)
@@ -9846,6 +9986,18 @@ target_link_libraries(dump_cme_globex_mdp3_sbe_v1.8 PRIVATE classes_cme_globex_m
 add_executable(verify_cme_globex_mdp3_sbe_v1.8 executables/verify/cme/globex/mdp3/sbe/v1.8/main.cpp)
 target_include_directories(verify_cme_globex_mdp3_sbe_v1.8 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/verify/cme/globex/mdp3/sbe/v1.8)
 target_link_libraries(verify_cme_globex_mdp3_sbe_v1.8 PRIVATE classes_cme_globex_mdp3_sbe_v1.8)
+add_executable(benchmark_modern_cme_globex_mdp3_sbe_v1.8 executables/benchmark/modern/cme/globex/mdp3/sbe/v1.8/main.cpp)
+target_include_directories(benchmark_modern_cme_globex_mdp3_sbe_v1.8 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/modern/cme/globex/mdp3/sbe/v1.8)
+add_executable(benchmark_advanced_cme_globex_mdp3_sbe_v1.8 executables/benchmark/advanced/cme/globex/mdp3/sbe/v1.8/main.cpp)
+target_include_directories(benchmark_advanced_cme_globex_mdp3_sbe_v1.8 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/advanced/cme/globex/mdp3/sbe/v1.8)
+add_executable(benchmark_classes_cme_globex_mdp3_sbe_v1.8 executables/benchmark/classes/cme/globex/mdp3/sbe/v1.8/main.cpp)
+target_include_directories(benchmark_classes_cme_globex_mdp3_sbe_v1.8 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/classes/cme/globex/mdp3/sbe/v1.8)
+target_link_libraries(benchmark_classes_cme_globex_mdp3_sbe_v1.8 PRIVATE classes_cme_globex_mdp3_sbe_v1.8)
+add_executable(benchmark_flyweight_cme_globex_mdp3_sbe_v1.8 executables/benchmark/flyweight/cme/globex/mdp3/sbe/v1.8/main.cpp)
+target_include_directories(benchmark_flyweight_cme_globex_mdp3_sbe_v1.8 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/flyweight/cme/globex/mdp3/sbe/v1.8)
+target_link_libraries(benchmark_flyweight_cme_globex_mdp3_sbe_v1.8 PRIVATE flyweight_cme_globex_mdp3_sbe_v1.8)
+add_executable(benchmark_tmp_cme_globex_mdp3_sbe_v1.8 executables/benchmark/tmp/cme/globex/mdp3/sbe/v1.8/main.cpp)
+target_include_directories(benchmark_tmp_cme_globex_mdp3_sbe_v1.8 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/tmp/cme/globex/mdp3/sbe/v1.8)
 add_executable(statistics_cme_globex_mdp3_sbe_v1.9 executables/statistics/cme/globex/mdp3/sbe/v1.9/main.cpp)
 target_include_directories(statistics_cme_globex_mdp3_sbe_v1.9 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/statistics/cme/globex/mdp3/sbe/v1.9)
 add_executable(extractor_cme_globex_mdp3_sbe_v1.9 executables/extractor/cme/globex/mdp3/sbe/v1.9/main.cpp)
@@ -9856,6 +10008,18 @@ target_link_libraries(dump_cme_globex_mdp3_sbe_v1.9 PRIVATE classes_cme_globex_m
 add_executable(verify_cme_globex_mdp3_sbe_v1.9 executables/verify/cme/globex/mdp3/sbe/v1.9/main.cpp)
 target_include_directories(verify_cme_globex_mdp3_sbe_v1.9 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/verify/cme/globex/mdp3/sbe/v1.9)
 target_link_libraries(verify_cme_globex_mdp3_sbe_v1.9 PRIVATE classes_cme_globex_mdp3_sbe_v1.9)
+add_executable(benchmark_modern_cme_globex_mdp3_sbe_v1.9 executables/benchmark/modern/cme/globex/mdp3/sbe/v1.9/main.cpp)
+target_include_directories(benchmark_modern_cme_globex_mdp3_sbe_v1.9 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/modern/cme/globex/mdp3/sbe/v1.9)
+add_executable(benchmark_advanced_cme_globex_mdp3_sbe_v1.9 executables/benchmark/advanced/cme/globex/mdp3/sbe/v1.9/main.cpp)
+target_include_directories(benchmark_advanced_cme_globex_mdp3_sbe_v1.9 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/advanced/cme/globex/mdp3/sbe/v1.9)
+add_executable(benchmark_classes_cme_globex_mdp3_sbe_v1.9 executables/benchmark/classes/cme/globex/mdp3/sbe/v1.9/main.cpp)
+target_include_directories(benchmark_classes_cme_globex_mdp3_sbe_v1.9 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/classes/cme/globex/mdp3/sbe/v1.9)
+target_link_libraries(benchmark_classes_cme_globex_mdp3_sbe_v1.9 PRIVATE classes_cme_globex_mdp3_sbe_v1.9)
+add_executable(benchmark_flyweight_cme_globex_mdp3_sbe_v1.9 executables/benchmark/flyweight/cme/globex/mdp3/sbe/v1.9/main.cpp)
+target_include_directories(benchmark_flyweight_cme_globex_mdp3_sbe_v1.9 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/flyweight/cme/globex/mdp3/sbe/v1.9)
+target_link_libraries(benchmark_flyweight_cme_globex_mdp3_sbe_v1.9 PRIVATE flyweight_cme_globex_mdp3_sbe_v1.9)
+add_executable(benchmark_tmp_cme_globex_mdp3_sbe_v1.9 executables/benchmark/tmp/cme/globex/mdp3/sbe/v1.9/main.cpp)
+target_include_directories(benchmark_tmp_cme_globex_mdp3_sbe_v1.9 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/tmp/cme/globex/mdp3/sbe/v1.9)
 add_executable(statistics_cme_globex_mdp3_sbe_v1.13 executables/statistics/cme/globex/mdp3/sbe/v1.13/main.cpp)
 target_include_directories(statistics_cme_globex_mdp3_sbe_v1.13 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/statistics/cme/globex/mdp3/sbe/v1.13)
 add_executable(extractor_cme_globex_mdp3_sbe_v1.13 executables/extractor/cme/globex/mdp3/sbe/v1.13/main.cpp)
@@ -9866,6 +10030,18 @@ target_link_libraries(dump_cme_globex_mdp3_sbe_v1.13 PRIVATE classes_cme_globex_
 add_executable(verify_cme_globex_mdp3_sbe_v1.13 executables/verify/cme/globex/mdp3/sbe/v1.13/main.cpp)
 target_include_directories(verify_cme_globex_mdp3_sbe_v1.13 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/verify/cme/globex/mdp3/sbe/v1.13)
 target_link_libraries(verify_cme_globex_mdp3_sbe_v1.13 PRIVATE classes_cme_globex_mdp3_sbe_v1.13)
+add_executable(benchmark_modern_cme_globex_mdp3_sbe_v1.13 executables/benchmark/modern/cme/globex/mdp3/sbe/v1.13/main.cpp)
+target_include_directories(benchmark_modern_cme_globex_mdp3_sbe_v1.13 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/modern/cme/globex/mdp3/sbe/v1.13)
+add_executable(benchmark_advanced_cme_globex_mdp3_sbe_v1.13 executables/benchmark/advanced/cme/globex/mdp3/sbe/v1.13/main.cpp)
+target_include_directories(benchmark_advanced_cme_globex_mdp3_sbe_v1.13 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/advanced/cme/globex/mdp3/sbe/v1.13)
+add_executable(benchmark_classes_cme_globex_mdp3_sbe_v1.13 executables/benchmark/classes/cme/globex/mdp3/sbe/v1.13/main.cpp)
+target_include_directories(benchmark_classes_cme_globex_mdp3_sbe_v1.13 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/classes/cme/globex/mdp3/sbe/v1.13)
+target_link_libraries(benchmark_classes_cme_globex_mdp3_sbe_v1.13 PRIVATE classes_cme_globex_mdp3_sbe_v1.13)
+add_executable(benchmark_flyweight_cme_globex_mdp3_sbe_v1.13 executables/benchmark/flyweight/cme/globex/mdp3/sbe/v1.13/main.cpp)
+target_include_directories(benchmark_flyweight_cme_globex_mdp3_sbe_v1.13 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/flyweight/cme/globex/mdp3/sbe/v1.13)
+target_link_libraries(benchmark_flyweight_cme_globex_mdp3_sbe_v1.13 PRIVATE flyweight_cme_globex_mdp3_sbe_v1.13)
+add_executable(benchmark_tmp_cme_globex_mdp3_sbe_v1.13 executables/benchmark/tmp/cme/globex/mdp3/sbe/v1.13/main.cpp)
+target_include_directories(benchmark_tmp_cme_globex_mdp3_sbe_v1.13 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/tmp/cme/globex/mdp3/sbe/v1.13)
 add_executable(statistics_cme_globex_mdp3_sbe_v1.5 executables/statistics/cme/globex/mdp3/sbe/v1.5/main.cpp)
 target_include_directories(statistics_cme_globex_mdp3_sbe_v1.5 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/statistics/cme/globex/mdp3/sbe/v1.5)
 add_executable(extractor_cme_globex_mdp3_sbe_v1.5 executables/extractor/cme/globex/mdp3/sbe/v1.5/main.cpp)
@@ -9876,6 +10052,18 @@ target_link_libraries(dump_cme_globex_mdp3_sbe_v1.5 PRIVATE classes_cme_globex_m
 add_executable(verify_cme_globex_mdp3_sbe_v1.5 executables/verify/cme/globex/mdp3/sbe/v1.5/main.cpp)
 target_include_directories(verify_cme_globex_mdp3_sbe_v1.5 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/verify/cme/globex/mdp3/sbe/v1.5)
 target_link_libraries(verify_cme_globex_mdp3_sbe_v1.5 PRIVATE classes_cme_globex_mdp3_sbe_v1.5)
+add_executable(benchmark_modern_cme_globex_mdp3_sbe_v1.5 executables/benchmark/modern/cme/globex/mdp3/sbe/v1.5/main.cpp)
+target_include_directories(benchmark_modern_cme_globex_mdp3_sbe_v1.5 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/modern/cme/globex/mdp3/sbe/v1.5)
+add_executable(benchmark_advanced_cme_globex_mdp3_sbe_v1.5 executables/benchmark/advanced/cme/globex/mdp3/sbe/v1.5/main.cpp)
+target_include_directories(benchmark_advanced_cme_globex_mdp3_sbe_v1.5 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/advanced/cme/globex/mdp3/sbe/v1.5)
+add_executable(benchmark_classes_cme_globex_mdp3_sbe_v1.5 executables/benchmark/classes/cme/globex/mdp3/sbe/v1.5/main.cpp)
+target_include_directories(benchmark_classes_cme_globex_mdp3_sbe_v1.5 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/classes/cme/globex/mdp3/sbe/v1.5)
+target_link_libraries(benchmark_classes_cme_globex_mdp3_sbe_v1.5 PRIVATE classes_cme_globex_mdp3_sbe_v1.5)
+add_executable(benchmark_flyweight_cme_globex_mdp3_sbe_v1.5 executables/benchmark/flyweight/cme/globex/mdp3/sbe/v1.5/main.cpp)
+target_include_directories(benchmark_flyweight_cme_globex_mdp3_sbe_v1.5 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/flyweight/cme/globex/mdp3/sbe/v1.5)
+target_link_libraries(benchmark_flyweight_cme_globex_mdp3_sbe_v1.5 PRIVATE flyweight_cme_globex_mdp3_sbe_v1.5)
+add_executable(benchmark_tmp_cme_globex_mdp3_sbe_v1.5 executables/benchmark/tmp/cme/globex/mdp3/sbe/v1.5/main.cpp)
+target_include_directories(benchmark_tmp_cme_globex_mdp3_sbe_v1.5 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/tmp/cme/globex/mdp3/sbe/v1.5)
 add_executable(statistics_databento_marketdata_normalized_dbn_v1 executables/statistics/databento/marketdata/normalized/dbn/v1/main.cpp)
 target_include_directories(statistics_databento_marketdata_normalized_dbn_v1 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/statistics/databento/marketdata/normalized/dbn/v1)
 add_executable(extractor_databento_marketdata_normalized_dbn_v1 executables/extractor/databento/marketdata/normalized/dbn/v1/main.cpp)
@@ -9921,6 +10109,8 @@ target_include_directories(roundtrip_eurex_t7_eobi_fbe_v13.0 PRIVATE ${CMAKE_SOU
 target_link_libraries(roundtrip_eurex_t7_eobi_fbe_v13.0 PRIVATE classes_eurex_t7_eobi_fbe_v13.0)
 add_executable(benchmark_modern_eurex_t7_eobi_fbe_v13.0 executables/benchmark/modern/eurex/t7/eobi/fbe/v13.0/main.cpp)
 target_include_directories(benchmark_modern_eurex_t7_eobi_fbe_v13.0 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/modern/eurex/t7/eobi/fbe/v13.0)
+add_executable(benchmark_advanced_eurex_t7_eobi_fbe_v13.0 executables/benchmark/advanced/eurex/t7/eobi/fbe/v13.0/main.cpp)
+target_include_directories(benchmark_advanced_eurex_t7_eobi_fbe_v13.0 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/advanced/eurex/t7/eobi/fbe/v13.0)
 add_executable(benchmark_classes_eurex_t7_eobi_fbe_v13.0 executables/benchmark/classes/eurex/t7/eobi/fbe/v13.0/main.cpp)
 target_include_directories(benchmark_classes_eurex_t7_eobi_fbe_v13.0 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/classes/eurex/t7/eobi/fbe/v13.0)
 target_link_libraries(benchmark_classes_eurex_t7_eobi_fbe_v13.0 PRIVATE classes_eurex_t7_eobi_fbe_v13.0)
@@ -10267,10 +10457,25 @@ add_executable(statistics_jpx_osederivatives_geniuminet_itch_v5.0.6 executables/
 target_include_directories(statistics_jpx_osederivatives_geniuminet_itch_v5.0.6 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/statistics/jpx/osederivatives/geniuminet/itch/v5.0.6)
 add_executable(extractor_jpx_osederivatives_geniuminet_itch_v5.0.6 executables/extractor/jpx/osederivatives/geniuminet/itch/v5.0.6/main.cpp)
 target_include_directories(extractor_jpx_osederivatives_geniuminet_itch_v5.0.6 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/extractor/jpx/osederivatives/geniuminet/itch/v5.0.6)
+add_executable(dump_jpx_osederivatives_geniuminet_itch_v5.0.6 executables/dump/jpx/osederivatives/geniuminet/itch/v5.0.6/main.cpp)
+target_include_directories(dump_jpx_osederivatives_geniuminet_itch_v5.0.6 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/dump/jpx/osederivatives/geniuminet/itch/v5.0.6)
+target_link_libraries(dump_jpx_osederivatives_geniuminet_itch_v5.0.6 PRIVATE classes_jpx_osederivatives_geniuminet_itch_v5.0.6)
+add_executable(verify_jpx_osederivatives_geniuminet_itch_v5.0.6 executables/verify/jpx/osederivatives/geniuminet/itch/v5.0.6/main.cpp)
+target_include_directories(verify_jpx_osederivatives_geniuminet_itch_v5.0.6 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/verify/jpx/osederivatives/geniuminet/itch/v5.0.6)
+target_link_libraries(verify_jpx_osederivatives_geniuminet_itch_v5.0.6 PRIVATE classes_jpx_osederivatives_geniuminet_itch_v5.0.6)
+add_executable(roundtrip_jpx_osederivatives_geniuminet_itch_v5.0.6 executables/roundtrip/jpx/osederivatives/geniuminet/itch/v5.0.6/main.cpp)
+target_include_directories(roundtrip_jpx_osederivatives_geniuminet_itch_v5.0.6 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/roundtrip/jpx/osederivatives/geniuminet/itch/v5.0.6)
+target_link_libraries(roundtrip_jpx_osederivatives_geniuminet_itch_v5.0.6 PRIVATE classes_jpx_osederivatives_geniuminet_itch_v5.0.6)
 add_executable(benchmark_modern_jpx_osederivatives_geniuminet_itch_v5.0.6 executables/benchmark/modern/jpx/osederivatives/geniuminet/itch/v5.0.6/main.cpp)
 target_include_directories(benchmark_modern_jpx_osederivatives_geniuminet_itch_v5.0.6 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/modern/jpx/osederivatives/geniuminet/itch/v5.0.6)
 add_executable(benchmark_advanced_jpx_osederivatives_geniuminet_itch_v5.0.6 executables/benchmark/advanced/jpx/osederivatives/geniuminet/itch/v5.0.6/main.cpp)
 target_include_directories(benchmark_advanced_jpx_osederivatives_geniuminet_itch_v5.0.6 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/advanced/jpx/osederivatives/geniuminet/itch/v5.0.6)
+add_executable(benchmark_classes_jpx_osederivatives_geniuminet_itch_v5.0.6 executables/benchmark/classes/jpx/osederivatives/geniuminet/itch/v5.0.6/main.cpp)
+target_include_directories(benchmark_classes_jpx_osederivatives_geniuminet_itch_v5.0.6 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/classes/jpx/osederivatives/geniuminet/itch/v5.0.6)
+target_link_libraries(benchmark_classes_jpx_osederivatives_geniuminet_itch_v5.0.6 PRIVATE classes_jpx_osederivatives_geniuminet_itch_v5.0.6)
+add_executable(benchmark_flyweight_jpx_osederivatives_geniuminet_itch_v5.0.6 executables/benchmark/flyweight/jpx/osederivatives/geniuminet/itch/v5.0.6/main.cpp)
+target_include_directories(benchmark_flyweight_jpx_osederivatives_geniuminet_itch_v5.0.6 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/flyweight/jpx/osederivatives/geniuminet/itch/v5.0.6)
+target_link_libraries(benchmark_flyweight_jpx_osederivatives_geniuminet_itch_v5.0.6 PRIVATE flyweight_jpx_osederivatives_geniuminet_itch_v5.0.6)
 add_executable(benchmark_tmp_jpx_osederivatives_geniuminet_itch_v5.0.6 executables/benchmark/tmp/jpx/osederivatives/geniuminet/itch/v5.0.6/main.cpp)
 target_include_directories(benchmark_tmp_jpx_osederivatives_geniuminet_itch_v5.0.6 PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/tmp/jpx/osederivatives/geniuminet/itch/v5.0.6)
 add_executable(statistics_jpx_tseequities_marketbyorder_flex_v1.1 executables/statistics/jpx/tseequities/marketbyorder/flex/v1.1/main.cpp)
@@ -10381,6 +10586,8 @@ target_include_directories(verify_miax_pearlequities_depthofmarket_mach_v1.3.d P
 target_link_libraries(verify_miax_pearlequities_depthofmarket_mach_v1.3.d PRIVATE classes_miax_pearlequities_depthofmarket_mach_v1.3.d)
 add_executable(benchmark_modern_miax_pearlequities_depthofmarket_mach_v1.3.d executables/benchmark/modern/miax/pearlequities/depthofmarket/mach/v1.3.d/main.cpp)
 target_include_directories(benchmark_modern_miax_pearlequities_depthofmarket_mach_v1.3.d PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/modern/miax/pearlequities/depthofmarket/mach/v1.3.d)
+add_executable(benchmark_advanced_miax_pearlequities_depthofmarket_mach_v1.3.d executables/benchmark/advanced/miax/pearlequities/depthofmarket/mach/v1.3.d/main.cpp)
+target_include_directories(benchmark_advanced_miax_pearlequities_depthofmarket_mach_v1.3.d PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/advanced/miax/pearlequities/depthofmarket/mach/v1.3.d)
 add_executable(benchmark_classes_miax_pearlequities_depthofmarket_mach_v1.3.d executables/benchmark/classes/miax/pearlequities/depthofmarket/mach/v1.3.d/main.cpp)
 target_include_directories(benchmark_classes_miax_pearlequities_depthofmarket_mach_v1.3.d PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap executables/benchmark/classes/miax/pearlequities/depthofmarket/mach/v1.3.d)
 target_link_libraries(benchmark_classes_miax_pearlequities_depthofmarket_mach_v1.3.d PRIVATE classes_miax_pearlequities_depthofmarket_mach_v1.3.d)
@@ -11881,6 +12088,10 @@ add_executable(modern_eurex_t7_eobi_fbe_v13.0_test tests/binary/modern/eurex_t7_
 target_include_directories(modern_eurex_t7_eobi_fbe_v13.0_test PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap)
 add_executable(modern_eurex_t7_eobi_fbe_v13.0_values_test tests/binary/modern/eurex_t7_eobi_fbe_v13.0_values.cpp)
 target_include_directories(modern_eurex_t7_eobi_fbe_v13.0_values_test PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap)
+add_executable(advanced_eurex_t7_eobi_fbe_v13.0_test tests/binary/advanced/eurex_t7_eobi_fbe_v13.0.cpp)
+target_include_directories(advanced_eurex_t7_eobi_fbe_v13.0_test PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap)
+add_executable(advanced_eurex_t7_eobi_fbe_v13.0_values_test tests/binary/advanced/eurex_t7_eobi_fbe_v13.0_values.cpp)
+target_include_directories(advanced_eurex_t7_eobi_fbe_v13.0_values_test PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap)
 add_executable(classes_eurex_t7_eobi_fbe_v13.0_test tests/binary/classes/eurex_t7_eobi_fbe_v13.0.cpp)
 target_include_directories(classes_eurex_t7_eobi_fbe_v13.0_test PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap)
 target_link_libraries(classes_eurex_t7_eobi_fbe_v13.0_test PRIVATE classes_eurex_t7_eobi_fbe_v13.0)
@@ -12110,8 +12321,17 @@ add_executable(advanced_jpx_osederivatives_geniuminet_itch_v5.0.6_test tests/bin
 target_include_directories(advanced_jpx_osederivatives_geniuminet_itch_v5.0.6_test PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap)
 add_executable(advanced_jpx_osederivatives_geniuminet_itch_v5.0.6_values_test tests/binary/advanced/jpx_osederivatives_geniuminet_itch_v5.0.6_values.cpp)
 target_include_directories(advanced_jpx_osederivatives_geniuminet_itch_v5.0.6_values_test PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap)
+add_executable(classes_jpx_osederivatives_geniuminet_itch_v5.0.6_test tests/binary/classes/jpx_osederivatives_geniuminet_itch_v5.0.6.cpp)
+target_include_directories(classes_jpx_osederivatives_geniuminet_itch_v5.0.6_test PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap)
+target_link_libraries(classes_jpx_osederivatives_geniuminet_itch_v5.0.6_test PRIVATE classes_jpx_osederivatives_geniuminet_itch_v5.0.6)
+add_executable(classes_jpx_osederivatives_geniuminet_itch_v5.0.6_values_test tests/binary/classes/jpx_osederivatives_geniuminet_itch_v5.0.6_values.cpp)
+target_include_directories(classes_jpx_osederivatives_geniuminet_itch_v5.0.6_values_test PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap)
+target_link_libraries(classes_jpx_osederivatives_geniuminet_itch_v5.0.6_values_test PRIVATE classes_jpx_osederivatives_geniuminet_itch_v5.0.6)
 add_executable(tmp_jpx_osederivatives_geniuminet_itch_v5.0.6_values_test tests/binary/tmp/jpx_osederivatives_geniuminet_itch_v5.0.6_values.cpp)
 target_include_directories(tmp_jpx_osederivatives_geniuminet_itch_v5.0.6_values_test PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap)
+add_executable(flyweight_jpx_osederivatives_geniuminet_itch_v5.0.6_values_test tests/binary/flyweight/jpx_osederivatives_geniuminet_itch_v5.0.6_values.cpp)
+target_include_directories(flyweight_jpx_osederivatives_geniuminet_itch_v5.0.6_values_test PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap)
+target_link_libraries(flyweight_jpx_osederivatives_geniuminet_itch_v5.0.6_values_test PRIVATE flyweight_jpx_osederivatives_geniuminet_itch_v5.0.6)
 add_executable(modern_memx_memxequities_memoirdepthfeed_sbe_v1.3_test tests/binary/modern/memx_memxequities_memoirdepthfeed_sbe_v1.3.cpp)
 target_include_directories(modern_memx_memxequities_memoirdepthfeed_sbe_v1.3_test PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap)
 add_executable(modern_memx_memxequities_memoirdepthfeed_sbe_v1.3_values_test tests/binary/modern/memx_memxequities_memoirdepthfeed_sbe_v1.3_values.cpp)
@@ -12135,6 +12355,10 @@ add_executable(modern_miax_pearlequities_depthofmarket_mach_v1.3.d_test tests/bi
 target_include_directories(modern_miax_pearlequities_depthofmarket_mach_v1.3.d_test PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap)
 add_executable(modern_miax_pearlequities_depthofmarket_mach_v1.3.d_values_test tests/binary/modern/miax_pearlequities_depthofmarket_mach_v1.3.d_values.cpp)
 target_include_directories(modern_miax_pearlequities_depthofmarket_mach_v1.3.d_values_test PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap)
+add_executable(advanced_miax_pearlequities_depthofmarket_mach_v1.3.d_test tests/binary/advanced/miax_pearlequities_depthofmarket_mach_v1.3.d.cpp)
+target_include_directories(advanced_miax_pearlequities_depthofmarket_mach_v1.3.d_test PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap)
+add_executable(advanced_miax_pearlequities_depthofmarket_mach_v1.3.d_values_test tests/binary/advanced/miax_pearlequities_depthofmarket_mach_v1.3.d_values.cpp)
+target_include_directories(advanced_miax_pearlequities_depthofmarket_mach_v1.3.d_values_test PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap)
 add_executable(classes_miax_pearlequities_depthofmarket_mach_v1.3.d_test tests/binary/classes/miax_pearlequities_depthofmarket_mach_v1.3.d.cpp)
 target_include_directories(classes_miax_pearlequities_depthofmarket_mach_v1.3.d_test PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap)
 target_link_libraries(classes_miax_pearlequities_depthofmarket_mach_v1.3.d_test PRIVATE classes_miax_pearlequities_depthofmarket_mach_v1.3.d)
@@ -13302,6 +13526,12 @@ if(OMI_PACKETS_DIR)
   add_test(NAME modern_eurex_t7_eobi_fbe_v13.0_values COMMAND modern_eurex_t7_eobi_fbe_v13.0_values_test)
   set_tests_properties(modern_eurex_t7_eobi_fbe_v13.0_values PROPERTIES ENVIRONMENT "OMI_PACKETS_DIR=${OMI_PACKETS_DIR};OMI_VALUES_DIR=${CMAKE_SOURCE_DIR}/tests/values")
 
+  add_test(NAME advanced_eurex_t7_eobi_fbe_v13.0 COMMAND advanced_eurex_t7_eobi_fbe_v13.0_test)
+  set_tests_properties(advanced_eurex_t7_eobi_fbe_v13.0 PROPERTIES ENVIRONMENT "OMI_PACKETS_DIR=${OMI_PACKETS_DIR};OMI_VALUES_DIR=${CMAKE_SOURCE_DIR}/tests/values")
+
+  add_test(NAME advanced_eurex_t7_eobi_fbe_v13.0_values COMMAND advanced_eurex_t7_eobi_fbe_v13.0_values_test)
+  set_tests_properties(advanced_eurex_t7_eobi_fbe_v13.0_values PROPERTIES ENVIRONMENT "OMI_PACKETS_DIR=${OMI_PACKETS_DIR};OMI_VALUES_DIR=${CMAKE_SOURCE_DIR}/tests/values")
+
   add_test(NAME classes_eurex_t7_eobi_fbe_v13.0 COMMAND classes_eurex_t7_eobi_fbe_v13.0_test)
   set_tests_properties(classes_eurex_t7_eobi_fbe_v13.0 PROPERTIES ENVIRONMENT "OMI_PACKETS_DIR=${OMI_PACKETS_DIR};OMI_VALUES_DIR=${CMAKE_SOURCE_DIR}/tests/values")
 
@@ -13590,8 +13820,17 @@ if(OMI_PACKETS_DIR)
   add_test(NAME advanced_jpx_osederivatives_geniuminet_itch_v5.0.6_values COMMAND advanced_jpx_osederivatives_geniuminet_itch_v5.0.6_values_test)
   set_tests_properties(advanced_jpx_osederivatives_geniuminet_itch_v5.0.6_values PROPERTIES ENVIRONMENT "OMI_PACKETS_DIR=${OMI_PACKETS_DIR};OMI_VALUES_DIR=${CMAKE_SOURCE_DIR}/tests/values")
 
+  add_test(NAME classes_jpx_osederivatives_geniuminet_itch_v5.0.6 COMMAND classes_jpx_osederivatives_geniuminet_itch_v5.0.6_test)
+  set_tests_properties(classes_jpx_osederivatives_geniuminet_itch_v5.0.6 PROPERTIES ENVIRONMENT "OMI_PACKETS_DIR=${OMI_PACKETS_DIR};OMI_VALUES_DIR=${CMAKE_SOURCE_DIR}/tests/values")
+
+  add_test(NAME classes_jpx_osederivatives_geniuminet_itch_v5.0.6_values COMMAND classes_jpx_osederivatives_geniuminet_itch_v5.0.6_values_test)
+  set_tests_properties(classes_jpx_osederivatives_geniuminet_itch_v5.0.6_values PROPERTIES ENVIRONMENT "OMI_PACKETS_DIR=${OMI_PACKETS_DIR};OMI_VALUES_DIR=${CMAKE_SOURCE_DIR}/tests/values")
+
   add_test(NAME tmp_jpx_osederivatives_geniuminet_itch_v5.0.6_values COMMAND tmp_jpx_osederivatives_geniuminet_itch_v5.0.6_values_test)
   set_tests_properties(tmp_jpx_osederivatives_geniuminet_itch_v5.0.6_values PROPERTIES ENVIRONMENT "OMI_PACKETS_DIR=${OMI_PACKETS_DIR};OMI_VALUES_DIR=${CMAKE_SOURCE_DIR}/tests/values")
+
+  add_test(NAME flyweight_jpx_osederivatives_geniuminet_itch_v5.0.6_values COMMAND flyweight_jpx_osederivatives_geniuminet_itch_v5.0.6_values_test)
+  set_tests_properties(flyweight_jpx_osederivatives_geniuminet_itch_v5.0.6_values PROPERTIES ENVIRONMENT "OMI_PACKETS_DIR=${OMI_PACKETS_DIR};OMI_VALUES_DIR=${CMAKE_SOURCE_DIR}/tests/values")
 
   add_test(NAME modern_memx_memxequities_memoirdepthfeed_sbe_v1.3 COMMAND modern_memx_memxequities_memoirdepthfeed_sbe_v1.3_test)
   set_tests_properties(modern_memx_memxequities_memoirdepthfeed_sbe_v1.3 PROPERTIES ENVIRONMENT "OMI_PACKETS_DIR=${OMI_PACKETS_DIR};OMI_VALUES_DIR=${CMAKE_SOURCE_DIR}/tests/values")
@@ -13622,6 +13861,12 @@ if(OMI_PACKETS_DIR)
 
   add_test(NAME modern_miax_pearlequities_depthofmarket_mach_v1.3.d_values COMMAND modern_miax_pearlequities_depthofmarket_mach_v1.3.d_values_test)
   set_tests_properties(modern_miax_pearlequities_depthofmarket_mach_v1.3.d_values PROPERTIES ENVIRONMENT "OMI_PACKETS_DIR=${OMI_PACKETS_DIR};OMI_VALUES_DIR=${CMAKE_SOURCE_DIR}/tests/values")
+
+  add_test(NAME advanced_miax_pearlequities_depthofmarket_mach_v1.3.d COMMAND advanced_miax_pearlequities_depthofmarket_mach_v1.3.d_test)
+  set_tests_properties(advanced_miax_pearlequities_depthofmarket_mach_v1.3.d PROPERTIES ENVIRONMENT "OMI_PACKETS_DIR=${OMI_PACKETS_DIR};OMI_VALUES_DIR=${CMAKE_SOURCE_DIR}/tests/values")
+
+  add_test(NAME advanced_miax_pearlequities_depthofmarket_mach_v1.3.d_values COMMAND advanced_miax_pearlequities_depthofmarket_mach_v1.3.d_values_test)
+  set_tests_properties(advanced_miax_pearlequities_depthofmarket_mach_v1.3.d_values PROPERTIES ENVIRONMENT "OMI_PACKETS_DIR=${OMI_PACKETS_DIR};OMI_VALUES_DIR=${CMAKE_SOURCE_DIR}/tests/values")
 
   add_test(NAME classes_miax_pearlequities_depthofmarket_mach_v1.3.d COMMAND classes_miax_pearlequities_depthofmarket_mach_v1.3.d_test)
   set_tests_properties(classes_miax_pearlequities_depthofmarket_mach_v1.3.d PROPERTIES ENVIRONMENT "OMI_PACKETS_DIR=${OMI_PACKETS_DIR};OMI_VALUES_DIR=${CMAKE_SOURCE_DIR}/tests/values")
@@ -15009,6 +15254,12 @@ if(OMI_PACKETS_DIR)
   add_test(NAME extractor_jpx_osederivatives_geniuminet_itch_v5.0.6 COMMAND extractor_jpx_osederivatives_geniuminet_itch_v5.0.6 ${OMI_PACKETS_DIR}/Jpx/OseDerivatives.GeniumInet.Itch.v5.0.6/AddOrderNoMpid.pcap ${CMAKE_BINARY_DIR}/samples/jpx_osederivatives_geniuminet_itch_v5.0.6)
   set_tests_properties(extractor_jpx_osederivatives_geniuminet_itch_v5.0.6 PROPERTIES PASS_REGULAR_EXPRESSION "sampled [1-9]" FIXTURES_REQUIRED extractor_jpx_osederivatives_geniuminet_itch_v5.0.6_samples)
 
+  add_test(NAME dump_jpx_osederivatives_geniuminet_itch_v5.0.6 COMMAND dump_jpx_osederivatives_geniuminet_itch_v5.0.6 ${OMI_PACKETS_DIR}/Jpx/OseDerivatives.GeniumInet.Itch.v5.0.6/AddOrderNoMpid.pcap)
+  set_tests_properties(dump_jpx_osederivatives_geniuminet_itch_v5.0.6 PROPERTIES PASS_REGULAR_EXPRESSION "AddOrderNoMpid")
+
+  add_test(NAME verify_jpx_osederivatives_geniuminet_itch_v5.0.6 COMMAND verify_jpx_osederivatives_geniuminet_itch_v5.0.6 ${OMI_PACKETS_DIR}/Jpx/OseDerivatives.GeniumInet.Itch.v5.0.6/AddOrderNoMpid.pcap)
+  set_tests_properties(verify_jpx_osederivatives_geniuminet_itch_v5.0.6 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
   add_test(NAME statistics_memx_memxequities_memoirdepthfeed_sbe_v1.3 COMMAND statistics_memx_memxequities_memoirdepthfeed_sbe_v1.3 -i ${OMI_PACKETS_DIR}/Memx/MemxEquities.MemoirDepthFeed.Sbe.v1.3/InstrumentDirectoryMessage.pcap)
   set_tests_properties(statistics_memx_memxequities_memoirdepthfeed_sbe_v1.3 PROPERTIES PASS_REGULAR_EXPRESSION "InstrumentDirectoryMessage +[1-9]")
 
@@ -15678,23 +15929,128 @@ set_tests_properties(benchmark_tmp_asx_asxderivatives_ntp_itch_v1.05 PROPERTIES 
 add_test(NAME roundtrip_b3_b3derivatives_binaryumdf_sbe_v1.6 COMMAND roundtrip_b3_b3derivatives_binaryumdf_sbe_v1.6 ${CMAKE_BINARY_DIR}/roundtrip_b3_b3derivatives_binaryumdf_sbe_v1.6.pcap)
 set_tests_properties(roundtrip_b3_b3derivatives_binaryumdf_sbe_v1.6 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
 
+add_test(NAME benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v1.6 COMMAND benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v1.6 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v1.6.pcap 0.05)
+set_tests_properties(benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v1.6 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v1.6 COMMAND benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v1.6 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v1.6.pcap 0.05)
+set_tests_properties(benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v1.6 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v1.6 COMMAND benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v1.6 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v1.6.pcap 0.05)
+set_tests_properties(benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v1.6 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v1.6 COMMAND benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v1.6 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v1.6.pcap 0.05)
+set_tests_properties(benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v1.6 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v1.6 COMMAND benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v1.6 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v1.6.pcap 0.05)
+set_tests_properties(benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v1.6 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
 add_test(NAME roundtrip_b3_b3derivatives_binaryumdf_sbe_v1.7 COMMAND roundtrip_b3_b3derivatives_binaryumdf_sbe_v1.7 ${CMAKE_BINARY_DIR}/roundtrip_b3_b3derivatives_binaryumdf_sbe_v1.7.pcap)
 set_tests_properties(roundtrip_b3_b3derivatives_binaryumdf_sbe_v1.7 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v1.7 COMMAND benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v1.7 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v1.7.pcap 0.05)
+set_tests_properties(benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v1.7 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v1.7 COMMAND benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v1.7 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v1.7.pcap 0.05)
+set_tests_properties(benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v1.7 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v1.7 COMMAND benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v1.7 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v1.7.pcap 0.05)
+set_tests_properties(benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v1.7 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v1.7 COMMAND benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v1.7 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v1.7.pcap 0.05)
+set_tests_properties(benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v1.7 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v1.7 COMMAND benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v1.7 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v1.7.pcap 0.05)
+set_tests_properties(benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v1.7 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
 
 add_test(NAME roundtrip_b3_b3derivatives_binaryumdf_sbe_v1.8 COMMAND roundtrip_b3_b3derivatives_binaryumdf_sbe_v1.8 ${CMAKE_BINARY_DIR}/roundtrip_b3_b3derivatives_binaryumdf_sbe_v1.8.pcap)
 set_tests_properties(roundtrip_b3_b3derivatives_binaryumdf_sbe_v1.8 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
 
+add_test(NAME benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v1.8 COMMAND benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v1.8 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v1.8.pcap 0.05)
+set_tests_properties(benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v1.8 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v1.8 COMMAND benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v1.8 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v1.8.pcap 0.05)
+set_tests_properties(benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v1.8 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v1.8 COMMAND benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v1.8 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v1.8.pcap 0.05)
+set_tests_properties(benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v1.8 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v1.8 COMMAND benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v1.8 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v1.8.pcap 0.05)
+set_tests_properties(benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v1.8 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v1.8 COMMAND benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v1.8 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v1.8.pcap 0.05)
+set_tests_properties(benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v1.8 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
 add_test(NAME roundtrip_b3_b3derivatives_binaryumdf_sbe_v1.9 COMMAND roundtrip_b3_b3derivatives_binaryumdf_sbe_v1.9 ${CMAKE_BINARY_DIR}/roundtrip_b3_b3derivatives_binaryumdf_sbe_v1.9.pcap)
 set_tests_properties(roundtrip_b3_b3derivatives_binaryumdf_sbe_v1.9 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v1.9 COMMAND benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v1.9 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v1.9.pcap 0.05)
+set_tests_properties(benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v1.9 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v1.9 COMMAND benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v1.9 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v1.9.pcap 0.05)
+set_tests_properties(benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v1.9 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v1.9 COMMAND benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v1.9 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v1.9.pcap 0.05)
+set_tests_properties(benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v1.9 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v1.9 COMMAND benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v1.9 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v1.9.pcap 0.05)
+set_tests_properties(benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v1.9 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v1.9 COMMAND benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v1.9 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v1.9.pcap 0.05)
+set_tests_properties(benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v1.9 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
 
 add_test(NAME roundtrip_b3_b3derivatives_binaryumdf_sbe_v2.1 COMMAND roundtrip_b3_b3derivatives_binaryumdf_sbe_v2.1 ${CMAKE_BINARY_DIR}/roundtrip_b3_b3derivatives_binaryumdf_sbe_v2.1.pcap)
 set_tests_properties(roundtrip_b3_b3derivatives_binaryumdf_sbe_v2.1 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
 
+add_test(NAME benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v2.1 COMMAND benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v2.1 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v2.1.pcap 0.05)
+set_tests_properties(benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v2.1 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v2.1 COMMAND benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v2.1 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v2.1.pcap 0.05)
+set_tests_properties(benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v2.1 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v2.1 COMMAND benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v2.1 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v2.1.pcap 0.05)
+set_tests_properties(benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v2.1 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v2.1 COMMAND benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v2.1 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v2.1.pcap 0.05)
+set_tests_properties(benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v2.1 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v2.1 COMMAND benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v2.1 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v2.1.pcap 0.05)
+set_tests_properties(benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v2.1 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
 add_test(NAME roundtrip_b3_b3derivatives_binaryumdf_sbe_v2.2 COMMAND roundtrip_b3_b3derivatives_binaryumdf_sbe_v2.2 ${CMAKE_BINARY_DIR}/roundtrip_b3_b3derivatives_binaryumdf_sbe_v2.2.pcap)
 set_tests_properties(roundtrip_b3_b3derivatives_binaryumdf_sbe_v2.2 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
 
+add_test(NAME benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v2.2 COMMAND benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v2.2 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v2.2.pcap 0.05)
+set_tests_properties(benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v2.2 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v2.2 COMMAND benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v2.2 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v2.2.pcap 0.05)
+set_tests_properties(benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v2.2 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v2.2 COMMAND benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v2.2 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v2.2.pcap 0.05)
+set_tests_properties(benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v2.2 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v2.2 COMMAND benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v2.2 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v2.2.pcap 0.05)
+set_tests_properties(benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v2.2 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v2.2 COMMAND benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v2.2 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v2.2.pcap 0.05)
+set_tests_properties(benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v2.2 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
 add_test(NAME roundtrip_b3_b3derivatives_binaryumdf_sbe_v2.3 COMMAND roundtrip_b3_b3derivatives_binaryumdf_sbe_v2.3 ${CMAKE_BINARY_DIR}/roundtrip_b3_b3derivatives_binaryumdf_sbe_v2.3.pcap)
 set_tests_properties(roundtrip_b3_b3derivatives_binaryumdf_sbe_v2.3 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v2.3 COMMAND benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v2.3 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v2.3.pcap 0.05)
+set_tests_properties(benchmark_modern_b3_b3derivatives_binaryumdf_sbe_v2.3 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v2.3 COMMAND benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v2.3 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v2.3.pcap 0.05)
+set_tests_properties(benchmark_advanced_b3_b3derivatives_binaryumdf_sbe_v2.3 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v2.3 COMMAND benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v2.3 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v2.3.pcap 0.05)
+set_tests_properties(benchmark_classes_b3_b3derivatives_binaryumdf_sbe_v2.3 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v2.3 COMMAND benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v2.3 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v2.3.pcap 0.05)
+set_tests_properties(benchmark_flyweight_b3_b3derivatives_binaryumdf_sbe_v2.3 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v2.3 COMMAND benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v2.3 ${CMAKE_SOURCE_DIR}/tests/simulated/b3/b3derivatives/binaryumdf/sbe/v2.3.pcap 0.05)
+set_tests_properties(benchmark_tmp_b3_b3derivatives_binaryumdf_sbe_v2.3 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
 
 add_test(NAME roundtrip_bse_bseindia_eobi_fbe_v1.4 COMMAND roundtrip_bse_bseindia_eobi_fbe_v1.4 ${CMAKE_BINARY_DIR}/roundtrip_bse_bseindia_eobi_fbe_v1.4.pcap)
 set_tests_properties(roundtrip_bse_bseindia_eobi_fbe_v1.4 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
@@ -15903,11 +16259,74 @@ set_tests_properties(benchmark_flyweight_cixats_cixaspen_marketdatafeed_aspen_v1
 add_test(NAME benchmark_tmp_cixats_cixaspen_marketdatafeed_aspen_v1.4 COMMAND benchmark_tmp_cixats_cixaspen_marketdatafeed_aspen_v1.4 ${CMAKE_SOURCE_DIR}/tests/simulated/cixats/cixaspen/marketdatafeed/aspen/v1.4.pcap 0.05)
 set_tests_properties(benchmark_tmp_cixats_cixaspen_marketdatafeed_aspen_v1.4 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
 
+add_test(NAME benchmark_modern_cme_globex_mdp3_sbe_v1.8 COMMAND benchmark_modern_cme_globex_mdp3_sbe_v1.8 ${CMAKE_SOURCE_DIR}/tests/simulated/cme/globex/mdp3/sbe/v1.8.pcap 0.05)
+set_tests_properties(benchmark_modern_cme_globex_mdp3_sbe_v1.8 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_advanced_cme_globex_mdp3_sbe_v1.8 COMMAND benchmark_advanced_cme_globex_mdp3_sbe_v1.8 ${CMAKE_SOURCE_DIR}/tests/simulated/cme/globex/mdp3/sbe/v1.8.pcap 0.05)
+set_tests_properties(benchmark_advanced_cme_globex_mdp3_sbe_v1.8 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_classes_cme_globex_mdp3_sbe_v1.8 COMMAND benchmark_classes_cme_globex_mdp3_sbe_v1.8 ${CMAKE_SOURCE_DIR}/tests/simulated/cme/globex/mdp3/sbe/v1.8.pcap 0.05)
+set_tests_properties(benchmark_classes_cme_globex_mdp3_sbe_v1.8 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_flyweight_cme_globex_mdp3_sbe_v1.8 COMMAND benchmark_flyweight_cme_globex_mdp3_sbe_v1.8 ${CMAKE_SOURCE_DIR}/tests/simulated/cme/globex/mdp3/sbe/v1.8.pcap 0.05)
+set_tests_properties(benchmark_flyweight_cme_globex_mdp3_sbe_v1.8 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_tmp_cme_globex_mdp3_sbe_v1.8 COMMAND benchmark_tmp_cme_globex_mdp3_sbe_v1.8 ${CMAKE_SOURCE_DIR}/tests/simulated/cme/globex/mdp3/sbe/v1.8.pcap 0.05)
+set_tests_properties(benchmark_tmp_cme_globex_mdp3_sbe_v1.8 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_modern_cme_globex_mdp3_sbe_v1.9 COMMAND benchmark_modern_cme_globex_mdp3_sbe_v1.9 ${CMAKE_SOURCE_DIR}/tests/simulated/cme/globex/mdp3/sbe/v1.9.pcap 0.05)
+set_tests_properties(benchmark_modern_cme_globex_mdp3_sbe_v1.9 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_advanced_cme_globex_mdp3_sbe_v1.9 COMMAND benchmark_advanced_cme_globex_mdp3_sbe_v1.9 ${CMAKE_SOURCE_DIR}/tests/simulated/cme/globex/mdp3/sbe/v1.9.pcap 0.05)
+set_tests_properties(benchmark_advanced_cme_globex_mdp3_sbe_v1.9 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_classes_cme_globex_mdp3_sbe_v1.9 COMMAND benchmark_classes_cme_globex_mdp3_sbe_v1.9 ${CMAKE_SOURCE_DIR}/tests/simulated/cme/globex/mdp3/sbe/v1.9.pcap 0.05)
+set_tests_properties(benchmark_classes_cme_globex_mdp3_sbe_v1.9 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_flyweight_cme_globex_mdp3_sbe_v1.9 COMMAND benchmark_flyweight_cme_globex_mdp3_sbe_v1.9 ${CMAKE_SOURCE_DIR}/tests/simulated/cme/globex/mdp3/sbe/v1.9.pcap 0.05)
+set_tests_properties(benchmark_flyweight_cme_globex_mdp3_sbe_v1.9 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_tmp_cme_globex_mdp3_sbe_v1.9 COMMAND benchmark_tmp_cme_globex_mdp3_sbe_v1.9 ${CMAKE_SOURCE_DIR}/tests/simulated/cme/globex/mdp3/sbe/v1.9.pcap 0.05)
+set_tests_properties(benchmark_tmp_cme_globex_mdp3_sbe_v1.9 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_modern_cme_globex_mdp3_sbe_v1.13 COMMAND benchmark_modern_cme_globex_mdp3_sbe_v1.13 ${CMAKE_SOURCE_DIR}/tests/simulated/cme/globex/mdp3/sbe/v1.13.pcap 0.05)
+set_tests_properties(benchmark_modern_cme_globex_mdp3_sbe_v1.13 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_advanced_cme_globex_mdp3_sbe_v1.13 COMMAND benchmark_advanced_cme_globex_mdp3_sbe_v1.13 ${CMAKE_SOURCE_DIR}/tests/simulated/cme/globex/mdp3/sbe/v1.13.pcap 0.05)
+set_tests_properties(benchmark_advanced_cme_globex_mdp3_sbe_v1.13 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_classes_cme_globex_mdp3_sbe_v1.13 COMMAND benchmark_classes_cme_globex_mdp3_sbe_v1.13 ${CMAKE_SOURCE_DIR}/tests/simulated/cme/globex/mdp3/sbe/v1.13.pcap 0.05)
+set_tests_properties(benchmark_classes_cme_globex_mdp3_sbe_v1.13 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_flyweight_cme_globex_mdp3_sbe_v1.13 COMMAND benchmark_flyweight_cme_globex_mdp3_sbe_v1.13 ${CMAKE_SOURCE_DIR}/tests/simulated/cme/globex/mdp3/sbe/v1.13.pcap 0.05)
+set_tests_properties(benchmark_flyweight_cme_globex_mdp3_sbe_v1.13 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_tmp_cme_globex_mdp3_sbe_v1.13 COMMAND benchmark_tmp_cme_globex_mdp3_sbe_v1.13 ${CMAKE_SOURCE_DIR}/tests/simulated/cme/globex/mdp3/sbe/v1.13.pcap 0.05)
+set_tests_properties(benchmark_tmp_cme_globex_mdp3_sbe_v1.13 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_modern_cme_globex_mdp3_sbe_v1.5 COMMAND benchmark_modern_cme_globex_mdp3_sbe_v1.5 ${CMAKE_SOURCE_DIR}/tests/simulated/cme/globex/mdp3/sbe/v1.5.pcap 0.05)
+set_tests_properties(benchmark_modern_cme_globex_mdp3_sbe_v1.5 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_advanced_cme_globex_mdp3_sbe_v1.5 COMMAND benchmark_advanced_cme_globex_mdp3_sbe_v1.5 ${CMAKE_SOURCE_DIR}/tests/simulated/cme/globex/mdp3/sbe/v1.5.pcap 0.05)
+set_tests_properties(benchmark_advanced_cme_globex_mdp3_sbe_v1.5 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_classes_cme_globex_mdp3_sbe_v1.5 COMMAND benchmark_classes_cme_globex_mdp3_sbe_v1.5 ${CMAKE_SOURCE_DIR}/tests/simulated/cme/globex/mdp3/sbe/v1.5.pcap 0.05)
+set_tests_properties(benchmark_classes_cme_globex_mdp3_sbe_v1.5 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_flyweight_cme_globex_mdp3_sbe_v1.5 COMMAND benchmark_flyweight_cme_globex_mdp3_sbe_v1.5 ${CMAKE_SOURCE_DIR}/tests/simulated/cme/globex/mdp3/sbe/v1.5.pcap 0.05)
+set_tests_properties(benchmark_flyweight_cme_globex_mdp3_sbe_v1.5 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_tmp_cme_globex_mdp3_sbe_v1.5 COMMAND benchmark_tmp_cme_globex_mdp3_sbe_v1.5 ${CMAKE_SOURCE_DIR}/tests/simulated/cme/globex/mdp3/sbe/v1.5.pcap 0.05)
+set_tests_properties(benchmark_tmp_cme_globex_mdp3_sbe_v1.5 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
 add_test(NAME roundtrip_eurex_t7_eobi_fbe_v13.0 COMMAND roundtrip_eurex_t7_eobi_fbe_v13.0 ${CMAKE_BINARY_DIR}/roundtrip_eurex_t7_eobi_fbe_v13.0.pcap)
 set_tests_properties(roundtrip_eurex_t7_eobi_fbe_v13.0 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
 
 add_test(NAME benchmark_modern_eurex_t7_eobi_fbe_v13.0 COMMAND benchmark_modern_eurex_t7_eobi_fbe_v13.0 ${CMAKE_SOURCE_DIR}/tests/simulated/eurex/t7/eobi/fbe/v13.0.pcap 0.05)
 set_tests_properties(benchmark_modern_eurex_t7_eobi_fbe_v13.0 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_advanced_eurex_t7_eobi_fbe_v13.0 COMMAND benchmark_advanced_eurex_t7_eobi_fbe_v13.0 ${CMAKE_SOURCE_DIR}/tests/simulated/eurex/t7/eobi/fbe/v13.0.pcap 0.05)
+set_tests_properties(benchmark_advanced_eurex_t7_eobi_fbe_v13.0 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
 
 add_test(NAME benchmark_classes_eurex_t7_eobi_fbe_v13.0 COMMAND benchmark_classes_eurex_t7_eobi_fbe_v13.0 ${CMAKE_SOURCE_DIR}/tests/simulated/eurex/t7/eobi/fbe/v13.0.pcap 0.05)
 set_tests_properties(benchmark_classes_eurex_t7_eobi_fbe_v13.0 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
@@ -16125,11 +16544,20 @@ set_tests_properties(benchmark_flyweight_jnx_jnxequities_pts_itch_v1.7 PROPERTIE
 add_test(NAME benchmark_tmp_jnx_jnxequities_pts_itch_v1.7 COMMAND benchmark_tmp_jnx_jnxequities_pts_itch_v1.7 ${CMAKE_SOURCE_DIR}/tests/simulated/jnx/jnxequities/pts/itch/v1.7.pcap 0.05)
 set_tests_properties(benchmark_tmp_jnx_jnxequities_pts_itch_v1.7 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
 
+add_test(NAME roundtrip_jpx_osederivatives_geniuminet_itch_v5.0.6 COMMAND roundtrip_jpx_osederivatives_geniuminet_itch_v5.0.6 ${CMAKE_BINARY_DIR}/roundtrip_jpx_osederivatives_geniuminet_itch_v5.0.6.pcap)
+set_tests_properties(roundtrip_jpx_osederivatives_geniuminet_itch_v5.0.6 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
 add_test(NAME benchmark_modern_jpx_osederivatives_geniuminet_itch_v5.0.6 COMMAND benchmark_modern_jpx_osederivatives_geniuminet_itch_v5.0.6 ${CMAKE_SOURCE_DIR}/tests/simulated/jpx/osederivatives/geniuminet/itch/v5.0.6.pcap 0.05)
 set_tests_properties(benchmark_modern_jpx_osederivatives_geniuminet_itch_v5.0.6 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
 
 add_test(NAME benchmark_advanced_jpx_osederivatives_geniuminet_itch_v5.0.6 COMMAND benchmark_advanced_jpx_osederivatives_geniuminet_itch_v5.0.6 ${CMAKE_SOURCE_DIR}/tests/simulated/jpx/osederivatives/geniuminet/itch/v5.0.6.pcap 0.05)
 set_tests_properties(benchmark_advanced_jpx_osederivatives_geniuminet_itch_v5.0.6 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_classes_jpx_osederivatives_geniuminet_itch_v5.0.6 COMMAND benchmark_classes_jpx_osederivatives_geniuminet_itch_v5.0.6 ${CMAKE_SOURCE_DIR}/tests/simulated/jpx/osederivatives/geniuminet/itch/v5.0.6.pcap 0.05)
+set_tests_properties(benchmark_classes_jpx_osederivatives_geniuminet_itch_v5.0.6 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_flyweight_jpx_osederivatives_geniuminet_itch_v5.0.6 COMMAND benchmark_flyweight_jpx_osederivatives_geniuminet_itch_v5.0.6 ${CMAKE_SOURCE_DIR}/tests/simulated/jpx/osederivatives/geniuminet/itch/v5.0.6.pcap 0.05)
+set_tests_properties(benchmark_flyweight_jpx_osederivatives_geniuminet_itch_v5.0.6 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
 
 add_test(NAME benchmark_tmp_jpx_osederivatives_geniuminet_itch_v5.0.6 COMMAND benchmark_tmp_jpx_osederivatives_geniuminet_itch_v5.0.6 ${CMAKE_SOURCE_DIR}/tests/simulated/jpx/osederivatives/geniuminet/itch/v5.0.6.pcap 0.05)
 set_tests_properties(benchmark_tmp_jpx_osederivatives_geniuminet_itch_v5.0.6 PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
@@ -16202,6 +16630,9 @@ set_tests_properties(benchmark_tmp_memx_memxequities_memoirdepthfeed_sbe_v1.3 PR
 
 add_test(NAME benchmark_modern_miax_pearlequities_depthofmarket_mach_v1.3.d COMMAND benchmark_modern_miax_pearlequities_depthofmarket_mach_v1.3.d ${CMAKE_SOURCE_DIR}/tests/simulated/miax/pearlequities/depthofmarket/mach/v1.3.d.pcap 0.05)
 set_tests_properties(benchmark_modern_miax_pearlequities_depthofmarket_mach_v1.3.d PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
+
+add_test(NAME benchmark_advanced_miax_pearlequities_depthofmarket_mach_v1.3.d COMMAND benchmark_advanced_miax_pearlequities_depthofmarket_mach_v1.3.d ${CMAKE_SOURCE_DIR}/tests/simulated/miax/pearlequities/depthofmarket/mach/v1.3.d.pcap 0.05)
+set_tests_properties(benchmark_advanced_miax_pearlequities_depthofmarket_mach_v1.3.d PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
 
 add_test(NAME benchmark_classes_miax_pearlequities_depthofmarket_mach_v1.3.d COMMAND benchmark_classes_miax_pearlequities_depthofmarket_mach_v1.3.d ${CMAKE_SOURCE_DIR}/tests/simulated/miax/pearlequities/depthofmarket/mach/v1.3.d.pcap 0.05)
 set_tests_properties(benchmark_classes_miax_pearlequities_depthofmarket_mach_v1.3.d PROPERTIES PASS_REGULAR_EXPRESSION "\nPASS")
@@ -17028,6 +17459,51 @@ add_executable(modern_b3_b3derivatives_binaryentrypoint_sbe_v8.3_packet_simulate
 target_include_directories(modern_b3_b3derivatives_binaryentrypoint_sbe_v8.3_packet_simulated_values_test PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap)
 add_test(NAME modern_b3_b3derivatives_binaryentrypoint_sbe_v8.3_packet_simulated_values COMMAND modern_b3_b3derivatives_binaryentrypoint_sbe_v8.3_packet_simulated_values_test)
 set_tests_properties(modern_b3_b3derivatives_binaryentrypoint_sbe_v8.3_packet_simulated_values PROPERTIES ENVIRONMENT "OMI_PACKETS_DIR=${CMAKE_SOURCE_DIR};OMI_VALUES_DIR=${CMAKE_SOURCE_DIR}/tests/values")
+
+add_executable(modern_databento_marketdata_normalized_dbn_v1_clientstream_simulated_values_test tests/binary/modern/databento_marketdata_normalized_dbn_v1_clientstream_simulated_values.cpp)
+target_include_directories(modern_databento_marketdata_normalized_dbn_v1_clientstream_simulated_values_test PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap)
+add_test(NAME modern_databento_marketdata_normalized_dbn_v1_clientstream_simulated_values COMMAND modern_databento_marketdata_normalized_dbn_v1_clientstream_simulated_values_test)
+set_tests_properties(modern_databento_marketdata_normalized_dbn_v1_clientstream_simulated_values PROPERTIES ENVIRONMENT "OMI_PACKETS_DIR=${CMAKE_SOURCE_DIR};OMI_VALUES_DIR=${CMAKE_SOURCE_DIR}/tests/values")
+
+add_executable(modern_databento_marketdata_normalized_dbn_v1_gatewaystream_simulated_values_test tests/binary/modern/databento_marketdata_normalized_dbn_v1_gatewaystream_simulated_values.cpp)
+target_include_directories(modern_databento_marketdata_normalized_dbn_v1_gatewaystream_simulated_values_test PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap)
+add_test(NAME modern_databento_marketdata_normalized_dbn_v1_gatewaystream_simulated_values COMMAND modern_databento_marketdata_normalized_dbn_v1_gatewaystream_simulated_values_test)
+set_tests_properties(modern_databento_marketdata_normalized_dbn_v1_gatewaystream_simulated_values PROPERTIES ENVIRONMENT "OMI_PACKETS_DIR=${CMAKE_SOURCE_DIR};OMI_VALUES_DIR=${CMAKE_SOURCE_DIR}/tests/values")
+
+add_executable(modern_databento_marketdata_normalized_dbn_v1_file_simulated_values_test tests/binary/modern/databento_marketdata_normalized_dbn_v1_file_simulated_values.cpp)
+target_include_directories(modern_databento_marketdata_normalized_dbn_v1_file_simulated_values_test PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap)
+add_test(NAME modern_databento_marketdata_normalized_dbn_v1_file_simulated_values COMMAND modern_databento_marketdata_normalized_dbn_v1_file_simulated_values_test)
+set_tests_properties(modern_databento_marketdata_normalized_dbn_v1_file_simulated_values PROPERTIES ENVIRONMENT "OMI_PACKETS_DIR=${CMAKE_SOURCE_DIR};OMI_VALUES_DIR=${CMAKE_SOURCE_DIR}/tests/values")
+
+add_executable(modern_databento_marketdata_normalized_dbn_v2_clientstream_simulated_values_test tests/binary/modern/databento_marketdata_normalized_dbn_v2_clientstream_simulated_values.cpp)
+target_include_directories(modern_databento_marketdata_normalized_dbn_v2_clientstream_simulated_values_test PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap)
+add_test(NAME modern_databento_marketdata_normalized_dbn_v2_clientstream_simulated_values COMMAND modern_databento_marketdata_normalized_dbn_v2_clientstream_simulated_values_test)
+set_tests_properties(modern_databento_marketdata_normalized_dbn_v2_clientstream_simulated_values PROPERTIES ENVIRONMENT "OMI_PACKETS_DIR=${CMAKE_SOURCE_DIR};OMI_VALUES_DIR=${CMAKE_SOURCE_DIR}/tests/values")
+
+add_executable(modern_databento_marketdata_normalized_dbn_v2_gatewaystream_simulated_values_test tests/binary/modern/databento_marketdata_normalized_dbn_v2_gatewaystream_simulated_values.cpp)
+target_include_directories(modern_databento_marketdata_normalized_dbn_v2_gatewaystream_simulated_values_test PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap)
+add_test(NAME modern_databento_marketdata_normalized_dbn_v2_gatewaystream_simulated_values COMMAND modern_databento_marketdata_normalized_dbn_v2_gatewaystream_simulated_values_test)
+set_tests_properties(modern_databento_marketdata_normalized_dbn_v2_gatewaystream_simulated_values PROPERTIES ENVIRONMENT "OMI_PACKETS_DIR=${CMAKE_SOURCE_DIR};OMI_VALUES_DIR=${CMAKE_SOURCE_DIR}/tests/values")
+
+add_executable(modern_databento_marketdata_normalized_dbn_v2_file_simulated_values_test tests/binary/modern/databento_marketdata_normalized_dbn_v2_file_simulated_values.cpp)
+target_include_directories(modern_databento_marketdata_normalized_dbn_v2_file_simulated_values_test PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap)
+add_test(NAME modern_databento_marketdata_normalized_dbn_v2_file_simulated_values COMMAND modern_databento_marketdata_normalized_dbn_v2_file_simulated_values_test)
+set_tests_properties(modern_databento_marketdata_normalized_dbn_v2_file_simulated_values PROPERTIES ENVIRONMENT "OMI_PACKETS_DIR=${CMAKE_SOURCE_DIR};OMI_VALUES_DIR=${CMAKE_SOURCE_DIR}/tests/values")
+
+add_executable(modern_databento_marketdata_normalized_dbn_v3_clientstream_simulated_values_test tests/binary/modern/databento_marketdata_normalized_dbn_v3_clientstream_simulated_values.cpp)
+target_include_directories(modern_databento_marketdata_normalized_dbn_v3_clientstream_simulated_values_test PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap)
+add_test(NAME modern_databento_marketdata_normalized_dbn_v3_clientstream_simulated_values COMMAND modern_databento_marketdata_normalized_dbn_v3_clientstream_simulated_values_test)
+set_tests_properties(modern_databento_marketdata_normalized_dbn_v3_clientstream_simulated_values PROPERTIES ENVIRONMENT "OMI_PACKETS_DIR=${CMAKE_SOURCE_DIR};OMI_VALUES_DIR=${CMAKE_SOURCE_DIR}/tests/values")
+
+add_executable(modern_databento_marketdata_normalized_dbn_v3_gatewaystream_simulated_values_test tests/binary/modern/databento_marketdata_normalized_dbn_v3_gatewaystream_simulated_values.cpp)
+target_include_directories(modern_databento_marketdata_normalized_dbn_v3_gatewaystream_simulated_values_test PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap)
+add_test(NAME modern_databento_marketdata_normalized_dbn_v3_gatewaystream_simulated_values COMMAND modern_databento_marketdata_normalized_dbn_v3_gatewaystream_simulated_values_test)
+set_tests_properties(modern_databento_marketdata_normalized_dbn_v3_gatewaystream_simulated_values PROPERTIES ENVIRONMENT "OMI_PACKETS_DIR=${CMAKE_SOURCE_DIR};OMI_VALUES_DIR=${CMAKE_SOURCE_DIR}/tests/values")
+
+add_executable(modern_databento_marketdata_normalized_dbn_v3_file_simulated_values_test tests/binary/modern/databento_marketdata_normalized_dbn_v3_file_simulated_values.cpp)
+target_include_directories(modern_databento_marketdata_normalized_dbn_v3_file_simulated_values_test PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap)
+add_test(NAME modern_databento_marketdata_normalized_dbn_v3_file_simulated_values COMMAND modern_databento_marketdata_normalized_dbn_v3_file_simulated_values_test)
+set_tests_properties(modern_databento_marketdata_normalized_dbn_v3_file_simulated_values PROPERTIES ENVIRONMENT "OMI_PACKETS_DIR=${CMAKE_SOURCE_DIR};OMI_VALUES_DIR=${CMAKE_SOURCE_DIR}/tests/values")
 
 add_executable(modern_iex_iexequities_deep_snap_v1.6_packet_simulated_values_test tests/binary/modern/iex_iexequities_deep_snap_v1.6_packet_simulated_values.cpp)
 target_include_directories(modern_iex_iexequities_deep_snap_v1.6_packet_simulated_values_test PRIVATE ${CMAKE_SOURCE_DIR} executables/pcap)

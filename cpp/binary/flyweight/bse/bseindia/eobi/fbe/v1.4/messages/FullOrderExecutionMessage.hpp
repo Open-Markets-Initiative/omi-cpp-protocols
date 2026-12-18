@@ -34,7 +34,7 @@ class FullOrderExecutionMessage {
 
     std::span<const std::byte, 7> pad_7() const { return bytes_.subspan(1).template first<7>(); }
 
-    Decimal price() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(8))), -6); }
+    Decimal price() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(8))), -8); }
 
     std::chrono::nanoseconds trd_reg_ts_time_priority() const { return std::chrono::nanoseconds(static_cast<std::int64_t>(wire::read_u64_le(at(16)))); }
 
@@ -46,7 +46,7 @@ class FullOrderExecutionMessage {
 
     std::int64_t last_qty() const { return wire::read_i64_le(at(40)); }
 
-    Decimal last_px() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(48))), -6); }
+    Decimal last_px() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(48))), -8); }
 
     void print(std::ostream& out) const {
         out << "FullOrderExecutionMessage{";

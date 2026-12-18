@@ -402,6 +402,7 @@ struct Reader {
     canonical::Listing values;
     std::size_t index = 0;
     std::string entry;
+    std::size_t complex_instrument_leg_index = 0;
 
     // a type this test prints no values of
     template <typename T>
@@ -416,6 +417,7 @@ struct Reader {
 
     void operator()(const protocol::message_header& header) {
         entry = "packet.messages.message[" + std::to_string(index++) + "]";
+        complex_instrument_leg_index = 0;
         if constexpr (requires { header.template get<protocol::message_length>(); }) { values[entry + ".messageheader.messagelength"] = canonical::number(header.template get<protocol::message_length>().value()); }
         if constexpr (requires { header.template get<protocol::message_type>(); }) { values[entry + ".messageheader.messagetype"] = canonical::number(header.template get<protocol::message_type>().value()); }
     }
@@ -449,6 +451,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::feed_symbol>(); }) { values[entry + ".payload.symbolmappingmessage.feedsymbol"] = canonical::text(std::string(message.template get<protocol::feed_symbol>().value()), ' ', false); }
         if constexpr (requires { message.template get<protocol::osi_symbol>(); }) { values[entry + ".payload.symbolmappingmessage.osisymbol"] = canonical::text(std::string(message.template get<protocol::osi_symbol>().value()), ' ', false); }
         if constexpr (requires { message.template get<protocol::symbol_condition>(); }) { values[entry + ".payload.symbolmappingmessage.symbolcondition"] = canonical::text(canonical::character(message.template get<protocol::symbol_condition>().value()), ' ', false); }
+        if constexpr (requires { message.template get<protocol::underlying>(); }) { values[entry + ".payload.symbolmappingmessage.underlying"] = canonical::opened(std::string(message.template get<protocol::underlying>().value()), ' ', true, canonical::text(std::string(message.template get<protocol::underlying>().value()), ' ', false)); }
     }
 
     void operator()(const protocol::add_order_long_message& message) {
@@ -479,7 +482,9 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::quantity>(); }) { values[entry + ".payload.addorderexpandedmessage.quantity"] = canonical::number(message.template get<protocol::quantity>().value()); }
         if constexpr (requires { message.template get<protocol::complex_instrument_id_8>(); }) { values[entry + ".payload.addorderexpandedmessage.complexinstrumentid8"] = canonical::text(std::string(message.template get<protocol::complex_instrument_id_8>().value()), ' ', false); }
         if constexpr (requires { message.template get<protocol::price>(); }) { values[entry + ".payload.addorderexpandedmessage.price"] = canonical::scaled(message.template get<protocol::price>().value(), -4); }
+        if constexpr (requires { message.template get<protocol::participant_id>(); }) { values[entry + ".payload.addorderexpandedmessage.participantid"] = canonical::opened(std::string(message.template get<protocol::participant_id>().value()), ' ', true, canonical::text(std::string(message.template get<protocol::participant_id>().value()), ' ', false)); }
         if constexpr (requires { message.template get<protocol::customer_indicator>(); }) { values[entry + ".payload.addorderexpandedmessage.customerindicator"] = canonical::text(canonical::character(message.template get<protocol::customer_indicator>().value()), ' ', false); }
+        if constexpr (requires { message.template get<protocol::client_id>(); }) { values[entry + ".payload.addorderexpandedmessage.clientid"] = canonical::opened(std::string(message.template get<protocol::client_id>().value()), ' ', true, canonical::text(std::string(message.template get<protocol::client_id>().value()), ' ', false)); }
     }
 
     void operator()(const protocol::order_executed_message& message) {
@@ -572,7 +577,9 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::price>(); }) { values[entry + ".payload.auctionnotificationmessage.price"] = canonical::scaled(message.template get<protocol::price>().value(), -4); }
         if constexpr (requires { message.template get<protocol::quantity>(); }) { values[entry + ".payload.auctionnotificationmessage.quantity"] = canonical::number(message.template get<protocol::quantity>().value()); }
         if constexpr (requires { message.template get<protocol::customer_indicator>(); }) { values[entry + ".payload.auctionnotificationmessage.customerindicator"] = canonical::text(canonical::character(message.template get<protocol::customer_indicator>().value()), ' ', false); }
+        if constexpr (requires { message.template get<protocol::participant_id>(); }) { values[entry + ".payload.auctionnotificationmessage.participantid"] = canonical::opened(std::string(message.template get<protocol::participant_id>().value()), ' ', true, canonical::text(std::string(message.template get<protocol::participant_id>().value()), ' ', false)); }
         if constexpr (requires { message.template get<protocol::auction_end_offset>(); }) { values[entry + ".payload.auctionnotificationmessage.auctionendoffset"] = canonical::number(message.template get<protocol::auction_end_offset>().value()); }
+        if constexpr (requires { message.template get<protocol::client_id>(); }) { values[entry + ".payload.auctionnotificationmessage.clientid"] = canonical::opened(std::string(message.template get<protocol::client_id>().value()), ' ', true, canonical::text(std::string(message.template get<protocol::client_id>().value()), ' ', false)); }
     }
 
     void operator()(const protocol::auction_cancel_message& message) {
@@ -625,6 +632,21 @@ struct Reader {
     void operator()(const protocol::end_of_session_message& message) {
         values[entry + ".payload"] = "packet.messages.message.payload.endofsessionmessage";
         if constexpr (requires { message.template get<protocol::time_offset>(); }) { values[entry + ".payload.endofsessionmessage.timeoffset"] = canonical::number(message.template get<protocol::time_offset>().value()); }
+    }
+
+    void operator()(const protocol::complex_instrument_definition_expanded_message_section_1& section) {
+        if constexpr (requires { section.template get<protocol::time_offset>(); }) { values[entry + ".payload.complexinstrumentdefinitionexpandedmessage.timeoffset"] = canonical::number(section.template get<protocol::time_offset>().value()); }
+        if constexpr (requires { section.template get<protocol::complex_instrument_id>(); }) { values[entry + ".payload.complexinstrumentdefinitionexpandedmessage.complexinstrumentid"] = canonical::text(std::string(section.template get<protocol::complex_instrument_id>().value()), ' ', false); }
+        if constexpr (requires { section.template get<protocol::complex_instrument_underlying>(); }) { values[entry + ".payload.complexinstrumentdefinitionexpandedmessage.complexinstrumentunderlying"] = canonical::text(std::string(section.template get<protocol::complex_instrument_underlying>().value()), ' ', false); }
+        if constexpr (requires { section.template get<protocol::complex_instrument_type>(); }) { values[entry + ".payload.complexinstrumentdefinitionexpandedmessage.complexinstrumenttype"] = canonical::text(std::string(section.template get<protocol::complex_instrument_type>().value()), ' ', false); }
+        if constexpr (requires { section.template get<protocol::leg_count>(); }) { values[entry + ".payload.complexinstrumentdefinitionexpandedmessage.legcount"] = canonical::number(section.template get<protocol::leg_count>().value()); }
+    }
+
+    void operator()(const protocol::complex_instrument_leg& read) {
+        const std::string complex_instrument_leg_at = std::string{entry + ".payload.complexinstrumentdefinitionexpandedmessage.complexinstrumentleg"} + "[" + std::to_string(complex_instrument_leg_index++) + "]";
+        if constexpr (requires { read.template get<protocol::leg_symbol>(); }) { values[complex_instrument_leg_at + ".legsymbol"] = canonical::text(std::string(read.template get<protocol::leg_symbol>().value()), ' ', false); }
+        if constexpr (requires { read.template get<protocol::leg_ratio>(); }) { values[complex_instrument_leg_at + ".legratio"] = canonical::number(read.template get<protocol::leg_ratio>().value()); }
+        if constexpr (requires { read.template get<protocol::leg_security_type>(); }) { values[complex_instrument_leg_at + ".legsecuritytype"] = canonical::text(canonical::character(read.template get<protocol::leg_security_type>().value()), ' ', false); }
     }
 };
 

@@ -22,6 +22,8 @@
 #include "TradeBreakMessage.hpp"
 #include "EndOfSession.hpp"
 #include "TradingStatusMessage.hpp"
+#include "../structs/PacketHeader.hpp"
+#include "../structs/MessageHeader.hpp"
 
 namespace cboe::edgxequities::multicastdepthofbook::pitch::v2_41_29 {
 

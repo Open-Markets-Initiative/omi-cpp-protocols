@@ -14,9 +14,6 @@ void PtModFlags::set_canc(bool value) { raw_ = static_cast<std::uint8_t>(value ?
 bool PtModFlags::amnd() const { return (raw_ & static_cast<std::uint8_t>(0x2)) != 0; }
 void PtModFlags::set_amnd(bool value) { raw_ = static_cast<std::uint8_t>(value ? (raw_ | static_cast<std::uint8_t>(0x2)) : (raw_ & ~static_cast<std::uint8_t>(0x2))); }
 
-std::uint8_t PtModFlags::unused_6() const { return static_cast<std::uint8_t>((raw_ & static_cast<std::uint8_t>(0xFC)) >> 2); }
-void PtModFlags::set_unused_6(std::uint8_t value) { raw_ = static_cast<std::uint8_t>((raw_ & ~static_cast<std::uint8_t>(0xFC)) | ((static_cast<std::uint8_t>(value) << 2) & static_cast<std::uint8_t>(0xFC))); }
-
 std::uint8_t PtModFlags::raw() const { return raw_; }
 void PtModFlags::set_raw(std::uint8_t value) { raw_ = value; }
 
@@ -42,8 +39,6 @@ void PtModFlags::print(std::ostream& out) const {
     out << (canc() ? "true" : "false");
     out << ", amnd=";
     out << (amnd() ? "true" : "false");
-    out << ", unused_6=";
-    out << static_cast<unsigned long long>(unused_6());
     out << '}';
 }
 

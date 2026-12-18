@@ -17,6 +17,8 @@
 #include "CorrectedTradeMessage.hpp"
 #include "ClearBookMessage.hpp"
 #include "SnapshotCompleteMessage.hpp"
+#include "../structs/CommonHeader.hpp"
+#include "../structs/SbeHeader.hpp"
 
 namespace memx::memxequities::memoirdepthfeed::sbe::v1_3 {
 

@@ -53,8 +53,8 @@ class LppRangeMessage : public Message {
 
   private:
     std::int64_t security_id_{};
-    Decimal upper_exec_limit_{ 0, -6 };
-    Decimal lower_exec_limit_{ 0, -6 };
+    Decimal upper_exec_limit_{ 0, -8 };
+    Decimal lower_exec_limit_{ 0, -8 };
 };
 
 } // namespace bse::bseindia::eobi::fbe::v1_4

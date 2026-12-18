@@ -26,7 +26,7 @@ std::size_t MdTradeEntryGrp::decode(const std::byte* data, std::size_t length) {
     std::size_t offset = 0;
     wire::require("MdTradeEntryGrp", wire_size, length);
 
-    md_entry_px_ = wire::nullable_decimal(wire::read_i64_le(data + offset), static_cast<std::int64_t>(0x8000000000000000LL), -6);
+    md_entry_px_ = wire::nullable_decimal(wire::read_i64_le(data + offset), static_cast<std::int64_t>(0x8000000000000000LL), -8);
     offset += 8;
 
     md_entry_size_ = wire::nullable(wire::read_i64_le(data + offset), static_cast<std::int64_t>(0x8000000000000000LL));

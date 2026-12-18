@@ -9,14 +9,15 @@
 #include <string>
 #include <string_view>
 
+#include "../common/Decimal.hpp"
 #include "../enums/EthEligible.hpp"
 #include "../enums/ExchangeCode.hpp"
 #include "../enums/LateCloseEligible.hpp"
 #include "../enums/MarketId.hpp"
 #include "../enums/PriceResolution.hpp"
-#include "../enums/PriceScaleCode.hpp"
 #include "../enums/RoundLot.hpp"
 #include "../enums/SecurityType.hpp"
+#include "../enums/SymbolPriceScaleCode.hpp"
 #include "../messages/Message.hpp"
 
 namespace nyse::arcaoptions::deepfeed::pillar::v1_2_m {
@@ -33,7 +34,7 @@ class SymbolIndexMappingMessage : public Message {
     static constexpr std::size_t wire_size = 40;
 
     SymbolIndexMappingMessage() = default;
-    SymbolIndexMappingMessage(std::uint32_t symbol_index, const std::string& symbol, const std::array<std::byte, 1>& reserved_1, MarketId market_id, std::uint8_t system_id, ExchangeCode exchange_code, PriceScaleCode price_scale_code, SecurityType security_type, std::uint16_t lot_size, std::uint32_t prev_close_price, std::uint32_t prev_close_volume, PriceResolution price_resolution, RoundLot round_lot, std::uint16_t mpv, std::uint16_t unit_of_trade, LateCloseEligible late_close_eligible, EthEligible eth_eligible);
+    SymbolIndexMappingMessage(std::uint32_t symbol_index, const std::string& symbol, const std::array<std::byte, 1>& reserved_1, MarketId market_id, std::uint8_t system_id, ExchangeCode exchange_code, SymbolPriceScaleCode symbol_price_scale_code, SecurityType security_type, std::uint16_t lot_size, std::int32_t prev_close_price, std::uint32_t prev_close_volume, PriceResolution price_resolution, RoundLot round_lot, Decimal mpv, std::uint16_t unit_of_trade, LateCloseEligible late_close_eligible, EthEligible eth_eligible);
 
     // Symbol Index: The unique ID of this symbol for all products within this market.
     std::uint32_t symbol_index() const;
@@ -61,10 +62,10 @@ class SymbolIndexMappingMessage : public Message {
     ExchangeCode exchange_code() const;
     void set_exchange_code(ExchangeCode value);
 
-    // Price Scale Code: Specifies placement of the decimal point in price fields for this
-    // security.
-    PriceScaleCode price_scale_code() const;
-    void set_price_scale_code(PriceScaleCode value);
+    // Symbol Price Scale Code: Specifies placement of the decimal point in price fields for
+    // this security.
+    SymbolPriceScaleCode symbol_price_scale_code() const;
+    void set_symbol_price_scale_code(SymbolPriceScaleCode value);
 
     // Security Type: Type of Security used by Pillar markets.
     SecurityType security_type() const;
@@ -75,8 +76,8 @@ class SymbolIndexMappingMessage : public Message {
     void set_lot_size(std::uint16_t value);
 
     // Prev Close Price: The previous day's closing price for this security.
-    std::uint32_t prev_close_price() const;
-    void set_prev_close_price(std::uint32_t value);
+    std::int32_t prev_close_price() const;
+    void set_prev_close_price(std::int32_t value);
 
     // Prev Close Volume: The previous day's closing volume for the security.
     std::uint32_t prev_close_volume() const;
@@ -93,8 +94,8 @@ class SymbolIndexMappingMessage : public Message {
     // Mpv: The minimum trade price increment for this security on the Pillar equity markets,
     // in 100ths of a cent. Typically 1, or $0.0001, but for some Tick Pilot stocks, can be
     // 500, or $0.05. Only populated for the Top and Deep feeds, not for the Complex feed.
-    std::uint16_t mpv() const;
-    void set_mpv(std::uint16_t value);
+    Decimal mpv() const;
+    void set_mpv(Decimal value);
 
     // Unit Of Trade: The Unit of Trade in shares for this security on the Pillar equity
     // markets. Valid values are 1, 10, 50 and 100. Only populated for the Top and Deep feeds,
@@ -133,14 +134,14 @@ class SymbolIndexMappingMessage : public Message {
     MarketId market_id_{};
     std::uint8_t system_id_{};
     ExchangeCode exchange_code_{};
-    PriceScaleCode price_scale_code_{};
+    SymbolPriceScaleCode symbol_price_scale_code_{};
     SecurityType security_type_{};
     std::uint16_t lot_size_{};
-    std::uint32_t prev_close_price_{};
+    std::int32_t prev_close_price_{};
     std::uint32_t prev_close_volume_{};
     PriceResolution price_resolution_{};
     RoundLot round_lot_{};
-    std::uint16_t mpv_{};
+    Decimal mpv_{ 0, -4 };
     std::uint16_t unit_of_trade_{};
     LateCloseEligible late_close_eligible_{};
     EthEligible eth_eligible_{};

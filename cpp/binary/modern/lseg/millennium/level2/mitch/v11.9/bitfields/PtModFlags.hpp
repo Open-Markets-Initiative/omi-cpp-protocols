@@ -18,7 +18,6 @@ struct PtModFlags {
     struct mask {
         static const type Canc = 0x01;
         static const type Amnd = 0x02;
-        static const type Unused6 = 0xFC;
     };
 
     // default constructor
@@ -33,11 +32,6 @@ struct PtModFlags {
     // Amended
     [[nodiscard]] constexpr bool Amnd() const {
         return value & mask::Amnd;
-    }
-
-    // Unused
-    [[nodiscard]] constexpr type Unused6() const {
-        return static_cast<type>((value & mask::Unused6) >> 2);
     }
 
     // all bits

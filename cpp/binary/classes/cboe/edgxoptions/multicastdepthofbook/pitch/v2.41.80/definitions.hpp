@@ -7,6 +7,8 @@
 #include "common/Print.hpp"
 #include "common/Wire.hpp"
 
+#include "enums/AuctionNotificationMessageAuctionType.hpp"
+#include "enums/AuctionSummaryMessageAuctionType.hpp"
 #include "enums/AuctionType.hpp"
 #include "enums/CustomerIndicator.hpp"
 #include "enums/GthTradingStatus.hpp"

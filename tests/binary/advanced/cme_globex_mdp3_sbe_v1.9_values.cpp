@@ -1032,6 +1032,7 @@ int main() {
     failures += check("MdIncrementalRefreshSessionStatistics", "Cme/Globex.Mdp3.Sbe.v1.9/MdIncrementalRefreshSessionStatistics.pcap", "cme/globex/mdp3/sbe/v1.9/MdIncrementalRefreshSessionStatistics.values");
     failures += check("MdIncrementalRefreshTradeSummary", "Cme/Globex.Mdp3.Sbe.v1.9/MdIncrementalRefreshTradeSummary.pcap", "cme/globex/mdp3/sbe/v1.9/MdIncrementalRefreshTradeSummary.values");
     failures += check("MdIncrementalRefreshVolume", "Cme/Globex.Mdp3.Sbe.v1.9/MdIncrementalRefreshVolume.pcap", "cme/globex/mdp3/sbe/v1.9/MdIncrementalRefreshVolume.values");
+    failures += check("MdInstrumentDefinitionSpread", "Cme/Globex.Mdp3.Sbe.v1.9/MdInstrumentDefinitionSpread.pcap", "cme/globex/mdp3/sbe/v1.9/MdInstrumentDefinitionSpread.values");
     failures += check("QuoteRequest", "Cme/Globex.Mdp3.Sbe.v1.9/QuoteRequest.pcap", "cme/globex/mdp3/sbe/v1.9/QuoteRequest.values");
     failures += check("SecurityStatus", "Cme/Globex.Mdp3.Sbe.v1.9/SecurityStatus.pcap", "cme/globex/mdp3/sbe/v1.9/SecurityStatus.values");
     return failures == 0 ? 0 : 1;

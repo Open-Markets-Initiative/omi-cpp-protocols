@@ -12,7 +12,8 @@
 #include "StrategyBestBidUpdate.hpp"
 #include "StrategyBestAskUpdate.hpp"
 #include "ComplexStrategyTickerMessage.hpp"
-#include "../json/messages/complex_strategy_directory_message_json.hpp"
+#include "../structs/PacketHeader.hpp"
+#include "../structs/MessageHeader.hpp"
 
 namespace nasdaq::iseoptions::topcomboquotefeed::itch::v1_0 {
 
@@ -52,7 +53,6 @@ inline std::ostream& operator<<(std::ostream& os, const complex_strategy_directo
        << ",source=" << static_cast<unsigned>(msg.fields.source.get().value())
        << ",underlying_symbol=\"" << msg.fields.underlying_symbol.get_trimmed().value() << '"'
        << ",number_of_legs=" << static_cast<unsigned>(msg.fields.number_of_legs.get().value())
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }

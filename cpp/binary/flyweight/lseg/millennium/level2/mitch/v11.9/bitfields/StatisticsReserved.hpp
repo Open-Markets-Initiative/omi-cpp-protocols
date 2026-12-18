@@ -28,12 +28,8 @@ class StatisticsReserved {
 
     std::uint8_t raw() const { return wire::read_u8(bytes_.data()); }
 
-    std::uint8_t unused_8() const { return static_cast<std::uint8_t>((raw() & static_cast<std::uint8_t>(0xFF)) >> 0); }
-
     void print(std::ostream& out) const {
         out << "StatisticsReserved{";
-        out << "unused_8=";
-        out << static_cast<unsigned long long>(unused_8());
         out << '}';
     }
 

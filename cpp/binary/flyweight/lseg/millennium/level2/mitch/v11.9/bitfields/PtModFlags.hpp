@@ -32,16 +32,12 @@ class PtModFlags {
 
     bool amnd() const { return (raw() & static_cast<std::uint8_t>(0x2)) != 0; }
 
-    std::uint8_t unused_6() const { return static_cast<std::uint8_t>((raw() & static_cast<std::uint8_t>(0xFC)) >> 2); }
-
     void print(std::ostream& out) const {
         out << "PtModFlags{";
         out << "canc=";
         out << (canc() ? "true" : "false");
         out << ", amnd=";
         out << (amnd() ? "true" : "false");
-        out << ", unused_6=";
-        out << static_cast<unsigned long long>(unused_6());
         out << '}';
     }
 

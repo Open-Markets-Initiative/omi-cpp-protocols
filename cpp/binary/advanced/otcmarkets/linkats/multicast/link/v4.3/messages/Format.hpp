@@ -18,8 +18,8 @@
 #include "ExtendedSecurityMessage.hpp"
 #include "ExtendedSecurityNoCusipMessage.hpp"
 #include "TradeMessage.hpp"
-#include "../json/messages/extended_security_message_json.hpp"
-#include "../json/messages/extended_security_no_cusip_message_json.hpp"
+#include "../structs/PacketHeader.hpp"
+#include "../structs/MessageHeader.hpp"
 
 namespace otcmarkets::linkats::multicast::link::v4_3 {
 
@@ -208,7 +208,6 @@ inline std::ostream& operator<<(std::ostream& os, const extended_security_messag
        << ",adr_ratio=" << msg.fields.adr_ratio.get().value()
        << ",adr_level=\"" << msg.fields.adr_level.get_trimmed().value() << '"'
        << ",cusip=\"" << msg.fields.cusip.get_trimmed().value() << '"'
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -236,7 +235,6 @@ inline std::ostream& operator<<(std::ostream& os, const extended_security_no_cus
        << ",callable_date_milli=" << msg.fields.callable_date_milli.get().value()
        << ",adr_ratio=" << msg.fields.adr_ratio.get().value()
        << ",adr_level=\"" << msg.fields.adr_level.get_trimmed().value() << '"'
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }

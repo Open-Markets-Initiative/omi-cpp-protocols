@@ -31,7 +31,7 @@ class SecurityStatusMessage : public Message {
     static constexpr std::size_t wire_size = 42;
 
     SecurityStatusMessage() = default;
-    SecurityStatusMessage(std::chrono::seconds source_time, std::chrono::nanoseconds source_time_ns, std::uint32_t symbol_index, std::uint32_t symbol_seq_num, SecurityStatus security_status, HaltCondition halt_condition, const std::array<std::byte, 4>& reserved_4, std::uint32_t price_1, std::uint32_t price_2, SsrTriggeringExchangeId ssr_triggering_exchange_id, std::uint32_t ssr_triggering_volume, std::optional<std::uint32_t> time, SsrState ssr_state, MarketState market_state, char session_state);
+    SecurityStatusMessage(std::chrono::seconds source_time, std::chrono::nanoseconds source_time_ns, std::uint32_t symbol_index, std::uint32_t symbol_seq_num, SecurityStatus security_status, HaltCondition halt_condition, const std::array<std::byte, 4>& reserved_4, std::int32_t price_1, std::int32_t price_2, SsrTriggeringExchangeId ssr_triggering_exchange_id, std::uint32_t ssr_triggering_volume, std::optional<std::uint32_t> time, SsrState ssr_state, MarketState market_state, char session_state);
 
     // Source Time: The time when this msg was generated in the order book, in seconds since
     // Jan 1, 1970 00:00:00 UTC.
@@ -65,12 +65,12 @@ class SecurityStatusMessage : public Message {
 
     // Price 1: Default value is 0. SSR Triggering Trade Price or Indication Low Price
     // depending on Security Status.
-    std::uint32_t price_1() const;
-    void set_price_1(std::uint32_t value);
+    std::int32_t price_1() const;
+    void set_price_1(std::int32_t value);
 
     // Price 2: Default value is 0. Indication High Price if securityStatus = G or I.
-    std::uint32_t price_2() const;
-    void set_price_2(std::uint32_t value);
+    std::int32_t price_2() const;
+    void set_price_2(std::int32_t value);
 
     // Ssr Triggering Exchange Id: Only populated when securityStatus = A and this security is
     // listed on this exchange. Otherwise defaulted to space (0x20).
@@ -120,8 +120,8 @@ class SecurityStatusMessage : public Message {
     SecurityStatus security_status_{};
     HaltCondition halt_condition_{};
     std::array<std::byte, 4> reserved_4_{};
-    std::uint32_t price_1_{};
-    std::uint32_t price_2_{};
+    std::int32_t price_1_{};
+    std::int32_t price_2_{};
     SsrTriggeringExchangeId ssr_triggering_exchange_id_{};
     std::uint32_t ssr_triggering_volume_{};
     std::optional<std::uint32_t> time_{};

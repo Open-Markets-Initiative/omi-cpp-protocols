@@ -88,6 +88,7 @@ struct Reader {
         values[entry + ".payload.addorderexpandedmessage.symbollong"] = canonical::text(std::string(message.symbol_long()), ' ', false);
         values[entry + ".payload.addorderexpandedmessage.pricelong"] = canonical::scaled(message.price_long().mantissa(), message.price_long().exponent());
         values[entry + ".payload.addorderexpandedmessage.addflags.display"] = canonical::number(static_cast<std::uint64_t>(message.add_flags().display()));
+        values[entry + ".payload.addorderexpandedmessage.participantid"] = canonical::opened(std::string(message.participant_id()), ' ', true, canonical::text(std::string(message.participant_id()), ' ', false));
     }
 
     void on(const protocol::OrderExecutedMessage& message) {

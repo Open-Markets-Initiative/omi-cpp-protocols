@@ -16,10 +16,6 @@ class StatisticsReserved {
     StatisticsReserved() = default;
     explicit StatisticsReserved(std::uint8_t raw);
 
-    // Unused 8: Unused
-    std::uint8_t unused_8() const;
-    void set_unused_8(std::uint8_t value);
-
     // The whole bitfield as its wire integer
     std::uint8_t raw() const;
     void set_raw(std::uint8_t value);

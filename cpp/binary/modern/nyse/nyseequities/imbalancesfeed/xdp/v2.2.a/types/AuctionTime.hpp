@@ -1,6 +1,7 @@
 // Nyse.NyseEquities.ImbalancesFeed.Xdp.v2.2.a: types/AuctionTime.hpp
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 

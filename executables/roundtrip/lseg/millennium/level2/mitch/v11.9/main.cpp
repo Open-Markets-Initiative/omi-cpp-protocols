@@ -110,7 +110,7 @@ std::unique_ptr<protocol::Message> build_SymbolStatusMessage() {
     message->set_nanosecond(std::chrono::nanoseconds{1});
     message->set_instrument_id(static_cast<std::uint32_t>(2));
     message->set_trading_status(protocol::TradingStatus::MarketCloseSystemShutdown);
-    message->set_symbol_status_flags([] { protocol::SymbolStatusFlags value; value.set_unused_5(static_cast<std::uint8_t>(1)); value.set_firm_quote(true); value.set_unused_2(static_cast<std::uint8_t>(1)); return value; }());
+    message->set_symbol_status_flags([] { protocol::SymbolStatusFlags value; value.set_firm_quote(true); return value; }());
     message->set_reason(std::string("HIJ"));
     message->set_session_change_reason(protocol::SessionChangeReason::ShortenedByMarketOps);
     message->set_new_end_time(std::string("JKL"));
@@ -127,7 +127,7 @@ std::unique_ptr<protocol::Message> build_AddOrderMessage() {
     message->set_quantity(static_cast<std::uint32_t>(4));
     message->set_instrument_id(static_cast<std::uint32_t>(5));
     message->set_price(protocol::Decimal(8, -8));
-    message->set_add_order_flags([] { protocol::AddOrderFlags value; value.set_unused_4(static_cast<std::uint8_t>(1)); value.set_market_order(true); value.set_unused_1(true); value.set_private_rfq(true); value.set_second_unused_1(true); return value; }());
+    message->set_add_order_flags([] { protocol::AddOrderFlags value; value.set_market_order(true); value.set_private_rfq(true); return value; }());
     return message;
 }
 
@@ -141,7 +141,7 @@ std::unique_ptr<protocol::Message> build_AddAttributedOrderMessage() {
     message->set_instrument_id(static_cast<std::uint32_t>(5));
     message->set_price(protocol::Decimal(8, -8));
     message->set_attribution(std::string("JKL"));
-    message->set_add_attributed_order_flags([] { protocol::AddAttributedOrderFlags value; value.set_unused_4(static_cast<std::uint8_t>(1)); value.set_named_market_order(true); value.set_firm_quote(true); value.set_unused_2(static_cast<std::uint8_t>(1)); return value; }());
+    message->set_add_attributed_order_flags([] { protocol::AddAttributedOrderFlags value; value.set_named_market_order(true); value.set_firm_quote(true); return value; }());
     return message;
 }
 
@@ -150,7 +150,7 @@ std::unique_ptr<protocol::Message> build_OrderDeletedMessage() {
     auto message = std::make_unique<protocol::OrderDeletedMessage>();
     message->set_nanosecond(std::chrono::nanoseconds{1});
     message->set_order_id(static_cast<std::uint64_t>(2));
-    message->set_order_deleted_flags([] { protocol::OrderDeletedFlags value; value.set_unused_5(static_cast<std::uint8_t>(1)); value.set_firm_quote(true); value.set_unused_2(static_cast<std::uint8_t>(1)); return value; }());
+    message->set_order_deleted_flags([] { protocol::OrderDeletedFlags value; value.set_firm_quote(true); return value; }());
     message->set_instrument_id(static_cast<std::uint32_t>(4));
     return message;
 }
@@ -162,7 +162,7 @@ std::unique_ptr<protocol::Message> build_OrderModifiedMessage() {
     message->set_order_id(static_cast<std::uint64_t>(2));
     message->set_new_quantity(static_cast<std::uint32_t>(3));
     message->set_new_price(protocol::Decimal(4, -8));
-    message->set_order_modified_flags([] { protocol::OrderModifiedFlags value; value.set_priority_flag(true); value.set_unused_4(static_cast<std::uint8_t>(1)); value.set_firm_quote(true); value.set_unused_2(static_cast<std::uint8_t>(1)); return value; }());
+    message->set_order_modified_flags([] { protocol::OrderModifiedFlags value; value.set_priority_flag(true); value.set_firm_quote(true); return value; }());
     return message;
 }
 
@@ -171,7 +171,7 @@ std::unique_ptr<protocol::Message> build_OrderBookClearMessage() {
     auto message = std::make_unique<protocol::OrderBookClearMessage>();
     message->set_nanosecond(std::chrono::nanoseconds{1});
     message->set_instrument_id(static_cast<std::uint32_t>(2));
-    message->set_order_book_clear_flags([] { protocol::OrderBookClearFlags value; value.set_unused_5(static_cast<std::uint8_t>(1)); value.set_firm_quote(true); value.set_private_rfq(true); value.set_unused_1(true); return value; }());
+    message->set_order_book_clear_flags([] { protocol::OrderBookClearFlags value; value.set_firm_quote(true); value.set_private_rfq(true); return value; }());
     return message;
 }
 
@@ -208,7 +208,7 @@ std::unique_ptr<protocol::Message> build_TradeMessage() {
     message->set_trade_match_id(static_cast<std::uint64_t>(7));
     message->set_cross_type(protocol::CrossType::InternalCross);
     message->set_sub_book(protocol::SubBook::RfqTrades);
-    message->set_pt_mod_flags([] { protocol::PtModFlags value; value.set_canc(true); value.set_amnd(true); value.set_unused_6(static_cast<std::uint8_t>(1)); return value; }());
+    message->set_pt_mod_flags([] { protocol::PtModFlags value; value.set_canc(true); value.set_amnd(true); return value; }());
     return message;
 }
 
@@ -221,7 +221,7 @@ std::unique_ptr<protocol::Message> build_AuctionTradeMessage() {
     message->set_price(protocol::Decimal(6, -8));
     message->set_trade_match_id(static_cast<std::uint64_t>(7));
     message->set_auction_type(protocol::AuctionType::OpeningAuction);
-    message->set_pt_mod_flags([] { protocol::PtModFlags value; value.set_canc(true); value.set_amnd(true); value.set_unused_6(static_cast<std::uint8_t>(1)); return value; }());
+    message->set_pt_mod_flags([] { protocol::PtModFlags value; value.set_canc(true); value.set_amnd(true); return value; }());
     return message;
 }
 
@@ -244,7 +244,7 @@ std::unique_ptr<protocol::Message> build_StatisticsMessage() {
     message->set_statistic_type(protocol::StatisticType::ClosingPrice);
     message->set_price(protocol::Decimal(6, -8));
     message->set_open_close_price_indicator(protocol::OpenClosePriceIndicator::Ut);
-    message->set_statistics_reserved([] { protocol::StatisticsReserved value; value.set_unused_8(static_cast<std::uint8_t>(1)); return value; }());
+    message->set_statistics_reserved([] { protocol::StatisticsReserved value; return value; }());
     return message;
 }
 
@@ -369,16 +369,8 @@ int check_SymbolStatusMessage(const protocol::Message* read) {
         std::printf("FAIL SymbolStatusMessage: trading_status does not read as it was written\n");
         ++failures;
     }
-    if (!(message->symbol_status_flags().unused_5() == static_cast<std::uint8_t>(1))) {
-        std::printf("FAIL SymbolStatusMessage: symbol_status_flags.unused_5 does not read as it was written\n");
-        ++failures;
-    }
     if (!(message->symbol_status_flags().firm_quote() == true)) {
         std::printf("FAIL SymbolStatusMessage: symbol_status_flags.firm_quote does not read as it was written\n");
-        ++failures;
-    }
-    if (!(message->symbol_status_flags().unused_2() == static_cast<std::uint8_t>(1))) {
-        std::printf("FAIL SymbolStatusMessage: symbol_status_flags.unused_2 does not read as it was written\n");
         ++failures;
     }
     if (!(message->reason() == std::string("HIJ"))) {
@@ -434,24 +426,12 @@ int check_AddOrderMessage(const protocol::Message* read) {
         std::printf("FAIL AddOrderMessage: price does not read as it was written\n");
         ++failures;
     }
-    if (!(message->add_order_flags().unused_4() == static_cast<std::uint8_t>(1))) {
-        std::printf("FAIL AddOrderMessage: add_order_flags.unused_4 does not read as it was written\n");
-        ++failures;
-    }
     if (!(message->add_order_flags().market_order() == true)) {
         std::printf("FAIL AddOrderMessage: add_order_flags.market_order does not read as it was written\n");
         ++failures;
     }
-    if (!(message->add_order_flags().unused_1() == true)) {
-        std::printf("FAIL AddOrderMessage: add_order_flags.unused_1 does not read as it was written\n");
-        ++failures;
-    }
     if (!(message->add_order_flags().private_rfq() == true)) {
         std::printf("FAIL AddOrderMessage: add_order_flags.private_rfq does not read as it was written\n");
-        ++failures;
-    }
-    if (!(message->add_order_flags().second_unused_1() == true)) {
-        std::printf("FAIL AddOrderMessage: add_order_flags.second_unused_1 does not read as it was written\n");
         ++failures;
     }
     return failures;
@@ -495,20 +475,12 @@ int check_AddAttributedOrderMessage(const protocol::Message* read) {
         std::printf("FAIL AddAttributedOrderMessage: attribution does not read as it was written\n");
         ++failures;
     }
-    if (!(message->add_attributed_order_flags().unused_4() == static_cast<std::uint8_t>(1))) {
-        std::printf("FAIL AddAttributedOrderMessage: add_attributed_order_flags.unused_4 does not read as it was written\n");
-        ++failures;
-    }
     if (!(message->add_attributed_order_flags().named_market_order() == true)) {
         std::printf("FAIL AddAttributedOrderMessage: add_attributed_order_flags.named_market_order does not read as it was written\n");
         ++failures;
     }
     if (!(message->add_attributed_order_flags().firm_quote() == true)) {
         std::printf("FAIL AddAttributedOrderMessage: add_attributed_order_flags.firm_quote does not read as it was written\n");
-        ++failures;
-    }
-    if (!(message->add_attributed_order_flags().unused_2() == static_cast<std::uint8_t>(1))) {
-        std::printf("FAIL AddAttributedOrderMessage: add_attributed_order_flags.unused_2 does not read as it was written\n");
         ++failures;
     }
     return failures;
@@ -532,16 +504,8 @@ int check_OrderDeletedMessage(const protocol::Message* read) {
         std::printf("FAIL OrderDeletedMessage: order_id does not read as it was written\n");
         ++failures;
     }
-    if (!(message->order_deleted_flags().unused_5() == static_cast<std::uint8_t>(1))) {
-        std::printf("FAIL OrderDeletedMessage: order_deleted_flags.unused_5 does not read as it was written\n");
-        ++failures;
-    }
     if (!(message->order_deleted_flags().firm_quote() == true)) {
         std::printf("FAIL OrderDeletedMessage: order_deleted_flags.firm_quote does not read as it was written\n");
-        ++failures;
-    }
-    if (!(message->order_deleted_flags().unused_2() == static_cast<std::uint8_t>(1))) {
-        std::printf("FAIL OrderDeletedMessage: order_deleted_flags.unused_2 does not read as it was written\n");
         ++failures;
     }
     if (!(message->instrument_id() == static_cast<std::uint32_t>(4))) {
@@ -581,16 +545,8 @@ int check_OrderModifiedMessage(const protocol::Message* read) {
         std::printf("FAIL OrderModifiedMessage: order_modified_flags.priority_flag does not read as it was written\n");
         ++failures;
     }
-    if (!(message->order_modified_flags().unused_4() == static_cast<std::uint8_t>(1))) {
-        std::printf("FAIL OrderModifiedMessage: order_modified_flags.unused_4 does not read as it was written\n");
-        ++failures;
-    }
     if (!(message->order_modified_flags().firm_quote() == true)) {
         std::printf("FAIL OrderModifiedMessage: order_modified_flags.firm_quote does not read as it was written\n");
-        ++failures;
-    }
-    if (!(message->order_modified_flags().unused_2() == static_cast<std::uint8_t>(1))) {
-        std::printf("FAIL OrderModifiedMessage: order_modified_flags.unused_2 does not read as it was written\n");
         ++failures;
     }
     return failures;
@@ -614,20 +570,12 @@ int check_OrderBookClearMessage(const protocol::Message* read) {
         std::printf("FAIL OrderBookClearMessage: instrument_id does not read as it was written\n");
         ++failures;
     }
-    if (!(message->order_book_clear_flags().unused_5() == static_cast<std::uint8_t>(1))) {
-        std::printf("FAIL OrderBookClearMessage: order_book_clear_flags.unused_5 does not read as it was written\n");
-        ++failures;
-    }
     if (!(message->order_book_clear_flags().firm_quote() == true)) {
         std::printf("FAIL OrderBookClearMessage: order_book_clear_flags.firm_quote does not read as it was written\n");
         ++failures;
     }
     if (!(message->order_book_clear_flags().private_rfq() == true)) {
         std::printf("FAIL OrderBookClearMessage: order_book_clear_flags.private_rfq does not read as it was written\n");
-        ++failures;
-    }
-    if (!(message->order_book_clear_flags().unused_1() == true)) {
-        std::printf("FAIL OrderBookClearMessage: order_book_clear_flags.unused_1 does not read as it was written\n");
         ++failures;
     }
     return failures;
@@ -749,10 +697,6 @@ int check_TradeMessage(const protocol::Message* read) {
         std::printf("FAIL TradeMessage: pt_mod_flags.amnd does not read as it was written\n");
         ++failures;
     }
-    if (!(message->pt_mod_flags().unused_6() == static_cast<std::uint8_t>(1))) {
-        std::printf("FAIL TradeMessage: pt_mod_flags.unused_6 does not read as it was written\n");
-        ++failures;
-    }
     return failures;
 }
 
@@ -796,10 +740,6 @@ int check_AuctionTradeMessage(const protocol::Message* read) {
     }
     if (!(message->pt_mod_flags().amnd() == true)) {
         std::printf("FAIL AuctionTradeMessage: pt_mod_flags.amnd does not read as it was written\n");
-        ++failures;
-    }
-    if (!(message->pt_mod_flags().unused_6() == static_cast<std::uint8_t>(1))) {
-        std::printf("FAIL AuctionTradeMessage: pt_mod_flags.unused_6 does not read as it was written\n");
         ++failures;
     }
     return failures;
@@ -866,10 +806,6 @@ int check_StatisticsMessage(const protocol::Message* read) {
     }
     if (!(message->open_close_price_indicator() == protocol::OpenClosePriceIndicator::Ut)) {
         std::printf("FAIL StatisticsMessage: open_close_price_indicator does not read as it was written\n");
-        ++failures;
-    }
-    if (!(message->statistics_reserved().unused_8() == static_cast<std::uint8_t>(1))) {
-        std::printf("FAIL StatisticsMessage: statistics_reserved.unused_8 does not read as it was written\n");
         ++failures;
     }
     return failures;

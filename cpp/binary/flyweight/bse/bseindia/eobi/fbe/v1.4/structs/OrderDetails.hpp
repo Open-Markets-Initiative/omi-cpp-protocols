@@ -38,7 +38,7 @@ class OrderDetails {
 
     std::span<const std::byte, 7> pad_7() const { return bytes_.subspan(17).template first<7>(); }
 
-    Decimal price() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(24))), -6); }
+    Decimal price() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(24))), -8); }
 
     void print(std::ostream& out) const {
         out << "OrderDetails{";

@@ -8,9 +8,6 @@ namespace databento::marketdata::normalized::dbn::v3 {
 
 Flags::Flags(std::uint8_t raw) : raw_(raw) {}
 
-bool Flags::reserved_flag() const { return (raw_ & static_cast<std::uint8_t>(0x1)) != 0; }
-void Flags::set_reserved_flag(bool value) { raw_ = static_cast<std::uint8_t>(value ? (raw_ | static_cast<std::uint8_t>(0x1)) : (raw_ & ~static_cast<std::uint8_t>(0x1))); }
-
 bool Flags::publisher_specific() const { return (raw_ & static_cast<std::uint8_t>(0x2)) != 0; }
 void Flags::set_publisher_specific(bool value) { raw_ = static_cast<std::uint8_t>(value ? (raw_ | static_cast<std::uint8_t>(0x2)) : (raw_ & ~static_cast<std::uint8_t>(0x2))); }
 
@@ -53,9 +50,7 @@ std::size_t Flags::encoded_size() const {
 
 void Flags::print(std::ostream& out) const {
     out << "Flags{";
-    out << "reserved_flag=";
-    out << (reserved_flag() ? "true" : "false");
-    out << ", publisher_specific=";
+    out << "publisher_specific=";
     out << (publisher_specific() ? "true" : "false");
     out << ", maybe_bad_book=";
     out << (maybe_bad_book() ? "true" : "false");

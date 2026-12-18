@@ -107,7 +107,7 @@ struct Reader {
         values[entry + ".categorypayload.administrativemessage.administrativemessagepayload.symbolreferencedatamessage.participantreferencenumber"] = canonical::number(message.fields.participant_reference_number.get().value());
         values[entry + ".categorypayload.administrativemessage.administrativemessagepayload.symbolreferencedatamessage.securitysymbol"] = canonical::text(std::string(message.fields.security_symbol.get().value()), ' ', false);
         values[entry + ".categorypayload.administrativemessage.administrativemessagepayload.symbolreferencedatamessage.priorsecuritysymbol"] = canonical::text(std::string(message.fields.prior_security_symbol.get().value()), ' ', false);
-        values[entry + ".categorypayload.administrativemessage.administrativemessagepayload.symbolreferencedatamessage.primarylistingmarketparticipantid"] = canonical::text(canonical::character(message.fields.primary_listing_market_participant_id.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.administrativemessage.administrativemessagepayload.symbolreferencedatamessage.primarylistingmarketparticipantid"] = canonical::text(canonical::character(message.fields.primary_listing_market_participant_id.get().value()));
         values[entry + ".categorypayload.administrativemessage.administrativemessagepayload.symbolreferencedatamessage.primarylistingmarketpreviousclosingprice"] = canonical::scaled(message.fields.primary_listing_market_previous_closing_price.get().value(), -6);
         values[entry + ".categorypayload.administrativemessage.administrativemessagepayload.symbolreferencedatamessage.consolidatedclosingprice"] = canonical::scaled(message.fields.consolidated_closing_price.get().value(), -6);
         values[entry + ".categorypayload.administrativemessage.administrativemessagepayload.symbolreferencedatamessage.roundlotsize"] = canonical::number(message.fields.round_lot_size.get().value());
@@ -117,8 +117,8 @@ struct Reader {
         values[entry + ".categorypayload.administrativemessage.administrativemessagepayload.symbolreferencedatamessage.test"] = canonical::text(canonical::character(message.fields.test.get().value()));
         values[entry + ".categorypayload.administrativemessage.administrativemessagepayload.symbolreferencedatamessage.ipo"] = canonical::text(canonical::character(message.fields.ipo.get().value()));
         values[entry + ".categorypayload.administrativemessage.administrativemessagepayload.symbolreferencedatamessage.financialstatusindicator"] = canonical::text(canonical::character(message.fields.financial_status_indicator.get().value()));
-        values[entry + ".categorypayload.administrativemessage.administrativemessagepayload.symbolreferencedatamessage.shortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.short_sale_restriction_indicator.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.administrativemessage.administrativemessagepayload.symbolreferencedatamessage.haltreason"] = canonical::text(canonical::character(message.fields.halt_reason.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.administrativemessage.administrativemessagepayload.symbolreferencedatamessage.shortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.short_sale_restriction_indicator.get().value()));
+        values[entry + ".categorypayload.administrativemessage.administrativemessagepayload.symbolreferencedatamessage.haltreason"] = canonical::text(canonical::character(message.fields.halt_reason.get().value()));
         values[entry + ".categorypayload.administrativemessage.administrativemessagepayload.symbolreferencedatamessage.instrumenttype"] = canonical::text(canonical::character(message.fields.instrument_type.get().value()));
     }
 
@@ -245,7 +245,7 @@ struct Reader {
         values[entry + ".categorypayload.marketstatusmessage.marketstatusmessagepayload.marketwidecircuitbreakerstatusmessage.messageid"] = canonical::number(message.fields.message_id.get().value());
         values[entry + ".categorypayload.marketstatusmessage.marketstatusmessagepayload.marketwidecircuitbreakerstatusmessage.transactionid"] = canonical::number(message.fields.transaction_id.get().value());
         values[entry + ".categorypayload.marketstatusmessage.marketstatusmessagepayload.marketwidecircuitbreakerstatusmessage.participantreferencenumber"] = canonical::number(message.fields.participant_reference_number.get().value());
-        values[entry + ".categorypayload.marketstatusmessage.marketstatusmessagepayload.marketwidecircuitbreakerstatusmessage.marketwidecircuitbreakerlevelindicator"] = canonical::text(canonical::character(message.fields.market_wide_circuit_breaker_level_indicator.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.marketstatusmessage.marketstatusmessagepayload.marketwidecircuitbreakerstatusmessage.marketwidecircuitbreakerlevelindicator"] = canonical::text(canonical::character(message.fields.market_wide_circuit_breaker_level_indicator.get().value()));
     }
 
     void on_message(const protocol::approximate_adjusted_volume_market_center_message& message, std::uint64_t, const protocol::block_header&) {
@@ -327,7 +327,11 @@ struct Reader {
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecorrectionmessage.correctedstopstockindicator"] = canonical::text(canonical::character(message.fields.corrected_stop_stock_indicator.get().value()));
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecorrectionmessage.correctedtradethroughexemptindicator"] = canonical::text(canonical::character(message.fields.corrected_trade_through_exempt_indicator.get().value()));
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecorrectionmessage.correctedshortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.corrected_short_sale_restriction_indicator.get().value()));
-        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecorrectionmessage.tradereportingfacilityid"] = canonical::text(canonical::character(message.fields.trade_reporting_facility_id.get().value()), {std::string_view(" ", 1)});
+        if (const auto corrected_prior_day_trade_date_and_time_held = message.fields.corrected_prior_day_trade_date_and_time.get()) {
+            values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecorrectionmessage.correctedpriordaytradedateandtime.seconds"] = canonical::number(corrected_prior_day_trade_date_and_time_held->seconds.get().value());
+            values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecorrectionmessage.correctedpriordaytradedateandtime.nanoseconds"] = canonical::number(corrected_prior_day_trade_date_and_time_held->nanoseconds.get().value());
+        }
+        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecorrectionmessage.tradereportingfacilityid"] = canonical::text(canonical::character(message.fields.trade_reporting_facility_id.get().value()));
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecorrectionmessage.originalsalecondition"] = canonical::text(std::string(message.fields.original_sale_condition.get().value()), ' ', false);
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecorrectionmessage.originaltradeprice"] = canonical::scaled(message.fields.original_trade_price.get().value(), -6);
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecorrectionmessage.originaltradevolume"] = canonical::number(message.fields.original_trade_volume.get().value());
@@ -335,6 +339,10 @@ struct Reader {
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecorrectionmessage.originalstopstockindicator"] = canonical::text(canonical::character(message.fields.original_stop_stock_indicator.get().value()));
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecorrectionmessage.originaltradethroughexemptindicator"] = canonical::text(canonical::character(message.fields.original_trade_through_exempt_indicator.get().value()));
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecorrectionmessage.originalshortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.original_short_sale_restriction_indicator.get().value()));
+        if (const auto original_prior_day_trade_date_and_time_held = message.fields.original_prior_day_trade_date_and_time.get()) {
+            values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecorrectionmessage.originalpriordaytradedateandtime.seconds"] = canonical::number(original_prior_day_trade_date_and_time_held->seconds.get().value());
+            values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecorrectionmessage.originalpriordaytradedateandtime.nanoseconds"] = canonical::number(original_prior_day_trade_date_and_time_held->nanoseconds.get().value());
+        }
     }
 
     void on_message(const protocol::prior_day_trade_message& message, std::uint64_t, const protocol::block_header&) {
@@ -350,17 +358,21 @@ struct Reader {
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytrademessage.participantreferencenumber"] = canonical::number(message.fields.participant_reference_number.get().value());
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytrademessage.securitysymbol"] = canonical::text(std::string(message.fields.security_symbol.get().value()), ' ', false);
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytrademessage.instrumenttype"] = canonical::text(canonical::character(message.fields.instrument_type.get().value()));
-        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytrademessage.salecondition4.category1"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_1.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytrademessage.salecondition4.category2"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_2.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytrademessage.salecondition4.category3"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_3.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytrademessage.salecondition4.category4"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_4.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytrademessage.salecondition4.category1"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_1.get().value()));
+        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytrademessage.salecondition4.category2"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_2.get().value()));
+        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytrademessage.salecondition4.category3"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_3.get().value()));
+        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytrademessage.salecondition4.category4"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_4.get().value()));
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytrademessage.tradeprice"] = canonical::scaled(message.fields.trade_price.get().value(), -6);
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytrademessage.tradevolume"] = canonical::number(message.fields.trade_volume.get().value());
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytrademessage.sellerssaledays"] = canonical::number(message.fields.sellers_sale_days.get().value());
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytrademessage.stopstockindicator"] = canonical::text(canonical::character(message.fields.stop_stock_indicator.get().value()));
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytrademessage.tradethroughexemptindicator"] = canonical::text(canonical::character(message.fields.trade_through_exempt_indicator.get().value()));
-        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytrademessage.shortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.short_sale_restriction_indicator.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytrademessage.tradereportingfacilityid"] = canonical::text(canonical::character(message.fields.trade_reporting_facility_id.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytrademessage.shortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.short_sale_restriction_indicator.get().value()));
+        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytrademessage.tradereportingfacilityid"] = canonical::text(canonical::character(message.fields.trade_reporting_facility_id.get().value()));
+        if (const auto prior_day_trade_date_and_time_held = message.fields.prior_day_trade_date_and_time.get()) {
+            values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytrademessage.priordaytradedateandtime.seconds"] = canonical::number(prior_day_trade_date_and_time_held->seconds.get().value());
+            values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytrademessage.priordaytradedateandtime.nanoseconds"] = canonical::number(prior_day_trade_date_and_time_held->nanoseconds.get().value());
+        }
     }
 
     void on_message(const protocol::prior_day_trade_cancel_error_message& message, std::uint64_t, const protocol::block_header&) {
@@ -376,17 +388,21 @@ struct Reader {
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecancelerrormessage.participantreferencenumber"] = canonical::number(message.fields.participant_reference_number.get().value());
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecancelerrormessage.securitysymbol"] = canonical::text(std::string(message.fields.security_symbol.get().value()), ' ', false);
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecancelerrormessage.instrumenttype"] = canonical::text(canonical::character(message.fields.instrument_type.get().value()));
-        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecancelerrormessage.salecondition4.category1"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_1.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecancelerrormessage.salecondition4.category2"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_2.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecancelerrormessage.salecondition4.category3"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_3.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecancelerrormessage.salecondition4.category4"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_4.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecancelerrormessage.salecondition4.category1"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_1.get().value()));
+        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecancelerrormessage.salecondition4.category2"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_2.get().value()));
+        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecancelerrormessage.salecondition4.category3"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_3.get().value()));
+        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecancelerrormessage.salecondition4.category4"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_4.get().value()));
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecancelerrormessage.tradeprice"] = canonical::scaled(message.fields.trade_price.get().value(), -6);
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecancelerrormessage.tradevolume"] = canonical::number(message.fields.trade_volume.get().value());
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecancelerrormessage.sellerssaledays"] = canonical::number(message.fields.sellers_sale_days.get().value());
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecancelerrormessage.stopstockindicator"] = canonical::text(canonical::character(message.fields.stop_stock_indicator.get().value()));
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecancelerrormessage.tradethroughexemptindicator"] = canonical::text(canonical::character(message.fields.trade_through_exempt_indicator.get().value()));
-        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecancelerrormessage.shortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.short_sale_restriction_indicator.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecancelerrormessage.tradereportingfacilityid"] = canonical::text(canonical::character(message.fields.trade_reporting_facility_id.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecancelerrormessage.shortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.short_sale_restriction_indicator.get().value()));
+        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecancelerrormessage.tradereportingfacilityid"] = canonical::text(canonical::character(message.fields.trade_reporting_facility_id.get().value()));
+        if (const auto prior_day_trade_date_and_time_held = message.fields.prior_day_trade_date_and_time.get()) {
+            values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecancelerrormessage.priordaytradedateandtime.seconds"] = canonical::number(prior_day_trade_date_and_time_held->seconds.get().value());
+            values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecancelerrormessage.priordaytradedateandtime.nanoseconds"] = canonical::number(prior_day_trade_date_and_time_held->nanoseconds.get().value());
+        }
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.priordaytradecancelerrormessage.cancelerroraction"] = canonical::text(canonical::character(message.fields.cancel_error_action.get().value()));
     }
 
@@ -410,7 +426,11 @@ struct Reader {
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecorrectionmessage.correctedstopstockindicator"] = canonical::text(canonical::character(message.fields.corrected_stop_stock_indicator.get().value()));
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecorrectionmessage.correctedtradethroughexemptindicator"] = canonical::text(canonical::character(message.fields.corrected_trade_through_exempt_indicator.get().value()));
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecorrectionmessage.correctedshortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.corrected_short_sale_restriction_indicator.get().value()));
-        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecorrectionmessage.tradereportingfacilityid"] = canonical::text(canonical::character(message.fields.trade_reporting_facility_id.get().value()), {std::string_view(" ", 1)});
+        if (const auto corrected_prior_day_trade_date_and_time_held = message.fields.corrected_prior_day_trade_date_and_time.get()) {
+            values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecorrectionmessage.correctedpriordaytradedateandtime.seconds"] = canonical::number(corrected_prior_day_trade_date_and_time_held->seconds.get().value());
+            values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecorrectionmessage.correctedpriordaytradedateandtime.nanoseconds"] = canonical::number(corrected_prior_day_trade_date_and_time_held->nanoseconds.get().value());
+        }
+        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecorrectionmessage.tradereportingfacilityid"] = canonical::text(canonical::character(message.fields.trade_reporting_facility_id.get().value()));
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecorrectionmessage.originalsalecondition"] = canonical::text(std::string(message.fields.original_sale_condition.get().value()), ' ', false);
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecorrectionmessage.originaltradeprice"] = canonical::scaled(message.fields.original_trade_price.get().value(), -6);
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecorrectionmessage.originalfractionaltradevolume"] = canonical::scaled(message.fields.original_fractional_trade_volume.get().value(), -6);
@@ -418,6 +438,10 @@ struct Reader {
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecorrectionmessage.originalstopstockindicator"] = canonical::text(canonical::character(message.fields.original_stop_stock_indicator.get().value()));
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecorrectionmessage.originaltradethroughexemptindicator"] = canonical::text(canonical::character(message.fields.original_trade_through_exempt_indicator.get().value()));
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecorrectionmessage.originalshortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.original_short_sale_restriction_indicator.get().value()));
+        if (const auto original_prior_day_trade_date_and_time_held = message.fields.original_prior_day_trade_date_and_time.get()) {
+            values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecorrectionmessage.originalpriordaytradedateandtime.seconds"] = canonical::number(original_prior_day_trade_date_and_time_held->seconds.get().value());
+            values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecorrectionmessage.originalpriordaytradedateandtime.nanoseconds"] = canonical::number(original_prior_day_trade_date_and_time_held->nanoseconds.get().value());
+        }
     }
 
     void on_message(const protocol::fractional_prior_day_trade_message& message, std::uint64_t, const protocol::block_header&) {
@@ -433,17 +457,21 @@ struct Reader {
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytrademessage.participantreferencenumber"] = canonical::number(message.fields.participant_reference_number.get().value());
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytrademessage.securitysymbol"] = canonical::text(std::string(message.fields.security_symbol.get().value()), ' ', false);
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytrademessage.instrumenttype"] = canonical::text(canonical::character(message.fields.instrument_type.get().value()));
-        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytrademessage.salecondition4.category1"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_1.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytrademessage.salecondition4.category2"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_2.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytrademessage.salecondition4.category3"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_3.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytrademessage.salecondition4.category4"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_4.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytrademessage.salecondition4.category1"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_1.get().value()));
+        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytrademessage.salecondition4.category2"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_2.get().value()));
+        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytrademessage.salecondition4.category3"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_3.get().value()));
+        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytrademessage.salecondition4.category4"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_4.get().value()));
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytrademessage.tradeprice"] = canonical::scaled(message.fields.trade_price.get().value(), -6);
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytrademessage.fractionaltradevolume"] = canonical::scaled(message.fields.fractional_trade_volume.get().value(), -6);
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytrademessage.sellerssaledays"] = canonical::number(message.fields.sellers_sale_days.get().value());
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytrademessage.stopstockindicator"] = canonical::text(canonical::character(message.fields.stop_stock_indicator.get().value()));
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytrademessage.tradethroughexemptindicator"] = canonical::text(canonical::character(message.fields.trade_through_exempt_indicator.get().value()));
-        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytrademessage.shortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.short_sale_restriction_indicator.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytrademessage.tradereportingfacilityid"] = canonical::text(canonical::character(message.fields.trade_reporting_facility_id.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytrademessage.shortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.short_sale_restriction_indicator.get().value()));
+        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytrademessage.tradereportingfacilityid"] = canonical::text(canonical::character(message.fields.trade_reporting_facility_id.get().value()));
+        if (const auto prior_day_trade_date_and_time_held = message.fields.prior_day_trade_date_and_time.get()) {
+            values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytrademessage.priordaytradedateandtime.seconds"] = canonical::number(prior_day_trade_date_and_time_held->seconds.get().value());
+            values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytrademessage.priordaytradedateandtime.nanoseconds"] = canonical::number(prior_day_trade_date_and_time_held->nanoseconds.get().value());
+        }
     }
 
     void on_message(const protocol::fractional_prior_day_trade_cancel_error_message& message, std::uint64_t, const protocol::block_header&) {
@@ -459,17 +487,21 @@ struct Reader {
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecancelerrormessage.participantreferencenumber"] = canonical::number(message.fields.participant_reference_number.get().value());
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecancelerrormessage.securitysymbol"] = canonical::text(std::string(message.fields.security_symbol.get().value()), ' ', false);
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecancelerrormessage.instrumenttype"] = canonical::text(canonical::character(message.fields.instrument_type.get().value()));
-        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecancelerrormessage.salecondition4.category1"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_1.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecancelerrormessage.salecondition4.category2"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_2.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecancelerrormessage.salecondition4.category3"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_3.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecancelerrormessage.salecondition4.category4"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_4.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecancelerrormessage.salecondition4.category1"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_1.get().value()));
+        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecancelerrormessage.salecondition4.category2"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_2.get().value()));
+        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecancelerrormessage.salecondition4.category3"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_3.get().value()));
+        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecancelerrormessage.salecondition4.category4"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_4.get().value()));
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecancelerrormessage.tradeprice"] = canonical::scaled(message.fields.trade_price.get().value(), -6);
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecancelerrormessage.fractionaltradevolume"] = canonical::scaled(message.fields.fractional_trade_volume.get().value(), -6);
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecancelerrormessage.sellerssaledays"] = canonical::number(message.fields.sellers_sale_days.get().value());
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecancelerrormessage.stopstockindicator"] = canonical::text(canonical::character(message.fields.stop_stock_indicator.get().value()));
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecancelerrormessage.tradethroughexemptindicator"] = canonical::text(canonical::character(message.fields.trade_through_exempt_indicator.get().value()));
-        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecancelerrormessage.shortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.short_sale_restriction_indicator.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecancelerrormessage.tradereportingfacilityid"] = canonical::text(canonical::character(message.fields.trade_reporting_facility_id.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecancelerrormessage.shortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.short_sale_restriction_indicator.get().value()));
+        values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecancelerrormessage.tradereportingfacilityid"] = canonical::text(canonical::character(message.fields.trade_reporting_facility_id.get().value()));
+        if (const auto prior_day_trade_date_and_time_held = message.fields.prior_day_trade_date_and_time.get()) {
+            values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecancelerrormessage.priordaytradedateandtime.seconds"] = canonical::number(prior_day_trade_date_and_time_held->seconds.get().value());
+            values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecancelerrormessage.priordaytradedateandtime.nanoseconds"] = canonical::number(prior_day_trade_date_and_time_held->nanoseconds.get().value());
+        }
         values[entry + ".categorypayload.priordaymessage.priordaymessagepayload.fractionalpriordaytradecancelerrormessage.cancelerroraction"] = canonical::text(canonical::character(message.fields.cancel_error_action.get().value()));
     }
 
@@ -489,8 +521,8 @@ struct Reader {
         values[entry + ".categorypayload.summarymessage.summarymessagepayload.consolidatedstartofdaysummarymessage.summaryparticipantid"] = canonical::text(canonical::character(message.fields.summary_participant_id.get().value()));
         values[entry + ".categorypayload.summarymessage.summarymessagepayload.consolidatedstartofdaysummarymessage.previousclosepricedate"] = (message.fields.previous_close_price_date.get().has_value() ? canonical::number(message.fields.previous_close_price_date.get().value()) : canonical::absent());
         values[entry + ".categorypayload.summarymessage.summarymessagepayload.consolidatedstartofdaysummarymessage.previouscloseprice"] = canonical::scaled(message.fields.previous_close_price.get().value(), -6);
-        values[entry + ".categorypayload.summarymessage.summarymessagepayload.consolidatedstartofdaysummarymessage.shortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.short_sale_restriction_indicator.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.summarymessage.summarymessagepayload.consolidatedstartofdaysummarymessage.primarylistingmarketparticipantid"] = canonical::text(canonical::character(message.fields.primary_listing_market_participant_id.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.summarymessage.summarymessagepayload.consolidatedstartofdaysummarymessage.shortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.short_sale_restriction_indicator.get().value()));
+        values[entry + ".categorypayload.summarymessage.summarymessagepayload.consolidatedstartofdaysummarymessage.primarylistingmarketparticipantid"] = canonical::text(canonical::character(message.fields.primary_listing_market_participant_id.get().value()));
         values[entry + ".categorypayload.summarymessage.summarymessagepayload.consolidatedstartofdaysummarymessage.financialstatusindicator"] = canonical::text(canonical::character(message.fields.financial_status_indicator.get().value()));
         values[entry + ".categorypayload.summarymessage.summarymessagepayload.consolidatedstartofdaysummarymessage.numberofparticipants"] = canonical::number(message.fields.number_of_participants.get().value());
     }
@@ -532,8 +564,8 @@ struct Reader {
         values[entry + ".categorypayload.summarymessage.summarymessagepayload.consolidatedendofdaysummarymessage.highprice"] = canonical::scaled(message.fields.high_price.get().value(), -6);
         values[entry + ".categorypayload.summarymessage.summarymessagepayload.consolidatedendofdaysummarymessage.lowprice"] = canonical::scaled(message.fields.low_price.get().value(), -6);
         values[entry + ".categorypayload.summarymessage.summarymessagepayload.consolidatedendofdaysummarymessage.totalvolume"] = canonical::number(message.fields.total_volume.get().value());
-        values[entry + ".categorypayload.summarymessage.summarymessagepayload.consolidatedendofdaysummarymessage.shortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.short_sale_restriction_indicator.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.summarymessage.summarymessagepayload.consolidatedendofdaysummarymessage.primarylistingmarketparticipantid"] = canonical::text(canonical::character(message.fields.primary_listing_market_participant_id.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.summarymessage.summarymessagepayload.consolidatedendofdaysummarymessage.shortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.short_sale_restriction_indicator.get().value()));
+        values[entry + ".categorypayload.summarymessage.summarymessagepayload.consolidatedendofdaysummarymessage.primarylistingmarketparticipantid"] = canonical::text(canonical::character(message.fields.primary_listing_market_participant_id.get().value()));
         values[entry + ".categorypayload.summarymessage.summarymessagepayload.consolidatedendofdaysummarymessage.financialstatusindicator"] = canonical::text(canonical::character(message.fields.financial_status_indicator.get().value()));
         values[entry + ".categorypayload.summarymessage.summarymessagepayload.consolidatedendofdaysummarymessage.numberofparticipants"] = canonical::number(message.fields.number_of_participants.get().value());
     }
@@ -557,8 +589,8 @@ struct Reader {
         values[entry + ".categorypayload.summarymessage.summarymessagepayload.fractionalconsolidatedendofdaysummarymessage.highprice"] = canonical::scaled(message.fields.high_price.get().value(), -6);
         values[entry + ".categorypayload.summarymessage.summarymessagepayload.fractionalconsolidatedendofdaysummarymessage.lowprice"] = canonical::scaled(message.fields.low_price.get().value(), -6);
         values[entry + ".categorypayload.summarymessage.summarymessagepayload.fractionalconsolidatedendofdaysummarymessage.fractionaltotalvolume"] = canonical::scaled(message.fields.fractional_total_volume.get().value(), -6);
-        values[entry + ".categorypayload.summarymessage.summarymessagepayload.fractionalconsolidatedendofdaysummarymessage.shortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.short_sale_restriction_indicator.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.summarymessage.summarymessagepayload.fractionalconsolidatedendofdaysummarymessage.primarylistingmarketparticipantid"] = canonical::text(canonical::character(message.fields.primary_listing_market_participant_id.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.summarymessage.summarymessagepayload.fractionalconsolidatedendofdaysummarymessage.shortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.short_sale_restriction_indicator.get().value()));
+        values[entry + ".categorypayload.summarymessage.summarymessagepayload.fractionalconsolidatedendofdaysummarymessage.primarylistingmarketparticipantid"] = canonical::text(canonical::character(message.fields.primary_listing_market_participant_id.get().value()));
         values[entry + ".categorypayload.summarymessage.summarymessagepayload.fractionalconsolidatedendofdaysummarymessage.financialstatusindicator"] = canonical::text(canonical::character(message.fields.financial_status_indicator.get().value()));
         values[entry + ".categorypayload.summarymessage.summarymessagepayload.fractionalconsolidatedendofdaysummarymessage.numberofparticipants"] = canonical::number(message.fields.number_of_participants.get().value());
     }
@@ -583,7 +615,7 @@ struct Reader {
         values[entry + ".categorypayload.summarymessage.summarymessagepayload.participantendofdaysummarymessage.lowprice"] = canonical::scaled(message.fields.low_price.get().value(), -6);
         values[entry + ".categorypayload.summarymessage.summarymessagepayload.participantendofdaysummarymessage.openprice"] = canonical::scaled(message.fields.open_price.get().value(), -6);
         values[entry + ".categorypayload.summarymessage.summarymessagepayload.participantendofdaysummarymessage.totalvolume"] = canonical::number(message.fields.total_volume.get().value());
-        values[entry + ".categorypayload.summarymessage.summarymessagepayload.participantendofdaysummarymessage.tick"] = canonical::text(canonical::character(message.fields.tick.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.summarymessage.summarymessagepayload.participantendofdaysummarymessage.tick"] = canonical::text(canonical::character(message.fields.tick.get().value()));
     }
 
     void on_message(const protocol::fractional_participant_end_of_day_summary_message& message, std::uint64_t, const protocol::block_header&) {
@@ -606,7 +638,7 @@ struct Reader {
         values[entry + ".categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.lowprice"] = canonical::scaled(message.fields.low_price.get().value(), -6);
         values[entry + ".categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.openprice"] = canonical::scaled(message.fields.open_price.get().value(), -6);
         values[entry + ".categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.fractionaltotalvolume"] = canonical::scaled(message.fields.fractional_total_volume.get().value(), -6);
-        values[entry + ".categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.tick"] = canonical::text(canonical::character(message.fields.tick.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.summarymessage.summarymessagepayload.fractionalparticipantendofdaysummarymessage.tick"] = canonical::text(canonical::character(message.fields.tick.get().value()));
     }
 
     void on_message(const protocol::auction_status_message& message, std::uint64_t, const protocol::block_header&) {
@@ -626,8 +658,8 @@ struct Reader {
         values[entry + ".categorypayload.trademessage.trademessagepayload.auctionstatusmessage.auctioncollarupperthresholdprice"] = canonical::scaled(message.fields.auction_collar_upper_threshold_price.get().value(), -6);
         values[entry + ".categorypayload.trademessage.trademessagepayload.auctionstatusmessage.auctioncollarlowerthresholdprice"] = canonical::scaled(message.fields.auction_collar_lower_threshold_price.get().value(), -6);
         values[entry + ".categorypayload.trademessage.trademessagepayload.auctionstatusmessage.numberofextensions"] = canonical::number(message.fields.number_of_extensions.get().value());
-        values[entry + ".categorypayload.trademessage.trademessagepayload.auctionstatusmessage.shortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.short_sale_restriction_indicator.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.trademessage.trademessagepayload.auctionstatusmessage.primarylistingmarketparticipantid"] = canonical::text(canonical::character(message.fields.primary_listing_market_participant_id.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.trademessage.trademessagepayload.auctionstatusmessage.shortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.short_sale_restriction_indicator.get().value()));
+        values[entry + ".categorypayload.trademessage.trademessagepayload.auctionstatusmessage.primarylistingmarketparticipantid"] = canonical::text(canonical::character(message.fields.primary_listing_market_participant_id.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.auctionstatusmessage.financialstatusindicator"] = canonical::text(canonical::character(message.fields.financial_status_indicator.get().value()));
     }
 
@@ -651,7 +683,11 @@ struct Reader {
         values[entry + ".categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.correctedstopstockindicator"] = canonical::text(canonical::character(message.fields.corrected_stop_stock_indicator.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.correctedtradethroughexemptindicator"] = canonical::text(canonical::character(message.fields.corrected_trade_through_exempt_indicator.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.correctedshortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.corrected_short_sale_restriction_indicator.get().value()));
-        values[entry + ".categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.tradereportingfacilityid"] = canonical::text(canonical::character(message.fields.trade_reporting_facility_id.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.tradereportingfacilityid"] = canonical::text(canonical::character(message.fields.trade_reporting_facility_id.get().value()));
+        if (const auto timestamp_2_held = message.fields.timestamp_2.get()) {
+            values[entry + ".categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.timestamp2.seconds"] = canonical::number(timestamp_2_held->seconds.get().value());
+            values[entry + ".categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.timestamp2.nanoseconds"] = canonical::number(timestamp_2_held->nanoseconds.get().value());
+        }
         values[entry + ".categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.originalparticipantreferencenumber"] = canonical::number(message.fields.original_participant_reference_number.get().value());
         values[entry + ".categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.originalsalecondition"] = canonical::text(std::string(message.fields.original_sale_condition.get().value()), ' ', false);
         values[entry + ".categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.originaltradeprice"] = canonical::scaled(message.fields.original_trade_price.get().value(), -6);
@@ -660,7 +696,7 @@ struct Reader {
         values[entry + ".categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.originalstopstockindicator"] = canonical::text(canonical::character(message.fields.original_stop_stock_indicator.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.originaltradethroughexemptindicator"] = canonical::text(canonical::character(message.fields.original_trade_through_exempt_indicator.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.originalshortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.original_short_sale_restriction_indicator.get().value()));
-        values[entry + ".categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.primarylistingmarketparticipantid"] = canonical::text(canonical::character(message.fields.primary_listing_market_participant_id.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.primarylistingmarketparticipantid"] = canonical::text(canonical::character(message.fields.primary_listing_market_participant_id.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.financialstatusindicator"] = canonical::text(canonical::character(message.fields.financial_status_indicator.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.consolidatedpreviousclosepricedate"] = (message.fields.consolidated_previous_close_price_date.get().has_value() ? canonical::number(message.fields.consolidated_previous_close_price_date.get().value()) : canonical::absent());
         values[entry + ".categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.consolidatedlastparticipantid"] = canonical::text(canonical::character(message.fields.consolidated_last_participant_id.get().value()));
@@ -691,20 +727,24 @@ struct Reader {
         values[entry + ".categorypayload.trademessage.trademessagepayload.longtrademessage.participantreferencenumber"] = canonical::number(message.fields.participant_reference_number.get().value());
         values[entry + ".categorypayload.trademessage.trademessagepayload.longtrademessage.securitysymbol"] = canonical::text(std::string(message.fields.security_symbol.get().value()), ' ', false);
         values[entry + ".categorypayload.trademessage.trademessagepayload.longtrademessage.instrumenttype"] = canonical::text(canonical::character(message.fields.instrument_type.get().value()));
-        values[entry + ".categorypayload.trademessage.trademessagepayload.longtrademessage.salecondition4.category1"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_1.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.trademessage.trademessagepayload.longtrademessage.salecondition4.category2"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_2.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.trademessage.trademessagepayload.longtrademessage.salecondition4.category3"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_3.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.trademessage.trademessagepayload.longtrademessage.salecondition4.category4"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_4.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.trademessage.trademessagepayload.longtrademessage.salecondition4.category1"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_1.get().value()));
+        values[entry + ".categorypayload.trademessage.trademessagepayload.longtrademessage.salecondition4.category2"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_2.get().value()));
+        values[entry + ".categorypayload.trademessage.trademessagepayload.longtrademessage.salecondition4.category3"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_3.get().value()));
+        values[entry + ".categorypayload.trademessage.trademessagepayload.longtrademessage.salecondition4.category4"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_4.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.longtrademessage.tradeprice"] = canonical::scaled(message.fields.trade_price.get().value(), -6);
         values[entry + ".categorypayload.trademessage.trademessagepayload.longtrademessage.tradevolume"] = canonical::number(message.fields.trade_volume.get().value());
         values[entry + ".categorypayload.trademessage.trademessagepayload.longtrademessage.sellerssaledays"] = canonical::number(message.fields.sellers_sale_days.get().value());
         values[entry + ".categorypayload.trademessage.trademessagepayload.longtrademessage.stopstockindicator"] = canonical::text(canonical::character(message.fields.stop_stock_indicator.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.longtrademessage.tradethroughexemptindicator"] = canonical::text(canonical::character(message.fields.trade_through_exempt_indicator.get().value()));
-        values[entry + ".categorypayload.trademessage.trademessagepayload.longtrademessage.tradereportingfacilityid"] = canonical::text(canonical::character(message.fields.trade_reporting_facility_id.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.trademessage.trademessagepayload.longtrademessage.shortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.short_sale_restriction_indicator.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.trademessage.trademessagepayload.longtrademessage.primarylistingmarketparticipantid"] = canonical::text(canonical::character(message.fields.primary_listing_market_participant_id.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.trademessage.trademessagepayload.longtrademessage.tradereportingfacilityid"] = canonical::text(canonical::character(message.fields.trade_reporting_facility_id.get().value()));
+        if (const auto timestamp_2_held = message.fields.timestamp_2.get()) {
+            values[entry + ".categorypayload.trademessage.trademessagepayload.longtrademessage.timestamp2.seconds"] = canonical::number(timestamp_2_held->seconds.get().value());
+            values[entry + ".categorypayload.trademessage.trademessagepayload.longtrademessage.timestamp2.nanoseconds"] = canonical::number(timestamp_2_held->nanoseconds.get().value());
+        }
+        values[entry + ".categorypayload.trademessage.trademessagepayload.longtrademessage.shortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.short_sale_restriction_indicator.get().value()));
+        values[entry + ".categorypayload.trademessage.trademessagepayload.longtrademessage.primarylistingmarketparticipantid"] = canonical::text(canonical::character(message.fields.primary_listing_market_participant_id.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.longtrademessage.financialstatusindicator"] = canonical::text(canonical::character(message.fields.financial_status_indicator.get().value()));
-        values[entry + ".categorypayload.trademessage.trademessagepayload.longtrademessage.heldtradeindicator"] = canonical::text(canonical::character(message.fields.held_trade_indicator.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.trademessage.trademessagepayload.longtrademessage.heldtradeindicator"] = canonical::text(canonical::character(message.fields.held_trade_indicator.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.longtrademessage.consolidatedhighlowlastindicator"] = canonical::text(canonical::character(message.fields.consolidated_high_low_last_indicator.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.longtrademessage.participantopenhighlowlastindicator"] = canonical::text(canonical::character(message.fields.participant_open_high_low_last_indicator.get().value()));
     }
@@ -721,11 +761,11 @@ struct Reader {
         values[entry + ".categorypayload.trademessage.trademessagepayload.shorttrademessage.transactionid"] = canonical::number(message.fields.transaction_id.get().value());
         values[entry + ".categorypayload.trademessage.trademessagepayload.shorttrademessage.participantreferencenumber"] = canonical::number(message.fields.participant_reference_number.get().value());
         values[entry + ".categorypayload.trademessage.trademessagepayload.shorttrademessage.securitysymbol5"] = canonical::text(std::string(message.fields.security_symbol_5.get().value()), ' ', false);
-        values[entry + ".categorypayload.trademessage.trademessagepayload.shorttrademessage.salecondition1"] = canonical::text(canonical::character(message.fields.sale_condition_1.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.trademessage.trademessagepayload.shorttrademessage.saleconditioncategory"] = canonical::text(canonical::character(message.fields.sale_condition_category.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.trademessage.trademessagepayload.shorttrademessage.salecondition1"] = canonical::text(canonical::character(message.fields.sale_condition_1.get().value()));
+        values[entry + ".categorypayload.trademessage.trademessagepayload.shorttrademessage.saleconditioncategory"] = canonical::text(canonical::character(message.fields.sale_condition_category.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.shorttrademessage.tradeprice2"] = canonical::scaled(message.fields.trade_price_2.get().value(), -2);
         values[entry + ".categorypayload.trademessage.trademessagepayload.shorttrademessage.tradevolume2"] = canonical::number(message.fields.trade_volume_2.get().value());
-        values[entry + ".categorypayload.trademessage.trademessagepayload.shorttrademessage.primarylistingmarketparticipantid"] = canonical::text(canonical::character(message.fields.primary_listing_market_participant_id.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.trademessage.trademessagepayload.shorttrademessage.primarylistingmarketparticipantid"] = canonical::text(canonical::character(message.fields.primary_listing_market_participant_id.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.shorttrademessage.consolidatedhighlowlastindicator"] = canonical::text(canonical::character(message.fields.consolidated_high_low_last_indicator.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.shorttrademessage.participantopenhighlowlastindicator"] = canonical::text(canonical::character(message.fields.participant_open_high_low_last_indicator.get().value()));
     }
@@ -743,20 +783,24 @@ struct Reader {
         values[entry + ".categorypayload.trademessage.trademessagepayload.tradecancelerrormessage.participantreferencenumber"] = canonical::number(message.fields.participant_reference_number.get().value());
         values[entry + ".categorypayload.trademessage.trademessagepayload.tradecancelerrormessage.securitysymbol"] = canonical::text(std::string(message.fields.security_symbol.get().value()), ' ', false);
         values[entry + ".categorypayload.trademessage.trademessagepayload.tradecancelerrormessage.instrumenttype"] = canonical::text(canonical::character(message.fields.instrument_type.get().value()));
-        values[entry + ".categorypayload.trademessage.trademessagepayload.tradecancelerrormessage.salecondition4.category1"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_1.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.trademessage.trademessagepayload.tradecancelerrormessage.salecondition4.category2"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_2.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.trademessage.trademessagepayload.tradecancelerrormessage.salecondition4.category3"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_3.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.trademessage.trademessagepayload.tradecancelerrormessage.salecondition4.category4"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_4.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.trademessage.trademessagepayload.tradecancelerrormessage.salecondition4.category1"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_1.get().value()));
+        values[entry + ".categorypayload.trademessage.trademessagepayload.tradecancelerrormessage.salecondition4.category2"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_2.get().value()));
+        values[entry + ".categorypayload.trademessage.trademessagepayload.tradecancelerrormessage.salecondition4.category3"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_3.get().value()));
+        values[entry + ".categorypayload.trademessage.trademessagepayload.tradecancelerrormessage.salecondition4.category4"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_4.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.tradecancelerrormessage.tradeprice"] = canonical::scaled(message.fields.trade_price.get().value(), -6);
         values[entry + ".categorypayload.trademessage.trademessagepayload.tradecancelerrormessage.tradevolume"] = canonical::number(message.fields.trade_volume.get().value());
         values[entry + ".categorypayload.trademessage.trademessagepayload.tradecancelerrormessage.sellerssaledays"] = canonical::number(message.fields.sellers_sale_days.get().value());
         values[entry + ".categorypayload.trademessage.trademessagepayload.tradecancelerrormessage.stopstockindicator"] = canonical::text(canonical::character(message.fields.stop_stock_indicator.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.tradecancelerrormessage.tradethroughexemptindicator"] = canonical::text(canonical::character(message.fields.trade_through_exempt_indicator.get().value()));
-        values[entry + ".categorypayload.trademessage.trademessagepayload.tradecancelerrormessage.tradereportingfacilityid"] = canonical::text(canonical::character(message.fields.trade_reporting_facility_id.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.trademessage.trademessagepayload.tradecancelerrormessage.tradereportingfacilityid"] = canonical::text(canonical::character(message.fields.trade_reporting_facility_id.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.tradecancelerrormessage.originalparticipantreferencenumber"] = canonical::number(message.fields.original_participant_reference_number.get().value());
+        if (const auto timestamp_2_held = message.fields.timestamp_2.get()) {
+            values[entry + ".categorypayload.trademessage.trademessagepayload.tradecancelerrormessage.timestamp2.seconds"] = canonical::number(timestamp_2_held->seconds.get().value());
+            values[entry + ".categorypayload.trademessage.trademessagepayload.tradecancelerrormessage.timestamp2.nanoseconds"] = canonical::number(timestamp_2_held->nanoseconds.get().value());
+        }
         values[entry + ".categorypayload.trademessage.trademessagepayload.tradecancelerrormessage.cancelerroraction"] = canonical::text(canonical::character(message.fields.cancel_error_action.get().value()));
-        values[entry + ".categorypayload.trademessage.trademessagepayload.tradecancelerrormessage.shortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.short_sale_restriction_indicator.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.trademessage.trademessagepayload.tradecancelerrormessage.primarylistingmarketparticipantid"] = canonical::text(canonical::character(message.fields.primary_listing_market_participant_id.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.trademessage.trademessagepayload.tradecancelerrormessage.shortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.short_sale_restriction_indicator.get().value()));
+        values[entry + ".categorypayload.trademessage.trademessagepayload.tradecancelerrormessage.primarylistingmarketparticipantid"] = canonical::text(canonical::character(message.fields.primary_listing_market_participant_id.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.tradecancelerrormessage.financialstatusindicator"] = canonical::text(canonical::character(message.fields.financial_status_indicator.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.tradecancelerrormessage.consolidatedpreviousclosepricedate"] = (message.fields.consolidated_previous_close_price_date.get().has_value() ? canonical::number(message.fields.consolidated_previous_close_price_date.get().value()) : canonical::absent());
         values[entry + ".categorypayload.trademessage.trademessagepayload.tradecancelerrormessage.consolidatedlastparticipantid"] = canonical::text(canonical::character(message.fields.consolidated_last_participant_id.get().value()));
@@ -794,7 +838,11 @@ struct Reader {
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecorrectionmessage.correctedstopstockindicator"] = canonical::text(canonical::character(message.fields.corrected_stop_stock_indicator.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecorrectionmessage.correctedtradethroughexemptindicator"] = canonical::text(canonical::character(message.fields.corrected_trade_through_exempt_indicator.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecorrectionmessage.correctedshortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.corrected_short_sale_restriction_indicator.get().value()));
-        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecorrectionmessage.tradereportingfacilityid"] = canonical::text(canonical::character(message.fields.trade_reporting_facility_id.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecorrectionmessage.tradereportingfacilityid"] = canonical::text(canonical::character(message.fields.trade_reporting_facility_id.get().value()));
+        if (const auto timestamp_2_held = message.fields.timestamp_2.get()) {
+            values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecorrectionmessage.timestamp2.seconds"] = canonical::number(timestamp_2_held->seconds.get().value());
+            values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecorrectionmessage.timestamp2.nanoseconds"] = canonical::number(timestamp_2_held->nanoseconds.get().value());
+        }
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecorrectionmessage.originalparticipantreferencenumber"] = canonical::number(message.fields.original_participant_reference_number.get().value());
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecorrectionmessage.originalsalecondition"] = canonical::text(std::string(message.fields.original_sale_condition.get().value()), ' ', false);
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecorrectionmessage.originaltradeprice"] = canonical::scaled(message.fields.original_trade_price.get().value(), -6);
@@ -803,7 +851,7 @@ struct Reader {
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecorrectionmessage.originalstopstockindicator"] = canonical::text(canonical::character(message.fields.original_stop_stock_indicator.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecorrectionmessage.originaltradethroughexemptindicator"] = canonical::text(canonical::character(message.fields.original_trade_through_exempt_indicator.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecorrectionmessage.originalshortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.original_short_sale_restriction_indicator.get().value()));
-        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecorrectionmessage.primarylistingmarketparticipantid"] = canonical::text(canonical::character(message.fields.primary_listing_market_participant_id.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecorrectionmessage.primarylistingmarketparticipantid"] = canonical::text(canonical::character(message.fields.primary_listing_market_participant_id.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecorrectionmessage.financialstatusindicator"] = canonical::text(canonical::character(message.fields.financial_status_indicator.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecorrectionmessage.consolidatedpreviousclosepricedate"] = (message.fields.consolidated_previous_close_price_date.get().has_value() ? canonical::number(message.fields.consolidated_previous_close_price_date.get().value()) : canonical::absent());
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecorrectionmessage.consolidatedlastparticipantid"] = canonical::text(canonical::character(message.fields.consolidated_last_participant_id.get().value()));
@@ -834,20 +882,24 @@ struct Reader {
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionallongtrademessage.participantreferencenumber"] = canonical::number(message.fields.participant_reference_number.get().value());
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionallongtrademessage.securitysymbol"] = canonical::text(std::string(message.fields.security_symbol.get().value()), ' ', false);
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionallongtrademessage.instrumenttype"] = canonical::text(canonical::character(message.fields.instrument_type.get().value()));
-        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionallongtrademessage.salecondition4.category1"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_1.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionallongtrademessage.salecondition4.category2"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_2.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionallongtrademessage.salecondition4.category3"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_3.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionallongtrademessage.salecondition4.category4"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_4.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionallongtrademessage.salecondition4.category1"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_1.get().value()));
+        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionallongtrademessage.salecondition4.category2"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_2.get().value()));
+        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionallongtrademessage.salecondition4.category3"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_3.get().value()));
+        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionallongtrademessage.salecondition4.category4"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_4.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionallongtrademessage.tradeprice"] = canonical::scaled(message.fields.trade_price.get().value(), -6);
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionallongtrademessage.fractionaltradevolume"] = canonical::scaled(message.fields.fractional_trade_volume.get().value(), -6);
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionallongtrademessage.sellerssaledays"] = canonical::number(message.fields.sellers_sale_days.get().value());
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionallongtrademessage.stopstockindicator"] = canonical::text(canonical::character(message.fields.stop_stock_indicator.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionallongtrademessage.tradethroughexemptindicator"] = canonical::text(canonical::character(message.fields.trade_through_exempt_indicator.get().value()));
-        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionallongtrademessage.tradereportingfacilityid"] = canonical::text(canonical::character(message.fields.trade_reporting_facility_id.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionallongtrademessage.shortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.short_sale_restriction_indicator.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionallongtrademessage.primarylistingmarketparticipantid"] = canonical::text(canonical::character(message.fields.primary_listing_market_participant_id.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionallongtrademessage.tradereportingfacilityid"] = canonical::text(canonical::character(message.fields.trade_reporting_facility_id.get().value()));
+        if (const auto timestamp_2_held = message.fields.timestamp_2.get()) {
+            values[entry + ".categorypayload.trademessage.trademessagepayload.fractionallongtrademessage.timestamp2.seconds"] = canonical::number(timestamp_2_held->seconds.get().value());
+            values[entry + ".categorypayload.trademessage.trademessagepayload.fractionallongtrademessage.timestamp2.nanoseconds"] = canonical::number(timestamp_2_held->nanoseconds.get().value());
+        }
+        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionallongtrademessage.shortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.short_sale_restriction_indicator.get().value()));
+        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionallongtrademessage.primarylistingmarketparticipantid"] = canonical::text(canonical::character(message.fields.primary_listing_market_participant_id.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionallongtrademessage.financialstatusindicator"] = canonical::text(canonical::character(message.fields.financial_status_indicator.get().value()));
-        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionallongtrademessage.heldtradeindicator"] = canonical::text(canonical::character(message.fields.held_trade_indicator.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionallongtrademessage.heldtradeindicator"] = canonical::text(canonical::character(message.fields.held_trade_indicator.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionallongtrademessage.consolidatedhighlowlastindicator"] = canonical::text(canonical::character(message.fields.consolidated_high_low_last_indicator.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionallongtrademessage.participantopenhighlowlastindicator"] = canonical::text(canonical::character(message.fields.participant_open_high_low_last_indicator.get().value()));
     }
@@ -870,12 +922,12 @@ struct Reader {
         values[entry + ".categorypayload.trademessage.trademessagepayload.tradingstatusmessage.lowindicationpricelowerlimitpriceband"] = canonical::scaled(message.fields.low_indication_price_lower_limit_price_band.get().value(), -6);
         values[entry + ".categorypayload.trademessage.trademessagepayload.tradingstatusmessage.buyvolume"] = canonical::number(message.fields.buy_volume.get().value());
         values[entry + ".categorypayload.trademessage.trademessagepayload.tradingstatusmessage.sellvolume"] = canonical::number(message.fields.sell_volume.get().value());
-        values[entry + ".categorypayload.trademessage.trademessagepayload.tradingstatusmessage.securitystatus"] = canonical::text(canonical::character(message.fields.security_status.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.trademessage.trademessagepayload.tradingstatusmessage.haltreason"] = canonical::text(canonical::character(message.fields.halt_reason.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.trademessage.trademessagepayload.tradingstatusmessage.shortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.short_sale_restriction_indicator.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.trademessage.trademessagepayload.tradingstatusmessage.primarylistingmarketparticipantid"] = canonical::text(canonical::character(message.fields.primary_listing_market_participant_id.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.trademessage.trademessagepayload.tradingstatusmessage.securitystatus"] = canonical::text(canonical::character(message.fields.security_status.get().value()));
+        values[entry + ".categorypayload.trademessage.trademessagepayload.tradingstatusmessage.haltreason"] = canonical::text(canonical::character(message.fields.halt_reason.get().value()));
+        values[entry + ".categorypayload.trademessage.trademessagepayload.tradingstatusmessage.shortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.short_sale_restriction_indicator.get().value()));
+        values[entry + ".categorypayload.trademessage.trademessagepayload.tradingstatusmessage.primarylistingmarketparticipantid"] = canonical::text(canonical::character(message.fields.primary_listing_market_participant_id.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.tradingstatusmessage.financialstatusindicator"] = canonical::text(canonical::character(message.fields.financial_status_indicator.get().value()));
-        values[entry + ".categorypayload.trademessage.trademessagepayload.tradingstatusmessage.limituplimitdownluldindicator"] = canonical::text(canonical::character(message.fields.limit_up_limit_down_luld_indicator.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.trademessage.trademessagepayload.tradingstatusmessage.limituplimitdownluldindicator"] = canonical::text(canonical::character(message.fields.limit_up_limit_down_luld_indicator.get().value()));
     }
 
     void on_message(const protocol::fractional_short_trade_message& message, std::uint64_t, const protocol::block_header&) {
@@ -890,11 +942,11 @@ struct Reader {
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionalshorttrademessage.transactionid"] = canonical::number(message.fields.transaction_id.get().value());
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionalshorttrademessage.participantreferencenumber"] = canonical::number(message.fields.participant_reference_number.get().value());
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionalshorttrademessage.securitysymbol5"] = canonical::text(std::string(message.fields.security_symbol_5.get().value()), ' ', false);
-        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionalshorttrademessage.salecondition1"] = canonical::text(canonical::character(message.fields.sale_condition_1.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionalshorttrademessage.saleconditioncategory"] = canonical::text(canonical::character(message.fields.sale_condition_category.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionalshorttrademessage.salecondition1"] = canonical::text(canonical::character(message.fields.sale_condition_1.get().value()));
+        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionalshorttrademessage.saleconditioncategory"] = canonical::text(canonical::character(message.fields.sale_condition_category.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionalshorttrademessage.tradeprice2"] = canonical::scaled(message.fields.trade_price_2.get().value(), -2);
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionalshorttrademessage.fractionaltradevolume4"] = canonical::scaled(message.fields.fractional_trade_volume_4.get().value(), -6);
-        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionalshorttrademessage.primarylistingmarketparticipantid"] = canonical::text(canonical::character(message.fields.primary_listing_market_participant_id.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionalshorttrademessage.primarylistingmarketparticipantid"] = canonical::text(canonical::character(message.fields.primary_listing_market_participant_id.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionalshorttrademessage.consolidatedhighlowlastindicator"] = canonical::text(canonical::character(message.fields.consolidated_high_low_last_indicator.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionalshorttrademessage.participantopenhighlowlastindicator"] = canonical::text(canonical::character(message.fields.participant_open_high_low_last_indicator.get().value()));
     }
@@ -912,20 +964,24 @@ struct Reader {
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.participantreferencenumber"] = canonical::number(message.fields.participant_reference_number.get().value());
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.securitysymbol"] = canonical::text(std::string(message.fields.security_symbol.get().value()), ' ', false);
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.instrumenttype"] = canonical::text(canonical::character(message.fields.instrument_type.get().value()));
-        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.salecondition4.category1"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_1.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.salecondition4.category2"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_2.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.salecondition4.category3"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_3.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.salecondition4.category4"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_4.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.salecondition4.category1"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_1.get().value()));
+        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.salecondition4.category2"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_2.get().value()));
+        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.salecondition4.category3"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_3.get().value()));
+        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.salecondition4.category4"] = canonical::text(canonical::character(message.fields.sale_condition_4.category_4.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.tradeprice"] = canonical::scaled(message.fields.trade_price.get().value(), -6);
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.fractionaltradevolume"] = canonical::scaled(message.fields.fractional_trade_volume.get().value(), -6);
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.sellerssaledays"] = canonical::number(message.fields.sellers_sale_days.get().value());
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.stopstockindicator"] = canonical::text(canonical::character(message.fields.stop_stock_indicator.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.tradethroughexemptindicator"] = canonical::text(canonical::character(message.fields.trade_through_exempt_indicator.get().value()));
-        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.tradereportingfacilityid"] = canonical::text(canonical::character(message.fields.trade_reporting_facility_id.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.tradereportingfacilityid"] = canonical::text(canonical::character(message.fields.trade_reporting_facility_id.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.originalparticipantreferencenumber"] = canonical::number(message.fields.original_participant_reference_number.get().value());
+        if (const auto timestamp_2_held = message.fields.timestamp_2.get()) {
+            values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.timestamp2.seconds"] = canonical::number(timestamp_2_held->seconds.get().value());
+            values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.timestamp2.nanoseconds"] = canonical::number(timestamp_2_held->nanoseconds.get().value());
+        }
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.cancelerroraction"] = canonical::text(canonical::character(message.fields.cancel_error_action.get().value()));
-        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.shortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.short_sale_restriction_indicator.get().value()), {std::string_view(" ", 1)});
-        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.primarylistingmarketparticipantid"] = canonical::text(canonical::character(message.fields.primary_listing_market_participant_id.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.shortsalerestrictionindicator"] = canonical::text(canonical::character(message.fields.short_sale_restriction_indicator.get().value()));
+        values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.primarylistingmarketparticipantid"] = canonical::text(canonical::character(message.fields.primary_listing_market_participant_id.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.financialstatusindicator"] = canonical::text(canonical::character(message.fields.financial_status_indicator.get().value()));
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.consolidatedpreviousclosepricedate"] = (message.fields.consolidated_previous_close_price_date.get().has_value() ? canonical::number(message.fields.consolidated_previous_close_price_date.get().value()) : canonical::absent());
         values[entry + ".categorypayload.trademessage.trademessagepayload.fractionaltradecancelerrormessage.consolidatedlastparticipantid"] = canonical::text(canonical::character(message.fields.consolidated_last_participant_id.get().value()));

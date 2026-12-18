@@ -28,24 +28,16 @@ class AddAttributedOrderFlags {
 
     std::uint8_t raw() const { return wire::read_u8(bytes_.data()); }
 
-    std::uint8_t unused_4() const { return static_cast<std::uint8_t>((raw() & static_cast<std::uint8_t>(0xF)) >> 0); }
-
     bool named_market_order() const { return (raw() & static_cast<std::uint8_t>(0x10)) != 0; }
 
     bool firm_quote() const { return (raw() & static_cast<std::uint8_t>(0x20)) != 0; }
 
-    std::uint8_t unused_2() const { return static_cast<std::uint8_t>((raw() & static_cast<std::uint8_t>(0xC0)) >> 6); }
-
     void print(std::ostream& out) const {
         out << "AddAttributedOrderFlags{";
-        out << "unused_4=";
-        out << static_cast<unsigned long long>(unused_4());
-        out << ", named_market_order=";
+        out << "named_market_order=";
         out << (named_market_order() ? "true" : "false");
         out << ", firm_quote=";
         out << (firm_quote() ? "true" : "false");
-        out << ", unused_2=";
-        out << static_cast<unsigned long long>(unused_2());
         out << '}';
     }
 

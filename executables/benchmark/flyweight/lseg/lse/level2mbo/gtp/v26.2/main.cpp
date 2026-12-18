@@ -46,6 +46,7 @@ struct Reader {
     void on(const protocol::SystemEventMessage& message) {
         checksum += index++;
         checksum += bench::digest(message.timestamp());
+        checksum += bench::digest(message.event_code());
         checksum += bench::digest(message.source_venue());
     }
 
@@ -53,13 +54,19 @@ struct Reader {
         checksum += index++;
         checksum += bench::digest(message.timestamp());
         checksum += bench::digest(message.instrument());
+        checksum += bench::digest(message.isin());
         checksum += bench::digest(message.allowed_book_types().firm_quote_book());
         checksum += bench::digest(message.allowed_book_types().off_book());
         checksum += bench::digest(message.allowed_book_types().electronic_order_book());
         checksum += bench::digest(message.allowed_book_types().private_rfq());
         checksum += bench::digest(message.source_venue());
+        checksum += bench::digest(message.venue_instrument_id());
+        checksum += bench::digest(message.tick_id());
         checksum += bench::digest(message.dynamic_circuit_breaker_tolerances().mantissa());
         checksum += bench::digest(message.static_circuit_breaker_tolerances().mantissa());
+        checksum += bench::digest(message.segment());
+        checksum += bench::digest(message.currency());
+        checksum += bench::digest(message.partition_id());
         checksum += bench::digest(message.average_daily_turnover_adt().mantissa());
     }
 
@@ -68,7 +75,9 @@ struct Reader {
         checksum += bench::digest(message.timestamp());
         checksum += bench::digest(message.instrument());
         checksum += bench::digest(message.source_venue());
+        checksum += bench::digest(message.trading_status());
         checksum += bench::digest(message.session_change_reason());
+        checksum += bench::digest(message.new_end_time());
         checksum += bench::digest(message.order_book_type());
     }
 
@@ -76,11 +85,13 @@ struct Reader {
         checksum += index++;
         checksum += bench::digest(message.timestamp());
         checksum += bench::digest(message.order_id());
+        checksum += bench::digest(message.side());
         checksum += bench::digest(message.size().mantissa());
         checksum += bench::digest(message.instrument());
         checksum += bench::digest(message.price().mantissa());
         checksum += bench::digest(message.source_venue());
         checksum += bench::digest(message.order_book_type());
+        checksum += bench::digest(message.participant());
         checksum += bench::digest(message.depth());
     }
 
@@ -89,6 +100,7 @@ struct Reader {
         checksum += bench::digest(message.order_id());
         checksum += bench::digest(message.size().mantissa());
         checksum += bench::digest(message.price().mantissa());
+        checksum += bench::digest(message.participant());
     }
 
     void on(const protocol::OrderBookClearMessage& message) {
@@ -109,9 +121,11 @@ struct Reader {
         checksum += bench::digest(message.price().mantissa());
         checksum += bench::digest(message.trade_id());
         checksum += bench::digest(message.trade_type());
+        checksum += bench::digest(message.auction_type());
         checksum += bench::digest(message.trade_flags().trade_cancellation());
         checksum += bench::digest(message.trade_flags().trade_correction());
         checksum += bench::digest(message.hidden_execution_indicator());
+        checksum += bench::digest(message.trade_qualifier());
     }
 
     void on(const protocol::StatisticsMessage& message) {
@@ -137,7 +151,10 @@ struct Reader {
         checksum += bench::digest(message.statistic_type());
         checksum += bench::digest(message.statistic_price().mantissa());
         checksum += bench::digest(message.statistic_size().mantissa());
+        checksum += bench::digest(message.auction_type());
         checksum += bench::digest(message.imbalance_quantity().mantissa());
+        checksum += bench::digest(message.auction_info());
+        checksum += bench::digest(message.opening_closing_price_indicator());
     }
 };
 

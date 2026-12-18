@@ -72,12 +72,15 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.complexstrategyorderonbookmessage.timestamp"] = canonical::number(message->timestamp.get());
             values[entry + ".payload.complexstrategyorderonbookmessage.strategyid"] = canonical::number(message->strategy_id.get());
             values[entry + ".payload.complexstrategyorderonbookmessage.ordertype"] = canonical::text(canonical::character(message->order_type.get()), ' ', false);
-            values[entry + ".payload.complexstrategyorderonbookmessage.side"] = canonical::text(canonical::character(message->side.get()), ' ', false, {std::string_view(" ", 1), std::string_view("", 0)});
+            values[entry + ".payload.complexstrategyorderonbookmessage.side"] = canonical::text(canonical::character(message->side.get()), ' ', false);
             values[entry + ".payload.complexstrategyorderonbookmessage.price"] = canonical::scaled(message->price.integer(), -4);
             values[entry + ".payload.complexstrategyorderonbookmessage.size"] = canonical::number(message->size.get());
             values[entry + ".payload.complexstrategyorderonbookmessage.execflag"] = canonical::text(canonical::character(message->exec_flag.get()), ' ', false);
             values[entry + ".payload.complexstrategyorderonbookmessage.ordercapacity"] = canonical::text(canonical::character(message->order_capacity.get()), ' ', false);
             values[entry + ".payload.complexstrategyorderonbookmessage.scope"] = canonical::text(canonical::character(message->scope.get()), ' ', false);
+            values[entry + ".payload.complexstrategyorderonbookmessage.ownerid"] = canonical::opened(std::string(message->owner_id.get()), ' ', true, canonical::text(std::string(message->owner_id.get()), ' ', false));
+            values[entry + ".payload.complexstrategyorderonbookmessage.giveup"] = canonical::opened(std::string(message->giveup.get()), ' ', true, canonical::text(std::string(message->giveup.get()), ' ', false));
+            values[entry + ".payload.complexstrategyorderonbookmessage.cmta"] = canonical::opened(std::string(message->cmta.get()), ' ', true, canonical::text(std::string(message->cmta.get()), ' ', false));
         } else if (iterator.message_type == protocol::ComplexStrategyAuctionMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.complexstrategyauctionmessage";
             [[maybe_unused]] const auto* message = protocol::ComplexStrategyAuctionMessage::parse(iterator.message);
@@ -85,12 +88,15 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.complexstrategyauctionmessage.strategyid"] = canonical::number(message->strategy_id.get());
             values[entry + ".payload.complexstrategyauctionmessage.auctionid"] = canonical::number(message->auction_id.get());
             values[entry + ".payload.complexstrategyauctionmessage.ordertype"] = canonical::text(canonical::character(message->order_type.get()), ' ', false);
-            values[entry + ".payload.complexstrategyauctionmessage.side"] = canonical::text(canonical::character(message->side.get()), ' ', false, {std::string_view(" ", 1), std::string_view("", 0)});
+            values[entry + ".payload.complexstrategyauctionmessage.side"] = canonical::text(canonical::character(message->side.get()), ' ', false);
             values[entry + ".payload.complexstrategyauctionmessage.price"] = canonical::scaled(message->price.integer(), -4);
             values[entry + ".payload.complexstrategyauctionmessage.size"] = canonical::number(message->size.get());
             values[entry + ".payload.complexstrategyauctionmessage.execflag"] = canonical::text(canonical::character(message->exec_flag.get()), ' ', false);
             values[entry + ".payload.complexstrategyauctionmessage.ordercapacity"] = canonical::text(canonical::character(message->order_capacity.get()), ' ', false);
             values[entry + ".payload.complexstrategyauctionmessage.scope"] = canonical::text(canonical::character(message->scope.get()), ' ', false);
+            values[entry + ".payload.complexstrategyauctionmessage.ownerid"] = canonical::opened(std::string(message->owner_id.get()), ' ', true, canonical::text(std::string(message->owner_id.get()), ' ', false));
+            values[entry + ".payload.complexstrategyauctionmessage.giveup"] = canonical::opened(std::string(message->giveup.get()), ' ', true, canonical::text(std::string(message->giveup.get()), ' ', false));
+            values[entry + ".payload.complexstrategyauctionmessage.cmta"] = canonical::opened(std::string(message->cmta.get()), ' ', true, canonical::text(std::string(message->cmta.get()), ' ', false));
             values[entry + ".payload.complexstrategyauctionmessage.auctionevent"] = canonical::text(canonical::character(message->auction_event.get()), ' ', false);
             values[entry + ".payload.complexstrategyauctionmessage.auctiontype"] = canonical::text(canonical::character(message->auction_type.get()), ' ', false);
             values[entry + ".payload.complexstrategyauctionmessage.numberofresponses"] = canonical::number(message->number_of_responses.get());

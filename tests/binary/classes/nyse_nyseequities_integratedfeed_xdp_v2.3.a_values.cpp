@@ -126,11 +126,12 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.securitystatusmessage.haltcondition"] = canonical::text(canonical::character((*message).halt_condition()), '\0', false);
             values[entry + ".payload.securitystatusmessage.price1"] = canonical::number((*message).price_1());
             values[entry + ".payload.securitystatusmessage.price2"] = canonical::number((*message).price_2());
-            values[entry + ".payload.securitystatusmessage.ssrtriggeringexchangeid"] = canonical::text(canonical::character((*message).ssr_triggering_exchange_id()), '\0', false, {std::string_view(" ", 1)});
+            values[entry + ".payload.securitystatusmessage.ssrtriggeringexchangeid"] = canonical::text(canonical::character((*message).ssr_triggering_exchange_id()), '\0', false);
             values[entry + ".payload.securitystatusmessage.ssrtriggeringvolume"] = canonical::number((*message).ssr_triggering_volume());
             values[entry + ".payload.securitystatusmessage.time"] = ((*message).time().has_value() ? canonical::number((*(*message).time())) : canonical::absent());
             values[entry + ".payload.securitystatusmessage.ssrstate"] = canonical::text(canonical::character((*message).ssr_state()), '\0', false);
             values[entry + ".payload.securitystatusmessage.marketstate"] = canonical::text(canonical::character((*message).market_state()), '\0', false);
+            values[entry + ".payload.securitystatusmessage.sessionstate"] = canonical::opened(canonical::character((*message).session_state()), '\0', true, canonical::text(canonical::character((*message).session_state()), '\0', false));
         } else if (const auto* message = dynamic_cast<const protocol::RefreshHeaderMessage*>(each.message())) {
             values[entry + ".payload"] = "packet.message.payload.refreshheadermessage";
             values[entry + ".payload.refreshheadermessage.currentrefreshpkt"] = canonical::number((*message).current_refresh_pkt());
@@ -144,6 +145,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.addordermessage.price"] = canonical::number((*message).price());
             values[entry + ".payload.addordermessage.volume"] = canonical::number((*message).volume());
             values[entry + ".payload.addordermessage.side"] = canonical::text(canonical::character((*message).side()), '\0', false);
+            values[entry + ".payload.addordermessage.firmid"] = canonical::opened(std::string((*message).firm_id()), ' ', true, canonical::text(std::string((*message).firm_id()), ' ', false));
             values[entry + ".payload.addordermessage.numparitysplits"] = canonical::number((*message).num_parity_splits());
         } else if (const auto* message = dynamic_cast<const protocol::ModifyOrderMessage*>(each.message())) {
             values[entry + ".payload"] = "packet.message.payload.modifyordermessage";
@@ -207,7 +209,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.retailpriceimprovementmessage.sourcetimens"] = canonical::number((*message).source_time_ns());
             values[entry + ".payload.retailpriceimprovementmessage.symbolindex"] = canonical::number((*message).symbol_index());
             values[entry + ".payload.retailpriceimprovementmessage.symbolseqnum"] = canonical::number((*message).symbol_seq_num());
-            values[entry + ".payload.retailpriceimprovementmessage.rpiindicator"] = canonical::text(canonical::character((*message).rpi_indicator()), '\0', false, {std::string_view(" ", 1)});
+            values[entry + ".payload.retailpriceimprovementmessage.rpiindicator"] = canonical::text(canonical::character((*message).rpi_indicator()), '\0', false);
         } else if (const auto* message = dynamic_cast<const protocol::CrossTradeMessage*>(each.message())) {
             values[entry + ".payload"] = "packet.message.payload.crosstrademessage";
             values[entry + ".payload.crosstrademessage.sourcetimens"] = canonical::number((*message).source_time_ns());
@@ -236,7 +238,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.imbalancemessage.marketimbalanceqty"] = canonical::number((*message).market_imbalance_qty());
             values[entry + ".payload.imbalancemessage.auctiontime"] = canonical::number((*message).auction_time());
             values[entry + ".payload.imbalancemessage.auctiontype"] = canonical::text(canonical::character((*message).auction_type()), '\0', false);
-            values[entry + ".payload.imbalancemessage.imbalanceside"] = canonical::text(canonical::character((*message).imbalance_side()), '\0', false, {std::string_view(" ", 1)});
+            values[entry + ".payload.imbalancemessage.imbalanceside"] = canonical::text(canonical::character((*message).imbalance_side()), '\0', false);
             values[entry + ".payload.imbalancemessage.continuousbookclearingprice"] = canonical::number((*message).continuous_book_clearing_price());
             values[entry + ".payload.imbalancemessage.auctioninterestclearingprice"] = canonical::number((*message).auction_interest_clearing_price());
             values[entry + ".payload.imbalancemessage.ssrfilingprice"] = canonical::number((*message).ssr_filing_price());
@@ -247,8 +249,8 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.imbalancemessage.freezestatus"] = canonical::number((*message).freeze_status());
             values[entry + ".payload.imbalancemessage.numextensions"] = canonical::number((*message).num_extensions());
             values[entry + ".payload.imbalancemessage.unpairedqty"] = canonical::number((*message).unpaired_qty());
-            values[entry + ".payload.imbalancemessage.unpairedside"] = canonical::text(canonical::character((*message).unpaired_side()), '\0', false, {std::string_view(" ", 1)});
-            values[entry + ".payload.imbalancemessage.significantimbalance"] = canonical::text(canonical::character((*message).significant_imbalance()), '\0', false, {std::string_view(" ", 1)});
+            values[entry + ".payload.imbalancemessage.unpairedside"] = canonical::text(canonical::character((*message).unpaired_side()), '\0', false);
+            values[entry + ".payload.imbalancemessage.significantimbalance"] = canonical::text(canonical::character((*message).significant_imbalance()), '\0', false);
         } else if (const auto* message = dynamic_cast<const protocol::AddOrderRefreshMessage*>(each.message())) {
             values[entry + ".payload"] = "packet.message.payload.addorderrefreshmessage";
             values[entry + ".payload.addorderrefreshmessage.sourcetime"] = canonical::number((*message).source_time());
@@ -259,6 +261,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.addorderrefreshmessage.price"] = canonical::number((*message).price());
             values[entry + ".payload.addorderrefreshmessage.volume"] = canonical::number((*message).volume());
             values[entry + ".payload.addorderrefreshmessage.side"] = canonical::text(canonical::character((*message).side()), '\0', false);
+            values[entry + ".payload.addorderrefreshmessage.firmid"] = canonical::opened(std::string((*message).firm_id()), ' ', true, canonical::text(std::string((*message).firm_id()), ' ', false));
             values[entry + ".payload.addorderrefreshmessage.numparitysplits"] = canonical::number((*message).num_parity_splits());
         } else if (const auto* message = dynamic_cast<const protocol::StockSummaryMessage*>(each.message())) {
             values[entry + ".payload"] = "packet.message.payload.stocksummarymessage";

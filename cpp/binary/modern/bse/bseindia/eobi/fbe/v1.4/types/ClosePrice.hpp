@@ -11,8 +11,8 @@ struct ClosePrice {
 
     static constexpr const char* name = "Close Price";
     static constexpr std::size_t size =  8;
-    static constexpr std::size_t precision = 6;
-    static constexpr double denominator = 1000000;
+    static constexpr std::size_t precision = 8;
+    static constexpr double denominator = 100000000;
     using type = std::int64_t;
 static const type no_value = 0x8000000000000000;
 

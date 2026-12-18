@@ -28,27 +28,27 @@ reads through it.
 
 | Parser | Protocol Count | Generated Lines |
 | --- | --- | --- |
-| Tmp | 102 | 253,096 |
+| Tmp | 102 | 253,249 |
 
 | Organization | Protocol Count | Generated Lines |
 | --- | --- | --- |
 | Asx | 1 | 2,540 |
 | B3 | 10 | 50,208 |
 | Bse | 1 | 1,875 |
-| Cboe | 10 | 18,548 |
+| Cboe | 10 | 18,589 |
 | CixAts | 1 | 949 |
 | Cme | 4 | 22,645 |
 | Databento | 3 | 10,965 |
 | Eurex | 4 | 11,393 |
 | Iex | 10 | 12,856 |
-| Jnx | 3 | 4,719 |
+| Jnx | 3 | 4,736 |
 | Jpx | 2 | 2,808 |
-| Lseg | 2 | 3,511 |
+| Lseg | 2 | 3,516 |
 | Memx | 1 | 1,073 |
 | Miax | 4 | 6,862 |
-| Nasdaq | 13 | 29,831 |
-| Nyse | 23 | 43,122 |
-| OtcMarkets | 1 | 2,539 |
+| Nasdaq | 13 | 29,902 |
+| Nyse | 23 | 43,136 |
+| OtcMarkets | 1 | 2,544 |
 | Siac | 7 | 22,650 |
 | Tmx | 2 | 4,002 |
 

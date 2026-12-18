@@ -21,6 +21,9 @@
 #include "TradeCancelMessage.hpp"
 #include "CrossCorrectionMessage.hpp"
 #include "RetailPriceImprovementMessage.hpp"
+#include "../structs/PacketHeader.hpp"
+#include "../structs/MessageHeader.hpp"
+#include "../structs/SendTime.hpp"
 
 namespace nyse::arcaequities::integratedfeed::pillar::v2_5_g {
 

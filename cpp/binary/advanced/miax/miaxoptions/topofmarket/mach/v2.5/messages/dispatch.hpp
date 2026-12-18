@@ -6,6 +6,7 @@
 
 #include "Definitions.hpp"
 #include "../structs/ApplicationMessage.hpp"
+#include "../structs/MachPacketHeader.hpp"
 #include "../types/PacketLength.hpp"
 
 namespace miax::miaxoptions::topofmarket::mach::v2_5 {
@@ -14,47 +15,47 @@ namespace miax::miaxoptions::topofmarket::mach::v2_5 {
 // Handler must implement on_message() for each message type
 
 template<typename Handler>
-void dispatch(Handler& handler, const std::byte* buffer, std::size_t length) {
+void dispatch(Handler& handler, const std::byte* buffer, std::size_t length, std::uint64_t packet_receive_time, const mach_packet_header& transport) {
     (void)length;
 
     switch (system_time_message::parse(buffer)->header.packet_type.get().value()) {
         case packet_type::enum_type::application_message: {
             switch (system_time_message::parse(buffer)->message_type.get().value()) {
                 case message_type::enum_type::system_time_message:
-                    handler.on_message(*system_time_message::parse(buffer));
+                    handler.on_message(*system_time_message::parse(buffer), packet_receive_time, transport);
                     break;
                 case message_type::enum_type::simple_series_update_message:
-                    handler.on_message(*simple_series_update_message::parse(buffer));
+                    handler.on_message(*simple_series_update_message::parse(buffer), packet_receive_time, transport);
                     break;
                 case message_type::enum_type::system_state_message:
-                    handler.on_message(*system_state_message::parse(buffer));
+                    handler.on_message(*system_state_message::parse(buffer), packet_receive_time, transport);
                     break;
                 case message_type::enum_type::simple_top_of_market_best_bid_or_offer_compact_bid_message:
-                    handler.on_message(*simple_top_of_market_best_bid_or_offer_compact_bid_message::parse(buffer));
+                    handler.on_message(*simple_top_of_market_best_bid_or_offer_compact_bid_message::parse(buffer), packet_receive_time, transport);
                     break;
                 case message_type::enum_type::simple_top_of_market_best_bid_or_offer_compact_offer_message:
-                    handler.on_message(*simple_top_of_market_best_bid_or_offer_compact_offer_message::parse(buffer));
+                    handler.on_message(*simple_top_of_market_best_bid_or_offer_compact_offer_message::parse(buffer), packet_receive_time, transport);
                     break;
                 case message_type::enum_type::simple_top_of_market_best_bid_or_offer_wide_bid_message:
-                    handler.on_message(*simple_top_of_market_best_bid_or_offer_wide_bid_message::parse(buffer));
+                    handler.on_message(*simple_top_of_market_best_bid_or_offer_wide_bid_message::parse(buffer), packet_receive_time, transport);
                     break;
                 case message_type::enum_type::simple_top_of_market_best_bid_or_offer_wide_offer_message:
-                    handler.on_message(*simple_top_of_market_best_bid_or_offer_wide_offer_message::parse(buffer));
+                    handler.on_message(*simple_top_of_market_best_bid_or_offer_wide_offer_message::parse(buffer), packet_receive_time, transport);
                     break;
                 case message_type::enum_type::simple_double_sided_top_of_market_best_bid_or_offer_compact_message:
-                    handler.on_message(*simple_double_sided_top_of_market_best_bid_or_offer_compact_message::parse(buffer));
+                    handler.on_message(*simple_double_sided_top_of_market_best_bid_or_offer_compact_message::parse(buffer), packet_receive_time, transport);
                     break;
                 case message_type::enum_type::simple_double_sided_top_of_market_best_bid_or_offer_wide_message:
-                    handler.on_message(*simple_double_sided_top_of_market_best_bid_or_offer_wide_message::parse(buffer));
+                    handler.on_message(*simple_double_sided_top_of_market_best_bid_or_offer_wide_message::parse(buffer), packet_receive_time, transport);
                     break;
                 case message_type::enum_type::last_sale_message:
-                    handler.on_message(*last_sale_message::parse(buffer));
+                    handler.on_message(*last_sale_message::parse(buffer), packet_receive_time, transport);
                     break;
                 case message_type::enum_type::trade_cancel_message:
-                    handler.on_message(*trade_cancel_message::parse(buffer));
+                    handler.on_message(*trade_cancel_message::parse(buffer), packet_receive_time, transport);
                     break;
                 case message_type::enum_type::underlying_trading_status_notification_message:
-                    handler.on_message(*underlying_trading_status_notification_message::parse(buffer));
+                    handler.on_message(*underlying_trading_status_notification_message::parse(buffer), packet_receive_time, transport);
                     break;
                 default:
                     // Unknown Message Type
@@ -64,8 +65,8 @@ void dispatch(Handler& handler, const std::byte* buffer, std::size_t length) {
         }
         default:
             // a code none of the messages answer to: the handler is told when it wants to be
-            if constexpr (requires { handler.on_unknown(buffer, length); }) {
-                handler.on_unknown(buffer, length);
+            if constexpr (requires { handler.on_unknown(buffer, length, packet_receive_time, transport); }) {
+                handler.on_unknown(buffer, length, packet_receive_time, transport);
             }
             break;
     }

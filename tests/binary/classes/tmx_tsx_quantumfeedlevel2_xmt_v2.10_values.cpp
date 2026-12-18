@@ -117,7 +117,7 @@ canonical::Listing read(const packet::Frame& frame) {
         } else if (const auto* message = dynamic_cast<const protocol::MocImbalanceMessage*>(each.message())) {
             values[entry + ".bodymessage.businessmessage"] = "packet.packetbody.businessbodies.body.bodymessage.businessmessage.mocimbalancemessage";
             values[entry + ".bodymessage.businessmessage.mocimbalancemessage.symbol"] = canonical::text(std::string((*message).symbol()), ' ', false);
-            values[entry + ".bodymessage.businessmessage.mocimbalancemessage.imbalanceside"] = canonical::text(canonical::character((*message).imbalance_side()), ' ', false, {std::string_view(" ", 1), std::string_view("", 0)});
+            values[entry + ".bodymessage.businessmessage.mocimbalancemessage.imbalanceside"] = canonical::text(canonical::character((*message).imbalance_side()), ' ', false);
             values[entry + ".bodymessage.businessmessage.mocimbalancemessage.imbalancevolume"] = ((*message).imbalance_volume().has_value() ? canonical::number((*(*message).imbalance_volume())) : canonical::absent());
             values[entry + ".bodymessage.businessmessage.mocimbalancemessage.tradingsystemtimestamp"] = ((*message).trading_system_time_stamp().has_value() ? canonical::number((*(*message).trading_system_time_stamp())) : canonical::absent());
             values[entry + ".bodymessage.businessmessage.mocimbalancemessage.imbalancereferenceprice"] = ((*message).imbalance_reference_price().has_value() ? canonical::scaled((*(*message).imbalance_reference_price()).mantissa(), (*(*message).imbalance_reference_price()).exponent()) : canonical::absent());

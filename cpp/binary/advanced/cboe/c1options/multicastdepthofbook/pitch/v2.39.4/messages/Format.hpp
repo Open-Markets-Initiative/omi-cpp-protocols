@@ -29,6 +29,8 @@
 #include "AuctionCancelMessage.hpp"
 #include "AuctionTradeMessage.hpp"
 #include "RetailPriceImprovementMessage.hpp"
+#include "../structs/PacketHeader.hpp"
+#include "../structs/MessageHeader.hpp"
 
 namespace cboe::c1options::multicastdepthofbook::pitch::v2_39_4 {
 

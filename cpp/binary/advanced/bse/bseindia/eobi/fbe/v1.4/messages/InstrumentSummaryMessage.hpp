@@ -37,7 +37,7 @@ struct instrument_summary_message {
         fbe_eobi::trade_volume trade_volume;
         fbe_eobi::no_of_trades no_of_trades;
         fbe_eobi::pad_4 pad_4;
-        fbe_eobi::md_instrument_entry_grp md_instrument_entry_grp;
+        fbe_eobi::md_instrument_entry_grp md_instrument_entry_grp[15];
     };
 
     fbe_eobi::message_header header = {std::uint16_t(sizeof(fbe_eobi::message_header) + sizeof(fields_type)), template_id::enum_type::instrument_summary_message, {}};
@@ -69,8 +69,8 @@ static_assert(offsetof(instrument_summary_message::fields_type, trade_volume) ==
 static_assert(offsetof(instrument_summary_message::fields_type, no_of_trades) == 40, "unexpected offset of instrument_summary_message::fields_type::no_of_trades");
 static_assert(offsetof(instrument_summary_message::fields_type, pad_4) == 44, "unexpected offset of instrument_summary_message::fields_type::pad_4");
 static_assert(offsetof(instrument_summary_message::fields_type, md_instrument_entry_grp) == 48, "unexpected offset of instrument_summary_message::fields_type::md_instrument_entry_grp");
-static_assert(sizeof(instrument_summary_message::fields_type) == 72, "unexpected sizeof instrument_summary_message::fields_type");
-static_assert(sizeof(instrument_summary_message) == sizeof(fbe_eobi::message_header) + 72, "unexpected sizeof instrument_summary_message");
+static_assert(sizeof(instrument_summary_message::fields_type) == 408, "unexpected sizeof instrument_summary_message::fields_type");
+static_assert(sizeof(instrument_summary_message) == sizeof(fbe_eobi::message_header) + 408, "unexpected sizeof instrument_summary_message");
 
 #pragma pack(pop)
 }

@@ -32,27 +32,27 @@ enumerations being the only sources a header-only view library has.
 
 | Parser | Protocol Count | Generated Lines |
 | --- | --- | --- |
-| Flyweight | 101 | 489,768 |
+| Flyweight | 102 | 493,023 |
 
 | Organization | Protocol Count | Generated Lines |
 | --- | --- | --- |
 | Asx | 1 | 4,151 |
-| B3 | 10 | 81,115 |
+| B3 | 10 | 81,111 |
 | Bse | 1 | 3,519 |
-| Cboe | 10 | 33,959 |
+| Cboe | 10 | 34,108 |
 | CixAts | 1 | 1,995 |
 | Cme | 4 | 57,213 |
-| Databento | 3 | 18,938 |
+| Databento | 3 | 18,926 |
 | Eurex | 4 | 20,203 |
 | Iex | 10 | 25,727 |
-| Jnx | 3 | 10,297 |
-| Jpx | 1 | 2,796 |
-| Lseg | 2 | 6,279 |
+| Jnx | 3 | 10,324 |
+| Jpx | 2 | 5,855 |
+| Lseg | 2 | 6,225 |
 | Memx | 1 | 2,253 |
 | Miax | 4 | 13,804 |
-| Nasdaq | 13 | 72,883 |
-| Nyse | 23 | 76,637 |
-| OtcMarkets | 1 | 3,710 |
+| Nasdaq | 13 | 72,964 |
+| Nyse | 23 | 76,640 |
+| OtcMarkets | 1 | 3,716 |
 | Siac | 7 | 46,516 |
 | Tmx | 2 | 7,773 |
 

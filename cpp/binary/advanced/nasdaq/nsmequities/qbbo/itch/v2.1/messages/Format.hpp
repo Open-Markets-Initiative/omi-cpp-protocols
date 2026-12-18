@@ -14,6 +14,8 @@
 #include "BboQuotationMessage.hpp"
 #include "PriceImprovementMessage.hpp"
 #include "IpoQuotingPeriodUpdateMessage.hpp"
+#include "../structs/PacketHeader.hpp"
+#include "../structs/MessageHeader.hpp"
 
 namespace nasdaq::nsmequities::qbbo::itch::v2_1 {
 

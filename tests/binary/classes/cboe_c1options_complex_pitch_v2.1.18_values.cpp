@@ -67,6 +67,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.symbolmappingmessage.feedsymbol"] = canonical::text(std::string((*message).feed_symbol()), ' ', false);
             values[entry + ".payload.symbolmappingmessage.osisymbol"] = canonical::text(std::string((*message).osi_symbol()), ' ', false);
             values[entry + ".payload.symbolmappingmessage.symbolcondition"] = canonical::text(canonical::character((*message).symbol_condition()), ' ', false);
+            values[entry + ".payload.symbolmappingmessage.underlying"] = canonical::opened(std::string((*message).underlying()), ' ', true, canonical::text(std::string((*message).underlying()), ' ', false));
         } else if (const auto* message = dynamic_cast<const protocol::AddOrderLongMessage*>(each.message())) {
             values[entry + ".payload"] = "packet.messages.message.payload.addorderlongmessage";
             values[entry + ".payload.addorderlongmessage.timeoffset"] = canonical::number((*message).time_offset());
@@ -91,7 +92,9 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.addorderexpandedmessage.quantity"] = canonical::number((*message).quantity());
             values[entry + ".payload.addorderexpandedmessage.complexinstrumentid8"] = canonical::text(std::string((*message).complex_instrument_id_8()), ' ', false);
             values[entry + ".payload.addorderexpandedmessage.price"] = canonical::scaled((*message).price().mantissa(), (*message).price().exponent());
+            values[entry + ".payload.addorderexpandedmessage.participantid"] = canonical::opened(std::string((*message).participant_id()), ' ', true, canonical::text(std::string((*message).participant_id()), ' ', false));
             values[entry + ".payload.addorderexpandedmessage.customerindicator"] = canonical::text(canonical::character((*message).customer_indicator()), ' ', false);
+            values[entry + ".payload.addorderexpandedmessage.clientid"] = canonical::opened(std::string((*message).client_id()), ' ', true, canonical::text(std::string((*message).client_id()), ' ', false));
         } else if (const auto* message = dynamic_cast<const protocol::OrderExecutedMessage*>(each.message())) {
             values[entry + ".payload"] = "packet.messages.message.payload.orderexecutedmessage";
             values[entry + ".payload.orderexecutedmessage.timeoffset"] = canonical::number((*message).time_offset());
@@ -164,7 +167,9 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.auctionnotificationmessage.price"] = canonical::scaled((*message).price().mantissa(), (*message).price().exponent());
             values[entry + ".payload.auctionnotificationmessage.quantity"] = canonical::number((*message).quantity());
             values[entry + ".payload.auctionnotificationmessage.customerindicator"] = canonical::text(canonical::character((*message).customer_indicator()), ' ', false);
+            values[entry + ".payload.auctionnotificationmessage.participantid"] = canonical::opened(std::string((*message).participant_id()), ' ', true, canonical::text(std::string((*message).participant_id()), ' ', false));
             values[entry + ".payload.auctionnotificationmessage.auctionendoffset"] = canonical::number((*message).auction_end_offset());
+            values[entry + ".payload.auctionnotificationmessage.clientid"] = canonical::opened(std::string((*message).client_id()), ' ', true, canonical::text(std::string((*message).client_id()), ' ', false));
         } else if (const auto* message = dynamic_cast<const protocol::AuctionCancelMessage*>(each.message())) {
             values[entry + ".payload"] = "packet.messages.message.payload.auctioncancelmessage";
             values[entry + ".payload.auctioncancelmessage.timeoffset"] = canonical::number((*message).time_offset());

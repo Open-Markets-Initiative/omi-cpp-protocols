@@ -30,9 +30,9 @@ class LppRangeMessage {
 
     std::int64_t security_id() const { return wire::read_i64_le(at(0)); }
 
-    Decimal upper_exec_limit() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(8))), -6); }
+    Decimal upper_exec_limit() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(8))), -8); }
 
-    Decimal lower_exec_limit() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(16))), -6); }
+    Decimal lower_exec_limit() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(16))), -8); }
 
     void print(std::ostream& out) const {
         out << "LppRangeMessage{";

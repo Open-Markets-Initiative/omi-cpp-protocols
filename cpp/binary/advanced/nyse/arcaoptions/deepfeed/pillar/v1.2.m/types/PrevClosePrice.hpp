@@ -14,20 +14,20 @@ struct prev_close_price {
     static constexpr std::size_t size = 4;
     static constexpr bool is_optional = false;
 
-    using result_type = required<std::uint32_t>;
+    using result_type = required<std::int32_t>;
     using storage_type = result_type;
 
     constexpr prev_close_price()
      : value{ 0 } {}
 
-    constexpr prev_close_price(std::uint32_t v)
+    constexpr prev_close_price(std::int32_t v)
      : value{ v } {}
 
     [[nodiscard]] constexpr result_type get() const {
         return result_type{value};
     }
 
-    constexpr void set(std::uint32_t v) {
+    constexpr void set(std::int32_t v) {
         value = v;
     }
 
@@ -39,6 +39,6 @@ struct prev_close_price {
     }
 
   protected:
-    std::uint32_t value;
+    std::int32_t value;
 };
 }

@@ -67,7 +67,7 @@ std::size_t ExecutionSummaryMessage::decode(const std::byte* data, std::size_t l
     wire::read_bytes(data + offset, pad_6_.data(), 6);
     offset += 6;
 
-    last_px_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -6);
+    last_px_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -8);
     offset += 8;
 
     resting_hidden_qty_ = wire::nullable(wire::read_i64_le(data + offset), static_cast<std::int64_t>(0x8000000000000000LL));

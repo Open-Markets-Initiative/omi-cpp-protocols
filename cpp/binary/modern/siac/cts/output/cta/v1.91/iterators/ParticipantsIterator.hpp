@@ -8,6 +8,8 @@ namespace siac::cts::output::cta::v1_91 {
 struct ParticipantsIterator {
 
     const std::byte* current = nullptr;
+    // where the bytes walked end, or null where the caller states none
+    const std::byte* end = nullptr;
 
     const ApproximateAdjustedVolumeMarketCenterMessage* approximate_adjusted_volume_market_center_message = nullptr;
 
@@ -15,10 +17,23 @@ struct ParticipantsIterator {
     std::uint8_t entry_index = 0;
     const std::byte* entry = nullptr;
 
+    // initialize iterator over a packet's bytes
+    void initialize(const std::byte* data, std::size_t length) {
+        // a packet too short for the header holds no entries
+        if (length < sizeof(ApproximateAdjustedVolumeMarketCenterMessage)) {
+            reset();
+            return;
+        }
+
+        initialize(data);
+        end = data + length;
+    }
+
     // initialize iterator
     void initialize(const std::byte* data) {
 
         current = data;
+        end = nullptr;
 
         approximate_adjusted_volume_market_center_message = ApproximateAdjustedVolumeMarketCenterMessage::parse(current);
         current += sizeof(ApproximateAdjustedVolumeMarketCenterMessage);
@@ -32,6 +47,11 @@ struct ParticipantsIterator {
     bool next() {
 
         if (entry_index >= number_of_participants) {
+            return false;
+        }
+
+        // a count the bytes cannot hold (a corrupt packet) ends the walk where they end
+        if (end != nullptr && current >= end) {
             return false;
         }
 
@@ -49,6 +69,7 @@ struct ParticipantsIterator {
     // reset iterator
     void reset() {
         current = nullptr;
+        end = nullptr;
 
         approximate_adjusted_volume_market_center_message = nullptr;
 

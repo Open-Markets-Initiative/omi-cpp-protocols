@@ -7,8 +7,8 @@
 
 namespace nyse::arcaoptions::deepfeed::pillar::v1_2_m {
 
-SymbolIndexMappingMessage::SymbolIndexMappingMessage(std::uint32_t symbol_index, const std::string& symbol, const std::array<std::byte, 1>& reserved_1, MarketId market_id, std::uint8_t system_id, ExchangeCode exchange_code, PriceScaleCode price_scale_code, SecurityType security_type, std::uint16_t lot_size, std::uint32_t prev_close_price, std::uint32_t prev_close_volume, PriceResolution price_resolution, RoundLot round_lot, std::uint16_t mpv, std::uint16_t unit_of_trade, LateCloseEligible late_close_eligible, EthEligible eth_eligible)
-  : symbol_index_(symbol_index), symbol_(symbol), reserved_1_(reserved_1), market_id_(market_id), system_id_(system_id), exchange_code_(exchange_code), price_scale_code_(price_scale_code), security_type_(security_type), lot_size_(lot_size), prev_close_price_(prev_close_price), prev_close_volume_(prev_close_volume), price_resolution_(price_resolution), round_lot_(round_lot), mpv_(mpv), unit_of_trade_(unit_of_trade), late_close_eligible_(late_close_eligible), eth_eligible_(eth_eligible) {}
+SymbolIndexMappingMessage::SymbolIndexMappingMessage(std::uint32_t symbol_index, const std::string& symbol, const std::array<std::byte, 1>& reserved_1, MarketId market_id, std::uint8_t system_id, ExchangeCode exchange_code, SymbolPriceScaleCode symbol_price_scale_code, SecurityType security_type, std::uint16_t lot_size, std::int32_t prev_close_price, std::uint32_t prev_close_volume, PriceResolution price_resolution, RoundLot round_lot, Decimal mpv, std::uint16_t unit_of_trade, LateCloseEligible late_close_eligible, EthEligible eth_eligible)
+  : symbol_index_(symbol_index), symbol_(symbol), reserved_1_(reserved_1), market_id_(market_id), system_id_(system_id), exchange_code_(exchange_code), symbol_price_scale_code_(symbol_price_scale_code), security_type_(security_type), lot_size_(lot_size), prev_close_price_(prev_close_price), prev_close_volume_(prev_close_volume), price_resolution_(price_resolution), round_lot_(round_lot), mpv_(mpv), unit_of_trade_(unit_of_trade), late_close_eligible_(late_close_eligible), eth_eligible_(eth_eligible) {}
 
 std::uint32_t SymbolIndexMappingMessage::symbol_index() const { return symbol_index_; }
 void SymbolIndexMappingMessage::set_symbol_index(std::uint32_t value) { symbol_index_ = value; }
@@ -30,8 +30,8 @@ void SymbolIndexMappingMessage::set_system_id(std::uint8_t value) { system_id_ =
 ExchangeCode SymbolIndexMappingMessage::exchange_code() const { return exchange_code_; }
 void SymbolIndexMappingMessage::set_exchange_code(ExchangeCode value) { exchange_code_ = value; }
 
-PriceScaleCode SymbolIndexMappingMessage::price_scale_code() const { return price_scale_code_; }
-void SymbolIndexMappingMessage::set_price_scale_code(PriceScaleCode value) { price_scale_code_ = value; }
+SymbolPriceScaleCode SymbolIndexMappingMessage::symbol_price_scale_code() const { return symbol_price_scale_code_; }
+void SymbolIndexMappingMessage::set_symbol_price_scale_code(SymbolPriceScaleCode value) { symbol_price_scale_code_ = value; }
 
 SecurityType SymbolIndexMappingMessage::security_type() const { return security_type_; }
 void SymbolIndexMappingMessage::set_security_type(SecurityType value) { security_type_ = value; }
@@ -39,8 +39,8 @@ void SymbolIndexMappingMessage::set_security_type(SecurityType value) { security
 std::uint16_t SymbolIndexMappingMessage::lot_size() const { return lot_size_; }
 void SymbolIndexMappingMessage::set_lot_size(std::uint16_t value) { lot_size_ = value; }
 
-std::uint32_t SymbolIndexMappingMessage::prev_close_price() const { return prev_close_price_; }
-void SymbolIndexMappingMessage::set_prev_close_price(std::uint32_t value) { prev_close_price_ = value; }
+std::int32_t SymbolIndexMappingMessage::prev_close_price() const { return prev_close_price_; }
+void SymbolIndexMappingMessage::set_prev_close_price(std::int32_t value) { prev_close_price_ = value; }
 
 std::uint32_t SymbolIndexMappingMessage::prev_close_volume() const { return prev_close_volume_; }
 void SymbolIndexMappingMessage::set_prev_close_volume(std::uint32_t value) { prev_close_volume_ = value; }
@@ -51,8 +51,8 @@ void SymbolIndexMappingMessage::set_price_resolution(PriceResolution value) { pr
 RoundLot SymbolIndexMappingMessage::round_lot() const { return round_lot_; }
 void SymbolIndexMappingMessage::set_round_lot(RoundLot value) { round_lot_ = value; }
 
-std::uint16_t SymbolIndexMappingMessage::mpv() const { return mpv_; }
-void SymbolIndexMappingMessage::set_mpv(std::uint16_t value) { mpv_ = value; }
+Decimal SymbolIndexMappingMessage::mpv() const { return mpv_; }
+void SymbolIndexMappingMessage::set_mpv(Decimal value) { mpv_ = value; }
 
 std::uint16_t SymbolIndexMappingMessage::unit_of_trade() const { return unit_of_trade_; }
 void SymbolIndexMappingMessage::set_unit_of_trade(std::uint16_t value) { unit_of_trade_ = value; }
@@ -89,7 +89,7 @@ std::size_t SymbolIndexMappingMessage::decode(const std::byte* data, std::size_t
     exchange_code_ = static_cast<ExchangeCode>(wire::read_char(data + offset));
     offset += 1;
 
-    price_scale_code_ = static_cast<PriceScaleCode>(wire::read_u8(data + offset));
+    symbol_price_scale_code_ = static_cast<SymbolPriceScaleCode>(wire::read_u8(data + offset));
     offset += 1;
 
     security_type_ = static_cast<SecurityType>(wire::read_char(data + offset));
@@ -98,7 +98,7 @@ std::size_t SymbolIndexMappingMessage::decode(const std::byte* data, std::size_t
     lot_size_ = wire::read_u16_le(data + offset);
     offset += 2;
 
-    prev_close_price_ = wire::read_u32_le(data + offset);
+    prev_close_price_ = wire::read_i32_le(data + offset);
     offset += 4;
 
     prev_close_volume_ = wire::read_u32_le(data + offset);
@@ -110,7 +110,7 @@ std::size_t SymbolIndexMappingMessage::decode(const std::byte* data, std::size_t
     round_lot_ = static_cast<RoundLot>(wire::read_char(data + offset));
     offset += 1;
 
-    mpv_ = wire::read_u16_le(data + offset);
+    mpv_ = Decimal(static_cast<std::int64_t>(wire::read_u16_le(data + offset)), -4);
     offset += 2;
 
     unit_of_trade_ = wire::read_u16_le(data + offset);
@@ -147,7 +147,7 @@ std::size_t SymbolIndexMappingMessage::encode(std::byte* data, std::size_t capac
     wire::write_char(data + offset, static_cast<char>(exchange_code_));
     offset += 1;
 
-    wire::write_u8(data + offset, static_cast<std::uint8_t>(price_scale_code_));
+    wire::write_u8(data + offset, static_cast<std::uint8_t>(symbol_price_scale_code_));
     offset += 1;
 
     wire::write_char(data + offset, static_cast<char>(security_type_));
@@ -156,7 +156,7 @@ std::size_t SymbolIndexMappingMessage::encode(std::byte* data, std::size_t capac
     wire::write_u16_le(data + offset, static_cast<std::uint16_t>(lot_size_));
     offset += 2;
 
-    wire::write_u32_le(data + offset, static_cast<std::uint32_t>(prev_close_price_));
+    wire::write_i32_le(data + offset, static_cast<std::int32_t>(prev_close_price_));
     offset += 4;
 
     wire::write_u32_le(data + offset, static_cast<std::uint32_t>(prev_close_volume_));
@@ -168,7 +168,7 @@ std::size_t SymbolIndexMappingMessage::encode(std::byte* data, std::size_t capac
     wire::write_char(data + offset, static_cast<char>(round_lot_));
     offset += 1;
 
-    wire::write_u16_le(data + offset, static_cast<std::uint16_t>(mpv_));
+    wire::write_u16_le(data + offset, static_cast<std::uint16_t>(mpv_.mantissa()));
     offset += 2;
 
     wire::write_u16_le(data + offset, static_cast<std::uint16_t>(unit_of_trade_));
@@ -209,8 +209,8 @@ void SymbolIndexMappingMessage::print(std::ostream& out) const {
     out << static_cast<int>(system_id_);
     out << ", exchange_code=";
     out << exchange_code_;
-    out << ", price_scale_code=";
-    out << price_scale_code_;
+    out << ", symbol_price_scale_code=";
+    out << symbol_price_scale_code_;
     out << ", security_type=";
     out << security_type_;
     out << ", lot_size=";
@@ -246,7 +246,7 @@ bool SymbolIndexMappingMessage::operator==(const SymbolIndexMappingMessage& othe
         && market_id_ == other.market_id_
         && system_id_ == other.system_id_
         && exchange_code_ == other.exchange_code_
-        && price_scale_code_ == other.price_scale_code_
+        && symbol_price_scale_code_ == other.symbol_price_scale_code_
         && security_type_ == other.security_type_
         && lot_size_ == other.lot_size_
         && prev_close_price_ == other.prev_close_price_

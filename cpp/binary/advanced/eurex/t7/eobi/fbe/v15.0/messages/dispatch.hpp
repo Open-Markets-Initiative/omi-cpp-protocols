@@ -5,9 +5,8 @@
 #include <cstddef>
 
 #include "Definitions.hpp"
-#include "../structs/EobiHeader.hpp"
+#include "../structs/MessageHeaderComp.hpp"
 #include "../structs/PacketHeader.hpp"
-#include "../types/BodyLen.hpp"
 
 namespace eurex::t7::eobi::fbe::v15_0 {
 
@@ -17,7 +16,7 @@ namespace eurex::t7::eobi::fbe::v15_0 {
 template<typename Handler>
 void dispatch(Handler& handler, const std::byte* buffer, std::size_t length, std::uint64_t packet_receive_time, const packet_header& transport) {
     (void)length;
-    const auto* header = eobi_header::parse(buffer);
+    const auto* header = message_header_comp::parse(buffer);
 
     switch (header->template_id.get().value_or(decltype(header->template_id)::null_value)) {
         case template_id::enum_type::add_complex_instrument:

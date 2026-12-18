@@ -33,7 +33,7 @@ class AuctionClearingPriceMessage {
 
     std::int64_t security_id() const { return wire::read_i64_le(at(8)); }
 
-    Decimal last_px() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(16))), -6); }
+    Decimal last_px() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(16))), -8); }
 
     std::int64_t last_qty() const { return wire::read_i64_le(at(24)); }
 

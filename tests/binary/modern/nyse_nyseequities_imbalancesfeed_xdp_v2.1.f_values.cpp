@@ -129,6 +129,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.securitystatusmessage.time"] = (static_cast<std::uint32_t>(message->time.get()) != 0x0U ? canonical::number(message->time.get()) : canonical::absent());
             values[entry + ".payload.securitystatusmessage.ssrstate"] = canonical::text(canonical::character(message->ssr_state.get()), '\0', false);
             values[entry + ".payload.securitystatusmessage.marketstate"] = canonical::text(canonical::character(message->market_state.get()), '\0', false);
+            values[entry + ".payload.securitystatusmessage.sessionstate"] = canonical::opened(canonical::character(message->session_state.get()), '\0', true, canonical::text(canonical::character(message->session_state.get()), '\0', false));
         } else if (iterator.message_type == protocol::RefreshHeaderMessage::message_type) {
             values[entry + ".payload"] = "packet.message.payload.refreshheadermessage";
             [[maybe_unused]] const auto* message = protocol::RefreshHeaderMessage::parse(iterator.message);
@@ -147,7 +148,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.imbalancemessage.marketimbalanceqty"] = canonical::number(message->market_imbalance_qty.get());
             values[entry + ".payload.imbalancemessage.auctiontime"] = canonical::number(message->auction_time.get());
             values[entry + ".payload.imbalancemessage.auctiontype"] = canonical::text(canonical::character(message->auction_type.get()), '\0', false);
-            values[entry + ".payload.imbalancemessage.imbalanceside"] = canonical::text(canonical::character(message->imbalance_side.get()), '\0', false, {std::string_view(" ", 1)});
+            values[entry + ".payload.imbalancemessage.imbalanceside"] = canonical::text(canonical::character(message->imbalance_side.get()), '\0', false);
             values[entry + ".payload.imbalancemessage.continuousbookclearingprice"] = canonical::number(message->continuous_book_clearing_price.get());
             values[entry + ".payload.imbalancemessage.closingonlyclearingprice"] = canonical::number(message->closing_only_clearing_price.get());
             values[entry + ".payload.imbalancemessage.ssrfilingprice"] = canonical::number(message->ssr_filing_price.get());

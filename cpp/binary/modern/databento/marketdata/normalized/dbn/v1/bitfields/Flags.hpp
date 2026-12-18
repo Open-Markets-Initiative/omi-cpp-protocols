@@ -16,7 +16,6 @@ struct Flags {
     static constexpr std::size_t size = 1;
 
     struct mask {
-        static const type ReservedFlag = 0x01;
         static const type PublisherSpecific = 0x02;
         static const type MaybeBadBook = 0x04;
         static const type BadTsRecv = 0x08;
@@ -29,11 +28,6 @@ struct Flags {
     // default constructor
     constexpr Flags()
      : value{ 0 } {}
-
-    // Bit 0, unused
-    [[nodiscard]] constexpr bool ReservedFlag() const {
-        return value & mask::ReservedFlag;
-    }
 
     // Indicates a publisher-specific event (bit 1)
     [[nodiscard]] constexpr bool PublisherSpecific() const {

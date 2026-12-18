@@ -74,6 +74,8 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.addorderexpandedmessage.symbollong"] = canonical::text(std::string(message->symbol_long.get()), ' ', false);
             values[entry + ".payload.addorderexpandedmessage.price"] = canonical::scaled(message->price.integer(), -4);
             values[entry + ".payload.addorderexpandedmessage.addflags.display"] = canonical::number(static_cast<std::uint64_t>(message->add_flags.Display()));
+            values[entry + ".payload.addorderexpandedmessage.participantid"] = canonical::opened(std::string(message->participant_id.get()), ' ', true, canonical::text(std::string(message->participant_id.get()), ' ', false));
+            values[entry + ".payload.addorderexpandedmessage.customerindicator"] = canonical::opened(canonical::character(message->customer_indicator.get()), ' ', true, canonical::text(canonical::character(message->customer_indicator.get()), ' ', false));
         } else if (iterator.message_type == protocol::OrderExecutedMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.orderexecutedmessage";
             [[maybe_unused]] const auto* message = protocol::OrderExecutedMessage::parse(iterator.message);

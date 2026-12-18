@@ -17,10 +17,6 @@ class Flags {
     Flags() = default;
     explicit Flags(std::uint8_t raw);
 
-    // Reserved Flag: Bit 0, unused
-    bool reserved_flag() const;
-    void set_reserved_flag(bool value);
-
     // Publisher Specific: Indicates a publisher-specific event (bit 1)
     bool publisher_specific() const;
     void set_publisher_specific(bool value);

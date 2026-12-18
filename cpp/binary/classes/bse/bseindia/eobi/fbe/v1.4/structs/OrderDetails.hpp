@@ -58,7 +58,7 @@ class OrderDetails {
     std::int64_t display_qty_{};
     Side side_{};
     std::array<std::byte, 7> pad_7_{};
-    Decimal price_{ 0, -6 };
+    Decimal price_{ 0, -8 };
 };
 
 std::ostream& operator<<(std::ostream& out, const OrderDetails& value);

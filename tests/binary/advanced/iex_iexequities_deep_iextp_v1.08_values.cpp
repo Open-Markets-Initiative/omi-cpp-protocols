@@ -82,7 +82,7 @@ struct Reader {
         values[entry + ".messageheader.messagelength"] = canonical::number(message.header.message_length.get().value());
         values[entry + ".messageheader.messagetype"] = canonical::text(canonical::character(message.header.message_type.get().value()));
         values[entry + ".messagedata"] = "packet.messages.message.messagedata.retailliquidityindicatormessage";
-        values[entry + ".messagedata.retailliquidityindicatormessage.retailliquidityindicator"] = canonical::text(canonical::character(message.fields.retail_liquidity_indicator.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".messagedata.retailliquidityindicatormessage.retailliquidityindicator"] = canonical::text(canonical::character(message.fields.retail_liquidity_indicator.get().value()));
         values[entry + ".messagedata.retailliquidityindicatormessage.timestamp"] = canonical::number(message.fields.timestamp.get().value());
         values[entry + ".messagedata.retailliquidityindicatormessage.symbol"] = canonical::text(std::string(message.fields.symbol.get().value()), ' ', false);
     }
@@ -105,7 +105,7 @@ struct Reader {
         values[entry + ".messagedata.shortsalepriceteststatusmessage.shortsalepriceteststatus"] = canonical::number(message.fields.short_sale_price_test_status.get().value());
         values[entry + ".messagedata.shortsalepriceteststatusmessage.timestamp"] = canonical::number(message.fields.timestamp.get().value());
         values[entry + ".messagedata.shortsalepriceteststatusmessage.symbol"] = canonical::text(std::string(message.fields.symbol.get().value()), ' ', false);
-        values[entry + ".messagedata.shortsalepriceteststatusmessage.detail"] = canonical::text(canonical::character(message.fields.detail.get().value()), {std::string_view(" ", 1)});
+        values[entry + ".messagedata.shortsalepriceteststatusmessage.detail"] = canonical::text(canonical::character(message.fields.detail.get().value()));
     }
 
     void on_message(const protocol::security_event_message& message, std::uint64_t, const protocol::iextp_header&) {
@@ -200,7 +200,7 @@ struct Reader {
         values[entry + ".messagedata.auctioninformationmessage.indicativeclearingprice"] = canonical::scaled(message.fields.indicative_clearing_price.get().value(), -4);
         values[entry + ".messagedata.auctioninformationmessage.imbalanceshares"] = canonical::number(message.fields.imbalance_shares.get().value());
         values[entry + ".messagedata.auctioninformationmessage.imbalanceside"] = canonical::text(canonical::character(message.fields.imbalance_side.get().value()));
-        values[entry + ".messagedata.auctioninformationmessage.extensionnumber"] = canonical::text(canonical::character(message.fields.extension_number.get().value()));
+        values[entry + ".messagedata.auctioninformationmessage.extensionnumber"] = canonical::number(message.fields.extension_number.get().value());
         values[entry + ".messagedata.auctioninformationmessage.scheduledauctiontime"] = canonical::number(message.fields.scheduled_auction_time.get().value());
         values[entry + ".messagedata.auctioninformationmessage.auctionbookclearingprice"] = canonical::scaled(message.fields.auction_book_clearing_price.get().value(), -4);
         values[entry + ".messagedata.auctioninformationmessage.collarreferenceprice"] = canonical::scaled(message.fields.collar_reference_price.get().value(), -4);

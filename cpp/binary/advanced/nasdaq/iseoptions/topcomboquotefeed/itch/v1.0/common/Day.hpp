@@ -14,13 +14,19 @@
 #include <stdexcept>
 #include <string>
 #include <string_view>
+#include <type_traits>
 
 // a day is placed in its timezone by the C++20 time zone database (std::chrono::locate_zone),
 // which needs nothing installed: MSVC reads the ICU data Windows 10 (1903) and later ship;
-// libstdc++ 14 and libc++ read the system's IANA data
-#if !defined(__cpp_lib_chrono) || __cpp_lib_chrono < 201907L
-#error "a time of day placed on a day needs the C++20 time zone database (std::chrono::locate_zone)"
-#endif
+// libstdc++ 13 and later and libc++ read the system's IANA data, and libstdc++ a copy of its own
+// where the system has none
+namespace time_zone_database_absent { void locate_zone(...); }
+namespace time_zone_database_check {
+using namespace std::chrono;
+using namespace time_zone_database_absent;
+static_assert(!std::is_void_v<decltype(locate_zone(std::string_view{}))>,
+              "a time of day placed on a day needs the C++20 time zone database (std::chrono::locate_zone): GCC 13 or newer has it");
+}
 
 // A time of day counted from midnight (Epoch Midnight) names no day: placed on one, in the zone the
 // model states its midnight in, it is an instant, UTC Unix nanoseconds

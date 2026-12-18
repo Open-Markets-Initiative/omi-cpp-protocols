@@ -8,6 +8,8 @@ namespace asx::asxderivatives::ntp::itch::v1_05 {
 struct CombinationLegIterator {
 
     const std::byte* current = nullptr;
+    // where the bytes walked end, or null where the caller states none
+    const std::byte* end = nullptr;
 
     const CombinationSymbolDirectoryMessage* combination_symbol_directory_message = nullptr;
 
@@ -15,10 +17,23 @@ struct CombinationLegIterator {
     std::uint8_t entry_index = 0;
     const std::byte* entry = nullptr;
 
+    // initialize iterator over a packet's bytes
+    void initialize(const std::byte* data, std::size_t length) {
+        // a packet too short for the header holds no entries
+        if (length < sizeof(CombinationSymbolDirectoryMessage)) {
+            reset();
+            return;
+        }
+
+        initialize(data);
+        end = data + length;
+    }
+
     // initialize iterator
     void initialize(const std::byte* data) {
 
         current = data;
+        end = nullptr;
 
         combination_symbol_directory_message = CombinationSymbolDirectoryMessage::parse(current);
         current += sizeof(CombinationSymbolDirectoryMessage);
@@ -32,6 +47,11 @@ struct CombinationLegIterator {
     bool next() {
 
         if (entry_index >= legs) {
+            return false;
+        }
+
+        // a count the bytes cannot hold (a corrupt packet) ends the walk where they end
+        if (end != nullptr && current >= end) {
             return false;
         }
 
@@ -49,6 +69,7 @@ struct CombinationLegIterator {
     // reset iterator
     void reset() {
         current = nullptr;
+        end = nullptr;
 
         combination_symbol_directory_message = nullptr;
 

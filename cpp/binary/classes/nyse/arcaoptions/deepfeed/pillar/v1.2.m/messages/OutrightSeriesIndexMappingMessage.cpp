@@ -7,7 +7,7 @@
 
 namespace nyse::arcaoptions::deepfeed::pillar::v1_2_m {
 
-OutrightSeriesIndexMappingMessage::OutrightSeriesIndexMappingMessage(std::uint32_t series_index, SeriesType series_type, MarketId market_id, std::uint8_t system_id, const std::string& option_symbol_root, const std::string& underlying_symbol, std::uint32_t underlying_index, PriceScaleCode price_scale_code, std::uint16_t contract_multiplier, const std::string& maturity_date, PutOrCall put_or_call, const std::string& strike_price, ClosingOnlyIndicator closing_only_indicator, const std::array<std::byte, 1>& reserved_1)
+OutrightSeriesIndexMappingMessage::OutrightSeriesIndexMappingMessage(std::uint32_t series_index, SeriesType series_type, MarketId market_id, std::uint8_t system_id, const std::string& option_symbol_root, const std::string& underlying_symbol, std::uint32_t underlying_index, std::uint8_t price_scale_code, std::uint16_t contract_multiplier, const std::string& maturity_date, PutOrCall put_or_call, const std::string& strike_price, ClosingOnlyIndicator closing_only_indicator, const std::array<std::byte, 1>& reserved_1)
   : series_index_(series_index), series_type_(series_type), market_id_(market_id), system_id_(system_id), option_symbol_root_(option_symbol_root), underlying_symbol_(underlying_symbol), underlying_index_(underlying_index), price_scale_code_(price_scale_code), contract_multiplier_(contract_multiplier), maturity_date_(maturity_date), put_or_call_(put_or_call), strike_price_(strike_price), closing_only_indicator_(closing_only_indicator), reserved_1_(reserved_1) {}
 
 std::uint32_t OutrightSeriesIndexMappingMessage::series_index() const { return series_index_; }
@@ -33,8 +33,8 @@ void OutrightSeriesIndexMappingMessage::set_underlying_symbol(const std::string&
 std::uint32_t OutrightSeriesIndexMappingMessage::underlying_index() const { return underlying_index_; }
 void OutrightSeriesIndexMappingMessage::set_underlying_index(std::uint32_t value) { underlying_index_ = value; }
 
-PriceScaleCode OutrightSeriesIndexMappingMessage::price_scale_code() const { return price_scale_code_; }
-void OutrightSeriesIndexMappingMessage::set_price_scale_code(PriceScaleCode value) { price_scale_code_ = value; }
+std::uint8_t OutrightSeriesIndexMappingMessage::price_scale_code() const { return price_scale_code_; }
+void OutrightSeriesIndexMappingMessage::set_price_scale_code(std::uint8_t value) { price_scale_code_ = value; }
 
 std::uint16_t OutrightSeriesIndexMappingMessage::contract_multiplier() const { return contract_multiplier_; }
 void OutrightSeriesIndexMappingMessage::set_contract_multiplier(std::uint16_t value) { contract_multiplier_ = value; }
@@ -86,7 +86,7 @@ std::size_t OutrightSeriesIndexMappingMessage::decode(const std::byte* data, std
     underlying_index_ = wire::read_u32_le(data + offset);
     offset += 4;
 
-    price_scale_code_ = static_cast<PriceScaleCode>(wire::read_u8(data + offset));
+    price_scale_code_ = wire::read_u8(data + offset);
     offset += 1;
 
     contract_multiplier_ = wire::read_u16_le(data + offset);
@@ -188,7 +188,7 @@ void OutrightSeriesIndexMappingMessage::print(std::ostream& out) const {
     out << ", underlying_index=";
     out << underlying_index_;
     out << ", price_scale_code=";
-    out << price_scale_code_;
+    out << static_cast<int>(price_scale_code_);
     out << ", contract_multiplier=";
     out << contract_multiplier_;
     out << ", maturity_date=";

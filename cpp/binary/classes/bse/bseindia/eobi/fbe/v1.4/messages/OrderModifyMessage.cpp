@@ -43,7 +43,7 @@ std::size_t OrderModifyMessage::decode(const std::byte* data, std::size_t length
     trd_reg_ts_prev_time_priority_ = std::chrono::nanoseconds(static_cast<std::int64_t>(wire::read_u64_le(data + offset)));
     offset += 8;
 
-    prev_price_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -6);
+    prev_price_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -8);
     offset += 8;
 
     prev_display_qty_ = wire::read_i64_le(data + offset);

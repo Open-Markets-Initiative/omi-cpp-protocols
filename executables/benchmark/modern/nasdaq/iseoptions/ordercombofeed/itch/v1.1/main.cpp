@@ -74,6 +74,9 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->exec_flag.get());
             checksum += bench::digest(message->order_capacity.get());
             checksum += bench::digest(message->scope.get());
+            checksum += bench::digest(message->owner_id.get());
+            checksum += bench::digest(message->giveup.get());
+            checksum += bench::digest(message->cmta.get());
         } else if (iterator.message_type == protocol::ComplexStrategyAuctionMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::ComplexStrategyAuctionMessage::parse(iterator.message);
             checksum += bench::digest(message->timestamp.get());
@@ -86,6 +89,9 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->exec_flag.get());
             checksum += bench::digest(message->order_capacity.get());
             checksum += bench::digest(message->scope.get());
+            checksum += bench::digest(message->owner_id.get());
+            checksum += bench::digest(message->giveup.get());
+            checksum += bench::digest(message->cmta.get());
             checksum += bench::digest(message->auction_event.get());
             checksum += bench::digest(message->auction_type.get());
             checksum += bench::digest(message->number_of_responses.get());

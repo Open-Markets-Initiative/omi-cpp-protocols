@@ -14,37 +14,25 @@ namespace cboe::edgxoptions::multicastdepthofbook::pitch::v2_41_80 {
 struct auction_type {
 
     enum class enum_type : char {
-        opening_auction = 'O',
-        closing_auction = 'C',
         gth_opening = 'G',
-        halt_auction = 'H',
-        ipo_auction = 'I',
-        cboe_market_close = 'M',
-        volitility_auction = 'V',
-        periodic_auction = 'P'
+        rth_opening = 'O',
+        halt_re_opening = 'H',
+        volatility_opening = 'V'
     };
 
-    static constexpr std::array<std::pair<std::string_view, enum_type>, 8> from_string_map = {{
-        {"Cboe Market Close", enum_type::cboe_market_close},
-        {"Closing Auction", enum_type::closing_auction},
+    static constexpr std::array<std::pair<std::string_view, enum_type>, 4> from_string_map = {{
         {"Gth Opening", enum_type::gth_opening},
-        {"Halt Auction", enum_type::halt_auction},
-        {"Ipo Auction", enum_type::ipo_auction},
-        {"Opening Auction", enum_type::opening_auction},
-        {"Periodic Auction", enum_type::periodic_auction},
-        {"Volitility Auction", enum_type::volitility_auction}
+        {"Halt Re Opening", enum_type::halt_re_opening},
+        {"Rth Opening", enum_type::rth_opening},
+        {"Volatility Opening", enum_type::volatility_opening}
     }};
 
     static constexpr std::string_view to_string(enum_type value) {
         switch (value) {
-            case enum_type::opening_auction: return "Opening Auction";
-            case enum_type::closing_auction: return "Closing Auction";
             case enum_type::gth_opening: return "Gth Opening";
-            case enum_type::halt_auction: return "Halt Auction";
-            case enum_type::ipo_auction: return "Ipo Auction";
-            case enum_type::cboe_market_close: return "Cboe Market Close";
-            case enum_type::volitility_auction: return "Volitility Auction";
-            case enum_type::periodic_auction: return "Periodic Auction";
+            case enum_type::rth_opening: return "Rth Opening";
+            case enum_type::halt_re_opening: return "Halt Re Opening";
+            case enum_type::volatility_opening: return "Volatility Opening";
             default: return "unknown";
         }
     }
@@ -87,7 +75,7 @@ struct auction_type {
         if (value.has_value())
             set(value.value());
         else
-            set(enum_type::periodic_auction);
+            set(enum_type::volatility_opening);
     }
 
   protected:

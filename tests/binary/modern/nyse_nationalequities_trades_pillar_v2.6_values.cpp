@@ -86,11 +86,12 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.securitystatusmessage.haltcondition"] = canonical::text(canonical::character(message->halt_condition.get()), '\0', false);
             values[entry + ".payload.securitystatusmessage.price1"] = canonical::number(message->price_1.get());
             values[entry + ".payload.securitystatusmessage.price2"] = canonical::number(message->price_2.get());
-            values[entry + ".payload.securitystatusmessage.ssrtriggeringexchangeid"] = canonical::text(canonical::character(message->ssr_triggering_exchange_id.get()), '\0', false, {std::string_view(" ", 1)});
+            values[entry + ".payload.securitystatusmessage.ssrtriggeringexchangeid"] = canonical::text(canonical::character(message->ssr_triggering_exchange_id.get()), '\0', false);
             values[entry + ".payload.securitystatusmessage.ssrtriggeringvolume"] = canonical::number(message->ssr_triggering_volume.get());
             values[entry + ".payload.securitystatusmessage.time"] = (static_cast<std::uint32_t>(message->time.get()) != 0x0U ? canonical::number(message->time.get()) : canonical::absent());
             values[entry + ".payload.securitystatusmessage.ssrstate"] = canonical::text(canonical::character(message->ssr_state.get()), '\0', false);
             values[entry + ".payload.securitystatusmessage.marketstate"] = canonical::text(canonical::character(message->market_state.get()), '\0', false);
+            values[entry + ".payload.securitystatusmessage.sessionstate"] = canonical::opened(canonical::character(message->session_state.get()), '\0', true, canonical::text(canonical::character(message->session_state.get()), '\0', false));
         } else if (iterator.message_type == protocol::RetransmissionRequestMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.retransmissionrequestmessage";
             [[maybe_unused]] const auto* message = protocol::RetransmissionRequestMessage::parse(iterator.message);
@@ -150,10 +151,10 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.trademessage.tradeid"] = canonical::number(message->trade_id.get());
             values[entry + ".payload.trademessage.price"] = canonical::number(message->price.get());
             values[entry + ".payload.trademessage.volume"] = canonical::number(message->volume.get());
-            values[entry + ".payload.trademessage.tradecond1"] = canonical::text(canonical::character(message->trade_cond_1.get()), '\0', false, {std::string_view(" ", 1)});
-            values[entry + ".payload.trademessage.tradecond2"] = canonical::text(canonical::character(message->trade_cond_2.get()), '\0', false, {std::string_view(" ", 1)});
-            values[entry + ".payload.trademessage.tradecond3"] = canonical::text(canonical::character(message->trade_cond_3.get()), '\0', false, {std::string_view(" ", 1)});
-            values[entry + ".payload.trademessage.tradecond4"] = canonical::text(canonical::character(message->trade_cond_4.get()), '\0', false, {std::string_view(" ", 1)});
+            values[entry + ".payload.trademessage.tradecond1"] = canonical::text(canonical::character(message->trade_cond_1.get()), '\0', false);
+            values[entry + ".payload.trademessage.tradecond2"] = canonical::text(canonical::character(message->trade_cond_2.get()), '\0', false);
+            values[entry + ".payload.trademessage.tradecond3"] = canonical::text(canonical::character(message->trade_cond_3.get()), '\0', false);
+            values[entry + ".payload.trademessage.tradecond4"] = canonical::text(canonical::character(message->trade_cond_4.get()), '\0', false);
         } else if (iterator.message_type == protocol::TradeCancelMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.tradecancelmessage";
             [[maybe_unused]] const auto* message = protocol::TradeCancelMessage::parse(iterator.message);
@@ -173,10 +174,10 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.tradecorrectionmessage.tradeid"] = canonical::number(message->trade_id.get());
             values[entry + ".payload.tradecorrectionmessage.price"] = canonical::number(message->price.get());
             values[entry + ".payload.tradecorrectionmessage.volume"] = canonical::number(message->volume.get());
-            values[entry + ".payload.tradecorrectionmessage.tradecond1"] = canonical::text(canonical::character(message->trade_cond_1.get()), '\0', false, {std::string_view(" ", 1)});
-            values[entry + ".payload.tradecorrectionmessage.tradecond2"] = canonical::text(canonical::character(message->trade_cond_2.get()), '\0', false, {std::string_view(" ", 1)});
-            values[entry + ".payload.tradecorrectionmessage.tradecond3"] = canonical::text(canonical::character(message->trade_cond_3.get()), '\0', false, {std::string_view(" ", 1)});
-            values[entry + ".payload.tradecorrectionmessage.tradecond4"] = canonical::text(canonical::character(message->trade_cond_4.get()), '\0', false, {std::string_view(" ", 1)});
+            values[entry + ".payload.tradecorrectionmessage.tradecond1"] = canonical::text(canonical::character(message->trade_cond_1.get()), '\0', false);
+            values[entry + ".payload.tradecorrectionmessage.tradecond2"] = canonical::text(canonical::character(message->trade_cond_2.get()), '\0', false);
+            values[entry + ".payload.tradecorrectionmessage.tradecond3"] = canonical::text(canonical::character(message->trade_cond_3.get()), '\0', false);
+            values[entry + ".payload.tradecorrectionmessage.tradecond4"] = canonical::text(canonical::character(message->trade_cond_4.get()), '\0', false);
         } else if (iterator.message_type == protocol::StockSummaryMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.stocksummarymessage";
             [[maybe_unused]] const auto* message = protocol::StockSummaryMessage::parse(iterator.message);
@@ -198,10 +199,10 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.trffractionaltrademessage.tradeid"] = canonical::number(message->trade_id.get());
             values[entry + ".payload.trffractionaltrademessage.price"] = canonical::number(message->price.get());
             values[entry + ".payload.trffractionaltrademessage.fractionalvolume"] = canonical::number(message->fractional_volume.get());
-            values[entry + ".payload.trffractionaltrademessage.tradecond1"] = canonical::text(canonical::character(message->trade_cond_1.get()), '\0', false, {std::string_view(" ", 1)});
-            values[entry + ".payload.trffractionaltrademessage.tradecond2"] = canonical::text(canonical::character(message->trade_cond_2.get()), '\0', false, {std::string_view(" ", 1)});
-            values[entry + ".payload.trffractionaltrademessage.tradecond3"] = canonical::text(canonical::character(message->trade_cond_3.get()), '\0', false, {std::string_view(" ", 1)});
-            values[entry + ".payload.trffractionaltrademessage.tradecond4"] = canonical::text(canonical::character(message->trade_cond_4.get()), '\0', false, {std::string_view(" ", 1)});
+            values[entry + ".payload.trffractionaltrademessage.tradecond1"] = canonical::text(canonical::character(message->trade_cond_1.get()), '\0', false);
+            values[entry + ".payload.trffractionaltrademessage.tradecond2"] = canonical::text(canonical::character(message->trade_cond_2.get()), '\0', false);
+            values[entry + ".payload.trffractionaltrademessage.tradecond3"] = canonical::text(canonical::character(message->trade_cond_3.get()), '\0', false);
+            values[entry + ".payload.trffractionaltrademessage.tradecond4"] = canonical::text(canonical::character(message->trade_cond_4.get()), '\0', false);
             values[entry + ".payload.trffractionaltrademessage.execdaytime"] = canonical::number(message->exec_day_time.get());
             values[entry + ".payload.trffractionaltrademessage.execdaytimens"] = canonical::number(message->exec_day_time_ns.get());
         } else if (iterator.message_type == protocol::TrfTradeCancelMessage::message_type) {
@@ -223,10 +224,10 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.trffractionaltradecorrectionmessage.tradeid"] = canonical::number(message->trade_id.get());
             values[entry + ".payload.trffractionaltradecorrectionmessage.price"] = canonical::number(message->price.get());
             values[entry + ".payload.trffractionaltradecorrectionmessage.fractionalvolume"] = canonical::number(message->fractional_volume.get());
-            values[entry + ".payload.trffractionaltradecorrectionmessage.tradecond1"] = canonical::text(canonical::character(message->trade_cond_1.get()), '\0', false, {std::string_view(" ", 1)});
-            values[entry + ".payload.trffractionaltradecorrectionmessage.tradecond2"] = canonical::text(canonical::character(message->trade_cond_2.get()), '\0', false, {std::string_view(" ", 1)});
-            values[entry + ".payload.trffractionaltradecorrectionmessage.tradecond3"] = canonical::text(canonical::character(message->trade_cond_3.get()), '\0', false, {std::string_view(" ", 1)});
-            values[entry + ".payload.trffractionaltradecorrectionmessage.tradecond4"] = canonical::text(canonical::character(message->trade_cond_4.get()), '\0', false, {std::string_view(" ", 1)});
+            values[entry + ".payload.trffractionaltradecorrectionmessage.tradecond1"] = canonical::text(canonical::character(message->trade_cond_1.get()), '\0', false);
+            values[entry + ".payload.trffractionaltradecorrectionmessage.tradecond2"] = canonical::text(canonical::character(message->trade_cond_2.get()), '\0', false);
+            values[entry + ".payload.trffractionaltradecorrectionmessage.tradecond3"] = canonical::text(canonical::character(message->trade_cond_3.get()), '\0', false);
+            values[entry + ".payload.trffractionaltradecorrectionmessage.tradecond4"] = canonical::text(canonical::character(message->trade_cond_4.get()), '\0', false);
             values[entry + ".payload.trffractionaltradecorrectionmessage.execdaytime"] = canonical::number(message->exec_day_time.get());
             values[entry + ".payload.trffractionaltradecorrectionmessage.execdaytimens"] = canonical::number(message->exec_day_time_ns.get());
         } else if (iterator.message_type == protocol::TrfFractionalPriorDayTradeMessage::message_type) {
@@ -239,10 +240,10 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.trffractionalpriordaytrademessage.tradeid"] = canonical::number(message->trade_id.get());
             values[entry + ".payload.trffractionalpriordaytrademessage.price"] = canonical::number(message->price.get());
             values[entry + ".payload.trffractionalpriordaytrademessage.fractionalvolume"] = canonical::number(message->fractional_volume.get());
-            values[entry + ".payload.trffractionalpriordaytrademessage.tradecond1"] = canonical::text(canonical::character(message->trade_cond_1.get()), '\0', false, {std::string_view(" ", 1)});
-            values[entry + ".payload.trffractionalpriordaytrademessage.tradecond2"] = canonical::text(canonical::character(message->trade_cond_2.get()), '\0', false, {std::string_view(" ", 1)});
-            values[entry + ".payload.trffractionalpriordaytrademessage.tradecond3"] = canonical::text(canonical::character(message->trade_cond_3.get()), '\0', false, {std::string_view(" ", 1)});
-            values[entry + ".payload.trffractionalpriordaytrademessage.tradecond4"] = canonical::text(canonical::character(message->trade_cond_4.get()), '\0', false, {std::string_view(" ", 1)});
+            values[entry + ".payload.trffractionalpriordaytrademessage.tradecond1"] = canonical::text(canonical::character(message->trade_cond_1.get()), '\0', false);
+            values[entry + ".payload.trffractionalpriordaytrademessage.tradecond2"] = canonical::text(canonical::character(message->trade_cond_2.get()), '\0', false);
+            values[entry + ".payload.trffractionalpriordaytrademessage.tradecond3"] = canonical::text(canonical::character(message->trade_cond_3.get()), '\0', false);
+            values[entry + ".payload.trffractionalpriordaytrademessage.tradecond4"] = canonical::text(canonical::character(message->trade_cond_4.get()), '\0', false);
             values[entry + ".payload.trffractionalpriordaytrademessage.priordaytime"] = canonical::number(message->prior_day_time.get());
             values[entry + ".payload.trffractionalpriordaytrademessage.priordaytimens"] = canonical::number(message->prior_day_time_ns.get());
         } else if (iterator.message_type == protocol::TrfFractionalPriorDayTradeCancelMessage::message_type) {

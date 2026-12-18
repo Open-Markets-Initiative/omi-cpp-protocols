@@ -45,39 +45,57 @@
 #include "RequestReject.hpp"
 #include "SecurityListRequest.hpp"
 #include "SecurityStatusRequest.hpp"
-#include "../json/messages/mktdata_message_json.hpp"
-#include "../json/messages/channel_reset_json.hpp"
-#include "../json/messages/md_incremental_refresh_volume_json.hpp"
-#include "../json/messages/quote_request_json.hpp"
-#include "../json/messages/md_incremental_refresh_book_json.hpp"
-#include "../json/messages/md_incremental_refresh_order_book_json.hpp"
-#include "../json/messages/md_incremental_refresh_trade_summary_json.hpp"
-#include "../json/messages/md_incremental_refresh_daily_statistics_json.hpp"
-#include "../json/messages/md_incremental_refresh_limits_banding_json.hpp"
-#include "../json/messages/md_incremental_refresh_session_statistics_json.hpp"
-#include "../json/messages/snapshot_full_refresh_json.hpp"
-#include "../json/messages/snapshot_full_refresh_order_book_json.hpp"
-#include "../json/messages/md_instrument_definition_future_json.hpp"
-#include "../json/messages/md_instrument_definition_option_json.hpp"
-#include "../json/messages/md_instrument_definition_spread_json.hpp"
-#include "../json/messages/md_instrument_definition_fixed_income_json.hpp"
-#include "../json/messages/md_instrument_definition_repo_json.hpp"
-#include "../json/messages/snapshot_refresh_top_orders_json.hpp"
-#include "../json/messages/security_status_workup_json.hpp"
-#include "../json/messages/snapshot_full_refresh_tcp_json.hpp"
-#include "../json/messages/collateral_market_value_json.hpp"
-#include "../json/messages/md_instrument_definition_fx_json.hpp"
-#include "../json/messages/md_incremental_refresh_book_long_qty_json.hpp"
-#include "../json/messages/md_incremental_refresh_trade_summary_long_qty_json.hpp"
-#include "../json/messages/md_incremental_refresh_volume_long_qty_json.hpp"
-#include "../json/messages/md_incremental_refresh_session_statistics_long_qty_json.hpp"
-#include "../json/messages/snapshot_full_refresh_tcp_long_qty_json.hpp"
-#include "../json/messages/snapshot_full_refresh_long_qty_json.hpp"
-#include "../json/messages/mdpsessionmgmt_message_json.hpp"
-#include "../json/messages/market_data_request_json.hpp"
-#include "../json/messages/request_ack_json.hpp"
-#include "../json/messages/security_list_request_json.hpp"
-#include "../json/messages/security_status_request_json.hpp"
+#include "../structs/BinaryPacketHeader.hpp"
+#include "../structs/MessageHeader.hpp"
+#include "../structs/ChannelResetGroups.hpp"
+#include "../structs/IncrementalRefreshVolumeGroups.hpp"
+#include "../structs/RelatedSymGroups.hpp"
+#include "../structs/IncrementalRefreshBookGroups.hpp"
+#include "../structs/IncrementalRefreshBookOrderIdGroups.hpp"
+#include "../structs/IncrementalRefreshOrderBookGroups.hpp"
+#include "../structs/IncrementalRefreshTradeSummaryGroups.hpp"
+#include "../structs/IncrementalRefreshTradeSummaryOrderIdGroups.hpp"
+#include "../structs/IncrementalRefreshDailyStatisticsGroups.hpp"
+#include "../structs/IncrementalRefreshLimitsBandingGroups.hpp"
+#include "../structs/IncrementalRefreshSessionStatisticsGroups.hpp"
+#include "../structs/SnapshotFullRefreshGroups.hpp"
+#include "../structs/SnapshotFullRefreshOrderBookGroups.hpp"
+#include "../structs/EventsGroups.hpp"
+#include "../structs/FeedTypesGroups.hpp"
+#include "../structs/InstAttribGroups.hpp"
+#include "../structs/LotTypeRulesGroups.hpp"
+#include "../structs/OptionUnderlyingsGroups.hpp"
+#include "../structs/OptionRelatedInstrumentsGroups.hpp"
+#include "../structs/LegsGroups.hpp"
+#include "../structs/RepoUnderlyingsGroups.hpp"
+#include "../structs/RepoRelatedInstrumentsGroups.hpp"
+#include "../structs/BrokenDatesGroups.hpp"
+#include "../structs/SnapshotRefreshTopOrdersGroups.hpp"
+#include "../structs/SecurityStatusWorkupGroups.hpp"
+#include "../structs/SnapshotFullRefreshTcpGroups.hpp"
+#include "../structs/CollateralMarketValueGroups.hpp"
+#include "../structs/FxLotTypeRulesGroups.hpp"
+#include "../structs/TradingSessionsGroups.hpp"
+#include "../structs/IncrementalRefreshBookLongGroups.hpp"
+#include "../structs/IncrementalRefreshBookLongOrderIdGroups.hpp"
+#include "../structs/IncrementalRefreshTradeSummaryLongGroups.hpp"
+#include "../structs/IncrementalRefreshTradeSummaryLongOrderIdGroups.hpp"
+#include "../structs/IncrementalRefreshVolumeLongGroups.hpp"
+#include "../structs/IncrementalRefreshSessionStatisticsLongGroups.hpp"
+#include "../structs/SnapshotfullRefreshTcpLongGroups.hpp"
+#include "../structs/SnapshotFullRefreshLongGroups.hpp"
+#include "../structs/MarketDataRequestSecurityGroups.hpp"
+#include "../structs/MarketDataRequestRelatedSymbolGroups.hpp"
+#include "../structs/RequestAckSecurityGroups.hpp"
+#include "../structs/RequestAckRelatedSymbolGroups.hpp"
+#include "../structs/SecurityListRequestSecurityGroups.hpp"
+#include "../structs/SecurityListRequestRelatedSymbolGroups.hpp"
+#include "../structs/SecurityStatusRequestSecurityGroups.hpp"
+#include "../structs/SecurityStatusRequestRelatedSymbolGroups.hpp"
+#include "../structs/ClientTechnicalHeader.hpp"
+#include "../structs/ServerTechnicalHeader.hpp"
+#include "../structs/SimpleBinaryHeader.hpp"
+#include "../structs/MaturityMonthYear.hpp"
 
 namespace cme::mdp3::v13 {
 
@@ -449,16 +467,13 @@ inline std::ostream& operator<<(std::ostream& os, const maturity_month_year& val
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const mktdata_message& msg) {
-    os << "tail=" << json::tail_to_json_string(msg)
-       ;
+inline std::ostream& operator<<(std::ostream& os, const mktdata_message&) {
     return os;
 }
 
 inline std::ostream& operator<<(std::ostream& os, const channel_reset& msg) {
     os << "transact_time=" << msg.fields.transact_time.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -492,7 +507,6 @@ inline std::ostream& operator<<(std::ostream& os, const security_status& msg) {
 inline std::ostream& operator<<(std::ostream& os, const md_incremental_refresh_volume& msg) {
     os << "transact_time=" << msg.fields.transact_time.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -501,7 +515,6 @@ inline std::ostream& operator<<(std::ostream& os, const quote_request& msg) {
     os << "transact_time=" << msg.fields.transact_time.get().value()
        << ",quote_req_id=\"" << msg.fields.quote_req_id.get_trimmed().value() << '"'
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -509,7 +522,6 @@ inline std::ostream& operator<<(std::ostream& os, const quote_request& msg) {
 inline std::ostream& operator<<(std::ostream& os, const md_incremental_refresh_book& msg) {
     os << "transact_time=" << msg.fields.transact_time.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -517,7 +529,6 @@ inline std::ostream& operator<<(std::ostream& os, const md_incremental_refresh_b
 inline std::ostream& operator<<(std::ostream& os, const md_incremental_refresh_order_book& msg) {
     os << "transact_time=" << msg.fields.transact_time.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -525,7 +536,6 @@ inline std::ostream& operator<<(std::ostream& os, const md_incremental_refresh_o
 inline std::ostream& operator<<(std::ostream& os, const md_incremental_refresh_trade_summary& msg) {
     os << "transact_time=" << msg.fields.transact_time.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -533,7 +543,6 @@ inline std::ostream& operator<<(std::ostream& os, const md_incremental_refresh_t
 inline std::ostream& operator<<(std::ostream& os, const md_incremental_refresh_daily_statistics& msg) {
     os << "transact_time=" << msg.fields.transact_time.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -541,7 +550,6 @@ inline std::ostream& operator<<(std::ostream& os, const md_incremental_refresh_d
 inline std::ostream& operator<<(std::ostream& os, const md_incremental_refresh_limits_banding& msg) {
     os << "transact_time=" << msg.fields.transact_time.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -549,7 +557,6 @@ inline std::ostream& operator<<(std::ostream& os, const md_incremental_refresh_l
 inline std::ostream& operator<<(std::ostream& os, const md_incremental_refresh_session_statistics& msg) {
     os << "transact_time=" << msg.fields.transact_time.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -566,7 +573,6 @@ inline std::ostream& operator<<(std::ostream& os, const snapshot_full_refresh& m
        << ",high_limit_price=" << (msg.fields.high_limit_price.get().has_value() ? std::to_string(msg.fields.high_limit_price.get().value()) : std::string_view("null"))
        << ",low_limit_price=" << (msg.fields.low_limit_price.get().has_value() ? std::to_string(msg.fields.low_limit_price.get().value()) : std::string_view("null"))
        << ",max_price_variation=" << (msg.fields.max_price_variation.get().has_value() ? std::to_string(msg.fields.max_price_variation.get().value()) : std::string_view("null"))
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -578,7 +584,6 @@ inline std::ostream& operator<<(std::ostream& os, const snapshot_full_refresh_or
        << ",no_chunks=" << msg.fields.no_chunks.get().value()
        << ",current_chunk=" << msg.fields.current_chunk.get().value()
        << ",transact_time=" << msg.fields.transact_time.get().value()
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -632,7 +637,6 @@ inline std::ostream& operator<<(std::ostream& os, const md_instrument_definition
        << ",user_defined_instrument=\"" << msg.fields.user_defined_instrument.get().value() << '"'
        << ",trading_reference_date=" << (msg.fields.trading_reference_date.get().has_value() ? std::to_string(msg.fields.trading_reference_date.get().value()) : std::string_view("null"))
        << ",instrument_guid=" << (msg.fields.instrument_guid.get().has_value() ? std::to_string(msg.fields.instrument_guid.get().value()) : std::string_view("null"))
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -684,7 +688,6 @@ inline std::ostream& operator<<(std::ostream& os, const md_instrument_definition
        << ",user_defined_instrument=\"" << msg.fields.user_defined_instrument.get().value() << '"'
        << ",trading_reference_date=" << (msg.fields.trading_reference_date.get().has_value() ? std::to_string(msg.fields.trading_reference_date.get().value()) : std::string_view("null"))
        << ",instrument_guid=" << (msg.fields.instrument_guid.get().has_value() ? std::to_string(msg.fields.instrument_guid.get().value()) : std::string_view("null"))
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -736,7 +739,6 @@ inline std::ostream& operator<<(std::ostream& os, const md_instrument_definition
        << ",market_set=\"" << msg.fields.market_set.get_trimmed().value() << '"'
        << ",instrument_guid=" << (msg.fields.instrument_guid.get().has_value() ? std::to_string(msg.fields.instrument_guid.get().value()) : std::string_view("null"))
        << ",financial_instrument_full_name=\"" << msg.fields.financial_instrument_full_name.get_trimmed().value() << '"'
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -794,7 +796,6 @@ inline std::ostream& operator<<(std::ostream& os, const md_instrument_definition
        << ",risk_set=\"" << msg.fields.risk_set.get_trimmed().value() << '"'
        << ",market_set=\"" << msg.fields.market_set.get_trimmed().value() << '"'
        << ",instrument_guid=" << (msg.fields.instrument_guid.get().has_value() ? std::to_string(msg.fields.instrument_guid.get().value()) : std::string_view("null"))
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -844,7 +845,6 @@ inline std::ostream& operator<<(std::ostream& os, const md_instrument_definition
        << ",instrument_guid=" << (msg.fields.instrument_guid.get().has_value() ? std::to_string(msg.fields.instrument_guid.get().value()) : std::string_view("null"))
        << ",term_code=\"" << msg.fields.term_code.get_trimmed().value() << '"'
        << ",broken_date_term_type=" << (msg.fields.broken_date_term_type.get().has_value() ? std::to_string(msg.fields.broken_date_term_type.get().value()) : std::string_view("null"))
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -853,7 +853,6 @@ inline std::ostream& operator<<(std::ostream& os, const snapshot_refresh_top_ord
     os << "transact_time=" << msg.fields.transact_time.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
        << ",security_id=" << msg.fields.security_id.get().value()
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -868,7 +867,6 @@ inline std::ostream& operator<<(std::ostream& os, const security_status_workup& 
        << ",workup_trading_status=\"" << sbe_mdp3::workup_trading_status::to_string(msg.fields.workup_trading_status.get().value()) << '"'
        << ",halt_reason=\"" << sbe_mdp3::halt_reason::to_string(msg.fields.halt_reason.get().value()) << '"'
        << ",security_trading_event=\"" << sbe_mdp3::security_trading_event::to_string(msg.fields.security_trading_event.get().value()) << '"'
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -880,7 +878,6 @@ inline std::ostream& operator<<(std::ostream& os, const snapshot_full_refresh_tc
        << ",high_limit_price=" << (msg.fields.high_limit_price.get().has_value() ? std::to_string(msg.fields.high_limit_price.get().value()) : std::string_view("null"))
        << ",low_limit_price=" << (msg.fields.low_limit_price.get().has_value() ? std::to_string(msg.fields.low_limit_price.get().value()) : std::string_view("null"))
        << ",max_price_variation=" << (msg.fields.max_price_variation.get().has_value() ? std::to_string(msg.fields.max_price_variation.get().value()) : std::string_view("null"))
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -888,7 +885,6 @@ inline std::ostream& operator<<(std::ostream& os, const snapshot_full_refresh_tc
 inline std::ostream& operator<<(std::ostream& os, const collateral_market_value& msg) {
     os << "transact_time=" << msg.fields.transact_time.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -944,7 +940,6 @@ inline std::ostream& operator<<(std::ostream& os, const md_instrument_definition
        << ",alt_min_quote_life=" << (msg.fields.alt_min_quote_life.get().has_value() ? std::to_string(msg.fields.alt_min_quote_life.get().value()) : std::string_view("null"))
        << ",alt_price_increment_constraint=" << (msg.fields.alt_price_increment_constraint.get().has_value() ? std::to_string(msg.fields.alt_price_increment_constraint.get().value()) : std::string_view("null"))
        << ",max_bid_ask_constraint=" << (msg.fields.max_bid_ask_constraint.get().has_value() ? std::to_string(msg.fields.max_bid_ask_constraint.get().value()) : std::string_view("null"))
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -952,7 +947,6 @@ inline std::ostream& operator<<(std::ostream& os, const md_instrument_definition
 inline std::ostream& operator<<(std::ostream& os, const md_incremental_refresh_book_long_qty& msg) {
     os << "transact_time=" << msg.fields.transact_time.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -960,7 +954,6 @@ inline std::ostream& operator<<(std::ostream& os, const md_incremental_refresh_b
 inline std::ostream& operator<<(std::ostream& os, const md_incremental_refresh_trade_summary_long_qty& msg) {
     os << "transact_time=" << msg.fields.transact_time.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -968,7 +961,6 @@ inline std::ostream& operator<<(std::ostream& os, const md_incremental_refresh_t
 inline std::ostream& operator<<(std::ostream& os, const md_incremental_refresh_volume_long_qty& msg) {
     os << "transact_time=" << msg.fields.transact_time.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -976,7 +968,6 @@ inline std::ostream& operator<<(std::ostream& os, const md_incremental_refresh_v
 inline std::ostream& operator<<(std::ostream& os, const md_incremental_refresh_session_statistics_long_qty& msg) {
     os << "transact_time=" << msg.fields.transact_time.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -988,7 +979,6 @@ inline std::ostream& operator<<(std::ostream& os, const snapshot_full_refresh_tc
        << ",high_limit_price=" << (msg.fields.high_limit_price.get().has_value() ? std::to_string(msg.fields.high_limit_price.get().value()) : std::string_view("null"))
        << ",low_limit_price=" << (msg.fields.low_limit_price.get().has_value() ? std::to_string(msg.fields.low_limit_price.get().value()) : std::string_view("null"))
        << ",max_price_variation=" << (msg.fields.max_price_variation.get().has_value() ? std::to_string(msg.fields.max_price_variation.get().value()) : std::string_view("null"))
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -1005,14 +995,11 @@ inline std::ostream& operator<<(std::ostream& os, const snapshot_full_refresh_lo
        << ",high_limit_price=" << (msg.fields.high_limit_price.get().has_value() ? std::to_string(msg.fields.high_limit_price.get().value()) : std::string_view("null"))
        << ",low_limit_price=" << (msg.fields.low_limit_price.get().has_value() ? std::to_string(msg.fields.low_limit_price.get().value()) : std::string_view("null"))
        << ",max_price_variation=" << (msg.fields.max_price_variation.get().has_value() ? std::to_string(msg.fields.max_price_variation.get().value()) : std::string_view("null"))
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const mdpsessionmgmt_message& msg) {
-    os << "tail=" << json::tail_to_json_string(msg)
-       ;
+inline std::ostream& operator<<(std::ostream& os, const mdpsessionmgmt_message&) {
     return os;
 }
 
@@ -1056,7 +1043,6 @@ inline std::ostream& operator<<(std::ostream& os, const terminate& msg) {
 inline std::ostream& operator<<(std::ostream& os, const market_data_request& msg) {
     os << "md_req_id=" << msg.fields.md_req_id.get().value()
        << ",subscription_req_type=\"" << sbe_mdp3::subscription_req_type::to_string(msg.fields.subscription_req_type.get().value()) << '"'
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -1065,7 +1051,6 @@ inline std::ostream& operator<<(std::ostream& os, const request_ack& msg) {
     os << "md_req_id=" << msg.fields.md_req_id.get().value()
        << ",subscription_req_type=\"" << sbe_mdp3::subscription_req_type::to_string(msg.fields.subscription_req_type.get().value()) << '"'
        << ",md_req_id_status=\"" << sbe_mdp3::md_req_id_status::to_string(msg.fields.md_req_id_status.get().value()) << '"'
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -1081,7 +1066,6 @@ inline std::ostream& operator<<(std::ostream& os, const request_reject& msg) {
 inline std::ostream& operator<<(std::ostream& os, const security_list_request& msg) {
     os << "md_req_id=" << msg.fields.md_req_id.get().value()
        << ",subscription_req_type=\"" << sbe_mdp3::subscription_req_type::to_string(msg.fields.subscription_req_type.get().value()) << '"'
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -1089,7 +1073,6 @@ inline std::ostream& operator<<(std::ostream& os, const security_list_request& m
 inline std::ostream& operator<<(std::ostream& os, const security_status_request& msg) {
     os << "md_req_id=" << msg.fields.md_req_id.get().value()
        << ",subscription_req_type=\"" << sbe_mdp3::subscription_req_type::to_string(msg.fields.subscription_req_type.get().value()) << '"'
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }

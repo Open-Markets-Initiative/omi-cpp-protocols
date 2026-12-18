@@ -25,6 +25,8 @@
 #include "ProductStateChangeMessage.hpp"
 #include "InstrumentStateChangeMessage.hpp"
 #include "AddComplexInstrumentMessage.hpp"
+#include "../structs/PacketHeader.hpp"
+#include "../structs/MessageHeader.hpp"
 
 namespace bse::bseindia::eobi::fbe::v1_4 {
 
@@ -45,14 +47,6 @@ inline std::ostream& operator<<(std::ostream& os, const packet_header& value) {
 }
 
 inline std::ostream& operator<<(std::ostream& os, const message_header& value) {
-    os << "body_len=" << value.body_len.get().value()
-       << ",template_id=\"" << fbe_eobi::template_id::to_string(value.template_id.get().value()) << '"'
-       << ",msg_seq_num=" << value.msg_seq_num.get().value()
-       ;
-    return os;
-}
-
-inline std::ostream& operator<<(std::ostream& os, const eobi_header& value) {
     os << "body_len=" << value.body_len.get().value()
        << ",template_id=\"" << fbe_eobi::template_id::to_string(value.template_id.get().value()) << '"'
        << ",msg_seq_num=" << value.msg_seq_num.get().value()
@@ -96,9 +90,51 @@ inline std::ostream& operator<<(std::ostream& os, const instrument_summary_messa
        << ",no_md_entries=" << static_cast<unsigned>(msg.fields.no_md_entries.get().value())
        << ",trade_volume=" << msg.fields.trade_volume.get().value()
        << ",no_of_trades=" << msg.fields.no_of_trades.get().value()
-       << ",md_instrument_entry_grp.md_entry_px=" << (msg.fields.md_instrument_entry_grp.md_entry_px.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp.md_entry_px.get().value()) : std::string_view("null"))
-       << ",md_instrument_entry_grp.md_entry_size=" << (msg.fields.md_instrument_entry_grp.md_entry_size.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp.md_entry_size.get().value()) : std::string_view("null"))
-       << ",md_instrument_entry_grp.md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_instrument_entry_grp.md_entry_type.get().value()) << '"'
+       << ",md_instrument_entry_grp[0].md_entry_px=" << (msg.fields.md_instrument_entry_grp[0].md_entry_px.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp[0].md_entry_px.get().value()) : std::string_view("null"))
+       << ",md_instrument_entry_grp[1].md_entry_px=" << (msg.fields.md_instrument_entry_grp[1].md_entry_px.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp[1].md_entry_px.get().value()) : std::string_view("null"))
+       << ",md_instrument_entry_grp[2].md_entry_px=" << (msg.fields.md_instrument_entry_grp[2].md_entry_px.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp[2].md_entry_px.get().value()) : std::string_view("null"))
+       << ",md_instrument_entry_grp[3].md_entry_px=" << (msg.fields.md_instrument_entry_grp[3].md_entry_px.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp[3].md_entry_px.get().value()) : std::string_view("null"))
+       << ",md_instrument_entry_grp[4].md_entry_px=" << (msg.fields.md_instrument_entry_grp[4].md_entry_px.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp[4].md_entry_px.get().value()) : std::string_view("null"))
+       << ",md_instrument_entry_grp[5].md_entry_px=" << (msg.fields.md_instrument_entry_grp[5].md_entry_px.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp[5].md_entry_px.get().value()) : std::string_view("null"))
+       << ",md_instrument_entry_grp[6].md_entry_px=" << (msg.fields.md_instrument_entry_grp[6].md_entry_px.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp[6].md_entry_px.get().value()) : std::string_view("null"))
+       << ",md_instrument_entry_grp[7].md_entry_px=" << (msg.fields.md_instrument_entry_grp[7].md_entry_px.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp[7].md_entry_px.get().value()) : std::string_view("null"))
+       << ",md_instrument_entry_grp[8].md_entry_px=" << (msg.fields.md_instrument_entry_grp[8].md_entry_px.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp[8].md_entry_px.get().value()) : std::string_view("null"))
+       << ",md_instrument_entry_grp[9].md_entry_px=" << (msg.fields.md_instrument_entry_grp[9].md_entry_px.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp[9].md_entry_px.get().value()) : std::string_view("null"))
+       << ",md_instrument_entry_grp[10].md_entry_px=" << (msg.fields.md_instrument_entry_grp[10].md_entry_px.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp[10].md_entry_px.get().value()) : std::string_view("null"))
+       << ",md_instrument_entry_grp[11].md_entry_px=" << (msg.fields.md_instrument_entry_grp[11].md_entry_px.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp[11].md_entry_px.get().value()) : std::string_view("null"))
+       << ",md_instrument_entry_grp[12].md_entry_px=" << (msg.fields.md_instrument_entry_grp[12].md_entry_px.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp[12].md_entry_px.get().value()) : std::string_view("null"))
+       << ",md_instrument_entry_grp[13].md_entry_px=" << (msg.fields.md_instrument_entry_grp[13].md_entry_px.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp[13].md_entry_px.get().value()) : std::string_view("null"))
+       << ",md_instrument_entry_grp[14].md_entry_px=" << (msg.fields.md_instrument_entry_grp[14].md_entry_px.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp[14].md_entry_px.get().value()) : std::string_view("null"))
+       << ",md_instrument_entry_grp[0].md_entry_size=" << (msg.fields.md_instrument_entry_grp[0].md_entry_size.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp[0].md_entry_size.get().value()) : std::string_view("null"))
+       << ",md_instrument_entry_grp[1].md_entry_size=" << (msg.fields.md_instrument_entry_grp[1].md_entry_size.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp[1].md_entry_size.get().value()) : std::string_view("null"))
+       << ",md_instrument_entry_grp[2].md_entry_size=" << (msg.fields.md_instrument_entry_grp[2].md_entry_size.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp[2].md_entry_size.get().value()) : std::string_view("null"))
+       << ",md_instrument_entry_grp[3].md_entry_size=" << (msg.fields.md_instrument_entry_grp[3].md_entry_size.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp[3].md_entry_size.get().value()) : std::string_view("null"))
+       << ",md_instrument_entry_grp[4].md_entry_size=" << (msg.fields.md_instrument_entry_grp[4].md_entry_size.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp[4].md_entry_size.get().value()) : std::string_view("null"))
+       << ",md_instrument_entry_grp[5].md_entry_size=" << (msg.fields.md_instrument_entry_grp[5].md_entry_size.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp[5].md_entry_size.get().value()) : std::string_view("null"))
+       << ",md_instrument_entry_grp[6].md_entry_size=" << (msg.fields.md_instrument_entry_grp[6].md_entry_size.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp[6].md_entry_size.get().value()) : std::string_view("null"))
+       << ",md_instrument_entry_grp[7].md_entry_size=" << (msg.fields.md_instrument_entry_grp[7].md_entry_size.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp[7].md_entry_size.get().value()) : std::string_view("null"))
+       << ",md_instrument_entry_grp[8].md_entry_size=" << (msg.fields.md_instrument_entry_grp[8].md_entry_size.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp[8].md_entry_size.get().value()) : std::string_view("null"))
+       << ",md_instrument_entry_grp[9].md_entry_size=" << (msg.fields.md_instrument_entry_grp[9].md_entry_size.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp[9].md_entry_size.get().value()) : std::string_view("null"))
+       << ",md_instrument_entry_grp[10].md_entry_size=" << (msg.fields.md_instrument_entry_grp[10].md_entry_size.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp[10].md_entry_size.get().value()) : std::string_view("null"))
+       << ",md_instrument_entry_grp[11].md_entry_size=" << (msg.fields.md_instrument_entry_grp[11].md_entry_size.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp[11].md_entry_size.get().value()) : std::string_view("null"))
+       << ",md_instrument_entry_grp[12].md_entry_size=" << (msg.fields.md_instrument_entry_grp[12].md_entry_size.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp[12].md_entry_size.get().value()) : std::string_view("null"))
+       << ",md_instrument_entry_grp[13].md_entry_size=" << (msg.fields.md_instrument_entry_grp[13].md_entry_size.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp[13].md_entry_size.get().value()) : std::string_view("null"))
+       << ",md_instrument_entry_grp[14].md_entry_size=" << (msg.fields.md_instrument_entry_grp[14].md_entry_size.get().has_value() ? std::to_string(msg.fields.md_instrument_entry_grp[14].md_entry_size.get().value()) : std::string_view("null"))
+       << ",md_instrument_entry_grp[0].md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_instrument_entry_grp[0].md_entry_type.get().value()) << '"'
+       << ",md_instrument_entry_grp[1].md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_instrument_entry_grp[1].md_entry_type.get().value()) << '"'
+       << ",md_instrument_entry_grp[2].md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_instrument_entry_grp[2].md_entry_type.get().value()) << '"'
+       << ",md_instrument_entry_grp[3].md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_instrument_entry_grp[3].md_entry_type.get().value()) << '"'
+       << ",md_instrument_entry_grp[4].md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_instrument_entry_grp[4].md_entry_type.get().value()) << '"'
+       << ",md_instrument_entry_grp[5].md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_instrument_entry_grp[5].md_entry_type.get().value()) << '"'
+       << ",md_instrument_entry_grp[6].md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_instrument_entry_grp[6].md_entry_type.get().value()) << '"'
+       << ",md_instrument_entry_grp[7].md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_instrument_entry_grp[7].md_entry_type.get().value()) << '"'
+       << ",md_instrument_entry_grp[8].md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_instrument_entry_grp[8].md_entry_type.get().value()) << '"'
+       << ",md_instrument_entry_grp[9].md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_instrument_entry_grp[9].md_entry_type.get().value()) << '"'
+       << ",md_instrument_entry_grp[10].md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_instrument_entry_grp[10].md_entry_type.get().value()) << '"'
+       << ",md_instrument_entry_grp[11].md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_instrument_entry_grp[11].md_entry_type.get().value()) << '"'
+       << ",md_instrument_entry_grp[12].md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_instrument_entry_grp[12].md_entry_type.get().value()) << '"'
+       << ",md_instrument_entry_grp[13].md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_instrument_entry_grp[13].md_entry_type.get().value()) << '"'
+       << ",md_instrument_entry_grp[14].md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_instrument_entry_grp[14].md_entry_type.get().value()) << '"'
        ;
     return os;
 }
@@ -219,9 +255,51 @@ inline std::ostream& operator<<(std::ostream& os, const trade_reversal_message& 
        << ",last_px=" << msg.fields.last_px.get().value()
        << ",trd_reg_ts_execution_time=" << (msg.fields.trd_reg_ts_execution_time.get().has_value() ? std::to_string(msg.fields.trd_reg_ts_execution_time.get().value()) : std::string_view("null"))
        << ",no_md_entries=" << static_cast<unsigned>(msg.fields.no_md_entries.get().value())
-       << ",md_trade_entry_grp.md_entry_px=" << (msg.fields.md_trade_entry_grp.md_entry_px.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp.md_entry_px.get().value()) : std::string_view("null"))
-       << ",md_trade_entry_grp.md_entry_size=" << (msg.fields.md_trade_entry_grp.md_entry_size.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp.md_entry_size.get().value()) : std::string_view("null"))
-       << ",md_trade_entry_grp.md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_trade_entry_grp.md_entry_type.get().value()) << '"'
+       << ",md_trade_entry_grp[0].md_entry_px=" << (msg.fields.md_trade_entry_grp[0].md_entry_px.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp[0].md_entry_px.get().value()) : std::string_view("null"))
+       << ",md_trade_entry_grp[1].md_entry_px=" << (msg.fields.md_trade_entry_grp[1].md_entry_px.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp[1].md_entry_px.get().value()) : std::string_view("null"))
+       << ",md_trade_entry_grp[2].md_entry_px=" << (msg.fields.md_trade_entry_grp[2].md_entry_px.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp[2].md_entry_px.get().value()) : std::string_view("null"))
+       << ",md_trade_entry_grp[3].md_entry_px=" << (msg.fields.md_trade_entry_grp[3].md_entry_px.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp[3].md_entry_px.get().value()) : std::string_view("null"))
+       << ",md_trade_entry_grp[4].md_entry_px=" << (msg.fields.md_trade_entry_grp[4].md_entry_px.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp[4].md_entry_px.get().value()) : std::string_view("null"))
+       << ",md_trade_entry_grp[5].md_entry_px=" << (msg.fields.md_trade_entry_grp[5].md_entry_px.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp[5].md_entry_px.get().value()) : std::string_view("null"))
+       << ",md_trade_entry_grp[6].md_entry_px=" << (msg.fields.md_trade_entry_grp[6].md_entry_px.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp[6].md_entry_px.get().value()) : std::string_view("null"))
+       << ",md_trade_entry_grp[7].md_entry_px=" << (msg.fields.md_trade_entry_grp[7].md_entry_px.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp[7].md_entry_px.get().value()) : std::string_view("null"))
+       << ",md_trade_entry_grp[8].md_entry_px=" << (msg.fields.md_trade_entry_grp[8].md_entry_px.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp[8].md_entry_px.get().value()) : std::string_view("null"))
+       << ",md_trade_entry_grp[9].md_entry_px=" << (msg.fields.md_trade_entry_grp[9].md_entry_px.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp[9].md_entry_px.get().value()) : std::string_view("null"))
+       << ",md_trade_entry_grp[10].md_entry_px=" << (msg.fields.md_trade_entry_grp[10].md_entry_px.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp[10].md_entry_px.get().value()) : std::string_view("null"))
+       << ",md_trade_entry_grp[11].md_entry_px=" << (msg.fields.md_trade_entry_grp[11].md_entry_px.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp[11].md_entry_px.get().value()) : std::string_view("null"))
+       << ",md_trade_entry_grp[12].md_entry_px=" << (msg.fields.md_trade_entry_grp[12].md_entry_px.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp[12].md_entry_px.get().value()) : std::string_view("null"))
+       << ",md_trade_entry_grp[13].md_entry_px=" << (msg.fields.md_trade_entry_grp[13].md_entry_px.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp[13].md_entry_px.get().value()) : std::string_view("null"))
+       << ",md_trade_entry_grp[14].md_entry_px=" << (msg.fields.md_trade_entry_grp[14].md_entry_px.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp[14].md_entry_px.get().value()) : std::string_view("null"))
+       << ",md_trade_entry_grp[0].md_entry_size=" << (msg.fields.md_trade_entry_grp[0].md_entry_size.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp[0].md_entry_size.get().value()) : std::string_view("null"))
+       << ",md_trade_entry_grp[1].md_entry_size=" << (msg.fields.md_trade_entry_grp[1].md_entry_size.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp[1].md_entry_size.get().value()) : std::string_view("null"))
+       << ",md_trade_entry_grp[2].md_entry_size=" << (msg.fields.md_trade_entry_grp[2].md_entry_size.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp[2].md_entry_size.get().value()) : std::string_view("null"))
+       << ",md_trade_entry_grp[3].md_entry_size=" << (msg.fields.md_trade_entry_grp[3].md_entry_size.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp[3].md_entry_size.get().value()) : std::string_view("null"))
+       << ",md_trade_entry_grp[4].md_entry_size=" << (msg.fields.md_trade_entry_grp[4].md_entry_size.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp[4].md_entry_size.get().value()) : std::string_view("null"))
+       << ",md_trade_entry_grp[5].md_entry_size=" << (msg.fields.md_trade_entry_grp[5].md_entry_size.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp[5].md_entry_size.get().value()) : std::string_view("null"))
+       << ",md_trade_entry_grp[6].md_entry_size=" << (msg.fields.md_trade_entry_grp[6].md_entry_size.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp[6].md_entry_size.get().value()) : std::string_view("null"))
+       << ",md_trade_entry_grp[7].md_entry_size=" << (msg.fields.md_trade_entry_grp[7].md_entry_size.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp[7].md_entry_size.get().value()) : std::string_view("null"))
+       << ",md_trade_entry_grp[8].md_entry_size=" << (msg.fields.md_trade_entry_grp[8].md_entry_size.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp[8].md_entry_size.get().value()) : std::string_view("null"))
+       << ",md_trade_entry_grp[9].md_entry_size=" << (msg.fields.md_trade_entry_grp[9].md_entry_size.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp[9].md_entry_size.get().value()) : std::string_view("null"))
+       << ",md_trade_entry_grp[10].md_entry_size=" << (msg.fields.md_trade_entry_grp[10].md_entry_size.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp[10].md_entry_size.get().value()) : std::string_view("null"))
+       << ",md_trade_entry_grp[11].md_entry_size=" << (msg.fields.md_trade_entry_grp[11].md_entry_size.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp[11].md_entry_size.get().value()) : std::string_view("null"))
+       << ",md_trade_entry_grp[12].md_entry_size=" << (msg.fields.md_trade_entry_grp[12].md_entry_size.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp[12].md_entry_size.get().value()) : std::string_view("null"))
+       << ",md_trade_entry_grp[13].md_entry_size=" << (msg.fields.md_trade_entry_grp[13].md_entry_size.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp[13].md_entry_size.get().value()) : std::string_view("null"))
+       << ",md_trade_entry_grp[14].md_entry_size=" << (msg.fields.md_trade_entry_grp[14].md_entry_size.get().has_value() ? std::to_string(msg.fields.md_trade_entry_grp[14].md_entry_size.get().value()) : std::string_view("null"))
+       << ",md_trade_entry_grp[0].md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_trade_entry_grp[0].md_entry_type.get().value()) << '"'
+       << ",md_trade_entry_grp[1].md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_trade_entry_grp[1].md_entry_type.get().value()) << '"'
+       << ",md_trade_entry_grp[2].md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_trade_entry_grp[2].md_entry_type.get().value()) << '"'
+       << ",md_trade_entry_grp[3].md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_trade_entry_grp[3].md_entry_type.get().value()) << '"'
+       << ",md_trade_entry_grp[4].md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_trade_entry_grp[4].md_entry_type.get().value()) << '"'
+       << ",md_trade_entry_grp[5].md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_trade_entry_grp[5].md_entry_type.get().value()) << '"'
+       << ",md_trade_entry_grp[6].md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_trade_entry_grp[6].md_entry_type.get().value()) << '"'
+       << ",md_trade_entry_grp[7].md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_trade_entry_grp[7].md_entry_type.get().value()) << '"'
+       << ",md_trade_entry_grp[8].md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_trade_entry_grp[8].md_entry_type.get().value()) << '"'
+       << ",md_trade_entry_grp[9].md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_trade_entry_grp[9].md_entry_type.get().value()) << '"'
+       << ",md_trade_entry_grp[10].md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_trade_entry_grp[10].md_entry_type.get().value()) << '"'
+       << ",md_trade_entry_grp[11].md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_trade_entry_grp[11].md_entry_type.get().value()) << '"'
+       << ",md_trade_entry_grp[12].md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_trade_entry_grp[12].md_entry_type.get().value()) << '"'
+       << ",md_trade_entry_grp[13].md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_trade_entry_grp[13].md_entry_type.get().value()) << '"'
+       << ",md_trade_entry_grp[14].md_entry_type=\"" << fbe_eobi::md_entry_type::to_string(msg.fields.md_trade_entry_grp[14].md_entry_type.get().value()) << '"'
        ;
     return os;
 }
@@ -284,9 +362,21 @@ inline std::ostream& operator<<(std::ostream& os, const add_complex_instrument_m
        << ",product_complex=\"" << fbe_eobi::product_complex::to_string(msg.fields.product_complex.get().value()) << '"'
        << ",implied_market_indicator=\"" << fbe_eobi::implied_market_indicator::to_string(msg.fields.implied_market_indicator.get().value()) << '"'
        << ",no_legs=" << static_cast<unsigned>(msg.fields.no_legs.get().value())
-       << ",instrmt_leg_grp.leg_security_id=" << msg.fields.instrmt_leg_grp.leg_security_id.get().value()
-       << ",instrmt_leg_grp.leg_ratio_qty=" << (msg.fields.instrmt_leg_grp.leg_ratio_qty.get().has_value() ? std::to_string(msg.fields.instrmt_leg_grp.leg_ratio_qty.get().value()) : std::string_view("null"))
-       << ",instrmt_leg_grp.leg_side=\"" << fbe_eobi::leg_side::to_string(msg.fields.instrmt_leg_grp.leg_side.get().value()) << '"'
+       << ",instrmt_leg_grp[0].leg_security_id=" << msg.fields.instrmt_leg_grp[0].leg_security_id.get().value()
+       << ",instrmt_leg_grp[1].leg_security_id=" << msg.fields.instrmt_leg_grp[1].leg_security_id.get().value()
+       << ",instrmt_leg_grp[2].leg_security_id=" << msg.fields.instrmt_leg_grp[2].leg_security_id.get().value()
+       << ",instrmt_leg_grp[3].leg_security_id=" << msg.fields.instrmt_leg_grp[3].leg_security_id.get().value()
+       << ",instrmt_leg_grp[4].leg_security_id=" << msg.fields.instrmt_leg_grp[4].leg_security_id.get().value()
+       << ",instrmt_leg_grp[0].leg_ratio_qty=" << (msg.fields.instrmt_leg_grp[0].leg_ratio_qty.get().has_value() ? std::to_string(msg.fields.instrmt_leg_grp[0].leg_ratio_qty.get().value()) : std::string_view("null"))
+       << ",instrmt_leg_grp[1].leg_ratio_qty=" << (msg.fields.instrmt_leg_grp[1].leg_ratio_qty.get().has_value() ? std::to_string(msg.fields.instrmt_leg_grp[1].leg_ratio_qty.get().value()) : std::string_view("null"))
+       << ",instrmt_leg_grp[2].leg_ratio_qty=" << (msg.fields.instrmt_leg_grp[2].leg_ratio_qty.get().has_value() ? std::to_string(msg.fields.instrmt_leg_grp[2].leg_ratio_qty.get().value()) : std::string_view("null"))
+       << ",instrmt_leg_grp[3].leg_ratio_qty=" << (msg.fields.instrmt_leg_grp[3].leg_ratio_qty.get().has_value() ? std::to_string(msg.fields.instrmt_leg_grp[3].leg_ratio_qty.get().value()) : std::string_view("null"))
+       << ",instrmt_leg_grp[4].leg_ratio_qty=" << (msg.fields.instrmt_leg_grp[4].leg_ratio_qty.get().has_value() ? std::to_string(msg.fields.instrmt_leg_grp[4].leg_ratio_qty.get().value()) : std::string_view("null"))
+       << ",instrmt_leg_grp[0].leg_side=\"" << fbe_eobi::leg_side::to_string(msg.fields.instrmt_leg_grp[0].leg_side.get().value()) << '"'
+       << ",instrmt_leg_grp[1].leg_side=\"" << fbe_eobi::leg_side::to_string(msg.fields.instrmt_leg_grp[1].leg_side.get().value()) << '"'
+       << ",instrmt_leg_grp[2].leg_side=\"" << fbe_eobi::leg_side::to_string(msg.fields.instrmt_leg_grp[2].leg_side.get().value()) << '"'
+       << ",instrmt_leg_grp[3].leg_side=\"" << fbe_eobi::leg_side::to_string(msg.fields.instrmt_leg_grp[3].leg_side.get().value()) << '"'
+       << ",instrmt_leg_grp[4].leg_side=\"" << fbe_eobi::leg_side::to_string(msg.fields.instrmt_leg_grp[4].leg_side.get().value()) << '"'
        ;
     return os;
 }

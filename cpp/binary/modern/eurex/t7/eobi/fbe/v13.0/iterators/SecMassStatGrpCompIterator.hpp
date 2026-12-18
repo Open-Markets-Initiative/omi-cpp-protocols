@@ -8,6 +8,8 @@ namespace eurex::t7::eobi::fbe::v13_0 {
 struct SecMassStatGrpCompIterator {
 
     const std::byte* current = nullptr;
+    // where the bytes walked end, or null where the caller states none
+    const std::byte* end = nullptr;
 
     const MassInstrumentStateChange* mass_instrument_state_change = nullptr;
 
@@ -15,10 +17,23 @@ struct SecMassStatGrpCompIterator {
     std::uint8_t entry_index = 0;
     const std::byte* entry = nullptr;
 
+    // initialize iterator over a packet's bytes
+    void initialize(const std::byte* data, std::size_t length) {
+        // a packet too short for the header holds no entries
+        if (length < sizeof(MassInstrumentStateChange)) {
+            reset();
+            return;
+        }
+
+        initialize(data);
+        end = data + length;
+    }
+
     // initialize iterator
     void initialize(const std::byte* data) {
 
         current = data;
+        end = nullptr;
 
         mass_instrument_state_change = MassInstrumentStateChange::parse(current);
         current += sizeof(MassInstrumentStateChange);
@@ -32,6 +47,11 @@ struct SecMassStatGrpCompIterator {
     bool next() {
 
         if (entry_index >= no_related_sym) {
+            return false;
+        }
+
+        // a count the bytes cannot hold (a corrupt packet) ends the walk where they end
+        if (end != nullptr && current >= end) {
             return false;
         }
 
@@ -49,6 +69,7 @@ struct SecMassStatGrpCompIterator {
     // reset iterator
     void reset() {
         current = nullptr;
+        end = nullptr;
 
         mass_instrument_state_change = nullptr;
 

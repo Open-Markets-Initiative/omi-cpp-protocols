@@ -105,7 +105,7 @@ struct Reader {
         values[entry + ".udppayload.orderaddedwithoutattributesmessage.quantity"] = canonical::number(message.quantity());
         values[entry + ".udppayload.orderaddedwithoutattributesmessage.orderbookid"] = canonical::number(message.orderbook_id());
         values[entry + ".udppayload.orderaddedwithoutattributesmessage.group"] = canonical::text(std::string(message.group()), ' ', false);
-        values[entry + ".udppayload.orderaddedwithoutattributesmessage.price"] = canonical::scaled(message.price().mantissa(), message.price().exponent());
+        values[entry + ".udppayload.orderaddedwithoutattributesmessage.price"] = (message.price().has_value() ? canonical::scaled((*message.price()).mantissa(), (*message.price()).exponent()) : canonical::absent());
     }
 
     void on(const protocol::UdpPayloadOrderAddedWithAttributesMessage& message) {
@@ -117,7 +117,7 @@ struct Reader {
         values[entry + ".udppayload.orderaddedwithattributesmessage.quantity"] = canonical::number(message.quantity());
         values[entry + ".udppayload.orderaddedwithattributesmessage.orderbookid"] = canonical::number(message.orderbook_id());
         values[entry + ".udppayload.orderaddedwithattributesmessage.group"] = canonical::text(std::string(message.group()), ' ', false);
-        values[entry + ".udppayload.orderaddedwithattributesmessage.price"] = canonical::scaled(message.price().mantissa(), message.price().exponent());
+        values[entry + ".udppayload.orderaddedwithattributesmessage.price"] = (message.price().has_value() ? canonical::scaled((*message.price()).mantissa(), (*message.price()).exponent()) : canonical::absent());
         values[entry + ".udppayload.orderaddedwithattributesmessage.attribution"] = canonical::text(std::string(message.attribution()), ' ', false);
         values[entry + ".udppayload.orderaddedwithattributesmessage.ordertype"] = canonical::text(canonical::character(message.order_type()), ' ', false);
     }
@@ -145,7 +145,7 @@ struct Reader {
         values[entry + ".udppayload.orderreplacedmessage.originalordernumber"] = canonical::number(message.original_order_number());
         values[entry + ".udppayload.orderreplacedmessage.newordernumber"] = canonical::number(message.new_order_number());
         values[entry + ".udppayload.orderreplacedmessage.quantity"] = canonical::number(message.quantity());
-        values[entry + ".udppayload.orderreplacedmessage.price"] = canonical::scaled(message.price().mantissa(), message.price().exponent());
+        values[entry + ".udppayload.orderreplacedmessage.price"] = (message.price().has_value() ? canonical::scaled((*message.price()).mantissa(), (*message.price()).exponent()) : canonical::absent());
     }
 };
 

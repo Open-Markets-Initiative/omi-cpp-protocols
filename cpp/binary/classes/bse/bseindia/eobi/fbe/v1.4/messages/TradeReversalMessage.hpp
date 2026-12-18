@@ -93,7 +93,7 @@ class TradeReversalMessage : public Message {
     std::uint32_t trd_match_id_{};
     std::array<std::byte, 4> pad_4_{};
     std::int64_t last_qty_{};
-    Decimal last_px_{ 0, -6 };
+    Decimal last_px_{ 0, -8 };
     std::optional<std::chrono::nanoseconds> trd_reg_ts_execution_time_{};
     std::uint8_t no_md_entries_{};
     std::array<std::byte, 7> pad_7_{};

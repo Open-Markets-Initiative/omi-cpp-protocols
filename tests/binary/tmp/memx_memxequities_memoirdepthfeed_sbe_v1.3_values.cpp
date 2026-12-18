@@ -541,6 +541,10 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::timestamp>(); }) { values[entry + ".sbemessage.payload.snapshotcompletemessage.timestamp"] = canonical::number(message.template get<protocol::timestamp>().value()); }
         if constexpr (requires { message.template get<protocol::as_of_sequence_number>(); }) { values[entry + ".sbemessage.payload.snapshotcompletemessage.asofsequencenumber"] = canonical::number(message.template get<protocol::as_of_sequence_number>().value()); }
     }
+
+    void operator()(const protocol::sequenced_message_section_1& section) {
+        if constexpr (requires { section.template get<protocol::message_count>(); }) { values["packet.sequencedmessages.sequencedmessage.messagecount"] = canonical::number(section.template get<protocol::message_count>().value()); }
+    }
 };
 
 // The values the Tmp reading reads from one datagram, by indexed address. A datagram it cannot read

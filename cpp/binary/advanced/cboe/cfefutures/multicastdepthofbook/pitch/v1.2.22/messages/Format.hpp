@@ -28,7 +28,8 @@
 #include "EndOfDaySummaryMessage.hpp"
 #include "TradingStatusMessage.hpp"
 #include "EndOfSessionMessage.hpp"
-#include "../json/messages/futures_instrument_definition_message_json.hpp"
+#include "../structs/PacketHeader.hpp"
+#include "../structs/MessageHeader.hpp"
 
 namespace cboe::cfefutures::multicastdepthofbook::pitch::v1_2_22 {
 
@@ -84,8 +85,8 @@ inline std::ostream& operator<<(std::ostream& os, const futures_instrument_defin
        << ",price_increment=" << msg.fields.price_increment.get().value()
        << ",leg_count=" << static_cast<unsigned>(msg.fields.leg_count.get().value())
        << ",leg_offset=" << static_cast<unsigned>(msg.fields.leg_offset.get().value())
+       << ",reserved_1=" << static_cast<unsigned>(msg.fields.reserved_1.get().value())
        << ",contract_date=" << msg.fields.contract_date.get().value()
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -268,7 +269,9 @@ inline std::ostream& operator<<(std::ostream& os, const end_of_day_summary_messa
 inline std::ostream& operator<<(std::ostream& os, const trading_status_message& msg) {
     os << "time_offset=" << msg.fields.time_offset.get().value()
        << ",symbol=\"" << msg.fields.symbol.get_trimmed().value() << '"'
+       << ",reserved_2=\"" << msg.fields.reserved_2.get_trimmed().value() << '"'
        << ",trading_status=\"" << pitch_multicastdepthofbook::trading_status::to_string(msg.fields.trading_status.get().value()) << '"'
+       << ",reserved_3=\"" << msg.fields.reserved_3.get_trimmed().value() << '"'
        ;
     return os;
 }

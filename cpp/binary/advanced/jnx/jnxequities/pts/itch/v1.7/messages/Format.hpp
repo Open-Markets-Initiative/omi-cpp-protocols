@@ -21,9 +21,10 @@
 #include "OrderExecutedMessage.hpp"
 #include "OrderDeletedMessage.hpp"
 #include "OrderReplacedMessage.hpp"
-#include "../json/messages/debug_packet_json.hpp"
-#include "../json/messages/unsequenced_data_packet_json.hpp"
-#include "../json/messages/sequenced_data_packet_json.hpp"
+#include "../structs/ClientPacketHeader.hpp"
+#include "../structs/ServerPacketHeader.hpp"
+#include "../structs/PacketHeader.hpp"
+#include "../structs/MessageHeader.hpp"
 
 namespace jnx::jnxequities::pts::itch::v1_7 {
 
@@ -58,9 +59,7 @@ inline std::ostream& operator<<(std::ostream& os, const message_header& value) {
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const debug_packet& msg) {
-    os << "tail=" << json::tail_to_json_string(msg)
-       ;
+inline std::ostream& operator<<(std::ostream& os, const debug_packet&) {
     return os;
 }
 
@@ -75,7 +74,6 @@ inline std::ostream& operator<<(std::ostream& os, const login_request_packet& ms
 
 inline std::ostream& operator<<(std::ostream& os, const unsequenced_data_packet& msg) {
     os << "unsequenced_message_type=\"" << msg.fields.unsequenced_message_type.get().value() << '"'
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -95,7 +93,6 @@ inline std::ostream& operator<<(std::ostream& os, const login_rejected_packet& m
 
 inline std::ostream& operator<<(std::ostream& os, const sequenced_data_packet& msg) {
     os << "sequenced_message_type=\"" << itch_pts::sequenced_message_type::to_string(msg.fields.sequenced_message_type.get().value()) << '"'
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -162,7 +159,7 @@ inline std::ostream& operator<<(std::ostream& os, const order_added_without_attr
        << ",quantity=" << msg.fields.quantity.get().value()
        << ",orderbook_id=" << msg.fields.orderbook_id.get().value()
        << ",group=\"" << msg.fields.group.get_trimmed().value() << '"'
-       << ",price=" << msg.fields.price.get().value()
+       << ",price=" << (msg.fields.price.get().has_value() ? std::to_string(msg.fields.price.get().value()) : std::string_view("null"))
        ;
     return os;
 }
@@ -174,7 +171,7 @@ inline std::ostream& operator<<(std::ostream& os, const order_added_with_attribu
        << ",quantity=" << msg.fields.quantity.get().value()
        << ",orderbook_id=" << msg.fields.orderbook_id.get().value()
        << ",group=\"" << msg.fields.group.get_trimmed().value() << '"'
-       << ",price=" << msg.fields.price.get().value()
+       << ",price=" << (msg.fields.price.get().has_value() ? std::to_string(msg.fields.price.get().value()) : std::string_view("null"))
        << ",attribution=\"" << msg.fields.attribution.get_trimmed().value() << '"'
        << ",order_type=\"" << itch_pts::order_type::to_string(msg.fields.order_type.get().value()) << '"'
        ;
@@ -202,7 +199,7 @@ inline std::ostream& operator<<(std::ostream& os, const order_replaced_message& 
        << ",original_order_number=" << msg.fields.original_order_number.get().value()
        << ",new_order_number=" << msg.fields.new_order_number.get().value()
        << ",quantity=" << msg.fields.quantity.get().value()
-       << ",price=" << msg.fields.price.get().value()
+       << ",price=" << (msg.fields.price.get().has_value() ? std::to_string(msg.fields.price.get().value()) : std::string_view("null"))
        ;
     return os;
 }

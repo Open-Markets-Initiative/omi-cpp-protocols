@@ -50,7 +50,7 @@ class AuctionInformationMessage {
 
     ImbalanceSide imbalance_side() const { return static_cast<ImbalanceSide>(wire::read_char(at(41))); }
 
-    char extension_number() const { return wire::read_char(at(42)); }
+    std::uint8_t extension_number() const { return wire::read_u8(at(42)); }
 
     std::chrono::seconds scheduled_auction_time() const { return std::chrono::seconds(static_cast<std::int64_t>(wire::read_u32_le(at(43)))); }
 
@@ -81,7 +81,7 @@ class AuctionInformationMessage {
         out << ", imbalance_side=";
         out << imbalance_side();
         out << ", extension_number=";
-        print::character(out, extension_number());
+        out << static_cast<int>(extension_number());
         out << ", scheduled_auction_time=";
         out << scheduled_auction_time().count();
         out << ", auction_book_clearing_price=";

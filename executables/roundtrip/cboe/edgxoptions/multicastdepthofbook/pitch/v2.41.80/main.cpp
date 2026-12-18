@@ -308,7 +308,7 @@ std::unique_ptr<protocol::Message> build_OptionsAuctionUpdateMessage() {
     auto message = std::make_unique<protocol::OptionsAuctionUpdateMessage>();
     message->set_time_offset(std::chrono::nanoseconds{1});
     message->set_expanded_symbol(std::string("CDE"));
-    message->set_auction_type(protocol::AuctionType::HaltAuction);
+    message->set_auction_type(protocol::AuctionType::VolatilityOpening);
     message->set_reference_price(protocol::Decimal(4, -4));
     message->set_buy_contracts(static_cast<std::uint32_t>(5));
     message->set_sell_contracts(static_cast<std::uint32_t>(6));
@@ -325,7 +325,7 @@ std::unique_ptr<protocol::Message> build_AuctionSummaryMessage() {
     auto message = std::make_unique<protocol::AuctionSummaryMessage>();
     message->set_time_offset(std::chrono::nanoseconds{1});
     message->set_stock_symbol(std::string("CDE"));
-    message->set_auction_type(protocol::AuctionType::HaltAuction);
+    message->set_auction_type(protocol::AuctionSummaryMessageAuctionType::HaltAuction);
     message->set_price_long(protocol::Decimal(4, -4));
     message->set_shares_contracts(static_cast<std::uint32_t>(5));
     return message;
@@ -337,7 +337,7 @@ std::unique_ptr<protocol::Message> build_AuctionNotificationMessage() {
     message->set_time_offset(std::chrono::nanoseconds{1});
     message->set_symbol(std::string("CDE"));
     message->set_auction_id(static_cast<std::uint64_t>(3));
-    message->set_auction_type(protocol::AuctionType::IpoAuction);
+    message->set_auction_type(protocol::AuctionNotificationMessageAuctionType::BatsAuctionMechanismBam);
     message->set_side(protocol::Side::Sell);
     message->set_price_long(protocol::Decimal(6, -4));
     message->set_contracts(static_cast<std::uint32_t>(7));
@@ -1088,7 +1088,7 @@ int check_OptionsAuctionUpdateMessage(const protocol::Message* read) {
         std::printf("FAIL OptionsAuctionUpdateMessage: expanded_symbol does not read as it was written\n");
         ++failures;
     }
-    if (!(message->auction_type() == protocol::AuctionType::HaltAuction)) {
+    if (!(message->auction_type() == protocol::AuctionType::VolatilityOpening)) {
         std::printf("FAIL OptionsAuctionUpdateMessage: auction_type does not read as it was written\n");
         ++failures;
     }
@@ -1145,7 +1145,7 @@ int check_AuctionSummaryMessage(const protocol::Message* read) {
         std::printf("FAIL AuctionSummaryMessage: stock_symbol does not read as it was written\n");
         ++failures;
     }
-    if (!(message->auction_type() == protocol::AuctionType::HaltAuction)) {
+    if (!(message->auction_type() == protocol::AuctionSummaryMessageAuctionType::HaltAuction)) {
         std::printf("FAIL AuctionSummaryMessage: auction_type does not read as it was written\n");
         ++failures;
     }
@@ -1182,7 +1182,7 @@ int check_AuctionNotificationMessage(const protocol::Message* read) {
         std::printf("FAIL AuctionNotificationMessage: auction_id does not read as it was written\n");
         ++failures;
     }
-    if (!(message->auction_type() == protocol::AuctionType::IpoAuction)) {
+    if (!(message->auction_type() == protocol::AuctionNotificationMessageAuctionType::BatsAuctionMechanismBam)) {
         std::printf("FAIL AuctionNotificationMessage: auction_type does not read as it was written\n");
         ++failures;
     }

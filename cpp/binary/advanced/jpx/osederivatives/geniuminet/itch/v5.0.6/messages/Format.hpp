@@ -20,6 +20,8 @@
 #include "OrderDeleteMessage.hpp"
 #include "TradeMessage.hpp"
 #include "EquilibriumPriceUpdate.hpp"
+#include "../structs/PacketHeader.hpp"
+#include "../structs/MessageHeader.hpp"
 
 namespace jpx::osederivatives::geniuminet::itch::v5_0_6 {
 
@@ -27,7 +29,7 @@ namespace itch_geniuminet = ::jpx::osederivatives::geniuminet::itch::v5_0_6;
 
 // Text as UTF-8, from the encoding its field states. Ascii and UTF-8 text is UTF-8 already
 // and is written as it is read; these read the encodings that are not.
-namespace text {
+namespace utf8 {
 
 // A code point as UTF-8
 inline void append_utf8(std::string& out, char32_t code) {
@@ -125,7 +127,7 @@ inline std::string utf16_to_utf8(std::string_view bytes, bool little) {
 inline std::string utf16le_to_utf8(std::string_view bytes) { return utf16_to_utf8(bytes, true); }
 inline std::string utf16be_to_utf8(std::string_view bytes) { return utf16_to_utf8(bytes, false); }
 
-} // namespace text
+} // namespace utf8
 
 inline std::ostream& operator<<(std::ostream& os, const packet_header& value) {
     os << "session=\"" << value.session.get_trimmed().value() << '"'
@@ -151,11 +153,11 @@ inline std::ostream& operator<<(std::ostream& os, const seconds_message& msg) {
 inline std::ostream& operator<<(std::ostream& os, const order_book_directory& msg) {
     os << "nanoseconds=" << msg.fields.nanoseconds.get().value()
        << ",order_book_id=" << msg.fields.order_book_id.get().value()
-       << ",symbol=\"" << text::latin1_to_utf8(msg.fields.symbol.get_trimmed().value()) << '"'
-       << ",long_name=\"" << text::latin1_to_utf8(msg.fields.long_name.get_trimmed().value()) << '"'
-       << ",isin=\"" << text::latin1_to_utf8(msg.fields.isin.get_trimmed().value()) << '"'
+       << ",symbol=\"" << utf8::latin1_to_utf8(msg.fields.symbol.get_trimmed().value()) << '"'
+       << ",long_name=\"" << utf8::latin1_to_utf8(msg.fields.long_name.get_trimmed().value()) << '"'
+       << ",isin=\"" << utf8::latin1_to_utf8(msg.fields.isin.get_trimmed().value()) << '"'
        << ",financial_product=\"" << itch_geniuminet::financial_product::to_string(msg.fields.financial_product.get().value()) << '"'
-       << ",trading_currency=\"" << text::latin1_to_utf8(msg.fields.trading_currency.get_trimmed().value()) << '"'
+       << ",trading_currency=\"" << utf8::latin1_to_utf8(msg.fields.trading_currency.get_trimmed().value()) << '"'
        << ",decimals_in_price=" << msg.fields.decimals_in_price.get().value()
        << ",decimals_in_nominal_value=\"" << itch_geniuminet::decimals_in_nominal_value::to_string(msg.fields.decimals_in_nominal_value.get().value()) << '"'
        << ",odd_lot_size=" << msg.fields.odd_lot_size.get().value()
@@ -202,7 +204,7 @@ inline std::ostream& operator<<(std::ostream& os, const system_event_message& ms
 inline std::ostream& operator<<(std::ostream& os, const order_book_state_message& msg) {
     os << "nanoseconds=" << msg.fields.nanoseconds.get().value()
        << ",order_book_id=" << msg.fields.order_book_id.get().value()
-       << ",state_name=\"" << text::latin1_to_utf8(msg.fields.state_name.get_trimmed().value()) << '"'
+       << ",state_name=\"" << utf8::latin1_to_utf8(msg.fields.state_name.get_trimmed().value()) << '"'
        ;
     return os;
 }
@@ -231,7 +233,7 @@ inline std::ostream& operator<<(std::ostream& os, const add_order_with_mpid& msg
        << ",price=" << (msg.fields.price.get().has_value() ? std::to_string(msg.fields.price.get().value()) : std::string_view("null"))
        << ",order_attributes=" << static_cast<unsigned>(msg.fields.order_attributes.get().value())
        << ",lot_type=\"" << itch_geniuminet::lot_type::to_string(msg.fields.lot_type.get().value()) << '"'
-       << ",participant_id=\"" << text::latin1_to_utf8(msg.fields.participant_id.get_trimmed().value()) << '"'
+       << ",participant_id=\"" << utf8::latin1_to_utf8(msg.fields.participant_id.get_trimmed().value()) << '"'
        ;
     return os;
 }
@@ -244,8 +246,8 @@ inline std::ostream& operator<<(std::ostream& os, const order_executed_message& 
        << ",executed_quantity=" << msg.fields.executed_quantity.get().value()
        << ",match_id=" << msg.fields.match_id.get().value()
        << ",combo_group_id=" << msg.fields.combo_group_id.get().value()
-       << ",participant_id_owner=\"" << (msg.fields.participant_id_owner.get_trimmed().has_value() ? text::latin1_to_utf8(msg.fields.participant_id_owner.get_trimmed().value()) : std::string_view("null")) << '"'
-       << ",participant_id_counterparty=\"" << (msg.fields.participant_id_counterparty.get_trimmed().has_value() ? text::latin1_to_utf8(msg.fields.participant_id_counterparty.get_trimmed().value()) : std::string_view("null")) << '"'
+       << ",participant_id_owner=\"" << (msg.fields.participant_id_owner.get_trimmed().has_value() ? utf8::latin1_to_utf8(msg.fields.participant_id_owner.get_trimmed().value()) : std::string_view("null")) << '"'
+       << ",participant_id_counterparty=\"" << (msg.fields.participant_id_counterparty.get_trimmed().has_value() ? utf8::latin1_to_utf8(msg.fields.participant_id_counterparty.get_trimmed().value()) : std::string_view("null")) << '"'
        ;
     return os;
 }
@@ -258,8 +260,8 @@ inline std::ostream& operator<<(std::ostream& os, const order_executed_with_pric
        << ",executed_quantity=" << msg.fields.executed_quantity.get().value()
        << ",match_id=" << msg.fields.match_id.get().value()
        << ",combo_group_id=" << msg.fields.combo_group_id.get().value()
-       << ",owner_participant_id=\"" << (msg.fields.owner_participant_id.get_trimmed().has_value() ? text::latin1_to_utf8(msg.fields.owner_participant_id.get_trimmed().value()) : std::string_view("null")) << '"'
-       << ",counterparty_participant_id=\"" << (msg.fields.counterparty_participant_id.get_trimmed().has_value() ? text::latin1_to_utf8(msg.fields.counterparty_participant_id.get_trimmed().value()) : std::string_view("null")) << '"'
+       << ",owner_participant_id=\"" << (msg.fields.owner_participant_id.get_trimmed().has_value() ? utf8::latin1_to_utf8(msg.fields.owner_participant_id.get_trimmed().value()) : std::string_view("null")) << '"'
+       << ",counterparty_participant_id=\"" << (msg.fields.counterparty_participant_id.get_trimmed().has_value() ? utf8::latin1_to_utf8(msg.fields.counterparty_participant_id.get_trimmed().value()) : std::string_view("null")) << '"'
        << ",trade_price=" << (msg.fields.trade_price.get().has_value() ? std::to_string(msg.fields.trade_price.get().value()) : std::string_view("null"))
        << ",occurred_at_cross=\"" << itch_geniuminet::occurred_at_cross::to_string(msg.fields.occurred_at_cross.get().value()) << '"'
        << ",printable=\"" << itch_geniuminet::printable::to_string(msg.fields.printable.get().value()) << '"'
@@ -297,8 +299,8 @@ inline std::ostream& operator<<(std::ostream& os, const trade_message& msg) {
        << ",quantity=" << msg.fields.quantity.get().value()
        << ",order_book_id=" << msg.fields.order_book_id.get().value()
        << ",trade_price=" << (msg.fields.trade_price.get().has_value() ? std::to_string(msg.fields.trade_price.get().value()) : std::string_view("null"))
-       << ",owner_participant_id=\"" << (msg.fields.owner_participant_id.get_trimmed().has_value() ? text::latin1_to_utf8(msg.fields.owner_participant_id.get_trimmed().value()) : std::string_view("null")) << '"'
-       << ",counterparty_participant_id=\"" << (msg.fields.counterparty_participant_id.get_trimmed().has_value() ? text::latin1_to_utf8(msg.fields.counterparty_participant_id.get_trimmed().value()) : std::string_view("null")) << '"'
+       << ",owner_participant_id=\"" << (msg.fields.owner_participant_id.get_trimmed().has_value() ? utf8::latin1_to_utf8(msg.fields.owner_participant_id.get_trimmed().value()) : std::string_view("null")) << '"'
+       << ",counterparty_participant_id=\"" << (msg.fields.counterparty_participant_id.get_trimmed().has_value() ? utf8::latin1_to_utf8(msg.fields.counterparty_participant_id.get_trimmed().value()) : std::string_view("null")) << '"'
        << ",printable=\"" << itch_geniuminet::printable::to_string(msg.fields.printable.get().value()) << '"'
        << ",occurred_at_cross=\"" << itch_geniuminet::occurred_at_cross::to_string(msg.fields.occurred_at_cross.get().value()) << '"'
        ;

@@ -41,7 +41,7 @@ struct refresh_header_message {
     }
 
     // sequential access to variable-length regions
-    // optional fixed-size appendage accessors
+    // optional fixed-size appendage accessors: each where its indicator's extent starts
     const xdp_integratedfeed::full_refresh_header* full_refresh_header() const {
         return reinterpret_cast<const xdp_integratedfeed::full_refresh_header*>(tail_begin());
     }

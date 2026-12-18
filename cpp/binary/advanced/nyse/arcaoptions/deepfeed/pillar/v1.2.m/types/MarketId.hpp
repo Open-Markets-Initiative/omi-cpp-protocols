@@ -21,16 +21,18 @@ struct market_id {
         nyse_american_options = 8,
         nyse_american_equities = 9,
         nyse_national_equities = 10,
-        nyse_texas_equities = 11
+        nyse_texas_equities = 11,
+        nyse_options_select = 200
     };
 
-    static constexpr std::array<std::pair<std::string_view, enum_type>, 7> from_string_map = {{
+    static constexpr std::array<std::pair<std::string_view, enum_type>, 8> from_string_map = {{
         {"Nyse American Equities", enum_type::nyse_american_equities},
         {"Nyse American Options", enum_type::nyse_american_options},
         {"Nyse Arca Equities", enum_type::nyse_arca_equities},
         {"Nyse Arca Options", enum_type::nyse_arca_options},
         {"Nyse Equities", enum_type::nyse_equities},
         {"Nyse National Equities", enum_type::nyse_national_equities},
+        {"Nyse Options Select", enum_type::nyse_options_select},
         {"Nyse Texas Equities", enum_type::nyse_texas_equities}
     }};
 
@@ -43,6 +45,7 @@ struct market_id {
             case enum_type::nyse_american_equities: return "Nyse American Equities";
             case enum_type::nyse_national_equities: return "Nyse National Equities";
             case enum_type::nyse_texas_equities: return "Nyse Texas Equities";
+            case enum_type::nyse_options_select: return "Nyse Options Select";
             default: return "unknown";
         }
     }
@@ -85,7 +88,7 @@ struct market_id {
         if (value.has_value())
             set(value.value());
         else
-            set(enum_type::nyse_texas_equities);
+            set(enum_type::nyse_options_select);
     }
 
   protected:

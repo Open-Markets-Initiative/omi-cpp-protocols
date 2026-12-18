@@ -7,14 +7,13 @@
 
 #include "Settings.hpp"
 #include "../pcap/Parser.hpp"
-#include "cpp/binary/modern/eurex/t7/eobi/fbe/v13.0/definitions.hpp"
+#include "cpp/binary/advanced/eurex/t7/eobi/fbe/v13.0/messages/session.hpp"
 
 namespace statistics {
 
 // Eurex Fbe C++ statistics
 struct Statistics {
 
-    eurex::t7::eobi::fbe::v13_0::MessageIterator message;
     packet::Parser& parser;
     const statistics::Options& options;
 
@@ -24,6 +23,8 @@ struct Statistics {
     uint64_t total_messages = 0;
     uint64_t unknown_messages = 0;
     uint64_t heartbeats = 0;
+    // messages dispatch recognised; the rest of total_messages is unknown
+    uint64_t matched_messages = 0;
 
     // message counters
     uint64_t add_complex_instrument = 0;
@@ -56,141 +57,81 @@ struct Statistics {
     explicit Statistics(const statistics::Options& options, packet::Parser& parser)
      : parser{ parser }, options{ options } {}
 
-    // process a frame: every tree carrying its transport reads it
+    // process udp packet: the session layer walks the segment and dispatches
+    // each message back to this handler
     void udp() {
         const auto& frame = parser.frame();
 
-        if (frame.is_udp()) {
-            walk_message(frame);
-        }
+        eurex::t7::eobi::fbe::v13_0::process_segment(*this, frame.payload, frame.payload_len, parser.source.timestamp_ns(), frame);
+
+        // whatever dispatch did not recognise is unknown
+        unknown_messages = total_messages - matched_messages;
     }
 
-    // walk the Packet tree's datagrams
-    void walk_message(const packet::Frame& frame) {
-        message.initialize(frame.payload, frame.payload_len);
+    // called once per segment, before any message is dispatched
+    eurex::t7::eobi::fbe::v13_0::seq_action on_transport_header(const eurex::t7::eobi::fbe::v13_0::packet_header&, const packet::Frame&) {
+        // how many messages this segment holds is however many the walk finds; each is counted as it arrives
 
-        while (message.next()) {
-            process_message(message.message, message.template_id);
-        }
+        return eurex::t7::eobi::fbe::v13_0::seq_action::process;
     }
 
-    // count a message of the Packet tree
-    void process_message(const std::byte*, const std::uint16_t template_id) {
-        switch (template_id) {
-            case 13400:
-                ++total_messages;
-                ++add_complex_instrument;
-                break;
-            case 13401:
-                ++total_messages;
-                ++add_flexible_instrument;
-                break;
-            case 13402:
-                ++total_messages;
-                ++add_scaled_simple_instrument;
-                break;
-            case 13500:
-                ++total_messages;
-                ++auction_bbo;
-                break;
-            case 13501:
-                ++total_messages;
-                ++auction_clearing_price;
-                break;
-            case 13502:
-                ++total_messages;
-                ++cross_request;
-                break;
-            case 13202:
-                ++total_messages;
-                ++execution_summary;
-                break;
-            case 13104:
-                ++total_messages;
-                ++full_order_execution;
-                break;
-            case 13001:
-                ++total_messages;
-                ++heartbeat;
-                break;
-            case 13301:
-                ++total_messages;
-                ++instrument_state_change;
-                break;
-            case 13601:
-                ++total_messages;
-                ++instrument_summary;
-                break;
-            case 13302:
-                ++total_messages;
-                ++mass_instrument_state_change;
-                break;
-            case 13100:
-                ++total_messages;
-                ++order_add;
-                break;
-            case 13102:
-                ++total_messages;
-                ++order_delete;
-                break;
-            case 13103:
-                ++total_messages;
-                ++order_mass_delete;
-                break;
-            case 13101:
-                ++total_messages;
-                ++order_modify;
-                break;
-            case 13106:
-                ++total_messages;
-                ++order_modify_same_prio;
-                break;
-            case 13105:
-                ++total_messages;
-                ++partial_order_execution;
-                break;
-            case 13300:
-                ++total_messages;
-                ++product_state_change;
-                break;
-            case 13600:
-                ++total_messages;
-                ++product_summary;
-                break;
-            case 13503:
-                ++total_messages;
-                ++quote_request;
-                break;
-            case 13602:
-                ++total_messages;
-                ++snapshot_order;
-                break;
-            case 13203:
-                ++total_messages;
-                ++tes_trade_report;
-                break;
-            case 13504:
-                ++total_messages;
-                ++top_of_book;
-                break;
-            case 13201:
-                ++total_messages;
-                ++trade_report;
-                break;
-            case 13200:
-                ++total_messages;
-                ++trade_reversal;
-                break;
+    // one overload per dispatched message
+    void on_message(const eurex::t7::eobi::fbe::v13_0::add_complex_instrument&, std::uint64_t, const eurex::t7::eobi::fbe::v13_0::packet_header&)
+        { ++add_complex_instrument; ++matched_messages; ++total_messages; }
+    void on_message(const eurex::t7::eobi::fbe::v13_0::add_flexible_instrument&, std::uint64_t, const eurex::t7::eobi::fbe::v13_0::packet_header&)
+        { ++add_flexible_instrument; ++matched_messages; ++total_messages; }
+    void on_message(const eurex::t7::eobi::fbe::v13_0::add_scaled_simple_instrument&, std::uint64_t, const eurex::t7::eobi::fbe::v13_0::packet_header&)
+        { ++add_scaled_simple_instrument; ++matched_messages; ++total_messages; }
+    void on_message(const eurex::t7::eobi::fbe::v13_0::auction_bbo&, std::uint64_t, const eurex::t7::eobi::fbe::v13_0::packet_header&)
+        { ++auction_bbo; ++matched_messages; ++total_messages; }
+    void on_message(const eurex::t7::eobi::fbe::v13_0::auction_clearing_price&, std::uint64_t, const eurex::t7::eobi::fbe::v13_0::packet_header&)
+        { ++auction_clearing_price; ++matched_messages; ++total_messages; }
+    void on_message(const eurex::t7::eobi::fbe::v13_0::cross_request&, std::uint64_t, const eurex::t7::eobi::fbe::v13_0::packet_header&)
+        { ++cross_request; ++matched_messages; ++total_messages; }
+    void on_message(const eurex::t7::eobi::fbe::v13_0::execution_summary&, std::uint64_t, const eurex::t7::eobi::fbe::v13_0::packet_header&)
+        { ++execution_summary; ++matched_messages; ++total_messages; }
+    void on_message(const eurex::t7::eobi::fbe::v13_0::full_order_execution&, std::uint64_t, const eurex::t7::eobi::fbe::v13_0::packet_header&)
+        { ++full_order_execution; ++matched_messages; ++total_messages; }
+    void on_message(const eurex::t7::eobi::fbe::v13_0::heartbeat&, std::uint64_t, const eurex::t7::eobi::fbe::v13_0::packet_header&)
+        { ++heartbeat; ++matched_messages; ++total_messages; }
+    void on_message(const eurex::t7::eobi::fbe::v13_0::instrument_state_change&, std::uint64_t, const eurex::t7::eobi::fbe::v13_0::packet_header&)
+        { ++instrument_state_change; ++matched_messages; ++total_messages; }
+    void on_message(const eurex::t7::eobi::fbe::v13_0::instrument_summary&, std::uint64_t, const eurex::t7::eobi::fbe::v13_0::packet_header&)
+        { ++instrument_summary; ++matched_messages; ++total_messages; }
+    void on_message(const eurex::t7::eobi::fbe::v13_0::mass_instrument_state_change&, std::uint64_t, const eurex::t7::eobi::fbe::v13_0::packet_header&)
+        { ++mass_instrument_state_change; ++matched_messages; ++total_messages; }
+    void on_message(const eurex::t7::eobi::fbe::v13_0::order_add&, std::uint64_t, const eurex::t7::eobi::fbe::v13_0::packet_header&)
+        { ++order_add; ++matched_messages; ++total_messages; }
+    void on_message(const eurex::t7::eobi::fbe::v13_0::order_delete&, std::uint64_t, const eurex::t7::eobi::fbe::v13_0::packet_header&)
+        { ++order_delete; ++matched_messages; ++total_messages; }
+    void on_message(const eurex::t7::eobi::fbe::v13_0::order_mass_delete&, std::uint64_t, const eurex::t7::eobi::fbe::v13_0::packet_header&)
+        { ++order_mass_delete; ++matched_messages; ++total_messages; }
+    void on_message(const eurex::t7::eobi::fbe::v13_0::order_modify&, std::uint64_t, const eurex::t7::eobi::fbe::v13_0::packet_header&)
+        { ++order_modify; ++matched_messages; ++total_messages; }
+    void on_message(const eurex::t7::eobi::fbe::v13_0::order_modify_same_prio&, std::uint64_t, const eurex::t7::eobi::fbe::v13_0::packet_header&)
+        { ++order_modify_same_prio; ++matched_messages; ++total_messages; }
+    void on_message(const eurex::t7::eobi::fbe::v13_0::partial_order_execution&, std::uint64_t, const eurex::t7::eobi::fbe::v13_0::packet_header&)
+        { ++partial_order_execution; ++matched_messages; ++total_messages; }
+    void on_message(const eurex::t7::eobi::fbe::v13_0::product_state_change&, std::uint64_t, const eurex::t7::eobi::fbe::v13_0::packet_header&)
+        { ++product_state_change; ++matched_messages; ++total_messages; }
+    void on_message(const eurex::t7::eobi::fbe::v13_0::product_summary&, std::uint64_t, const eurex::t7::eobi::fbe::v13_0::packet_header&)
+        { ++product_summary; ++matched_messages; ++total_messages; }
+    void on_message(const eurex::t7::eobi::fbe::v13_0::quote_request&, std::uint64_t, const eurex::t7::eobi::fbe::v13_0::packet_header&)
+        { ++quote_request; ++matched_messages; ++total_messages; }
+    void on_message(const eurex::t7::eobi::fbe::v13_0::snapshot_order&, std::uint64_t, const eurex::t7::eobi::fbe::v13_0::packet_header&)
+        { ++snapshot_order; ++matched_messages; ++total_messages; }
+    void on_message(const eurex::t7::eobi::fbe::v13_0::tes_trade_report&, std::uint64_t, const eurex::t7::eobi::fbe::v13_0::packet_header&)
+        { ++tes_trade_report; ++matched_messages; ++total_messages; }
+    void on_message(const eurex::t7::eobi::fbe::v13_0::top_of_book&, std::uint64_t, const eurex::t7::eobi::fbe::v13_0::packet_header&)
+        { ++top_of_book; ++matched_messages; ++total_messages; }
+    void on_message(const eurex::t7::eobi::fbe::v13_0::trade_report&, std::uint64_t, const eurex::t7::eobi::fbe::v13_0::packet_header&)
+        { ++trade_report; ++matched_messages; ++total_messages; }
+    void on_message(const eurex::t7::eobi::fbe::v13_0::trade_reversal&, std::uint64_t, const eurex::t7::eobi::fbe::v13_0::packet_header&)
+        { ++trade_reversal; ++matched_messages; ++total_messages; }
 
-            default:
-                ++total_messages;
-                ++unknown_messages;
-                if (options.verbose) {
-                    std::cerr << "Unknown template_id: " << static_cast<int>(template_id) << std::endl;
-                }
-                break;
-        }
-    }
+    // a code none of the messages answer to: counted, so what the walk found adds up
+    void on_unknown(const std::byte*, std::size_t, std::uint64_t, const eurex::t7::eobi::fbe::v13_0::packet_header&)
+        { ++total_messages; }
 
     // report statistics
     void report() {

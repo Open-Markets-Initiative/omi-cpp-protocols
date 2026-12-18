@@ -5,14 +5,10 @@ namespace cboe::edgxoptions::multicastdepthofbook::pitch::v2_41_80 {
 
 std::string_view to_string(AuctionType value) {
     switch (value) {
-        case AuctionType::OpeningAuction: return "Opening Auction";
-        case AuctionType::ClosingAuction: return "Closing Auction";
         case AuctionType::GthOpening: return "Gth Opening";
-        case AuctionType::HaltAuction: return "Halt Auction";
-        case AuctionType::IpoAuction: return "Ipo Auction";
-        case AuctionType::CboeMarketClose: return "Cboe Market Close";
-        case AuctionType::VolitilityAuction: return "Volitility Auction";
-        case AuctionType::PeriodicAuction: return "Periodic Auction";
+        case AuctionType::RthOpening: return "Rth Opening";
+        case AuctionType::HaltReOpening: return "Halt Re Opening";
+        case AuctionType::VolatilityOpening: return "Volatility Opening";
         default: return {};
     }
 }

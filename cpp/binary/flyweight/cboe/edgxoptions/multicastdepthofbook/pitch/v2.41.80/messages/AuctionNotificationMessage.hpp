@@ -11,7 +11,7 @@
 #include "../common/Wire.hpp"
 #include "../common/Print.hpp"
 #include "../common/View.hpp"
-#include "../enums/AuctionType.hpp"
+#include "../enums/AuctionNotificationMessageAuctionType.hpp"
 #include "../enums/Side.hpp"
 #include "../common/Decimal.hpp"
 #include "../enums/CustomerIndicator.hpp"
@@ -41,7 +41,7 @@ class AuctionNotificationMessage {
 
     std::uint64_t auction_id() const { return wire::read_u64_le(at(10)); }
 
-    AuctionType auction_type() const { return static_cast<AuctionType>(wire::read_char(at(18))); }
+    AuctionNotificationMessageAuctionType auction_type() const { return static_cast<AuctionNotificationMessageAuctionType>(wire::read_char(at(18))); }
 
     Side side() const { return static_cast<Side>(wire::read_char(at(19))); }
 

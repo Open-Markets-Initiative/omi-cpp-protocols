@@ -432,6 +432,7 @@ namespace {
 struct Reader {
     std::uint64_t checksum = 0;
     std::size_t index = 0;
+    std::size_t complex_series_index_mapping_leg_index = 0;
 
     // a type this test prints no values of
     template <typename T>
@@ -448,6 +449,7 @@ struct Reader {
 
     void operator()(const protocol::message_header& header) {
         checksum += index++;
+        complex_series_index_mapping_leg_index = 0;
         if constexpr (requires { header.template get<protocol::message_size>(); }) { checksum += bench::digest(header.template get<protocol::message_size>().value()); }
         if constexpr (requires { header.template get<protocol::message_type>(); }) { checksum += bench::digest(header.template get<protocol::message_type>().value()); }
     }
@@ -471,7 +473,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::market_id>(); }) { checksum += bench::digest(message.template get<protocol::market_id>().value()); }
         if constexpr (requires { message.template get<protocol::system_id>(); }) { checksum += bench::digest(message.template get<protocol::system_id>().value()); }
         if constexpr (requires { message.template get<protocol::exchange_code>(); }) { checksum += bench::digest(message.template get<protocol::exchange_code>().value()); }
-        if constexpr (requires { message.template get<protocol::price_scale_code>(); }) { checksum += bench::digest(message.template get<protocol::price_scale_code>().value()); }
+        if constexpr (requires { message.template get<protocol::symbol_price_scale_code>(); }) { checksum += bench::digest(message.template get<protocol::symbol_price_scale_code>().value()); }
         if constexpr (requires { message.template get<protocol::security_type>(); }) { checksum += bench::digest(message.template get<protocol::security_type>().value()); }
         if constexpr (requires { message.template get<protocol::lot_size>(); }) { checksum += bench::digest(message.template get<protocol::lot_size>().value()); }
         if constexpr (requires { message.template get<protocol::prev_close_price>(); }) { checksum += bench::digest(message.template get<protocol::prev_close_price>().value()); }
@@ -723,6 +725,31 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::open>(); }) { checksum += bench::digest(message.template get<protocol::open>().value()); }
         if constexpr (requires { message.template get<protocol::close>(); }) { checksum += bench::digest(message.template get<protocol::close>().value()); }
         if constexpr (requires { message.template get<protocol::total_volume>(); }) { checksum += bench::digest(message.template get<protocol::total_volume>().value()); }
+    }
+
+    void operator()(const protocol::complex_series_index_mapping_message_section_1& section) {
+        if constexpr (requires { section.template get<protocol::series_index>(); }) { checksum += bench::digest(section.template get<protocol::series_index>().value()); }
+        if constexpr (requires { section.template get<protocol::market_id>(); }) { checksum += bench::digest(section.template get<protocol::market_id>().value()); }
+        if constexpr (requires { section.template get<protocol::system_id>(); }) { checksum += bench::digest(section.template get<protocol::system_id>().value()); }
+        if constexpr (requires { section.template get<protocol::no_of_legs>(); }) { checksum += bench::digest(section.template get<protocol::no_of_legs>().value()); }
+    }
+
+    void operator()(const protocol::complex_series_index_mapping_leg& read) {
+        checksum += complex_series_index_mapping_leg_index++;
+        if constexpr (requires { read.template get<protocol::symbol_index>(); }) { checksum += bench::digest(read.template get<protocol::symbol_index>().value()); }
+        if constexpr (requires { read.template get<protocol::leg_ratio_qty>(); }) { checksum += bench::digest(read.template get<protocol::leg_ratio_qty>().value()); }
+        if constexpr (requires { read.template get<protocol::leg_side>(); }) { checksum += bench::digest(read.template get<protocol::leg_side>().value()); }
+        if constexpr (requires { read.template get<protocol::leg_security_type>(); }) { checksum += bench::digest(read.template get<protocol::leg_security_type>().value()); }
+    }
+
+    void operator()(const protocol::refresh_header_message_section_1& section) {
+        if constexpr (requires { section.template get<protocol::current_refresh_pkt>(); }) { checksum += bench::digest(section.template get<protocol::current_refresh_pkt>().value()); }
+        if constexpr (requires { section.template get<protocol::total_refresh_pkts>(); }) { checksum += bench::digest(section.template get<protocol::total_refresh_pkts>().value()); }
+    }
+
+    void operator()(const protocol::full_refresh_header& read) {
+        if constexpr (requires { read.template get<protocol::last_seq_num>(); }) { checksum += bench::digest(read.template get<protocol::last_seq_num>().value()); }
+        if constexpr (requires { read.template get<protocol::last_symbol_seq_num>(); }) { checksum += bench::digest(read.template get<protocol::last_symbol_seq_num>().value()); }
     }
 };
 

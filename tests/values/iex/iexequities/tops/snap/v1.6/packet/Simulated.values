@@ -445,7 +445,7 @@ packet.message[53].messagedata.snapshotdatamessage.iextpmessagedata.auctioninfor
 packet.message[53].messagedata.snapshotdatamessage.iextpmessagedata.auctioninformationmessage.indicativeclearingprice = 0.0389
 packet.message[53].messagedata.snapshotdatamessage.iextpmessagedata.auctioninformationmessage.imbalanceshares = 390
 packet.message[53].messagedata.snapshotdatamessage.iextpmessagedata.auctioninformationmessage.imbalanceside = B
-packet.message[53].messagedata.snapshotdatamessage.iextpmessagedata.auctioninformationmessage.extensionnumber = B
+packet.message[53].messagedata.snapshotdatamessage.iextpmessagedata.auctioninformationmessage.extensionnumber = 92
 packet.message[53].messagedata.snapshotdatamessage.iextpmessagedata.auctioninformationmessage.scheduledauctiontime = 393
 packet.message[53].messagedata.snapshotdatamessage.iextpmessagedata.auctioninformationmessage.auctionbookclearingprice = 0.0394
 packet.message[53].messagedata.snapshotdatamessage.iextpmessagedata.auctioninformationmessage.collarreferenceprice = 0.0395
@@ -900,7 +900,7 @@ packet.message[108].messagedata.snapshotdatamessage.iextpmessagedata.auctioninfo
 packet.message[108].messagedata.snapshotdatamessage.iextpmessagedata.auctioninformationmessage.indicativeclearingprice = 0.0789
 packet.message[108].messagedata.snapshotdatamessage.iextpmessagedata.auctioninformationmessage.imbalanceshares = 790
 packet.message[108].messagedata.snapshotdatamessage.iextpmessagedata.auctioninformationmessage.imbalanceside = S
-packet.message[108].messagedata.snapshotdatamessage.iextpmessagedata.auctioninformationmessage.extensionnumber = L
+packet.message[108].messagedata.snapshotdatamessage.iextpmessagedata.auctioninformationmessage.extensionnumber = 92
 packet.message[108].messagedata.snapshotdatamessage.iextpmessagedata.auctioninformationmessage.scheduledauctiontime = 793
 packet.message[108].messagedata.snapshotdatamessage.iextpmessagedata.auctioninformationmessage.auctionbookclearingprice = 0.0794
 packet.message[108].messagedata.snapshotdatamessage.iextpmessagedata.auctioninformationmessage.collarreferenceprice = 0.0795
@@ -1355,7 +1355,7 @@ packet.message[163].messagedata.snapshotdatamessage.iextpmessagedata.auctioninfo
 packet.message[163].messagedata.snapshotdatamessage.iextpmessagedata.auctioninformationmessage.indicativeclearingprice = 0.0189
 packet.message[163].messagedata.snapshotdatamessage.iextpmessagedata.auctioninformationmessage.imbalanceshares = 190
 packet.message[163].messagedata.snapshotdatamessage.iextpmessagedata.auctioninformationmessage.imbalanceside = N
-packet.message[163].messagedata.snapshotdatamessage.iextpmessagedata.auctioninformationmessage.extensionnumber = V
+packet.message[163].messagedata.snapshotdatamessage.iextpmessagedata.auctioninformationmessage.extensionnumber = 92
 packet.message[163].messagedata.snapshotdatamessage.iextpmessagedata.auctioninformationmessage.scheduledauctiontime = 193
 packet.message[163].messagedata.snapshotdatamessage.iextpmessagedata.auctioninformationmessage.auctionbookclearingprice = 0.0194
 packet.message[163].messagedata.snapshotdatamessage.iextpmessagedata.auctioninformationmessage.collarreferenceprice = 0.0195

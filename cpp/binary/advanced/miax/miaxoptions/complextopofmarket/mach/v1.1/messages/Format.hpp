@@ -16,7 +16,8 @@
 #include "WideComplexDoubleSidedTopOfMarketMessage.hpp"
 #include "StrategyTradeMessage.hpp"
 #include "UnderlyingTradingStatusMessage.hpp"
-#include "../json/messages/complex_strategy_definition_message_json.hpp"
+#include "../structs/MachPacketHeader.hpp"
+#include "../structs/ApplicationMessage.hpp"
 
 namespace miax::miaxoptions::complextopofmarket::mach::v1_1 {
 
@@ -71,7 +72,6 @@ inline std::ostream& operator<<(std::ostream& os, const complex_strategy_definit
        << ",active_on_miax=\"" << mach_complextopofmarket::active_on_miax::to_string(msg.fields.active_on_miax.get().value()) << '"'
        << ",update_reason=\"" << mach_complextopofmarket::update_reason::to_string(msg.fields.update_reason.get().value()) << '"'
        << ",number_of_legs=" << static_cast<unsigned>(msg.fields.number_of_legs.get().value())
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }

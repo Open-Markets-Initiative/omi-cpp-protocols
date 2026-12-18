@@ -14,7 +14,7 @@ struct security_desc {
 
     static constexpr const char* name = "security_desc";
     static constexpr std::size_t size = 40;
-    static constexpr char fill_char = ' ';
+    static constexpr char fill_char = '\0';
     static constexpr bool is_optional = false;
 
     using result_type = required<std::string_view>;

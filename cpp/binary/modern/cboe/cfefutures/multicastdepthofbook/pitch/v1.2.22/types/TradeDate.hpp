@@ -1,7 +1,6 @@
 // Cboe.CfeFutures.MulticastDepthOfBook.Pitch.v1.2.22: types/TradeDate.hpp
 #pragma once
 
-#include <chrono>
 #include <cstddef>
 #include <cstdint>
 

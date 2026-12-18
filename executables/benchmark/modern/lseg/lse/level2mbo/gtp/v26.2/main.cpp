@@ -40,41 +40,53 @@ std::uint64_t read(const packet::Frame& frame) {
         if (iterator.message_type == protocol::SystemEventMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::SystemEventMessage::parse(iterator.message);
             checksum += bench::digest(message->timestamp.get());
+            checksum += bench::digest(message->event_code.get());
             checksum += bench::digest(message->source_venue.get());
         } else if (iterator.message_type == protocol::InstrumentDirectoryMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::InstrumentDirectoryMessage::parse(iterator.message);
             checksum += bench::digest(message->timestamp.get());
             checksum += bench::digest(message->instrument.get());
+            checksum += bench::digest(message->isin.get());
             checksum += bench::digest(message->allowed_book_types.FirmQuoteBook());
             checksum += bench::digest(message->allowed_book_types.OffBook());
             checksum += bench::digest(message->allowed_book_types.ElectronicOrderBook());
             checksum += bench::digest(message->allowed_book_types.PrivateRfq());
             checksum += bench::digest(message->source_venue.get());
+            checksum += bench::digest(message->venue_instrument_id.get());
+            checksum += bench::digest(message->tick_id.get());
             checksum += bench::digest(message->dynamic_circuit_breaker_tolerances.integer());
             checksum += bench::digest(message->static_circuit_breaker_tolerances.integer());
+            checksum += bench::digest(message->segment.get());
+            checksum += bench::digest(message->currency.get());
+            checksum += bench::digest(message->partition_id.get());
             checksum += bench::digest(message->average_daily_turnover_adt.integer());
         } else if (iterator.message_type == protocol::InstrumentStatusMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::InstrumentStatusMessage::parse(iterator.message);
             checksum += bench::digest(message->timestamp.get());
             checksum += bench::digest(message->instrument.get());
             checksum += bench::digest(message->source_venue.get());
+            checksum += bench::digest(message->trading_status.get());
             checksum += bench::digest(message->session_change_reason.get());
+            checksum += bench::digest(message->new_end_time.get());
             checksum += bench::digest(message->order_book_type.get());
         } else if (iterator.message_type == protocol::AddOrderMboMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::AddOrderMboMessage::parse(iterator.message);
             checksum += bench::digest(message->timestamp.get());
             checksum += bench::digest(message->order_id.get());
+            checksum += bench::digest(message->side.get());
             checksum += bench::digest(message->size.integer());
             checksum += bench::digest(message->instrument.get());
             checksum += bench::digest(message->price.integer());
             checksum += bench::digest(message->source_venue.get());
             checksum += bench::digest(message->order_book_type.get());
+            checksum += bench::digest(message->participant.get());
             checksum += bench::digest(message->depth.get());
         } else if (iterator.message_type == protocol::AddOrderShortMboMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::AddOrderShortMboMessage::parse(iterator.message);
             checksum += bench::digest(message->order_id.get());
             checksum += bench::digest(message->size.integer());
             checksum += bench::digest(message->price.integer());
+            checksum += bench::digest(message->participant.get());
         } else if (iterator.message_type == protocol::OrderBookClearMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::OrderBookClearMessage::parse(iterator.message);
             checksum += bench::digest(message->timestamp.get());
@@ -91,9 +103,11 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->price.integer());
             checksum += bench::digest(message->trade_id.get());
             checksum += bench::digest(message->trade_type.get());
+            checksum += bench::digest(message->auction_type.get());
             checksum += bench::digest(message->trade_flags.TradeCancellation());
             checksum += bench::digest(message->trade_flags.TradeCorrection());
             checksum += bench::digest(message->hidden_execution_indicator.get());
+            checksum += bench::digest(message->trade_qualifier.get());
         } else if (iterator.message_type == protocol::StatisticsMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::StatisticsMessage::parse(iterator.message);
             checksum += bench::digest(message->timestamp.get());
@@ -115,7 +129,10 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->statistic_type.get());
             checksum += bench::digest(message->statistic_price.integer());
             checksum += bench::digest(message->statistic_size.integer());
+            checksum += bench::digest(message->auction_type.get());
             checksum += bench::digest(message->imbalance_quantity.integer());
+            checksum += bench::digest(message->auction_info.get());
+            checksum += bench::digest(message->opening_closing_price_indicator.get());
         }
     }
 

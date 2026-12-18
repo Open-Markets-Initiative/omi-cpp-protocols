@@ -7,7 +7,7 @@
 
 namespace cboe::edgxoptions::multicastdepthofbook::pitch::v2_41_80 {
 
-AuctionNotificationMessage::AuctionNotificationMessage(std::chrono::nanoseconds time_offset, const std::string& symbol, std::uint64_t auction_id, AuctionType auction_type, Side side, Decimal price_long, std::uint32_t contracts, CustomerIndicator customer_indicator, const std::string& participant_id, std::chrono::nanoseconds auction_end_offset, const std::string& client_id)
+AuctionNotificationMessage::AuctionNotificationMessage(std::chrono::nanoseconds time_offset, const std::string& symbol, std::uint64_t auction_id, AuctionNotificationMessageAuctionType auction_type, Side side, Decimal price_long, std::uint32_t contracts, CustomerIndicator customer_indicator, const std::string& participant_id, std::chrono::nanoseconds auction_end_offset, const std::string& client_id)
   : time_offset_(time_offset), symbol_(symbol), auction_id_(auction_id), auction_type_(auction_type), side_(side), price_long_(price_long), contracts_(contracts), customer_indicator_(customer_indicator), participant_id_(participant_id), auction_end_offset_(auction_end_offset), client_id_(client_id) {}
 
 std::chrono::nanoseconds AuctionNotificationMessage::time_offset() const { return time_offset_; }
@@ -20,8 +20,8 @@ void AuctionNotificationMessage::set_symbol(const std::string& value) { symbol_ 
 std::uint64_t AuctionNotificationMessage::auction_id() const { return auction_id_; }
 void AuctionNotificationMessage::set_auction_id(std::uint64_t value) { auction_id_ = value; }
 
-AuctionType AuctionNotificationMessage::auction_type() const { return auction_type_; }
-void AuctionNotificationMessage::set_auction_type(AuctionType value) { auction_type_ = value; }
+AuctionNotificationMessageAuctionType AuctionNotificationMessage::auction_type() const { return auction_type_; }
+void AuctionNotificationMessage::set_auction_type(AuctionNotificationMessageAuctionType value) { auction_type_ = value; }
 
 Side AuctionNotificationMessage::side() const { return side_; }
 void AuctionNotificationMessage::set_side(Side value) { side_ = value; }
@@ -63,7 +63,7 @@ std::size_t AuctionNotificationMessage::decode(const std::byte* data, std::size_
     auction_id_ = wire::read_u64_le(data + offset);
     offset += 8;
 
-    auction_type_ = static_cast<AuctionType>(wire::read_char(data + offset));
+    auction_type_ = static_cast<AuctionNotificationMessageAuctionType>(wire::read_char(data + offset));
     offset += 1;
 
     side_ = static_cast<Side>(wire::read_char(data + offset));

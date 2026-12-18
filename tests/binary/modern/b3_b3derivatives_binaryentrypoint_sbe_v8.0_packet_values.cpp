@@ -206,6 +206,7 @@ canonical::Listing read(const std::byte* data, std::size_t length) {
             values[entry + ".payload.newordersinglemessage.stoppx"] = (static_cast<std::uint64_t>(message->stop_px.integer()) != 0x08000000000000000ULL ? canonical::scaled(message->stop_px.integer(), -4) : canonical::absent());
             values[entry + ".payload.newordersinglemessage.minqty"] = (static_cast<std::uint64_t>(message->min_qty.get()) != 0x0ULL ? canonical::number(message->min_qty.get()) : canonical::absent());
             values[entry + ".payload.newordersinglemessage.maxfloor"] = (static_cast<std::uint64_t>(message->max_floor.get()) != 0x0ULL ? canonical::number(message->max_floor.get()) : canonical::absent());
+            values[entry + ".payload.newordersinglemessage.executingtraderoptional"] = canonical::opened(std::string(message->executing_trader_optional.get()), '\0', true, canonical::text(std::string(message->executing_trader_optional.get()), '\0', false));
             values[entry + ".payload.newordersinglemessage.expiredate"] = (static_cast<std::uint16_t>(message->expire_date.get()) != 0x0U ? canonical::number(message->expire_date.get()) : canonical::absent());
             values[entry + ".payload.newordersinglemessage.custodianinfo.custodian"] = (static_cast<std::uint32_t>(message->custodian_info.custodian.get()) != 0x0U ? canonical::number(message->custodian_info.custodian.get()) : canonical::absent());
             values[entry + ".payload.newordersinglemessage.custodianinfo.custodyaccount"] = (static_cast<std::uint32_t>(message->custodian_info.custody_account.get()) != 0x0U ? canonical::number(message->custodian_info.custody_account.get()) : canonical::absent());
@@ -230,6 +231,7 @@ canonical::Listing read(const std::byte* data, std::size_t length) {
             values[entry + ".payload.ordercancelreplacerequestmessage.securityid"] = canonical::number(message->security_id.get());
             values[entry + ".payload.ordercancelreplacerequestmessage.side"] = canonical::text(canonical::character(message->side.get()));
             values[entry + ".payload.ordercancelreplacerequestmessage.ordtype"] = canonical::text(canonical::character(message->ordtype.get()));
+            values[entry + ".payload.ordercancelreplacerequestmessage.timeinforceoptional"] = canonical::opened(canonical::character(message->time_in_force_optional.get()), '\0', false, canonical::text(canonical::character(message->time_in_force_optional.get())));
             values[entry + ".payload.ordercancelreplacerequestmessage.routinginstruction"] = (static_cast<std::uint8_t>(message->routing_instruction.get()) != 0x0U ? canonical::number(message->routing_instruction.get()) : canonical::absent());
             values[entry + ".payload.ordercancelreplacerequestmessage.orderqty"] = canonical::number(message->order_qty.get());
             values[entry + ".payload.ordercancelreplacerequestmessage.priceoptional"] = (static_cast<std::uint64_t>(message->price_optional.integer()) != 0x08000000000000000ULL ? canonical::scaled(message->price_optional.integer(), -4) : canonical::absent());
@@ -238,6 +240,7 @@ canonical::Listing read(const std::byte* data, std::size_t length) {
             values[entry + ".payload.ordercancelreplacerequestmessage.stoppx"] = (static_cast<std::uint64_t>(message->stop_px.integer()) != 0x08000000000000000ULL ? canonical::scaled(message->stop_px.integer(), -4) : canonical::absent());
             values[entry + ".payload.ordercancelreplacerequestmessage.minqty"] = (static_cast<std::uint64_t>(message->min_qty.get()) != 0x0ULL ? canonical::number(message->min_qty.get()) : canonical::absent());
             values[entry + ".payload.ordercancelreplacerequestmessage.maxfloor"] = (static_cast<std::uint64_t>(message->max_floor.get()) != 0x0ULL ? canonical::number(message->max_floor.get()) : canonical::absent());
+            values[entry + ".payload.ordercancelreplacerequestmessage.executingtraderoptional"] = canonical::opened(std::string(message->executing_trader_optional.get()), '\0', true, canonical::text(std::string(message->executing_trader_optional.get()), '\0', false));
             values[entry + ".payload.ordercancelreplacerequestmessage.accounttype"] = (static_cast<std::uint8_t>(message->account_type.get()) != 0x0U ? canonical::number(message->account_type.get()) : canonical::absent());
             values[entry + ".payload.ordercancelreplacerequestmessage.expiredate"] = (static_cast<std::uint16_t>(message->expire_date.get()) != 0x0U ? canonical::number(message->expire_date.get()) : canonical::absent());
             values[entry + ".payload.ordercancelreplacerequestmessage.custodianinfo.custodian"] = (static_cast<std::uint32_t>(message->custodian_info.custodian.get()) != 0x0U ? canonical::number(message->custodian_info.custodian.get()) : canonical::absent());
@@ -261,6 +264,7 @@ canonical::Listing read(const std::byte* data, std::size_t length) {
             values[entry + ".payload.ordercancelrequestmessage.singlecancelrestatementreason"] = (static_cast<std::uint8_t>(message->single_cancel_restatement_reason.get()) != 0x0U ? canonical::number(message->single_cancel_restatement_reason.get()) : canonical::absent());
             values[entry + ".payload.ordercancelrequestmessage.senderlocation"] = canonical::text(std::string(message->sender_location.get()), '\0', false);
             values[entry + ".payload.ordercancelrequestmessage.enteringtrader"] = canonical::text(std::string(message->entering_trader.get()), '\0', false);
+            values[entry + ".payload.ordercancelrequestmessage.executingtraderoptional"] = canonical::opened(std::string(message->executing_trader_optional.get()), '\0', true, canonical::text(std::string(message->executing_trader_optional.get()), '\0', false));
         } else if (iterator.template_id == 106) {
             values[entry + ".payload"] = "packet.simpleopenframe.payload.newordercrossmessage";
             [[maybe_unused]] const auto* message = protocol::NewOrderCrossMessage::parse(iterator.message);
@@ -272,6 +276,7 @@ canonical::Listing read(const std::byte* data, std::size_t length) {
             values[entry + ".payload.newordercrossmessage.crossid"] = canonical::number(message->cross_id.get());
             values[entry + ".payload.newordercrossmessage.senderlocation"] = canonical::text(std::string(message->sender_location.get()), '\0', false);
             values[entry + ".payload.newordercrossmessage.enteringtrader"] = canonical::text(std::string(message->entering_trader.get()), '\0', false);
+            values[entry + ".payload.newordercrossmessage.executingtraderoptional"] = canonical::opened(std::string(message->executing_trader_optional.get()), '\0', true, canonical::text(std::string(message->executing_trader_optional.get()), '\0', false));
             values[entry + ".payload.newordercrossmessage.securityid"] = canonical::number(message->security_id.get());
             values[entry + ".payload.newordercrossmessage.orderqty"] = canonical::number(message->order_qty.get());
             values[entry + ".payload.newordercrossmessage.price"] = canonical::scaled(message->price.integer(), -4);
@@ -297,6 +302,7 @@ canonical::Listing read(const std::byte* data, std::size_t length) {
             values[entry + ".payload.executionreportnewmessage.protectionprice"] = (static_cast<std::uint64_t>(message->protection_price.integer()) != 0x08000000000000000ULL ? canonical::scaled(message->protection_price.integer(), -4) : canonical::absent());
             values[entry + ".payload.executionreportnewmessage.tradedate"] = canonical::number(message->trade_date.get());
             values[entry + ".payload.executionreportnewmessage.workingindicator"] = canonical::number(message->working_indicator.get());
+            values[entry + ".payload.executionreportnewmessage.multilegreportingtype"] = canonical::opened(canonical::character(message->multi_leg_reporting_type.get()), '\0', false, canonical::text(canonical::character(message->multi_leg_reporting_type.get())));
             values[entry + ".payload.executionreportnewmessage.ordtype"] = canonical::text(canonical::character(message->ordtype.get()));
             values[entry + ".payload.executionreportnewmessage.timeinforce"] = canonical::text(canonical::character(message->time_in_force.get()));
             values[entry + ".payload.executionreportnewmessage.expiredate"] = (static_cast<std::uint16_t>(message->expire_date.get()) != 0x0U ? canonical::number(message->expire_date.get()) : canonical::absent());
@@ -330,6 +336,7 @@ canonical::Listing read(const std::byte* data, std::size_t length) {
             values[entry + ".payload.executionreportmodifymessage.protectionprice"] = (static_cast<std::uint64_t>(message->protection_price.integer()) != 0x08000000000000000ULL ? canonical::scaled(message->protection_price.integer(), -4) : canonical::absent());
             values[entry + ".payload.executionreportmodifymessage.tradedate"] = canonical::number(message->trade_date.get());
             values[entry + ".payload.executionreportmodifymessage.workingindicator"] = canonical::number(message->working_indicator.get());
+            values[entry + ".payload.executionreportmodifymessage.multilegreportingtype"] = canonical::opened(canonical::character(message->multi_leg_reporting_type.get()), '\0', false, canonical::text(canonical::character(message->multi_leg_reporting_type.get())));
             values[entry + ".payload.executionreportmodifymessage.ordtype"] = canonical::text(canonical::character(message->ordtype.get()));
             values[entry + ".payload.executionreportmodifymessage.timeinforce"] = canonical::text(canonical::character(message->time_in_force.get()));
             values[entry + ".payload.executionreportmodifymessage.expiredate"] = (static_cast<std::uint16_t>(message->expire_date.get()) != 0x0U ? canonical::number(message->expire_date.get()) : canonical::absent());
@@ -392,6 +399,8 @@ canonical::Listing read(const std::byte* data, std::size_t length) {
             values[entry + ".payload.executionreporttrademessage.cumqty"] = canonical::number(message->cum_qty.get());
             values[entry + ".payload.executionreporttrademessage.aggressorindicator"] = canonical::number(message->aggressor_indicator.get());
             values[entry + ".payload.executionreporttrademessage.exectype"] = canonical::text(canonical::character(message->exec_type.get()));
+            values[entry + ".payload.executionreporttrademessage.ordercategory"] = canonical::opened(canonical::character(message->order_category.get()), '\0', false, canonical::text(canonical::character(message->order_category.get())));
+            values[entry + ".payload.executionreporttrademessage.multilegreportingtype"] = canonical::opened(canonical::character(message->multi_leg_reporting_type.get()), '\0', false, canonical::text(canonical::character(message->multi_leg_reporting_type.get())));
             values[entry + ".payload.executionreporttrademessage.tradeid"] = canonical::number(message->trade_id.get());
             values[entry + ".payload.executionreporttrademessage.contrabroker"] = canonical::number(message->contra_broker.get());
             values[entry + ".payload.executionreporttrademessage.orderid"] = canonical::number(message->order_id.get());
@@ -455,6 +464,7 @@ canonical::Listing read(const std::byte* data, std::size_t length) {
             values[entry + ".payload.executionreportforwardmessage.contrabroker"] = canonical::number(message->contra_broker.get());
             values[entry + ".payload.executionreportforwardmessage.orderid"] = canonical::number(message->order_id.get());
             values[entry + ".payload.executionreportforwardmessage.aggressorindicator"] = canonical::number(message->aggressor_indicator.get());
+            values[entry + ".payload.executionreportforwardmessage.settltypeoptional"] = canonical::opened(canonical::character(message->settl_type_optional.get()), '\0', false, canonical::text(canonical::character(message->settl_type_optional.get())));
             values[entry + ".payload.executionreportforwardmessage.tradedate"] = canonical::number(message->trade_date.get());
             values[entry + ".payload.executionreportforwardmessage.daystosettlementoptional"] = (static_cast<std::uint16_t>(message->days_to_settlement_optional.get()) != 0x0FFFFU ? canonical::number(message->days_to_settlement_optional.get()) : canonical::absent());
             values[entry + ".payload.executionreportforwardmessage.secondaryexecid"] = (static_cast<std::uint64_t>(message->secondary_exec_id.get()) != 0x0ULL ? canonical::number(message->secondary_exec_id.get()) : canonical::absent());
@@ -495,6 +505,7 @@ canonical::Listing read(const std::byte* data, std::size_t length) {
             values[entry + ".payload.securitydefinitionresponsemessage.securityreqid"] = canonical::number(message->security_req_id.get());
             values[entry + ".payload.securitydefinitionresponsemessage.securityid"] = canonical::number(message->security_id.get());
             values[entry + ".payload.securitydefinitionresponsemessage.securityresponsetype"] = canonical::number(message->security_response_type.get());
+            values[entry + ".payload.securitydefinitionresponsemessage.securitystrategytype"] = canonical::opened(std::string(message->security_strategy_type.get()), '\0', true, canonical::text(std::string(message->security_strategy_type.get()), '\0', false));
             values[entry + ".payload.securitydefinitionresponsemessage.symbol"] = canonical::text(std::string(message->symbol.get()), '\0', false);
             values[entry + ".payload.securitydefinitionresponsemessage.securityresponseid"] = canonical::number(message->security_response_id.get());
             values[entry + ".payload.securitydefinitionresponsemessage.senderlocation"] = canonical::text(std::string(message->sender_location.get()), '\0', false);
@@ -515,6 +526,7 @@ canonical::Listing read(const std::byte* data, std::size_t length) {
             values[entry + ".payload.quoterequestmessage.transacttime"] = canonical::number(message->transact_time.get());
             values[entry + ".payload.quoterequestmessage.price"] = canonical::scaled(message->price.integer(), -4);
             values[entry + ".payload.quoterequestmessage.settltype"] = canonical::text(canonical::character(message->settl_type.get()));
+            values[entry + ".payload.quoterequestmessage.executeunderlyingtrade"] = canonical::opened(canonical::character(message->execute_underlying_trade.get()), '\0', false, canonical::text(canonical::character(message->execute_underlying_trade.get())));
             values[entry + ".payload.quoterequestmessage.orderqty"] = canonical::number(message->order_qty.get());
             values[entry + ".payload.quoterequestmessage.senderlocation"] = canonical::text(std::string(message->sender_location.get()), '\0', false);
             values[entry + ".payload.quoterequestmessage.enteringtrader"] = canonical::text(std::string(message->entering_trader.get()), '\0', false);
@@ -537,13 +549,17 @@ canonical::Listing read(const std::byte* data, std::size_t length) {
             values[entry + ".payload.quotestatusreportmessage.contrabroker"] = canonical::number(message->contra_broker.get());
             values[entry + ".payload.quotestatusreportmessage.transacttime"] = canonical::number(message->transact_time.get());
             values[entry + ".payload.quotestatusreportmessage.quotestatus"] = canonical::number(message->quote_status.get());
+            values[entry + ".payload.quotestatusreportmessage.quotestatusresponseto"] = canonical::opened(canonical::character(message->quote_status_response_to.get()), '\0', false, canonical::text(canonical::character(message->quote_status_response_to.get())));
             values[entry + ".payload.quotestatusreportmessage.account"] = (static_cast<std::uint32_t>(message->account.get()) != 0x0U ? canonical::number(message->account.get()) : canonical::absent());
+            values[entry + ".payload.quotestatusreportmessage.sideoptional"] = canonical::opened(canonical::character(message->side_optional.get()), '\0', false, canonical::text(canonical::character(message->side_optional.get())));
+            values[entry + ".payload.quotestatusreportmessage.settltypeoptional"] = canonical::opened(canonical::character(message->settl_type_optional.get()), '\0', false, canonical::text(canonical::character(message->settl_type_optional.get())));
             values[entry + ".payload.quotestatusreportmessage.priceoptional"] = (static_cast<std::uint64_t>(message->price_optional.integer()) != 0x08000000000000000ULL ? canonical::scaled(message->price_optional.integer(), -4) : canonical::absent());
             values[entry + ".payload.quotestatusreportmessage.orderqty"] = canonical::number(message->order_qty.get());
             values[entry + ".payload.quotestatusreportmessage.senderlocation"] = canonical::text(std::string(message->sender_location.get()), '\0', false);
             values[entry + ".payload.quotestatusreportmessage.enteringtrader"] = canonical::text(std::string(message->entering_trader.get()), '\0', false);
             values[entry + ".payload.quotestatusreportmessage.executingtrader"] = canonical::text(std::string(message->executing_trader.get()), '\0', false);
             values[entry + ".payload.quotestatusreportmessage.fixedrateoptional"] = (static_cast<std::uint64_t>(message->fixed_rate_optional.integer()) != 0x08000000000000000ULL ? canonical::scaled(message->fixed_rate_optional.integer(), -4) : canonical::absent());
+            values[entry + ".payload.quotestatusreportmessage.executeunderlyingtrade"] = canonical::opened(canonical::character(message->execute_underlying_trade.get()), '\0', false, canonical::text(canonical::character(message->execute_underlying_trade.get())));
             values[entry + ".payload.quotestatusreportmessage.daystosettlementoptional"] = (static_cast<std::uint16_t>(message->days_to_settlement_optional.get()) != 0x0FFFFU ? canonical::number(message->days_to_settlement_optional.get()) : canonical::absent());
         } else if (iterator.template_id == 403) {
             values[entry + ".payload"] = "packet.simpleopenframe.payload.quotemessage";
@@ -566,6 +582,7 @@ canonical::Listing read(const std::byte* data, std::size_t length) {
             values[entry + ".payload.quotemessage.enteringtrader"] = canonical::text(std::string(message->entering_trader.get()), '\0', false);
             values[entry + ".payload.quotemessage.executingtrader"] = canonical::text(std::string(message->executing_trader.get()), '\0', false);
             values[entry + ".payload.quotemessage.fixedrate"] = canonical::scaled(message->fixed_rate.integer(), -4);
+            values[entry + ".payload.quotemessage.executeunderlyingtrade"] = canonical::opened(canonical::character(message->execute_underlying_trade.get()), '\0', false, canonical::text(canonical::character(message->execute_underlying_trade.get())));
             values[entry + ".payload.quotemessage.daystosettlement"] = canonical::number(message->days_to_settlement.get());
         } else if (iterator.template_id == 404) {
             values[entry + ".payload"] = "packet.simpleopenframe.payload.quotecancelmessage";
@@ -598,6 +615,7 @@ canonical::Listing read(const std::byte* data, std::size_t length) {
             values[entry + ".payload.quoterequestrejectmessage.contrabroker"] = canonical::number(message->contra_broker.get());
             values[entry + ".payload.quoterequestrejectmessage.transacttime"] = canonical::number(message->transact_time.get());
             values[entry + ".payload.quoterequestrejectmessage.enteringtrader"] = canonical::text(std::string(message->entering_trader.get()), '\0', false);
+            values[entry + ".payload.quoterequestrejectmessage.settltypeoptional"] = canonical::opened(canonical::character(message->settl_type_optional.get()), '\0', false, canonical::text(canonical::character(message->settl_type_optional.get())));
             values[entry + ".payload.quoterequestrejectmessage.priceoptional"] = (static_cast<std::uint64_t>(message->price_optional.integer()) != 0x08000000000000000ULL ? canonical::scaled(message->price_optional.integer(), -4) : canonical::absent());
             values[entry + ".payload.quoterequestrejectmessage.orderqtyoptional"] = (static_cast<std::uint64_t>(message->order_qty_optional.get()) != 0x0ULL ? canonical::number(message->order_qty_optional.get()) : canonical::absent());
             values[entry + ".payload.quoterequestrejectmessage.senderlocation"] = canonical::text(std::string(message->sender_location.get()), '\0', false);
@@ -716,6 +734,8 @@ canonical::Listing read(const std::byte* data, std::size_t length) {
             values[entry + ".payload.ordermassactionrequestmessage.clordid"] = canonical::number(message->cl_ord_id.get());
             values[entry + ".payload.ordermassactionrequestmessage.masscancelrestatementreason"] = (static_cast<std::uint8_t>(message->mass_cancel_restatement_reason.get()) != 0x0U ? canonical::number(message->mass_cancel_restatement_reason.get()) : canonical::absent());
             values[entry + ".payload.ordermassactionrequestmessage.ordtagid"] = (static_cast<std::uint8_t>(message->ordtagid.get()) != 0x0U ? canonical::number(message->ordtagid.get()) : canonical::absent());
+            values[entry + ".payload.ordermassactionrequestmessage.sideoptional"] = canonical::opened(canonical::character(message->side_optional.get()), '\0', false, canonical::text(canonical::character(message->side_optional.get())));
+            values[entry + ".payload.ordermassactionrequestmessage.asset"] = canonical::opened(std::string(message->asset.get()), '\0', true, canonical::text(std::string(message->asset.get()), '\0', false));
             values[entry + ".payload.ordermassactionrequestmessage.securityidoptional"] = (static_cast<std::uint64_t>(message->security_id_optional.get()) != 0x0ULL ? canonical::number(message->security_id_optional.get()) : canonical::absent());
             values[entry + ".payload.ordermassactionrequestmessage.investorid.prefix"] = (static_cast<std::uint16_t>(message->investor_id.prefix.get()) != 0x0U ? canonical::number(message->investor_id.prefix.get()) : canonical::absent());
             values[entry + ".payload.ordermassactionrequestmessage.investorid.document"] = (static_cast<std::uint32_t>(message->investor_id.document.get()) != 0x0U ? canonical::number(message->investor_id.document.get()) : canonical::absent());
@@ -736,6 +756,8 @@ canonical::Listing read(const std::byte* data, std::size_t length) {
             values[entry + ".payload.ordermassactionreportmessage.massactionrejectreason"] = (static_cast<std::uint8_t>(message->mass_action_reject_reason.get()) != 0x0FFU ? canonical::number(message->mass_action_reject_reason.get()) : canonical::absent());
             values[entry + ".payload.ordermassactionreportmessage.masscancelrestatementreason"] = (static_cast<std::uint8_t>(message->mass_cancel_restatement_reason.get()) != 0x0U ? canonical::number(message->mass_cancel_restatement_reason.get()) : canonical::absent());
             values[entry + ".payload.ordermassactionreportmessage.ordtagid"] = (static_cast<std::uint8_t>(message->ordtagid.get()) != 0x0U ? canonical::number(message->ordtagid.get()) : canonical::absent());
+            values[entry + ".payload.ordermassactionreportmessage.sideoptional"] = canonical::opened(canonical::character(message->side_optional.get()), '\0', false, canonical::text(canonical::character(message->side_optional.get())));
+            values[entry + ".payload.ordermassactionreportmessage.asset"] = canonical::opened(std::string(message->asset.get()), '\0', true, canonical::text(std::string(message->asset.get()), '\0', false));
             values[entry + ".payload.ordermassactionreportmessage.securityidoptional"] = (static_cast<std::uint64_t>(message->security_id_optional.get()) != 0x0ULL ? canonical::number(message->security_id_optional.get()) : canonical::absent());
             values[entry + ".payload.ordermassactionreportmessage.investorid.prefix"] = (static_cast<std::uint16_t>(message->investor_id.prefix.get()) != 0x0U ? canonical::number(message->investor_id.prefix.get()) : canonical::absent());
             values[entry + ".payload.ordermassactionreportmessage.investorid.document"] = (static_cast<std::uint32_t>(message->investor_id.document.get()) != 0x0U ? canonical::number(message->investor_id.document.get()) : canonical::absent());

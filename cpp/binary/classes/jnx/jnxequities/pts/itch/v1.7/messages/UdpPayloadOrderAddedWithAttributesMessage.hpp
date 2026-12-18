@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <memory>
+#include <optional>
 #include <ostream>
 #include <string>
 #include <string_view>
@@ -29,7 +30,7 @@ class UdpPayloadOrderAddedWithAttributesMessage : public PacketMessage {
     static constexpr std::size_t wire_size = 34;
 
     UdpPayloadOrderAddedWithAttributesMessage() = default;
-    UdpPayloadOrderAddedWithAttributesMessage(std::chrono::nanoseconds nanoseconds, std::uint64_t order_number, BuySellIndicator buy_sell_indicator, std::uint32_t quantity, std::uint32_t orderbook_id, const std::string& group, Decimal price, const std::string& attribution, OrderType order_type);
+    UdpPayloadOrderAddedWithAttributesMessage(std::chrono::nanoseconds nanoseconds, std::uint64_t order_number, BuySellIndicator buy_sell_indicator, std::uint32_t quantity, std::uint32_t orderbook_id, const std::string& group, std::optional<Decimal> price, const std::string& attribution, OrderType order_type);
 
     // Nanoseconds: Number of nanoseconds since last Timestamp Seconds Message.
     std::chrono::nanoseconds nanoseconds() const;
@@ -59,8 +60,8 @@ class UdpPayloadOrderAddedWithAttributesMessage : public PacketMessage {
 
     // Price: Price of the order; for a reference price message, a value of 214,748,364.7
     // (7FFFFFFF hex) denotes no reference price available.
-    Decimal price() const;
-    void set_price(Decimal value);
+    std::optional<Decimal> price() const;
+    void set_price(std::optional<Decimal> value);
 
     // Attribution: Reserved; always blank.
     const std::string& attribution() const;
@@ -92,7 +93,7 @@ class UdpPayloadOrderAddedWithAttributesMessage : public PacketMessage {
     std::uint32_t quantity_{};
     std::uint32_t orderbook_id_{};
     std::string group_{};
-    Decimal price_{ 0, -1 };
+    std::optional<Decimal> price_{};
     std::string attribution_{};
     OrderType order_type_{};
 };

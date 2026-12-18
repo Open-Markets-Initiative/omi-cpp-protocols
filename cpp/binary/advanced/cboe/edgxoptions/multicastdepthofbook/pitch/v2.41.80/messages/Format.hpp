@@ -33,6 +33,8 @@
 #include "AuctionTradeMessage.hpp"
 #include "SoqStrikeRangeUpdateMessage.hpp"
 #include "ConstituentSymbolMappingMessage.hpp"
+#include "../structs/PacketHeader.hpp"
+#include "../structs/MessageHeader.hpp"
 
 namespace cboe::edgxoptions::multicastdepthofbook::pitch::v2_41_80 {
 

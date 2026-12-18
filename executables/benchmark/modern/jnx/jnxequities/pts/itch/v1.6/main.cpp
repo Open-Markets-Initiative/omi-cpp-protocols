@@ -81,7 +81,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->quantity.get());
             checksum += bench::digest(message->orderbook_id.get());
             checksum += bench::digest(message->group.get());
-            checksum += bench::digest(message->price.integer());
+            checksum += (static_cast<std::uint32_t>(message->price.integer()) != 0x7FFFFFFFU ? bench::digest(message->price.integer()) : std::uint64_t{0});
         } else if (iterator.message_type == protocol::OrderAddedWithAttributesMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::OrderAddedWithAttributesMessage::parse(iterator.message);
             checksum += bench::digest(message->nanoseconds.get());
@@ -90,7 +90,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->quantity.get());
             checksum += bench::digest(message->orderbook_id.get());
             checksum += bench::digest(message->group.get());
-            checksum += bench::digest(message->price.integer());
+            checksum += (static_cast<std::uint32_t>(message->price.integer()) != 0x7FFFFFFFU ? bench::digest(message->price.integer()) : std::uint64_t{0});
             checksum += bench::digest(message->attribution.get());
             checksum += bench::digest(message->order_type.get());
         } else if (iterator.message_type == protocol::OrderExecutedMessage::message_type) {
@@ -109,7 +109,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->original_order_number.get());
             checksum += bench::digest(message->new_order_number.get());
             checksum += bench::digest(message->quantity.get());
-            checksum += bench::digest(message->price.integer());
+            checksum += (static_cast<std::uint32_t>(message->price.integer()) != 0x7FFFFFFFU ? bench::digest(message->price.integer()) : std::uint64_t{0});
         }
     }
 

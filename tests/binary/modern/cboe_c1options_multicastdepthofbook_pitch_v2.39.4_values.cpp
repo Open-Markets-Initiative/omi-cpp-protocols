@@ -74,6 +74,8 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.addorderexpandedmessage.expandedsymbol"] = canonical::text(std::string(message->expanded_symbol.get()), ' ', false);
             values[entry + ".payload.addorderexpandedmessage.longprice"] = canonical::scaled(message->long_price.integer(), -4);
             values[entry + ".payload.addorderexpandedmessage.addflags.display"] = canonical::number(static_cast<std::uint64_t>(message->add_flags.Display()));
+            values[entry + ".payload.addorderexpandedmessage.participantid"] = canonical::opened(std::string(message->participant_id.get()), ' ', true, canonical::text(std::string(message->participant_id.get()), ' ', false));
+            values[entry + ".payload.addorderexpandedmessage.customerindicator"] = canonical::opened(canonical::character(message->customer_indicator.get()), ' ', true, canonical::text(canonical::character(message->customer_indicator.get()), ' ', false));
         } else if (iterator.message_type == protocol::OrderExecutedMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.orderexecutedmessage";
             [[maybe_unused]] const auto* message = protocol::OrderExecutedMessage::parse(iterator.message);
@@ -81,7 +83,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.orderexecutedmessage.orderid"] = canonical::number(message->order_id.get());
             values[entry + ".payload.orderexecutedmessage.executedquantity"] = canonical::number(message->executed_quantity.get());
             values[entry + ".payload.orderexecutedmessage.executionid"] = canonical::number(message->execution_id.get());
-            values[entry + ".payload.orderexecutedmessage.tradecondition"] = canonical::text(canonical::character(message->trade_condition.get()), ' ', false, {std::string_view(" ", 1), std::string_view("", 0)});
+            values[entry + ".payload.orderexecutedmessage.tradecondition"] = canonical::text(canonical::character(message->trade_condition.get()), ' ', false);
         } else if (iterator.message_type == protocol::OrderExecutedAtPriceSizeMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.orderexecutedatpricesizemessage";
             [[maybe_unused]] const auto* message = protocol::OrderExecutedAtPriceSizeMessage::parse(iterator.message);
@@ -91,7 +93,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.orderexecutedatpricesizemessage.remainingquantity"] = canonical::number(message->remaining_quantity.get());
             values[entry + ".payload.orderexecutedatpricesizemessage.executionid"] = canonical::number(message->execution_id.get());
             values[entry + ".payload.orderexecutedatpricesizemessage.longprice"] = canonical::scaled(message->long_price.integer(), -4);
-            values[entry + ".payload.orderexecutedatpricesizemessage.tradecondition"] = canonical::text(canonical::character(message->trade_condition.get()), ' ', false, {std::string_view(" ", 1), std::string_view("", 0)});
+            values[entry + ".payload.orderexecutedatpricesizemessage.tradecondition"] = canonical::text(canonical::character(message->trade_condition.get()), ' ', false);
         } else if (iterator.message_type == protocol::ReduceSizeLongMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.reducesizelongmessage";
             [[maybe_unused]] const auto* message = protocol::ReduceSizeLongMessage::parse(iterator.message);
@@ -137,7 +139,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.tradelongmessage.symbol"] = canonical::text(std::string(message->symbol.get()), ' ', false);
             values[entry + ".payload.tradelongmessage.longprice"] = canonical::scaled(message->long_price.integer(), -4);
             values[entry + ".payload.tradelongmessage.executionid"] = canonical::number(message->execution_id.get());
-            values[entry + ".payload.tradelongmessage.tradecondition"] = canonical::text(canonical::character(message->trade_condition.get()), ' ', false, {std::string_view(" ", 1), std::string_view("", 0)});
+            values[entry + ".payload.tradelongmessage.tradecondition"] = canonical::text(canonical::character(message->trade_condition.get()), ' ', false);
         } else if (iterator.message_type == protocol::TradeShortMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.tradeshortmessage";
             [[maybe_unused]] const auto* message = protocol::TradeShortMessage::parse(iterator.message);
@@ -148,7 +150,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.tradeshortmessage.symbol"] = canonical::text(std::string(message->symbol.get()), ' ', false);
             values[entry + ".payload.tradeshortmessage.shortprice"] = canonical::scaled(message->short_price.integer(), -2);
             values[entry + ".payload.tradeshortmessage.executionid"] = canonical::number(message->execution_id.get());
-            values[entry + ".payload.tradeshortmessage.tradecondition"] = canonical::text(canonical::character(message->trade_condition.get()), ' ', false, {std::string_view(" ", 1), std::string_view("", 0)});
+            values[entry + ".payload.tradeshortmessage.tradecondition"] = canonical::text(canonical::character(message->trade_condition.get()), ' ', false);
         } else if (iterator.message_type == protocol::TradeExpandedMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.tradeexpandedmessage";
             [[maybe_unused]] const auto* message = protocol::TradeExpandedMessage::parse(iterator.message);
@@ -159,7 +161,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.tradeexpandedmessage.expandedsymbol"] = canonical::text(std::string(message->expanded_symbol.get()), ' ', false);
             values[entry + ".payload.tradeexpandedmessage.longprice"] = canonical::scaled(message->long_price.integer(), -4);
             values[entry + ".payload.tradeexpandedmessage.executionid"] = canonical::number(message->execution_id.get());
-            values[entry + ".payload.tradeexpandedmessage.tradecondition"] = canonical::text(canonical::character(message->trade_condition.get()), ' ', false, {std::string_view(" ", 1), std::string_view("", 0)});
+            values[entry + ".payload.tradeexpandedmessage.tradecondition"] = canonical::text(canonical::character(message->trade_condition.get()), ' ', false);
         } else if (iterator.message_type == protocol::TradeBreakMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.tradebreakmessage";
             [[maybe_unused]] const auto* message = protocol::TradeBreakMessage::parse(iterator.message);
@@ -211,6 +213,8 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.auctionnotificationmessage.sideindicator"] = canonical::text(canonical::character(message->side_indicator.get()), ' ', false);
             values[entry + ".payload.auctionnotificationmessage.longprice"] = canonical::scaled(message->long_price.integer(), -4);
             values[entry + ".payload.auctionnotificationmessage.contracts"] = canonical::number(message->contracts.get());
+            values[entry + ".payload.auctionnotificationmessage.customerindicator"] = canonical::opened(canonical::character(message->customer_indicator.get()), ' ', true, canonical::text(canonical::character(message->customer_indicator.get()), ' ', false));
+            values[entry + ".payload.auctionnotificationmessage.participantid"] = canonical::opened(std::string(message->participant_id.get()), ' ', true, canonical::text(std::string(message->participant_id.get()), ' ', false));
             values[entry + ".payload.auctionnotificationmessage.auctionendoffset"] = canonical::number(message->auction_end_offset.get());
         } else if (iterator.message_type == protocol::AuctionCancelMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.auctioncancelmessage";

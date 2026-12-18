@@ -347,6 +347,7 @@ struct Reader {
         if constexpr (requires { header.template get<protocol::multicast_group_number>(); }) { checksum += bench::digest(header.template get<protocol::multicast_group_number>().value()); }
         if constexpr (requires { header.template get<protocol::number_of_system_reboots>(); }) { checksum += bench::digest(header.template get<protocol::number_of_system_reboots>().value()); }
         if constexpr (requires { header.template get<protocol::sequence_number>(); }) { checksum += bench::digest(header.template get<protocol::sequence_number>().value()); }
+        if constexpr (requires { header.template get<protocol::issue_code>(); }) { checksum += bench::digest(header.template get<protocol::issue_code>().value()); }
         if constexpr (requires { header.template get<protocol::update_number>(); }) { checksum += bench::digest(header.template get<protocol::update_number>().value()); }
         if constexpr (requires { header.template get<protocol::packet_number>(); }) { checksum += bench::digest(header.template get<protocol::packet_number>().value()); }
         if constexpr (requires { header.template get<protocol::total_number_of_packets>(); }) { checksum += bench::digest(header.template get<protocol::total_number_of_packets>().value()); }

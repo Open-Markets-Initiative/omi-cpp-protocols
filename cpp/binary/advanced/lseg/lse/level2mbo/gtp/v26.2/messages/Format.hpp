@@ -15,6 +15,8 @@
 #include "TradeMessage.hpp"
 #include "StatisticsMessage.hpp"
 #include "StatisticsUpdateMessage.hpp"
+#include "../structs/UnitHeader.hpp"
+#include "../structs/MessageHeader.hpp"
 
 namespace lseg::lse::level2mbo::gtp::v26_2 {
 
@@ -22,7 +24,7 @@ namespace gtp_level2mbo = ::lseg::lse::level2mbo::gtp::v26_2;
 
 // Text as UTF-8, from the encoding its field states. Ascii and UTF-8 text is UTF-8 already
 // and is written as it is read; these read the encodings that are not.
-namespace text {
+namespace utf8 {
 
 // A code point as UTF-8
 inline void append_utf8(std::string& out, char32_t code) {
@@ -120,7 +122,7 @@ inline std::string utf16_to_utf8(std::string_view bytes, bool little) {
 inline std::string utf16le_to_utf8(std::string_view bytes) { return utf16_to_utf8(bytes, true); }
 inline std::string utf16be_to_utf8(std::string_view bytes) { return utf16_to_utf8(bytes, false); }
 
-} // namespace text
+} // namespace utf8
 
 inline std::ostream& operator<<(std::ostream& os, const unit_header& value) {
     os << "length=" << value.length.get().value()
@@ -149,16 +151,16 @@ inline std::ostream& operator<<(std::ostream& os, const system_event_message& ms
 inline std::ostream& operator<<(std::ostream& os, const instrument_directory_message& msg) {
     os << "timestamp=" << msg.fields.timestamp.get().value()
        << ",instrument=" << msg.fields.instrument.get().value()
-       << ",isin=\"" << (msg.fields.isin.get_trimmed().has_value() ? text::windows1252_to_utf8(msg.fields.isin.get_trimmed().value()) : std::string_view("null")) << '"'
+       << ",isin=\"" << (msg.fields.isin.get_trimmed().has_value() ? utf8::windows1252_to_utf8(msg.fields.isin.get_trimmed().value()) : std::string_view("null")) << '"'
        << ",allowed_book_types=" << static_cast<unsigned>(msg.fields.allowed_book_types.get().value())
        << ",source_venue=\"" << gtp_level2mbo::source_venue::to_string(msg.fields.source_venue.get().value()) << '"'
-       << ",venue_instrument_id=\"" << (msg.fields.venue_instrument_id.get_trimmed().has_value() ? text::windows1252_to_utf8(msg.fields.venue_instrument_id.get_trimmed().value()) : std::string_view("null")) << '"'
-       << ",tick_id=\"" << (msg.fields.tick_id.get_trimmed().has_value() ? text::windows1252_to_utf8(msg.fields.tick_id.get_trimmed().value()) : std::string_view("null")) << '"'
+       << ",venue_instrument_id=\"" << (msg.fields.venue_instrument_id.get_trimmed().has_value() ? utf8::windows1252_to_utf8(msg.fields.venue_instrument_id.get_trimmed().value()) : std::string_view("null")) << '"'
+       << ",tick_id=\"" << (msg.fields.tick_id.get_trimmed().has_value() ? utf8::windows1252_to_utf8(msg.fields.tick_id.get_trimmed().value()) : std::string_view("null")) << '"'
        << ",dynamic_circuit_breaker_tolerances=" << msg.fields.dynamic_circuit_breaker_tolerances.get().value()
        << ",static_circuit_breaker_tolerances=" << msg.fields.static_circuit_breaker_tolerances.get().value()
-       << ",segment=\"" << (msg.fields.segment.get_trimmed().has_value() ? text::windows1252_to_utf8(msg.fields.segment.get_trimmed().value()) : std::string_view("null")) << '"'
-       << ",currency=\"" << (msg.fields.currency.get_trimmed().has_value() ? text::windows1252_to_utf8(msg.fields.currency.get_trimmed().value()) : std::string_view("null")) << '"'
-       << ",partition_id=\"" << (msg.fields.partition_id.get().has_value() ? text::windows1252_to_utf8(msg.fields.partition_id.get().value()) : std::string_view("null")) << '"'
+       << ",segment=\"" << (msg.fields.segment.get_trimmed().has_value() ? utf8::windows1252_to_utf8(msg.fields.segment.get_trimmed().value()) : std::string_view("null")) << '"'
+       << ",currency=\"" << (msg.fields.currency.get_trimmed().has_value() ? utf8::windows1252_to_utf8(msg.fields.currency.get_trimmed().value()) : std::string_view("null")) << '"'
+       << ",partition_id=\"" << (msg.fields.partition_id.get().has_value() ? utf8::windows1252_to_utf8(msg.fields.partition_id.get().value()) : std::string_view("null")) << '"'
        << ",average_daily_turnover_adt=" << msg.fields.average_daily_turnover_adt.get().value()
        ;
     return os;
@@ -185,7 +187,7 @@ inline std::ostream& operator<<(std::ostream& os, const add_order_mbo_message& m
        << ",price=" << msg.fields.price.get().value()
        << ",source_venue=\"" << gtp_level2mbo::source_venue::to_string(msg.fields.source_venue.get().value()) << '"'
        << ",order_book_type=\"" << gtp_level2mbo::order_book_type::to_string(msg.fields.order_book_type.get().value()) << '"'
-       << ",participant=\"" << (msg.fields.participant.get_trimmed().has_value() ? text::windows1252_to_utf8(msg.fields.participant.get_trimmed().value()) : std::string_view("null")) << '"'
+       << ",participant=\"" << (msg.fields.participant.get_trimmed().has_value() ? utf8::windows1252_to_utf8(msg.fields.participant.get_trimmed().value()) : std::string_view("null")) << '"'
        << ",depth=" << static_cast<unsigned>(msg.fields.depth.get().value())
        ;
     return os;
@@ -195,7 +197,7 @@ inline std::ostream& operator<<(std::ostream& os, const add_order_short_mbo_mess
     os << "order_id=" << msg.fields.order_id.get().value()
        << ",size=" << msg.fields.size.get().value()
        << ",price=" << msg.fields.price.get().value()
-       << ",participant=\"" << (msg.fields.participant.get_trimmed().has_value() ? text::windows1252_to_utf8(msg.fields.participant.get_trimmed().value()) : std::string_view("null")) << '"'
+       << ",participant=\"" << (msg.fields.participant.get_trimmed().has_value() ? utf8::windows1252_to_utf8(msg.fields.participant.get_trimmed().value()) : std::string_view("null")) << '"'
        ;
     return os;
 }

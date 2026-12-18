@@ -87,7 +87,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.orderaddedwithoutattributesmessage.quantity"] = canonical::number(message->quantity.get());
             values[entry + ".payload.orderaddedwithoutattributesmessage.orderbookid"] = canonical::number(message->orderbook_id.get());
             values[entry + ".payload.orderaddedwithoutattributesmessage.group"] = canonical::text(std::string(message->group.get()), ' ', false);
-            values[entry + ".payload.orderaddedwithoutattributesmessage.price"] = canonical::scaled(message->price.integer(), -1);
+            values[entry + ".payload.orderaddedwithoutattributesmessage.price"] = (static_cast<std::uint32_t>(message->price.integer()) != 0x7FFFFFFFU ? canonical::scaled(message->price.integer(), -1) : canonical::absent());
         } else if (iterator.message_type == protocol::OrderAddedWithAttributesMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.orderaddedwithattributesmessage";
             [[maybe_unused]] const auto* message = protocol::OrderAddedWithAttributesMessage::parse(iterator.message);
@@ -97,7 +97,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.orderaddedwithattributesmessage.quantity"] = canonical::number(message->quantity.get());
             values[entry + ".payload.orderaddedwithattributesmessage.orderbookid"] = canonical::number(message->orderbook_id.get());
             values[entry + ".payload.orderaddedwithattributesmessage.group"] = canonical::text(std::string(message->group.get()), ' ', false);
-            values[entry + ".payload.orderaddedwithattributesmessage.price"] = canonical::scaled(message->price.integer(), -1);
+            values[entry + ".payload.orderaddedwithattributesmessage.price"] = (static_cast<std::uint32_t>(message->price.integer()) != 0x7FFFFFFFU ? canonical::scaled(message->price.integer(), -1) : canonical::absent());
             values[entry + ".payload.orderaddedwithattributesmessage.attribution"] = canonical::text(std::string(message->attribution.get()), ' ', false);
             values[entry + ".payload.orderaddedwithattributesmessage.ordertype"] = canonical::text(canonical::character(message->order_type.get()), ' ', false);
         } else if (iterator.message_type == protocol::OrderExecutedMessage::message_type) {
@@ -119,7 +119,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.orderreplacedmessage.originalordernumber"] = canonical::number(message->original_order_number.get());
             values[entry + ".payload.orderreplacedmessage.newordernumber"] = canonical::number(message->new_order_number.get());
             values[entry + ".payload.orderreplacedmessage.quantity"] = canonical::number(message->quantity.get());
-            values[entry + ".payload.orderreplacedmessage.price"] = canonical::scaled(message->price.integer(), -1);
+            values[entry + ".payload.orderreplacedmessage.price"] = (static_cast<std::uint32_t>(message->price.integer()) != 0x7FFFFFFFU ? canonical::scaled(message->price.integer(), -1) : canonical::absent());
         }
     }
 

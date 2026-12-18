@@ -11,7 +11,6 @@
 
 #include "../enums/ClosingOnlyIndicator.hpp"
 #include "../enums/MarketId.hpp"
-#include "../enums/PriceScaleCode.hpp"
 #include "../enums/PutOrCall.hpp"
 #include "../enums/SeriesType.hpp"
 #include "../messages/Message.hpp"
@@ -30,7 +29,7 @@ class OutrightSeriesIndexMappingMessage : public Message {
     static constexpr std::size_t wire_size = 51;
 
     OutrightSeriesIndexMappingMessage() = default;
-    OutrightSeriesIndexMappingMessage(std::uint32_t series_index, SeriesType series_type, MarketId market_id, std::uint8_t system_id, const std::string& option_symbol_root, const std::string& underlying_symbol, std::uint32_t underlying_index, PriceScaleCode price_scale_code, std::uint16_t contract_multiplier, const std::string& maturity_date, PutOrCall put_or_call, const std::string& strike_price, ClosingOnlyIndicator closing_only_indicator, const std::array<std::byte, 1>& reserved_1);
+    OutrightSeriesIndexMappingMessage(std::uint32_t series_index, SeriesType series_type, MarketId market_id, std::uint8_t system_id, const std::string& option_symbol_root, const std::string& underlying_symbol, std::uint32_t underlying_index, std::uint8_t price_scale_code, std::uint16_t contract_multiplier, const std::string& maturity_date, PutOrCall put_or_call, const std::string& strike_price, ClosingOnlyIndicator closing_only_indicator, const std::array<std::byte, 1>& reserved_1);
 
     // Series Index: The unique ID of this series within this market.
     std::uint32_t series_index() const;
@@ -53,21 +52,24 @@ class OutrightSeriesIndexMappingMessage : public Message {
     std::string& option_symbol_root();
     void set_option_symbol_root(const std::string& value);
 
-    // Underlying Symbol: Underlying symbol for options in NYSE symbology (EX. BRK B)
+    // Underlying Symbol: Underlying symbol for options in NYSE symbology (EX. BRK B). NYSE
+    // Options Select - for intraday added series, this field will be zeroed out.
     const std::string& underlying_symbol() const;
     std::string& underlying_symbol();
     void set_underlying_symbol(const std::string& value);
 
-    // Underlying Index: Underlying stock mapping index
+    // Underlying Index: Underlying stock mapping index. NYSE Options Select - for intraday
+    // added series, this field will be zeroed out.
     std::uint32_t underlying_index() const;
     void set_underlying_index(std::uint32_t value);
 
     // Price Scale Code: Specifies placement of the decimal point in price fields for this
     // security.
-    PriceScaleCode price_scale_code() const;
-    void set_price_scale_code(PriceScaleCode value);
+    std::uint8_t price_scale_code() const;
+    void set_price_scale_code(std::uint8_t value);
 
-    // Contract Multiplier: Number of Underlying shares per option contract
+    // Contract Multiplier: Number of Underlying shares per option contract. NYSE Options
+    // Select - for intraday added series, this field will be zeroed out.
     std::uint16_t contract_multiplier() const;
     void set_contract_multiplier(std::uint16_t value);
 
@@ -86,7 +88,8 @@ class OutrightSeriesIndexMappingMessage : public Message {
     std::string& strike_price();
     void set_strike_price(const std::string& value);
 
-    // Closing Only Indicator: Closing Only Indicator.
+    // Closing Only Indicator: Closing Only Indicator. NYSE Options Select - for intraday added
+    // series, this field will be zeroed out.
     ClosingOnlyIndicator closing_only_indicator() const;
     void set_closing_only_indicator(ClosingOnlyIndicator value);
 
@@ -117,7 +120,7 @@ class OutrightSeriesIndexMappingMessage : public Message {
     std::string option_symbol_root_{};
     std::string underlying_symbol_{};
     std::uint32_t underlying_index_{};
-    PriceScaleCode price_scale_code_{};
+    std::uint8_t price_scale_code_{};
     std::uint16_t contract_multiplier_{};
     std::string maturity_date_{};
     PutOrCall put_or_call_{};

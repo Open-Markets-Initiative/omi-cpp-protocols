@@ -40,7 +40,7 @@ struct SecurityDesc {
     [[nodiscard]] std::size_t length() const {
         std::size_t index = size;
         for (; index > 0; --index) {
-            if (value[index - 1] != ' ') { break; }
+            if (value[index - 1] != '\0') { break; }
         }
 
         return index;

@@ -9,7 +9,7 @@
 #include "../types/MarketId.hpp"
 #include "../types/SystemId.hpp"
 #include "../types/ExchangeCode.hpp"
-#include "../types/PriceScaleCode.hpp"
+#include "../types/SymbolPriceScaleCode.hpp"
 #include "../types/SecurityType.hpp"
 #include "../types/LotSize.hpp"
 #include "../types/PrevClosePrice.hpp"
@@ -37,7 +37,7 @@ struct symbol_index_mapping_message {
         pillar_deepfeed::market_id market_id;
         pillar_deepfeed::system_id system_id;
         pillar_deepfeed::exchange_code exchange_code;
-        pillar_deepfeed::price_scale_code price_scale_code;
+        pillar_deepfeed::symbol_price_scale_code symbol_price_scale_code;
         pillar_deepfeed::security_type security_type;
         pillar_deepfeed::lot_size lot_size;
         pillar_deepfeed::prev_close_price prev_close_price;
@@ -73,7 +73,7 @@ static_assert(offsetof(symbol_index_mapping_message::fields_type, reserved_1) ==
 static_assert(offsetof(symbol_index_mapping_message::fields_type, market_id) == 16, "unexpected offset of symbol_index_mapping_message::fields_type::market_id");
 static_assert(offsetof(symbol_index_mapping_message::fields_type, system_id) == 18, "unexpected offset of symbol_index_mapping_message::fields_type::system_id");
 static_assert(offsetof(symbol_index_mapping_message::fields_type, exchange_code) == 19, "unexpected offset of symbol_index_mapping_message::fields_type::exchange_code");
-static_assert(offsetof(symbol_index_mapping_message::fields_type, price_scale_code) == 20, "unexpected offset of symbol_index_mapping_message::fields_type::price_scale_code");
+static_assert(offsetof(symbol_index_mapping_message::fields_type, symbol_price_scale_code) == 20, "unexpected offset of symbol_index_mapping_message::fields_type::symbol_price_scale_code");
 static_assert(offsetof(symbol_index_mapping_message::fields_type, security_type) == 21, "unexpected offset of symbol_index_mapping_message::fields_type::security_type");
 static_assert(offsetof(symbol_index_mapping_message::fields_type, lot_size) == 22, "unexpected offset of symbol_index_mapping_message::fields_type::lot_size");
 static_assert(offsetof(symbol_index_mapping_message::fields_type, prev_close_price) == 24, "unexpected offset of symbol_index_mapping_message::fields_type::prev_close_price");

@@ -16,10 +16,6 @@ class OrderBookClearFlags {
     OrderBookClearFlags() = default;
     explicit OrderBookClearFlags(std::uint8_t raw);
 
-    // Unused 5: Unused
-    std::uint8_t unused_5() const;
-    void set_unused_5(std::uint8_t value);
-
     // Firm Quote: Firm Quote
     bool firm_quote() const;
     void set_firm_quote(bool value);
@@ -27,10 +23,6 @@ class OrderBookClearFlags {
     // Private Rfq: Private RFQ
     bool private_rfq() const;
     void set_private_rfq(bool value);
-
-    // Unused 1: Unused
-    bool unused_1() const;
-    void set_unused_1(bool value);
 
     // The whole bitfield as its wire integer
     std::uint8_t raw() const;

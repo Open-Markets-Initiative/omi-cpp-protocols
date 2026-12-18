@@ -37,7 +37,7 @@ read through them. Nothing here needs Arrow.
 
 | Parser | Protocol Count | Generated Lines |
 | --- | --- | --- |
-| Delimited | 11 | 4,076 |
+| Delimited | 11 | 4,082 |
 
 | Organization | Protocol Count | Generated Lines |
 | --- | --- | --- |

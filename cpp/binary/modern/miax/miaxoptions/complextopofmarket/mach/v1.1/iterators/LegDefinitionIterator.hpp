@@ -8,6 +8,8 @@ namespace miax::miaxoptions::complextopofmarket::mach::v1_1 {
 struct LegDefinitionIterator {
 
     const std::byte* current = nullptr;
+    // where the bytes walked end, or null where the caller states none
+    const std::byte* end = nullptr;
 
     const ComplexStrategyDefinitionMessage* complex_strategy_definition_message = nullptr;
 
@@ -15,10 +17,23 @@ struct LegDefinitionIterator {
     std::uint8_t entry_index = 0;
     const std::byte* entry = nullptr;
 
+    // initialize iterator over a packet's bytes
+    void initialize(const std::byte* data, std::size_t length) {
+        // a packet too short for the header holds no entries
+        if (length < sizeof(ComplexStrategyDefinitionMessage)) {
+            reset();
+            return;
+        }
+
+        initialize(data);
+        end = data + length;
+    }
+
     // initialize iterator
     void initialize(const std::byte* data) {
 
         current = data;
+        end = nullptr;
 
         complex_strategy_definition_message = ComplexStrategyDefinitionMessage::parse(current);
         current += sizeof(ComplexStrategyDefinitionMessage);
@@ -32,6 +47,11 @@ struct LegDefinitionIterator {
     bool next() {
 
         if (entry_index >= number_of_legs) {
+            return false;
+        }
+
+        // a count the bytes cannot hold (a corrupt packet) ends the walk where they end
+        if (end != nullptr && current >= end) {
             return false;
         }
 
@@ -49,6 +69,7 @@ struct LegDefinitionIterator {
     // reset iterator
     void reset() {
         current = nullptr;
+        end = nullptr;
 
         complex_strategy_definition_message = nullptr;
 

@@ -3,6 +3,8 @@
 
 #include <ostream>
 #include <string_view>
+#include <optional>
+#include <utility>
 
 #include "SymbolReferenceDataMessage.hpp"
 #include "StartOfDayMessage.hpp"
@@ -18,10 +20,41 @@
 #include "LongQuoteMessage.hpp"
 #include "ShortQuoteMessage.hpp"
 #include "SpecialLongQuoteMessage.hpp"
+#include "../structs/BlockHeader.hpp"
+#include "../structs/Message.hpp"
+#include "../structs/AdministrativeMessage.hpp"
+#include "../structs/SipBlockTimestamp.hpp"
+#include "../structs/Timestamp1.hpp"
+#include "../structs/Timestamp2.hpp"
+#include "../structs/NationalBestBidLongAppendage.hpp"
+#include "../structs/NationalBestOfferLongAppendage.hpp"
+#include "../structs/NationalBestBidAndOfferLongAppendage.hpp"
+#include "../structs/NationalBestBidShortAppendage.hpp"
+#include "../structs/NationalBestOfferShortAppendage.hpp"
+#include "../structs/NationalBestBidAndOfferShortAppendage.hpp"
 
 namespace siac::cqs::output::cta::v2_10_a {
 
 namespace cta_output = ::siac::cqs::output::cta::v2_10_a;
+
+// A composite that may hold no value, as it is written: its parts between braces, or null
+template <typename T>
+struct held_composite {
+    std::optional<T> value;
+};
+
+template <typename T>
+inline held_composite<T> held(std::optional<T> value) {
+    return held_composite<T>{ std::move(value) };
+}
+
+template <typename T>
+inline std::ostream& operator<<(std::ostream& os, const held_composite<T>& held) {
+    if (!held.value.has_value()) {
+        return os << "null";
+    }
+    return os << '{' << *held.value << '}';
+}
 
 inline std::ostream& operator<<(std::ostream& os, const block_header& value) {
     os << "version=" << static_cast<unsigned>(value.version.get().value())
@@ -301,7 +334,7 @@ inline std::ostream& operator<<(std::ostream& os, const long_quote_message& msg)
        << ",market_condition=\"" << cta_output::market_condition::to_string(msg.fields.market_condition.get().value()) << '"'
        << ",finra_market_maker_id=\"" << msg.fields.finra_market_maker_id.get_trimmed().value() << '"'
        << ",finra_bbo_indicator=\"" << cta_output::finra_bbo_indicator::to_string(msg.fields.finra_bbo_indicator.get().value()) << '"'
-       << ",timestamp_2=" << (msg.fields.timestamp_2.get().has_value() ? std::to_string(msg.fields.timestamp_2.get().value()) : std::string_view("null"))
+       << ",timestamp_2=" << cta_output::held(msg.fields.timestamp_2.get())
        << ",short_sale_restriction_indicator=\"" << cta_output::short_sale_restriction_indicator::to_string(msg.fields.short_sale_restriction_indicator.get().value()) << '"'
        << ",primary_listing_market_participant_id=\"" << cta_output::primary_listing_market_participant_id::to_string(msg.fields.primary_listing_market_participant_id.get().value()) << '"'
        << ",financial_status_indicator=\"" << cta_output::financial_status_indicator::to_string(msg.fields.financial_status_indicator.get().value()) << '"'
@@ -310,28 +343,32 @@ inline std::ostream& operator<<(std::ostream& os, const long_quote_message& msg)
        << ",national_bbo_luld_indicator=\"" << cta_output::national_bbo_luld_indicator::to_string(msg.fields.national_bbo_luld_indicator.get().value()) << '"'
        << ",national_bbo_indicator=\"" << cta_output::national_bbo_indicator::to_string(msg.fields.national_bbo_indicator.get().value()) << '"'
        ;
-    {
-        auto desc = msg.describe_appendages();
-        if (desc.has_bid || desc.has_offer) {
-            if (desc.has_bid == true && desc.has_offer == false && desc.bid_is_long == true && desc.offer_is_long == false) {
-                if (auto* a = msg.national_best_bid_long_appendage()) os << ",national_best_bid_long_appendage={" << *a << "}";
-            }
-            if (desc.has_bid == false && desc.has_offer == true && desc.bid_is_long == false && desc.offer_is_long == true) {
-                if (auto* a = msg.national_best_offer_long_appendage()) os << ",national_best_offer_long_appendage={" << *a << "}";
-            }
-            if (desc.has_bid == true && desc.has_offer == true && desc.bid_is_long == true && desc.offer_is_long == true) {
-                if (auto* a = msg.national_best_bid_and_offer_long_appendage()) os << ",national_best_bid_and_offer_long_appendage={" << *a << "}";
-            }
-            if (desc.has_bid == true && desc.has_offer == false && desc.bid_is_long == false && desc.offer_is_long == false) {
-                if (auto* a = msg.national_best_bid_short_appendage()) os << ",national_best_bid_short_appendage={" << *a << "}";
-            }
-            if (desc.has_bid == false && desc.has_offer == true && desc.bid_is_long == false && desc.offer_is_long == false) {
-                if (auto* a = msg.national_best_offer_short_appendage()) os << ",national_best_offer_short_appendage={" << *a << "}";
-            }
-            if (desc.has_bid == true && desc.has_offer == true && desc.bid_is_long == false && desc.offer_is_long == false) {
-                if (auto* a = msg.national_best_bid_and_offer_short_appendage()) os << ",national_best_bid_and_offer_short_appendage={" << *a << "}";
-            }
-        }
+    switch (msg.fields.national_bbo_indicator.get().value()) {
+        case cta_output::national_bbo_indicator::enum_type::quote_contains_best_bid_best_offer_short_appendage:
+        case cta_output::national_bbo_indicator::enum_type::no_best_bid_best_offer_short_appendage:
+            if (auto* a = msg.national_best_offer_short_appendage()) os << ",national_best_offer_short_appendage={" << *a << "}";
+            break;
+        case cta_output::national_bbo_indicator::enum_type::quote_contains_best_bid_best_offer_long_appendage:
+        case cta_output::national_bbo_indicator::enum_type::no_best_bid_best_offer_long_appendage:
+            if (auto* a = msg.national_best_offer_long_appendage()) os << ",national_best_offer_long_appendage={" << *a << "}";
+            break;
+        case cta_output::national_bbo_indicator::enum_type::best_bid_short_appendage_no_best_offer_change:
+        case cta_output::national_bbo_indicator::enum_type::best_bid_short_appendage_quote_contains_best_offer:
+        case cta_output::national_bbo_indicator::enum_type::best_bid_short_appendage_no_best_offer:
+            if (auto* a = msg.national_best_bid_short_appendage()) os << ",national_best_bid_short_appendage={" << *a << "}";
+            break;
+        case cta_output::national_bbo_indicator::enum_type::best_bid_long_appendage_no_best_offer_change:
+        case cta_output::national_bbo_indicator::enum_type::best_bid_long_appendage_quote_contains_best_offer:
+        case cta_output::national_bbo_indicator::enum_type::best_bid_long_appendage_no_best_offer:
+            if (auto* a = msg.national_best_bid_long_appendage()) os << ",national_best_bid_long_appendage={" << *a << "}";
+            break;
+        case cta_output::national_bbo_indicator::enum_type::best_bid_short_appendage_best_offer_short_appendage:
+            if (auto* a = msg.national_best_bid_and_offer_short_appendage()) os << ",national_best_bid_and_offer_short_appendage={" << *a << "}";
+            break;
+        case cta_output::national_bbo_indicator::enum_type::best_bid_long_appendage_best_offer_long_appendage:
+            if (auto* a = msg.national_best_bid_and_offer_long_appendage()) os << ",national_best_bid_and_offer_long_appendage={" << *a << "}";
+            break;
+        default: break;
     }
     return os;
 }
@@ -351,28 +388,32 @@ inline std::ostream& operator<<(std::ostream& os, const short_quote_message& msg
        << ",primary_listing_market_participant_id=\"" << cta_output::primary_listing_market_participant_id::to_string(msg.fields.primary_listing_market_participant_id.get().value()) << '"'
        << ",national_bbo_indicator=\"" << cta_output::national_bbo_indicator::to_string(msg.fields.national_bbo_indicator.get().value()) << '"'
        ;
-    {
-        auto desc = msg.describe_appendages();
-        if (desc.has_bid || desc.has_offer) {
-            if (desc.has_bid == true && desc.has_offer == false && desc.bid_is_long == true && desc.offer_is_long == false) {
-                if (auto* a = msg.national_best_bid_long_appendage()) os << ",national_best_bid_long_appendage={" << *a << "}";
-            }
-            if (desc.has_bid == false && desc.has_offer == true && desc.bid_is_long == false && desc.offer_is_long == true) {
-                if (auto* a = msg.national_best_offer_long_appendage()) os << ",national_best_offer_long_appendage={" << *a << "}";
-            }
-            if (desc.has_bid == true && desc.has_offer == true && desc.bid_is_long == true && desc.offer_is_long == true) {
-                if (auto* a = msg.national_best_bid_and_offer_long_appendage()) os << ",national_best_bid_and_offer_long_appendage={" << *a << "}";
-            }
-            if (desc.has_bid == true && desc.has_offer == false && desc.bid_is_long == false && desc.offer_is_long == false) {
-                if (auto* a = msg.national_best_bid_short_appendage()) os << ",national_best_bid_short_appendage={" << *a << "}";
-            }
-            if (desc.has_bid == false && desc.has_offer == true && desc.bid_is_long == false && desc.offer_is_long == false) {
-                if (auto* a = msg.national_best_offer_short_appendage()) os << ",national_best_offer_short_appendage={" << *a << "}";
-            }
-            if (desc.has_bid == true && desc.has_offer == true && desc.bid_is_long == false && desc.offer_is_long == false) {
-                if (auto* a = msg.national_best_bid_and_offer_short_appendage()) os << ",national_best_bid_and_offer_short_appendage={" << *a << "}";
-            }
-        }
+    switch (msg.fields.national_bbo_indicator.get().value()) {
+        case cta_output::national_bbo_indicator::enum_type::quote_contains_best_bid_best_offer_short_appendage:
+        case cta_output::national_bbo_indicator::enum_type::no_best_bid_best_offer_short_appendage:
+            if (auto* a = msg.national_best_offer_short_appendage()) os << ",national_best_offer_short_appendage={" << *a << "}";
+            break;
+        case cta_output::national_bbo_indicator::enum_type::quote_contains_best_bid_best_offer_long_appendage:
+        case cta_output::national_bbo_indicator::enum_type::no_best_bid_best_offer_long_appendage:
+            if (auto* a = msg.national_best_offer_long_appendage()) os << ",national_best_offer_long_appendage={" << *a << "}";
+            break;
+        case cta_output::national_bbo_indicator::enum_type::best_bid_short_appendage_no_best_offer_change:
+        case cta_output::national_bbo_indicator::enum_type::best_bid_short_appendage_quote_contains_best_offer:
+        case cta_output::national_bbo_indicator::enum_type::best_bid_short_appendage_no_best_offer:
+            if (auto* a = msg.national_best_bid_short_appendage()) os << ",national_best_bid_short_appendage={" << *a << "}";
+            break;
+        case cta_output::national_bbo_indicator::enum_type::best_bid_long_appendage_no_best_offer_change:
+        case cta_output::national_bbo_indicator::enum_type::best_bid_long_appendage_quote_contains_best_offer:
+        case cta_output::national_bbo_indicator::enum_type::best_bid_long_appendage_no_best_offer:
+            if (auto* a = msg.national_best_bid_long_appendage()) os << ",national_best_bid_long_appendage={" << *a << "}";
+            break;
+        case cta_output::national_bbo_indicator::enum_type::best_bid_short_appendage_best_offer_short_appendage:
+            if (auto* a = msg.national_best_bid_and_offer_short_appendage()) os << ",national_best_bid_and_offer_short_appendage={" << *a << "}";
+            break;
+        case cta_output::national_bbo_indicator::enum_type::best_bid_long_appendage_best_offer_long_appendage:
+            if (auto* a = msg.national_best_bid_and_offer_long_appendage()) os << ",national_best_bid_and_offer_long_appendage={" << *a << "}";
+            break;
+        default: break;
     }
     return os;
 }
@@ -404,7 +445,7 @@ inline std::ostream& operator<<(std::ostream& os, const special_long_quote_messa
        << ",finra_best_offer_price=" << msg.fields.finra_best_offer_price.get().value()
        << ",finra_best_offer_size=" << msg.fields.finra_best_offer_size.get().value()
        << ",finra_best_offer_market_maker_id=\"" << msg.fields.finra_best_offer_market_maker_id.get_trimmed().value() << '"'
-       << ",timestamp_2=" << (msg.fields.timestamp_2.get().has_value() ? std::to_string(msg.fields.timestamp_2.get().value()) : std::string_view("null"))
+       << ",timestamp_2=" << cta_output::held(msg.fields.timestamp_2.get())
        << ",short_sale_restriction_indicator=\"" << cta_output::short_sale_restriction_indicator::to_string(msg.fields.short_sale_restriction_indicator.get().value()) << '"'
        << ",primary_listing_market_participant_id=\"" << cta_output::primary_listing_market_participant_id::to_string(msg.fields.primary_listing_market_participant_id.get().value()) << '"'
        << ",financial_status_indicator=\"" << cta_output::financial_status_indicator::to_string(msg.fields.financial_status_indicator.get().value()) << '"'
@@ -413,28 +454,32 @@ inline std::ostream& operator<<(std::ostream& os, const special_long_quote_messa
        << ",national_bbo_luld_indicator=\"" << cta_output::national_bbo_luld_indicator::to_string(msg.fields.national_bbo_luld_indicator.get().value()) << '"'
        << ",national_bbo_indicator=\"" << cta_output::national_bbo_indicator::to_string(msg.fields.national_bbo_indicator.get().value()) << '"'
        ;
-    {
-        auto desc = msg.describe_appendages();
-        if (desc.has_bid || desc.has_offer) {
-            if (desc.has_bid == true && desc.has_offer == false && desc.bid_is_long == true && desc.offer_is_long == false) {
-                if (auto* a = msg.national_best_bid_long_appendage()) os << ",national_best_bid_long_appendage={" << *a << "}";
-            }
-            if (desc.has_bid == false && desc.has_offer == true && desc.bid_is_long == false && desc.offer_is_long == true) {
-                if (auto* a = msg.national_best_offer_long_appendage()) os << ",national_best_offer_long_appendage={" << *a << "}";
-            }
-            if (desc.has_bid == true && desc.has_offer == true && desc.bid_is_long == true && desc.offer_is_long == true) {
-                if (auto* a = msg.national_best_bid_and_offer_long_appendage()) os << ",national_best_bid_and_offer_long_appendage={" << *a << "}";
-            }
-            if (desc.has_bid == true && desc.has_offer == false && desc.bid_is_long == false && desc.offer_is_long == false) {
-                if (auto* a = msg.national_best_bid_short_appendage()) os << ",national_best_bid_short_appendage={" << *a << "}";
-            }
-            if (desc.has_bid == false && desc.has_offer == true && desc.bid_is_long == false && desc.offer_is_long == false) {
-                if (auto* a = msg.national_best_offer_short_appendage()) os << ",national_best_offer_short_appendage={" << *a << "}";
-            }
-            if (desc.has_bid == true && desc.has_offer == true && desc.bid_is_long == false && desc.offer_is_long == false) {
-                if (auto* a = msg.national_best_bid_and_offer_short_appendage()) os << ",national_best_bid_and_offer_short_appendage={" << *a << "}";
-            }
-        }
+    switch (msg.fields.national_bbo_indicator.get().value()) {
+        case cta_output::national_bbo_indicator::enum_type::quote_contains_best_bid_best_offer_short_appendage:
+        case cta_output::national_bbo_indicator::enum_type::no_best_bid_best_offer_short_appendage:
+            if (auto* a = msg.national_best_offer_short_appendage()) os << ",national_best_offer_short_appendage={" << *a << "}";
+            break;
+        case cta_output::national_bbo_indicator::enum_type::quote_contains_best_bid_best_offer_long_appendage:
+        case cta_output::national_bbo_indicator::enum_type::no_best_bid_best_offer_long_appendage:
+            if (auto* a = msg.national_best_offer_long_appendage()) os << ",national_best_offer_long_appendage={" << *a << "}";
+            break;
+        case cta_output::national_bbo_indicator::enum_type::best_bid_short_appendage_no_best_offer_change:
+        case cta_output::national_bbo_indicator::enum_type::best_bid_short_appendage_quote_contains_best_offer:
+        case cta_output::national_bbo_indicator::enum_type::best_bid_short_appendage_no_best_offer:
+            if (auto* a = msg.national_best_bid_short_appendage()) os << ",national_best_bid_short_appendage={" << *a << "}";
+            break;
+        case cta_output::national_bbo_indicator::enum_type::best_bid_long_appendage_no_best_offer_change:
+        case cta_output::national_bbo_indicator::enum_type::best_bid_long_appendage_quote_contains_best_offer:
+        case cta_output::national_bbo_indicator::enum_type::best_bid_long_appendage_no_best_offer:
+            if (auto* a = msg.national_best_bid_long_appendage()) os << ",national_best_bid_long_appendage={" << *a << "}";
+            break;
+        case cta_output::national_bbo_indicator::enum_type::best_bid_short_appendage_best_offer_short_appendage:
+            if (auto* a = msg.national_best_bid_and_offer_short_appendage()) os << ",national_best_bid_and_offer_short_appendage={" << *a << "}";
+            break;
+        case cta_output::national_bbo_indicator::enum_type::best_bid_long_appendage_best_offer_long_appendage:
+            if (auto* a = msg.national_best_bid_and_offer_long_appendage()) os << ",national_best_bid_and_offer_long_appendage={" << *a << "}";
+            break;
+        default: break;
     }
     return os;
 }

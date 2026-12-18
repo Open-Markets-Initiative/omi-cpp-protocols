@@ -10,8 +10,8 @@
 #include "StrategyOpenClosedMessage.hpp"
 #include "ComplexStrategyOrderOnBookMessage.hpp"
 #include "ComplexStrategyAuctionMessage.hpp"
-#include "../json/messages/complex_strategy_directory_message_json.hpp"
-#include "../json/messages/complex_strategy_auction_message_json.hpp"
+#include "../structs/PacketHeader.hpp"
+#include "../structs/MessageHeader.hpp"
 
 namespace nasdaq::iseoptions::ordercombofeed::itch::v1_1 {
 
@@ -51,7 +51,6 @@ inline std::ostream& operator<<(std::ostream& os, const complex_strategy_directo
        << ",source=" << static_cast<unsigned>(msg.fields.source.get().value())
        << ",underlying_symbol=\"" << msg.fields.underlying_symbol.get_trimmed().value() << '"'
        << ",number_of_legs=" << static_cast<unsigned>(msg.fields.number_of_legs.get().value())
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -106,7 +105,6 @@ inline std::ostream& operator<<(std::ostream& os, const complex_strategy_auction
        << ",auction_event=\"" << itch_ordercombofeed::auction_event::to_string(msg.fields.auction_event.get().value()) << '"'
        << ",auction_type=\"" << itch_ordercombofeed::auction_type::to_string(msg.fields.auction_type.get().value()) << '"'
        << ",number_of_responses=" << static_cast<unsigned>(msg.fields.number_of_responses.get().value())
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }

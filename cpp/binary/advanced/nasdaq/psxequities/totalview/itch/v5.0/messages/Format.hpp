@@ -24,6 +24,8 @@
 #include "CrossTradeMessage.hpp"
 #include "BrokenTradeMessage.hpp"
 #include "NetOrderImbalanceIndicatorMessage.hpp"
+#include "../structs/PacketHeader.hpp"
+#include "../structs/MessageHeader.hpp"
 
 namespace nasdaq::psxequities::totalview::itch::v5_0 {
 

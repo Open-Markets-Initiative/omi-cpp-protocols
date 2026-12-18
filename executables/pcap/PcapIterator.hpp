@@ -31,6 +31,10 @@ struct PcapIterator : PcapSource {
         std::int64_t offset_ns;
         std::string path;
         bool dead = false;
+        // Sources of an earlier phase play to their end before a later phase starts
+        int phase = 0;
+        // A reference source (instrument definitions) taken before the feed
+        bool reference = false;
     };
 
     // Construct from glob patterns with per-pattern nanosecond offsets
@@ -51,6 +55,23 @@ struct PcapIterator : PcapSource {
         for (auto& [pattern, offset] : specs) {
             expand_glob(pattern, offset);
         }
+        init_queue();
+    }
+
+    // Construct with reference sources that play to their end before the other sources, which merge
+    // by capture time: a feed's reference data (instrument definitions) taken first, as a live
+    // client takes its reference channel before it builds books. Each list merges by capture time.
+    PcapIterator(std::vector<std::pair<std::string, std::int64_t>> reference_specs,
+                 std::vector<std::pair<std::string, std::int64_t>> specs) {
+        for (auto& [pattern, offset] : reference_specs) {
+            expand_glob(pattern, offset);
+        }
+        auto reference_count = sources_.size();
+        for (auto& entry : sources_) entry.reference = true;
+        for (auto& [pattern, offset] : specs) {
+            expand_glob(pattern, offset);
+        }
+        for (auto i = reference_count; i < sources_.size(); i++) sources_[i].phase = 1;
         init_queue();
     }
 
@@ -75,7 +96,7 @@ struct PcapIterator : PcapSource {
             try {
                 auto& entry = sources_[current_];
                 if (entry.source->advance()) {
-                    queue_.push({adjusted_time(current_), current_});
+                    queue_.push({sources_[current_].phase, adjusted_time(current_), current_});
                 }
             } catch (const std::exception& e) {
                 std::cerr << "WARNING: source [" << sources_[current_].path
@@ -122,15 +143,45 @@ struct PcapIterator : PcapSource {
 
     bool done() const override { return done_; }
 
+    // Whether the current packet comes from a reference source: setup taken before the feed, so a
+    // time window over the feed (segment capture) must not open or close on it
+    bool in_reference() const { return sources_[current_].reference; }
+
+    // Releases the reference sources before their end: from the next packet on, every source merges by
+    // capture time, a reference source's packets still in_reference(). A client priming on its reference
+    // data releases it once primed, as a live client takes the reference channel until it has what it
+    // needs and then the feed (Eurex T7: RDI's first Product snapshot before market data, Market and
+    // Reference Data Interfaces Manual R13.0 s6.1). The feed's packets earlier than the release then
+    // follow it, each source still in its own order.
+    void release_reference() {
+        for (auto& entry : sources_) entry.phase = 0;
+        std::vector<queue_entry> queued;
+        while (!queue_.empty()) {
+            queued.push_back(queue_.top());
+            queue_.pop();
+        }
+        for (auto& entry : queued) {
+            entry.phase = 0;
+            queue_.push(entry);
+        }
+    }
+
     std::size_t source_count() const { return sources_.size(); }
     std::size_t corrupt_source_count() const { return corrupt_sources_; }
 
 private:
     struct queue_entry {
+        int phase;
         std::uint64_t adjusted_time;
         std::size_t source_index;
+        // Phase first (a reference phase plays out before the rest); then capture time; a shared
+        // capture time goes to the earlier source (input order, then glob order), so the merge order
+        // never depends on the heap's internal layout.
         bool operator>(const queue_entry& other) const {
-            return adjusted_time > other.adjusted_time;
+            if (phase != other.phase) return phase > other.phase;
+            return adjusted_time != other.adjusted_time
+                ? adjusted_time > other.adjusted_time
+                : source_index > other.source_index;
         }
     };
 
@@ -155,7 +206,7 @@ private:
         for (std::size_t i = 0; i < sources_.size(); i++) {
             try {
                 if (sources_[i].source->advance()) {
-                    queue_.push({adjusted_time(i), i});
+                    queue_.push({sources_[i].phase, adjusted_time(i), i});
                 }
             } catch (const std::exception& e) {
                 std::cerr << "WARNING: source [" << sources_[i].path

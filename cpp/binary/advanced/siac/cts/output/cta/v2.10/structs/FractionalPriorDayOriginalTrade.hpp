@@ -26,7 +26,7 @@ struct fractional_prior_day_original_trade {
     cta_output::stop_stock_indicator stop_stock_indicator;
     cta_output::trade_through_exempt_indicator trade_through_exempt_indicator;
     cta_output::short_sale_restriction_indicator short_sale_restriction_indicator;
-    cta_output::prior_day_trade_date_and_time prior_day_trade_date_and_time;
+    cta_output::prior_day_trade_date_and_time_optional prior_day_trade_date_and_time;
 
     // parse method
     static fractional_prior_day_original_trade* parse(std::byte* buffer) {

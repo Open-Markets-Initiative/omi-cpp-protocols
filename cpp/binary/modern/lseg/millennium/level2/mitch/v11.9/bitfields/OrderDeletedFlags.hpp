@@ -16,28 +16,16 @@ struct OrderDeletedFlags {
     static constexpr std::size_t size = 1;
 
     struct mask {
-        static const type Unused5 = 0x1F;
         static const type FirmQuote = 0x20;
-        static const type Unused2 = 0xC0;
     };
 
     // default constructor
     constexpr OrderDeletedFlags()
      : value{ 0 } {}
 
-    // Unused
-    [[nodiscard]] constexpr type Unused5() const {
-        return static_cast<type>((value & mask::Unused5) >> 0);
-    }
-
     // Firm Quote
     [[nodiscard]] constexpr bool FirmQuote() const {
         return value & mask::FirmQuote;
-    }
-
-    // Unused
-    [[nodiscard]] constexpr type Unused2() const {
-        return static_cast<type>((value & mask::Unused2) >> 6);
     }
 
     // all bits

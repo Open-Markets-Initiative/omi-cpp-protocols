@@ -1,6 +1,7 @@
 // Nyse.TexasEquities.IntegratedFeed.Pillar.v2.5.g: types/AuctionTime.hpp
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 

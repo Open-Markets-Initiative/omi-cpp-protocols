@@ -13,6 +13,9 @@ struct SubscriberHeartbeat {
     // selected when TemplateId == 210
     static constexpr auto field = "TemplateId";
     static constexpr std::uint16_t value = 210;
+
+    // action properties
+    static constexpr auto session = "Heartbeat";
 };
 
 }

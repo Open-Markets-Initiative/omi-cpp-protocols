@@ -17,9 +17,7 @@ struct OrderModifiedFlags {
 
     struct mask {
         static const type PriorityFlag = 0x01;
-        static const type Unused4 = 0x1E;
         static const type FirmQuote = 0x20;
-        static const type Unused2 = 0xC0;
     };
 
     // default constructor
@@ -31,19 +29,9 @@ struct OrderModifiedFlags {
         return value & mask::PriorityFlag;
     }
 
-    // Unused
-    [[nodiscard]] constexpr type Unused4() const {
-        return static_cast<type>((value & mask::Unused4) >> 1);
-    }
-
     // Firm Quote
     [[nodiscard]] constexpr bool FirmQuote() const {
         return value & mask::FirmQuote;
-    }
-
-    // Unused
-    [[nodiscard]] constexpr type Unused2() const {
-        return static_cast<type>((value & mask::Unused2) >> 6);
     }
 
     // all bits

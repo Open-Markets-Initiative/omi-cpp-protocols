@@ -8,6 +8,7 @@
 #include <string>
 #include <string_view>
 
+#include "../common/Day.hpp"
 #include "../common/Decimal.hpp"
 #include "../enums/IpoQuotationReleaseQualifier.hpp"
 #include "../messages/Message.hpp"
@@ -36,6 +37,7 @@ class IpoQuotingPeriodUpdateMessage : public Message {
     // quotation to the nearest second
     std::chrono::seconds ipo_quotation_release_time() const;
     void set_ipo_quotation_release_time(std::chrono::seconds value);
+    std::int64_t ipo_quotation_release_time_utc(const calendar::Day& day) const;
 
     // Ipo Quotation Release Qualifier: Denotes whether the release time is anticipated or the
     // release has been cancelled or postponed

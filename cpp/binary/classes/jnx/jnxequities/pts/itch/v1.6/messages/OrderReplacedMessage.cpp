@@ -7,7 +7,7 @@
 
 namespace jnx::jnxequities::pts::itch::v1_6 {
 
-OrderReplacedMessage::OrderReplacedMessage(std::chrono::nanoseconds nanoseconds, std::uint64_t original_order_number, std::uint64_t new_order_number, std::uint32_t quantity, Decimal price)
+OrderReplacedMessage::OrderReplacedMessage(std::chrono::nanoseconds nanoseconds, std::uint64_t original_order_number, std::uint64_t new_order_number, std::uint32_t quantity, std::optional<Decimal> price)
   : nanoseconds_(nanoseconds), original_order_number_(original_order_number), new_order_number_(new_order_number), quantity_(quantity), price_(price) {}
 
 std::chrono::nanoseconds OrderReplacedMessage::nanoseconds() const { return nanoseconds_; }
@@ -22,8 +22,8 @@ void OrderReplacedMessage::set_new_order_number(std::uint64_t value) { new_order
 std::uint32_t OrderReplacedMessage::quantity() const { return quantity_; }
 void OrderReplacedMessage::set_quantity(std::uint32_t value) { quantity_ = value; }
 
-Decimal OrderReplacedMessage::price() const { return price_; }
-void OrderReplacedMessage::set_price(Decimal value) { price_ = value; }
+std::optional<Decimal> OrderReplacedMessage::price() const { return price_; }
+void OrderReplacedMessage::set_price(std::optional<Decimal> value) { price_ = value; }
 
 MessageCode OrderReplacedMessage::type() const { return message_type; }
 
@@ -45,7 +45,7 @@ std::size_t OrderReplacedMessage::decode(const std::byte* data, std::size_t leng
     quantity_ = wire::read_u32_be(data + offset);
     offset += 4;
 
-    price_ = Decimal(static_cast<std::int64_t>(wire::read_u32_be(data + offset)), -1);
+    price_ = wire::nullable_decimal(wire::read_u32_be(data + offset), static_cast<std::uint32_t>(2147483647ULL), -1);
     offset += 4;
 
     return offset;
@@ -67,7 +67,7 @@ std::size_t OrderReplacedMessage::encode(std::byte* data, std::size_t capacity) 
     wire::write_u32_be(data + offset, static_cast<std::uint32_t>(quantity_));
     offset += 4;
 
-    wire::write_u32_be(data + offset, static_cast<std::uint32_t>(price_.mantissa()));
+    wire::write_u32_be(data + offset, price_ ? static_cast<std::uint32_t>(price_->mantissa()) : static_cast<std::uint32_t>(2147483647ULL));
     offset += 4;
 
     return offset;
@@ -96,7 +96,7 @@ void OrderReplacedMessage::print(std::ostream& out) const {
     out << ", quantity=";
     out << quantity_;
     out << ", price=";
-    out << price_;
+    print::optional(out, price_);
     out << '}';
 }
 

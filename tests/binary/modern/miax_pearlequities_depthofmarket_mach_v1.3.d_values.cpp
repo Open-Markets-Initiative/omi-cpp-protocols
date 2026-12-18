@@ -81,6 +81,7 @@ canonical::Listing read(const packet::Frame& frame) {
                 values[entry + ".payload.applicationmessage.data.addordermessage.orderside"] = canonical::text(canonical::character(message_2->order_side.get()), ' ', false);
                 values[entry + ".payload.applicationmessage.data.addordermessage.price"] = canonical::scaled(message_2->price.integer(), -6);
                 values[entry + ".payload.applicationmessage.data.addordermessage.size"] = canonical::number(message_2->size.get());
+                values[entry + ".payload.applicationmessage.data.addordermessage.attributableid"] = canonical::opened(std::string(message_2->attributable_id.get()), ' ', true, canonical::text(std::string(message_2->attributable_id.get()), ' ', false));
             } else if (message->message_type.get() == protocol::ModifyOrderMessage::message_type) {
                 values[entry + ".payload.applicationmessage.data"] = "udppacket.machmessage.payload.applicationmessage.data.modifyordermessage";
                 [[maybe_unused]] const auto* message_2 = protocol::ModifyOrderMessage::parse(iterator.message + sizeof(protocol::ApplicationMessage));

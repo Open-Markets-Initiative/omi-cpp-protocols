@@ -53,7 +53,7 @@ std::size_t PartialOrderExecutionMessage::decode(const std::byte* data, std::siz
     wire::read_bytes(data + offset, pad_7_.data(), 7);
     offset += 7;
 
-    price_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -6);
+    price_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -8);
     offset += 8;
 
     trd_reg_ts_time_priority_ = std::chrono::nanoseconds(static_cast<std::int64_t>(wire::read_u64_le(data + offset)));
@@ -71,7 +71,7 @@ std::size_t PartialOrderExecutionMessage::decode(const std::byte* data, std::siz
     last_qty_ = wire::read_i64_le(data + offset);
     offset += 8;
 
-    last_px_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -6);
+    last_px_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -8);
     offset += 8;
 
     return offset;

@@ -36,7 +36,7 @@ std::size_t AuctionClearingPriceMessage::decode(const std::byte* data, std::size
     security_id_ = wire::read_i64_le(data + offset);
     offset += 8;
 
-    last_px_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -6);
+    last_px_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -8);
     offset += 8;
 
     last_qty_ = wire::read_i64_le(data + offset);

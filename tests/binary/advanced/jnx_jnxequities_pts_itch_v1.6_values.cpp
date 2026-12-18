@@ -114,7 +114,7 @@ struct Reader {
         values[entry + ".payload.orderaddedwithoutattributesmessage.quantity"] = canonical::number(message.fields.quantity.get().value());
         values[entry + ".payload.orderaddedwithoutattributesmessage.orderbookid"] = canonical::number(message.fields.orderbook_id.get().value());
         values[entry + ".payload.orderaddedwithoutattributesmessage.group"] = canonical::text(std::string(message.fields.group.get().value()), ' ', false);
-        values[entry + ".payload.orderaddedwithoutattributesmessage.price"] = canonical::scaled(message.fields.price.get().value(), -1);
+        values[entry + ".payload.orderaddedwithoutattributesmessage.price"] = (message.fields.price.get().has_value() ? canonical::scaled(message.fields.price.get().value(), -1) : canonical::absent());
     }
 
     void on_message(const protocol::order_added_with_attributes_message& message, std::uint64_t, const protocol::packet_header&) {
@@ -128,7 +128,7 @@ struct Reader {
         values[entry + ".payload.orderaddedwithattributesmessage.quantity"] = canonical::number(message.fields.quantity.get().value());
         values[entry + ".payload.orderaddedwithattributesmessage.orderbookid"] = canonical::number(message.fields.orderbook_id.get().value());
         values[entry + ".payload.orderaddedwithattributesmessage.group"] = canonical::text(std::string(message.fields.group.get().value()), ' ', false);
-        values[entry + ".payload.orderaddedwithattributesmessage.price"] = canonical::scaled(message.fields.price.get().value(), -1);
+        values[entry + ".payload.orderaddedwithattributesmessage.price"] = (message.fields.price.get().has_value() ? canonical::scaled(message.fields.price.get().value(), -1) : canonical::absent());
         values[entry + ".payload.orderaddedwithattributesmessage.attribution"] = canonical::text(std::string(message.fields.attribution.get().value()), ' ', false);
         values[entry + ".payload.orderaddedwithattributesmessage.ordertype"] = canonical::text(canonical::character(message.fields.order_type.get().value()), ' ', false);
     }
@@ -162,7 +162,7 @@ struct Reader {
         values[entry + ".payload.orderreplacedmessage.originalordernumber"] = canonical::number(message.fields.original_order_number.get().value());
         values[entry + ".payload.orderreplacedmessage.newordernumber"] = canonical::number(message.fields.new_order_number.get().value());
         values[entry + ".payload.orderreplacedmessage.quantity"] = canonical::number(message.fields.quantity.get().value());
-        values[entry + ".payload.orderreplacedmessage.price"] = canonical::scaled(message.fields.price.get().value(), -1);
+        values[entry + ".payload.orderreplacedmessage.price"] = (message.fields.price.get().has_value() ? canonical::scaled(message.fields.price.get().value(), -1) : canonical::absent());
     }
 };
 

@@ -16,20 +16,13 @@ struct AddAttributedOrderFlags {
     static constexpr std::size_t size = 1;
 
     struct mask {
-        static const type Unused4 = 0x0F;
         static const type NamedMarketOrder = 0x10;
         static const type FirmQuote = 0x20;
-        static const type Unused2 = 0xC0;
     };
 
     // default constructor
     constexpr AddAttributedOrderFlags()
      : value{ 0 } {}
-
-    // Unused
-    [[nodiscard]] constexpr type Unused4() const {
-        return static_cast<type>((value & mask::Unused4) >> 0);
-    }
 
     // Named Market Order
     [[nodiscard]] constexpr bool NamedMarketOrder() const {
@@ -39,11 +32,6 @@ struct AddAttributedOrderFlags {
     // Firm Quote
     [[nodiscard]] constexpr bool FirmQuote() const {
         return value & mask::FirmQuote;
-    }
-
-    // Unused
-    [[nodiscard]] constexpr type Unused2() const {
-        return static_cast<type>((value & mask::Unused2) >> 6);
     }
 
     // all bits

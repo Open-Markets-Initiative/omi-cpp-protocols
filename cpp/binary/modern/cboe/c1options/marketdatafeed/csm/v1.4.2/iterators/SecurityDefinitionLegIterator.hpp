@@ -29,6 +29,8 @@ namespace cboe::c1options::marketdatafeed::csm::v1_4_2 {
 struct SecurityDefinitionLegIterator {
 
     const std::byte* current = nullptr;
+    // where the bytes walked end, or null where the caller states none
+    const std::byte* end = nullptr;
 
     const SecurityDefinitionMessage* security_definition_message = nullptr;
 
@@ -36,10 +38,17 @@ struct SecurityDefinitionLegIterator {
     std::uint8_t entry_index = 0;
     const std::byte* entry = nullptr;
 
+    // initialize iterator over a packet's bytes
+    void initialize(const std::byte* data, std::size_t length) {
+        initialize(data);
+        end = data + length;
+    }
+
     // initialize iterator
     void initialize(const std::byte* data) {
 
         current = data;
+        end = nullptr;
 
         security_definition_message = SecurityDefinitionMessage::parse(current);
 
@@ -78,6 +87,11 @@ struct SecurityDefinitionLegIterator {
             return false;
         }
 
+        // a count the bytes cannot hold (a corrupt packet) ends the walk where they end
+        if (end != nullptr && current >= end) {
+            return false;
+        }
+
         entry = current;
         entry_index++;
 
@@ -92,6 +106,7 @@ struct SecurityDefinitionLegIterator {
     // reset iterator
     void reset() {
         current = nullptr;
+        end = nullptr;
 
         security_definition_message = nullptr;
 

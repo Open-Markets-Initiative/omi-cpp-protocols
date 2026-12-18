@@ -7,7 +7,7 @@
 
 namespace cboe::edgxoptions::multicastdepthofbook::pitch::v2_41_80 {
 
-AuctionSummaryMessage::AuctionSummaryMessage(std::chrono::nanoseconds time_offset, const std::string& stock_symbol, AuctionType auction_type, Decimal price_long, std::uint32_t shares_contracts)
+AuctionSummaryMessage::AuctionSummaryMessage(std::chrono::nanoseconds time_offset, const std::string& stock_symbol, AuctionSummaryMessageAuctionType auction_type, Decimal price_long, std::uint32_t shares_contracts)
   : time_offset_(time_offset), stock_symbol_(stock_symbol), auction_type_(auction_type), price_long_(price_long), shares_contracts_(shares_contracts) {}
 
 std::chrono::nanoseconds AuctionSummaryMessage::time_offset() const { return time_offset_; }
@@ -17,8 +17,8 @@ const std::string& AuctionSummaryMessage::stock_symbol() const { return stock_sy
 std::string& AuctionSummaryMessage::stock_symbol() { return stock_symbol_; }
 void AuctionSummaryMessage::set_stock_symbol(const std::string& value) { stock_symbol_ = value; }
 
-AuctionType AuctionSummaryMessage::auction_type() const { return auction_type_; }
-void AuctionSummaryMessage::set_auction_type(AuctionType value) { auction_type_ = value; }
+AuctionSummaryMessageAuctionType AuctionSummaryMessage::auction_type() const { return auction_type_; }
+void AuctionSummaryMessage::set_auction_type(AuctionSummaryMessageAuctionType value) { auction_type_ = value; }
 
 Decimal AuctionSummaryMessage::price_long() const { return price_long_; }
 void AuctionSummaryMessage::set_price_long(Decimal value) { price_long_ = value; }
@@ -40,7 +40,7 @@ std::size_t AuctionSummaryMessage::decode(const std::byte* data, std::size_t len
     stock_symbol_ = wire::read_text(data + offset, 8, ' ');
     offset += 8;
 
-    auction_type_ = static_cast<AuctionType>(wire::read_char(data + offset));
+    auction_type_ = static_cast<AuctionSummaryMessageAuctionType>(wire::read_char(data + offset));
     offset += 1;
 
     price_long_ = Decimal(static_cast<std::int64_t>(wire::read_u64_le(data + offset)), -4);

@@ -151,6 +151,7 @@ struct Reader {
         checksum += (message.time().has_value() ? bench::digest((*message.time())) : std::uint64_t{0});
         checksum += bench::digest(message.ssr_state());
         checksum += bench::digest(message.market_state());
+        checksum += bench::digest(message.session_state());
     }
 
     void on(const protocol::RefreshHeaderMessage& message) {

@@ -20,6 +20,8 @@
 #include "AuctionInfoMessage.hpp"
 #include "StatisticsMessage.hpp"
 #include "TopOfBookMessage.hpp"
+#include "../structs/UnitHeader.hpp"
+#include "../structs/MessageHeader.hpp"
 
 namespace lseg::millennium::level2::mitch::v11_9 {
 

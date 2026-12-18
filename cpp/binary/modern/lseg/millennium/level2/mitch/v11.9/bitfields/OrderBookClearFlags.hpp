@@ -16,20 +16,13 @@ struct OrderBookClearFlags {
     static constexpr std::size_t size = 1;
 
     struct mask {
-        static const type Unused5 = 0x1F;
         static const type FirmQuote = 0x20;
         static const type PrivateRfq = 0x40;
-        static const type Unused1 = 0x80;
     };
 
     // default constructor
     constexpr OrderBookClearFlags()
      : value{ 0 } {}
-
-    // Unused
-    [[nodiscard]] constexpr type Unused5() const {
-        return static_cast<type>((value & mask::Unused5) >> 0);
-    }
 
     // Firm Quote
     [[nodiscard]] constexpr bool FirmQuote() const {
@@ -39,11 +32,6 @@ struct OrderBookClearFlags {
     // Private RFQ
     [[nodiscard]] constexpr bool PrivateRfq() const {
         return value & mask::PrivateRfq;
-    }
-
-    // Unused
-    [[nodiscard]] constexpr bool Unused1() const {
-        return value & mask::Unused1;
     }
 
     // all bits

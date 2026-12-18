@@ -47,6 +47,7 @@ class IpoQuotingPeriodUpdateMessage : public Message {
     // quotation to the nearest second.
     std::chrono::seconds ipo_quotation_release_time() const;
     void set_ipo_quotation_release_time(std::chrono::seconds value);
+    std::int64_t ipo_quotation_release_time_utc(const calendar::Day& day) const;
 
     // Ipo Quotation Release Qualifier: Denotes the IPO release qualifier
     IpoQuotationReleaseQualifier ipo_quotation_release_qualifier() const;

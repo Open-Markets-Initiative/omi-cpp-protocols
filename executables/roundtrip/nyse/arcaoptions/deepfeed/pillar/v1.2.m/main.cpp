@@ -101,14 +101,14 @@ std::unique_ptr<protocol::Message> build_SymbolIndexMappingMessage() {
     message->set_market_id(protocol::MarketId::NyseAmericanEquities);
     message->set_system_id(static_cast<std::uint8_t>(5));
     message->set_exchange_code(protocol::ExchangeCode::Nasdaq);
-    message->set_price_scale_code(protocol::PriceScaleCode::MediumPricedSecurities);
+    message->set_symbol_price_scale_code(protocol::SymbolPriceScaleCode::MediumPricedSecurities);
     message->set_security_type(protocol::SecurityType::OtherBlank);
     message->set_lot_size(static_cast<std::uint16_t>(9));
-    message->set_prev_close_price(static_cast<std::uint32_t>(10));
+    message->set_prev_close_price(static_cast<std::int32_t>(10));
     message->set_prev_close_volume(static_cast<std::uint32_t>(11));
     message->set_price_resolution(protocol::PriceResolution::AllPenny);
     message->set_round_lot(protocol::RoundLot::No);
-    message->set_mpv(static_cast<std::uint16_t>(14));
+    message->set_mpv(protocol::Decimal(14, -4));
     message->set_unit_of_trade(static_cast<std::uint16_t>(15));
     message->set_late_close_eligible(protocol::LateCloseEligible::NotEligible);
     message->set_eth_eligible(protocol::EthEligible::Eligible);
@@ -134,8 +134,8 @@ std::unique_ptr<protocol::Message> build_SecurityStatusMessage() {
     message->set_symbol_seq_num(static_cast<std::uint32_t>(4));
     message->set_security_status(protocol::SecurityStatus::ShortSaleRestrictionContinuedDay2);
     message->set_halt_condition(protocol::HaltCondition::SipOutageMaterialSipLatencyOrExtraordinaryMarketActivity);
-    message->set_price_1(static_cast<std::uint32_t>(8));
-    message->set_price_2(static_cast<std::uint32_t>(9));
+    message->set_price_1(static_cast<std::int32_t>(8));
+    message->set_price_2(static_cast<std::int32_t>(9));
     message->set_ssr_triggering_exchange_id(protocol::SsrTriggeringExchangeId::Ltse);
     message->set_ssr_triggering_volume(static_cast<std::uint32_t>(11));
     message->set_time(static_cast<std::uint32_t>(12));
@@ -155,7 +155,7 @@ std::unique_ptr<protocol::Message> build_OutrightSeriesIndexMappingMessage() {
     message->set_option_symbol_root(std::string("FGH"));
     message->set_underlying_symbol(std::string("GHI"));
     message->set_underlying_index(static_cast<std::uint32_t>(7));
-    message->set_price_scale_code(protocol::PriceScaleCode::HighPricedSecurities);
+    message->set_price_scale_code(static_cast<std::uint8_t>(8));
     message->set_contract_multiplier(static_cast<std::uint16_t>(9));
     message->set_maturity_date(std::string("KLM"));
     message->set_put_or_call(protocol::PutOrCall::Call);
@@ -509,8 +509,8 @@ int check_SymbolIndexMappingMessage(const protocol::Message* read) {
         std::printf("FAIL SymbolIndexMappingMessage: exchange_code does not read as it was written\n");
         ++failures;
     }
-    if (!(message->price_scale_code() == protocol::PriceScaleCode::MediumPricedSecurities)) {
-        std::printf("FAIL SymbolIndexMappingMessage: price_scale_code does not read as it was written\n");
+    if (!(message->symbol_price_scale_code() == protocol::SymbolPriceScaleCode::MediumPricedSecurities)) {
+        std::printf("FAIL SymbolIndexMappingMessage: symbol_price_scale_code does not read as it was written\n");
         ++failures;
     }
     if (!(message->security_type() == protocol::SecurityType::OtherBlank)) {
@@ -521,7 +521,7 @@ int check_SymbolIndexMappingMessage(const protocol::Message* read) {
         std::printf("FAIL SymbolIndexMappingMessage: lot_size does not read as it was written\n");
         ++failures;
     }
-    if (!(message->prev_close_price() == static_cast<std::uint32_t>(10))) {
+    if (!(message->prev_close_price() == static_cast<std::int32_t>(10))) {
         std::printf("FAIL SymbolIndexMappingMessage: prev_close_price does not read as it was written\n");
         ++failures;
     }
@@ -537,7 +537,7 @@ int check_SymbolIndexMappingMessage(const protocol::Message* read) {
         std::printf("FAIL SymbolIndexMappingMessage: round_lot does not read as it was written\n");
         ++failures;
     }
-    if (!(message->mpv() == static_cast<std::uint16_t>(14))) {
+    if (!(message->mpv() == protocol::Decimal(14, -4))) {
         std::printf("FAIL SymbolIndexMappingMessage: mpv does not read as it was written\n");
         ++failures;
     }
@@ -619,11 +619,11 @@ int check_SecurityStatusMessage(const protocol::Message* read) {
         std::printf("FAIL SecurityStatusMessage: halt_condition does not read as it was written\n");
         ++failures;
     }
-    if (!(message->price_1() == static_cast<std::uint32_t>(8))) {
+    if (!(message->price_1() == static_cast<std::int32_t>(8))) {
         std::printf("FAIL SecurityStatusMessage: price_1 does not read as it was written\n");
         ++failures;
     }
-    if (!(message->price_2() == static_cast<std::uint32_t>(9))) {
+    if (!(message->price_2() == static_cast<std::int32_t>(9))) {
         std::printf("FAIL SecurityStatusMessage: price_2 does not read as it was written\n");
         ++failures;
     }
@@ -692,7 +692,7 @@ int check_OutrightSeriesIndexMappingMessage(const protocol::Message* read) {
         std::printf("FAIL OutrightSeriesIndexMappingMessage: underlying_index does not read as it was written\n");
         ++failures;
     }
-    if (!(message->price_scale_code() == protocol::PriceScaleCode::HighPricedSecurities)) {
+    if (!(message->price_scale_code() == static_cast<std::uint8_t>(8))) {
         std::printf("FAIL OutrightSeriesIndexMappingMessage: price_scale_code does not read as it was written\n");
         ++failures;
     }

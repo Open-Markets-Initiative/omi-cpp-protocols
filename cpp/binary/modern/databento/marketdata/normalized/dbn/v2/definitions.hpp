@@ -32,3 +32,4 @@
 #include "iterators/BidAskPairIterator.hpp"
 #include "iterators/RecordIterator.hpp"
 #include "iterators/RecordIterator.hpp"
+#include "iterators/ControlMessageIterator.hpp"

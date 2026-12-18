@@ -15,6 +15,8 @@
 #include "OrderExecutedMessage.hpp"
 #include "OrderDeletedMessage.hpp"
 #include "OrderReplacedMessage.hpp"
+#include "../structs/PacketHeader.hpp"
+#include "../structs/MessageHeader.hpp"
 
 namespace jnx::jnxequities::pts::itch::v1_6 {
 
@@ -97,7 +99,7 @@ inline std::ostream& operator<<(std::ostream& os, const order_added_without_attr
        << ",quantity=" << msg.fields.quantity.get().value()
        << ",orderbook_id=" << msg.fields.orderbook_id.get().value()
        << ",group=\"" << msg.fields.group.get_trimmed().value() << '"'
-       << ",price=" << msg.fields.price.get().value()
+       << ",price=" << (msg.fields.price.get().has_value() ? std::to_string(msg.fields.price.get().value()) : std::string_view("null"))
        ;
     return os;
 }
@@ -109,7 +111,7 @@ inline std::ostream& operator<<(std::ostream& os, const order_added_with_attribu
        << ",quantity=" << msg.fields.quantity.get().value()
        << ",orderbook_id=" << msg.fields.orderbook_id.get().value()
        << ",group=\"" << msg.fields.group.get_trimmed().value() << '"'
-       << ",price=" << msg.fields.price.get().value()
+       << ",price=" << (msg.fields.price.get().has_value() ? std::to_string(msg.fields.price.get().value()) : std::string_view("null"))
        << ",attribution=\"" << msg.fields.attribution.get_trimmed().value() << '"'
        << ",order_type=\"" << itch_pts::order_type::to_string(msg.fields.order_type.get().value()) << '"'
        ;
@@ -137,7 +139,7 @@ inline std::ostream& operator<<(std::ostream& os, const order_replaced_message& 
        << ",original_order_number=" << msg.fields.original_order_number.get().value()
        << ",new_order_number=" << msg.fields.new_order_number.get().value()
        << ",quantity=" << msg.fields.quantity.get().value()
-       << ",price=" << msg.fields.price.get().value()
+       << ",price=" << (msg.fields.price.get().has_value() ? std::to_string(msg.fields.price.get().value()) : std::string_view("null"))
        ;
     return os;
 }

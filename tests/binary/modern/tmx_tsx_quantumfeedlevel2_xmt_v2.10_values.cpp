@@ -113,7 +113,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".bodymessage.businessmessage"] = "packet.packetbody.businessbodies.body.bodymessage.businessmessage.mocimbalancemessage";
             [[maybe_unused]] const auto* message = protocol::MocImbalanceMessage::parse(iterator.message);
             values[entry + ".bodymessage.businessmessage.mocimbalancemessage.symbol"] = canonical::text(std::string(message->symbol.get()), ' ', false);
-            values[entry + ".bodymessage.businessmessage.mocimbalancemessage.imbalanceside"] = canonical::text(canonical::character(message->imbalance_side.get()), ' ', false, {std::string_view(" ", 1), std::string_view("", 0)});
+            values[entry + ".bodymessage.businessmessage.mocimbalancemessage.imbalanceside"] = canonical::text(canonical::character(message->imbalance_side.get()), ' ', false);
             values[entry + ".bodymessage.businessmessage.mocimbalancemessage.imbalancevolume"] = (static_cast<std::uint32_t>(message->imbalance_volume.get()) != 0x0U ? canonical::number(message->imbalance_volume.get()) : canonical::absent());
             values[entry + ".bodymessage.businessmessage.mocimbalancemessage.tradingsystemtimestamp"] = (static_cast<std::uint64_t>(message->trading_system_time_stamp.get()) != 0x0ULL ? canonical::number(message->trading_system_time_stamp.get()) : canonical::absent());
             values[entry + ".bodymessage.businessmessage.mocimbalancemessage.imbalancereferenceprice"] = (static_cast<std::uint64_t>(message->imbalance_reference_price.integer()) != 0x0ULL ? canonical::scaled(message->imbalance_reference_price.integer(), -6) : canonical::absent());

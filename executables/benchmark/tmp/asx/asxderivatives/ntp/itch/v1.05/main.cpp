@@ -563,6 +563,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::executed_quantity>(); }) { checksum += bench::digest(message.template get<protocol::executed_quantity>().value()); }
         if constexpr (requires { message.template get<protocol::trade_price>(); }) { checksum += bench::digest(message.template get<protocol::trade_price>().value()); }
         if constexpr (requires { message.template get<protocol::combination_trade_id>(); }) { checksum += bench::digest(message.template get<protocol::combination_trade_id>().value()); }
+        if constexpr (requires { message.template get<protocol::counter_party_id>(); }) { checksum += bench::digest(message.template get<protocol::counter_party_id>().value()); }
     }
 
     void operator()(const protocol::auction_order_executed_message& message) {
@@ -635,6 +636,8 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::executed_quantity>(); }) { checksum += bench::digest(message.template get<protocol::executed_quantity>().value()); }
         if constexpr (requires { message.template get<protocol::trade_price>(); }) { checksum += bench::digest(message.template get<protocol::trade_price>().value()); }
         if constexpr (requires { message.template get<protocol::combination_trade_id>(); }) { checksum += bench::digest(message.template get<protocol::combination_trade_id>().value()); }
+        if constexpr (requires { message.template get<protocol::participant_id_buyer>(); }) { checksum += bench::digest(message.template get<protocol::participant_id_buyer>().value()); }
+        if constexpr (requires { message.template get<protocol::participant_id_seller>(); }) { checksum += bench::digest(message.template get<protocol::participant_id_seller>().value()); }
     }
 
     void operator()(const protocol::combination_trade_executed_message& message) {
@@ -649,10 +652,12 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::buyer_side>(); }) { checksum += bench::digest(message.template get<protocol::buyer_side>().value()); }
         if constexpr (requires { message.template get<protocol::buyer_order_id>(); }) { checksum += bench::digest(message.template get<protocol::buyer_order_id>().value()); }
         if constexpr (requires { message.template get<protocol::buyer_combination_trade_id>(); }) { checksum += bench::digest(message.template get<protocol::buyer_combination_trade_id>().value()); }
+        if constexpr (requires { message.template get<protocol::buyer_participant_id>(); }) { checksum += bench::digest(message.template get<protocol::buyer_participant_id>().value()); }
         if constexpr (requires { message.template get<protocol::seller_tradeable_instrument_id>(); }) { checksum += bench::digest(message.template get<protocol::seller_tradeable_instrument_id>().value()); }
         if constexpr (requires { message.template get<protocol::seller_side>(); }) { checksum += bench::digest(message.template get<protocol::seller_side>().value()); }
         if constexpr (requires { message.template get<protocol::seller_order_id>(); }) { checksum += bench::digest(message.template get<protocol::seller_order_id>().value()); }
         if constexpr (requires { message.template get<protocol::seller_combination_trade_id>(); }) { checksum += bench::digest(message.template get<protocol::seller_combination_trade_id>().value()); }
+        if constexpr (requires { message.template get<protocol::seller_participant_id>(); }) { checksum += bench::digest(message.template get<protocol::seller_participant_id>().value()); }
     }
 
     void operator()(const protocol::trade_cancellation_message& message) {

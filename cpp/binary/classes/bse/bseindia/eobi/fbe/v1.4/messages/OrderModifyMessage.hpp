@@ -71,7 +71,7 @@ class OrderModifyMessage : public Message {
   private:
     std::optional<std::chrono::nanoseconds> trd_reg_ts_time_in_{};
     std::chrono::nanoseconds trd_reg_ts_prev_time_priority_{};
-    Decimal prev_price_{ 0, -6 };
+    Decimal prev_price_{ 0, -8 };
     std::int64_t prev_display_qty_{};
     std::int64_t security_id_{};
     OrderDetails order_details_{};

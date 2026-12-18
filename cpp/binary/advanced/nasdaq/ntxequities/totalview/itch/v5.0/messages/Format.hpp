@@ -25,6 +25,8 @@
 #include "BrokenTradeMessage.hpp"
 #include "NetOrderImbalanceIndicatorMessage.hpp"
 #include "RetailInterestMessage.hpp"
+#include "../structs/PacketHeader.hpp"
+#include "../structs/MessageHeader.hpp"
 
 namespace nasdaq::ntxequities::totalview::itch::v5_0 {
 

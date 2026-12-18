@@ -32,6 +32,8 @@
 #include "RequestForQuoteMessage.hpp"
 #include "AnomalousOrderThresholdPublishMessage.hpp"
 #include "VolumeAndOpenInterestMessage.hpp"
+#include "../structs/PacketHeader.hpp"
+#include "../structs/MessageHeader.hpp"
 
 namespace asx::asxderivatives::ntp::itch::v1_05 {
 
@@ -39,7 +41,7 @@ namespace itch_ntp = ::asx::asxderivatives::ntp::itch::v1_05;
 
 // Text as UTF-8, from the encoding its field states. Ascii and UTF-8 text is UTF-8 already
 // and is written as it is read; these read the encodings that are not.
-namespace text {
+namespace utf8 {
 
 // A code point as UTF-8
 inline void append_utf8(std::string& out, char32_t code) {
@@ -137,7 +139,7 @@ inline std::string utf16_to_utf8(std::string_view bytes, bool little) {
 inline std::string utf16le_to_utf8(std::string_view bytes) { return utf16_to_utf8(bytes, true); }
 inline std::string utf16be_to_utf8(std::string_view bytes) { return utf16_to_utf8(bytes, false); }
 
-} // namespace text
+} // namespace utf8
 
 inline std::ostream& operator<<(std::ostream& os, const packet_header& value) {
     os << "session=\"" << value.session.get_trimmed().value() << '"'
@@ -172,12 +174,12 @@ inline std::ostream& operator<<(std::ostream& os, const future_symbol_directory_
     os << "nanoseconds=" << msg.fields.nanoseconds.get().value()
        << ",trade_date=" << msg.fields.trade_date.get().value()
        << ",tradeable_instrument_id=" << msg.fields.tradeable_instrument_id.get().value()
-       << ",symbol_name=\"" << text::latin1_to_utf8(msg.fields.symbol_name.get_trimmed().value()) << '"'
-       << ",long_name=\"" << text::latin1_to_utf8(msg.fields.long_name.get_trimmed().value()) << '"'
-       << ",isin=\"" << (msg.fields.isin.get_trimmed().has_value() ? text::latin1_to_utf8(msg.fields.isin.get_trimmed().value()) : std::string_view("null")) << '"'
-       << ",exchange=\"" << text::latin1_to_utf8(msg.fields.exchange.get_trimmed().value()) << '"'
-       << ",instrument=\"" << text::latin1_to_utf8(msg.fields.instrument.get_trimmed().value()) << '"'
-       << ",cfi_code=\"" << text::latin1_to_utf8(msg.fields.cfi_code.get_trimmed().value()) << '"'
+       << ",symbol_name=\"" << utf8::latin1_to_utf8(msg.fields.symbol_name.get_trimmed().value()) << '"'
+       << ",long_name=\"" << utf8::latin1_to_utf8(msg.fields.long_name.get_trimmed().value()) << '"'
+       << ",isin=\"" << (msg.fields.isin.get_trimmed().has_value() ? utf8::latin1_to_utf8(msg.fields.isin.get_trimmed().value()) : std::string_view("null")) << '"'
+       << ",exchange=\"" << utf8::latin1_to_utf8(msg.fields.exchange.get_trimmed().value()) << '"'
+       << ",instrument=\"" << utf8::latin1_to_utf8(msg.fields.instrument.get_trimmed().value()) << '"'
+       << ",cfi_code=\"" << utf8::latin1_to_utf8(msg.fields.cfi_code.get_trimmed().value()) << '"'
        << ",expiry_year=" << msg.fields.expiry_year.get().value()
        << ",expiry_month=\"" << itch_ntp::expiry_month::to_string(msg.fields.expiry_month.get().value()) << '"'
        << ",price_display_decimals=" << static_cast<unsigned>(msg.fields.price_display_decimals.get().value())
@@ -185,7 +187,7 @@ inline std::ostream& operator<<(std::ostream& os, const future_symbol_directory_
        << ",price_minimum_tick=" << msg.fields.price_minimum_tick.get().value()
        << ",last_trading_date=" << msg.fields.last_trading_date.get().value()
        << ",prior_day_settlement=" << msg.fields.prior_day_settlement.get().value()
-       << ",currency=\"" << text::latin1_to_utf8(msg.fields.currency.get_trimmed().value()) << '"'
+       << ",currency=\"" << utf8::latin1_to_utf8(msg.fields.currency.get_trimmed().value()) << '"'
        << ",lot_size_or_face_value=" << msg.fields.lot_size_or_face_value.get().value()
        << ",maturity_value=" << static_cast<unsigned>(msg.fields.maturity_value.get().value())
        << ",coupon_rate=" << msg.fields.coupon_rate.get().value()
@@ -200,12 +202,12 @@ inline std::ostream& operator<<(std::ostream& os, const options_symbol_directory
     os << "nanoseconds=" << msg.fields.nanoseconds.get().value()
        << ",trade_date=" << msg.fields.trade_date.get().value()
        << ",tradeable_instrument_id=" << msg.fields.tradeable_instrument_id.get().value()
-       << ",symbol_name=\"" << text::latin1_to_utf8(msg.fields.symbol_name.get_trimmed().value()) << '"'
-       << ",long_name=\"" << text::latin1_to_utf8(msg.fields.long_name.get_trimmed().value()) << '"'
-       << ",isin=\"" << (msg.fields.isin.get_trimmed().has_value() ? text::latin1_to_utf8(msg.fields.isin.get_trimmed().value()) : std::string_view("null")) << '"'
-       << ",exchange=\"" << text::latin1_to_utf8(msg.fields.exchange.get_trimmed().value()) << '"'
-       << ",instrument=\"" << text::latin1_to_utf8(msg.fields.instrument.get_trimmed().value()) << '"'
-       << ",cfi_code=\"" << text::latin1_to_utf8(msg.fields.cfi_code.get_trimmed().value()) << '"'
+       << ",symbol_name=\"" << utf8::latin1_to_utf8(msg.fields.symbol_name.get_trimmed().value()) << '"'
+       << ",long_name=\"" << utf8::latin1_to_utf8(msg.fields.long_name.get_trimmed().value()) << '"'
+       << ",isin=\"" << (msg.fields.isin.get_trimmed().has_value() ? utf8::latin1_to_utf8(msg.fields.isin.get_trimmed().value()) : std::string_view("null")) << '"'
+       << ",exchange=\"" << utf8::latin1_to_utf8(msg.fields.exchange.get_trimmed().value()) << '"'
+       << ",instrument=\"" << utf8::latin1_to_utf8(msg.fields.instrument.get_trimmed().value()) << '"'
+       << ",cfi_code=\"" << utf8::latin1_to_utf8(msg.fields.cfi_code.get_trimmed().value()) << '"'
        << ",expiry_year=" << msg.fields.expiry_year.get().value()
        << ",expiry_month=\"" << itch_ntp::expiry_month::to_string(msg.fields.expiry_month.get().value()) << '"'
        << ",option_type=\"" << itch_ntp::option_type::to_string(msg.fields.option_type.get().value()) << '"'
@@ -220,14 +222,14 @@ inline std::ostream& operator<<(std::ostream& os, const options_symbol_directory
        << ",last_trading_date=" << msg.fields.last_trading_date.get().value()
        << ",prior_day_settlement=" << msg.fields.prior_day_settlement.get().value()
        << ",volatility=" << msg.fields.volatility.get().value()
-       << ",currency=\"" << text::latin1_to_utf8(msg.fields.currency.get_trimmed().value()) << '"'
+       << ",currency=\"" << utf8::latin1_to_utf8(msg.fields.currency.get_trimmed().value()) << '"'
        << ",lot_size_or_face_value=" << msg.fields.lot_size_or_face_value.get().value()
        << ",maturity_value=" << static_cast<unsigned>(msg.fields.maturity_value.get().value())
        << ",coupon_rate=" << msg.fields.coupon_rate.get().value()
        << ",payments_per_year=" << static_cast<unsigned>(msg.fields.payments_per_year.get().value())
        << ",block_lot_size=" << msg.fields.block_lot_size.get().value()
        << ",expiry_date=" << msg.fields.expiry_date.get().value()
-       << ",basis_of_quotation=\"" << (msg.fields.basis_of_quotation.get_trimmed().has_value() ? text::latin1_to_utf8(msg.fields.basis_of_quotation.get_trimmed().value()) : std::string_view("null")) << '"'
+       << ",basis_of_quotation=\"" << (msg.fields.basis_of_quotation.get_trimmed().has_value() ? utf8::latin1_to_utf8(msg.fields.basis_of_quotation.get_trimmed().value()) : std::string_view("null")) << '"'
        ;
     return os;
 }
@@ -236,18 +238,38 @@ inline std::ostream& operator<<(std::ostream& os, const combination_symbol_direc
     os << "nanoseconds=" << msg.fields.nanoseconds.get().value()
        << ",trade_date=" << msg.fields.trade_date.get().value()
        << ",tradeable_instrument_id=" << msg.fields.tradeable_instrument_id.get().value()
-       << ",symbol_name=\"" << text::latin1_to_utf8(msg.fields.symbol_name.get_trimmed().value()) << '"'
-       << ",long_name=\"" << text::latin1_to_utf8(msg.fields.long_name.get_trimmed().value()) << '"'
-       << ",cfi_code=\"" << text::latin1_to_utf8(msg.fields.cfi_code.get_trimmed().value()) << '"'
+       << ",symbol_name=\"" << utf8::latin1_to_utf8(msg.fields.symbol_name.get_trimmed().value()) << '"'
+       << ",long_name=\"" << utf8::latin1_to_utf8(msg.fields.long_name.get_trimmed().value()) << '"'
+       << ",cfi_code=\"" << utf8::latin1_to_utf8(msg.fields.cfi_code.get_trimmed().value()) << '"'
        << ",price_method=\"" << itch_ntp::price_method::to_string(msg.fields.price_method.get().value()) << '"'
        << ",price_display_decimals=" << static_cast<unsigned>(msg.fields.price_display_decimals.get().value())
        << ",price_fractional_denominator=" << msg.fields.price_fractional_denominator.get().value()
        << ",price_minimum_tick=" << msg.fields.price_minimum_tick.get().value()
        << ",legs=" << static_cast<unsigned>(msg.fields.legs.get().value())
-       << ",combination_leg.tradeable_instrument_id_leg=" << msg.fields.combination_leg.tradeable_instrument_id_leg.get().value()
-       << ",combination_leg.side_leg=\"" << (msg.fields.combination_leg.side_leg.get().has_value() ? itch_ntp::side_leg::to_string(msg.fields.combination_leg.side_leg.get().value()) : std::string_view("null")) << '"'
-       << ",combination_leg.ratio_leg=" << msg.fields.combination_leg.ratio_leg.get().value()
-       << ",combination_leg.price_leg=" << msg.fields.combination_leg.price_leg.get().value()
+       << ",combination_leg[0].tradeable_instrument_id_leg=" << msg.fields.combination_leg[0].tradeable_instrument_id_leg.get().value()
+       << ",combination_leg[1].tradeable_instrument_id_leg=" << msg.fields.combination_leg[1].tradeable_instrument_id_leg.get().value()
+       << ",combination_leg[2].tradeable_instrument_id_leg=" << msg.fields.combination_leg[2].tradeable_instrument_id_leg.get().value()
+       << ",combination_leg[3].tradeable_instrument_id_leg=" << msg.fields.combination_leg[3].tradeable_instrument_id_leg.get().value()
+       << ",combination_leg[4].tradeable_instrument_id_leg=" << msg.fields.combination_leg[4].tradeable_instrument_id_leg.get().value()
+       << ",combination_leg[5].tradeable_instrument_id_leg=" << msg.fields.combination_leg[5].tradeable_instrument_id_leg.get().value()
+       << ",combination_leg[0].side_leg=\"" << (msg.fields.combination_leg[0].side_leg.get().has_value() ? itch_ntp::side_leg::to_string(msg.fields.combination_leg[0].side_leg.get().value()) : std::string_view("null")) << '"'
+       << ",combination_leg[1].side_leg=\"" << (msg.fields.combination_leg[1].side_leg.get().has_value() ? itch_ntp::side_leg::to_string(msg.fields.combination_leg[1].side_leg.get().value()) : std::string_view("null")) << '"'
+       << ",combination_leg[2].side_leg=\"" << (msg.fields.combination_leg[2].side_leg.get().has_value() ? itch_ntp::side_leg::to_string(msg.fields.combination_leg[2].side_leg.get().value()) : std::string_view("null")) << '"'
+       << ",combination_leg[3].side_leg=\"" << (msg.fields.combination_leg[3].side_leg.get().has_value() ? itch_ntp::side_leg::to_string(msg.fields.combination_leg[3].side_leg.get().value()) : std::string_view("null")) << '"'
+       << ",combination_leg[4].side_leg=\"" << (msg.fields.combination_leg[4].side_leg.get().has_value() ? itch_ntp::side_leg::to_string(msg.fields.combination_leg[4].side_leg.get().value()) : std::string_view("null")) << '"'
+       << ",combination_leg[5].side_leg=\"" << (msg.fields.combination_leg[5].side_leg.get().has_value() ? itch_ntp::side_leg::to_string(msg.fields.combination_leg[5].side_leg.get().value()) : std::string_view("null")) << '"'
+       << ",combination_leg[0].ratio_leg=" << msg.fields.combination_leg[0].ratio_leg.get().value()
+       << ",combination_leg[1].ratio_leg=" << msg.fields.combination_leg[1].ratio_leg.get().value()
+       << ",combination_leg[2].ratio_leg=" << msg.fields.combination_leg[2].ratio_leg.get().value()
+       << ",combination_leg[3].ratio_leg=" << msg.fields.combination_leg[3].ratio_leg.get().value()
+       << ",combination_leg[4].ratio_leg=" << msg.fields.combination_leg[4].ratio_leg.get().value()
+       << ",combination_leg[5].ratio_leg=" << msg.fields.combination_leg[5].ratio_leg.get().value()
+       << ",combination_leg[0].price_leg=" << msg.fields.combination_leg[0].price_leg.get().value()
+       << ",combination_leg[1].price_leg=" << msg.fields.combination_leg[1].price_leg.get().value()
+       << ",combination_leg[2].price_leg=" << msg.fields.combination_leg[2].price_leg.get().value()
+       << ",combination_leg[3].price_leg=" << msg.fields.combination_leg[3].price_leg.get().value()
+       << ",combination_leg[4].price_leg=" << msg.fields.combination_leg[4].price_leg.get().value()
+       << ",combination_leg[5].price_leg=" << msg.fields.combination_leg[5].price_leg.get().value()
        ;
     return os;
 }
@@ -256,18 +278,94 @@ inline std::ostream& operator<<(std::ostream& os, const bundles_symbol_directory
     os << "nanoseconds=" << msg.fields.nanoseconds.get().value()
        << ",trade_date=" << msg.fields.trade_date.get().value()
        << ",tradeable_instrument_id=" << msg.fields.tradeable_instrument_id.get().value()
-       << ",symbol_name=\"" << text::latin1_to_utf8(msg.fields.symbol_name.get_trimmed().value()) << '"'
-       << ",long_name=\"" << text::latin1_to_utf8(msg.fields.long_name.get_trimmed().value()) << '"'
-       << ",cfi_code=\"" << text::latin1_to_utf8(msg.fields.cfi_code.get_trimmed().value()) << '"'
+       << ",symbol_name=\"" << utf8::latin1_to_utf8(msg.fields.symbol_name.get_trimmed().value()) << '"'
+       << ",long_name=\"" << utf8::latin1_to_utf8(msg.fields.long_name.get_trimmed().value()) << '"'
+       << ",cfi_code=\"" << utf8::latin1_to_utf8(msg.fields.cfi_code.get_trimmed().value()) << '"'
        << ",price_method=\"" << itch_ntp::price_method::to_string(msg.fields.price_method.get().value()) << '"'
        << ",price_display_decimals=" << static_cast<unsigned>(msg.fields.price_display_decimals.get().value())
        << ",price_fractional_denominator=" << msg.fields.price_fractional_denominator.get().value()
        << ",price_minimum_tick=" << msg.fields.price_minimum_tick.get().value()
        << ",legs=" << static_cast<unsigned>(msg.fields.legs.get().value())
-       << ",bundle_leg.tradeable_instrument_id_leg=" << msg.fields.bundle_leg.tradeable_instrument_id_leg.get().value()
-       << ",bundle_leg.side_leg=\"" << (msg.fields.bundle_leg.side_leg.get().has_value() ? itch_ntp::side_leg::to_string(msg.fields.bundle_leg.side_leg.get().value()) : std::string_view("null")) << '"'
-       << ",bundle_leg.ratio_leg=" << msg.fields.bundle_leg.ratio_leg.get().value()
-       << ",bundle_leg.price_leg=" << msg.fields.bundle_leg.price_leg.get().value()
+       << ",bundle_leg[0].tradeable_instrument_id_leg=" << msg.fields.bundle_leg[0].tradeable_instrument_id_leg.get().value()
+       << ",bundle_leg[1].tradeable_instrument_id_leg=" << msg.fields.bundle_leg[1].tradeable_instrument_id_leg.get().value()
+       << ",bundle_leg[2].tradeable_instrument_id_leg=" << msg.fields.bundle_leg[2].tradeable_instrument_id_leg.get().value()
+       << ",bundle_leg[3].tradeable_instrument_id_leg=" << msg.fields.bundle_leg[3].tradeable_instrument_id_leg.get().value()
+       << ",bundle_leg[4].tradeable_instrument_id_leg=" << msg.fields.bundle_leg[4].tradeable_instrument_id_leg.get().value()
+       << ",bundle_leg[5].tradeable_instrument_id_leg=" << msg.fields.bundle_leg[5].tradeable_instrument_id_leg.get().value()
+       << ",bundle_leg[6].tradeable_instrument_id_leg=" << msg.fields.bundle_leg[6].tradeable_instrument_id_leg.get().value()
+       << ",bundle_leg[7].tradeable_instrument_id_leg=" << msg.fields.bundle_leg[7].tradeable_instrument_id_leg.get().value()
+       << ",bundle_leg[8].tradeable_instrument_id_leg=" << msg.fields.bundle_leg[8].tradeable_instrument_id_leg.get().value()
+       << ",bundle_leg[9].tradeable_instrument_id_leg=" << msg.fields.bundle_leg[9].tradeable_instrument_id_leg.get().value()
+       << ",bundle_leg[10].tradeable_instrument_id_leg=" << msg.fields.bundle_leg[10].tradeable_instrument_id_leg.get().value()
+       << ",bundle_leg[11].tradeable_instrument_id_leg=" << msg.fields.bundle_leg[11].tradeable_instrument_id_leg.get().value()
+       << ",bundle_leg[12].tradeable_instrument_id_leg=" << msg.fields.bundle_leg[12].tradeable_instrument_id_leg.get().value()
+       << ",bundle_leg[13].tradeable_instrument_id_leg=" << msg.fields.bundle_leg[13].tradeable_instrument_id_leg.get().value()
+       << ",bundle_leg[14].tradeable_instrument_id_leg=" << msg.fields.bundle_leg[14].tradeable_instrument_id_leg.get().value()
+       << ",bundle_leg[15].tradeable_instrument_id_leg=" << msg.fields.bundle_leg[15].tradeable_instrument_id_leg.get().value()
+       << ",bundle_leg[16].tradeable_instrument_id_leg=" << msg.fields.bundle_leg[16].tradeable_instrument_id_leg.get().value()
+       << ",bundle_leg[17].tradeable_instrument_id_leg=" << msg.fields.bundle_leg[17].tradeable_instrument_id_leg.get().value()
+       << ",bundle_leg[18].tradeable_instrument_id_leg=" << msg.fields.bundle_leg[18].tradeable_instrument_id_leg.get().value()
+       << ",bundle_leg[19].tradeable_instrument_id_leg=" << msg.fields.bundle_leg[19].tradeable_instrument_id_leg.get().value()
+       << ",bundle_leg[0].side_leg=\"" << (msg.fields.bundle_leg[0].side_leg.get().has_value() ? itch_ntp::side_leg::to_string(msg.fields.bundle_leg[0].side_leg.get().value()) : std::string_view("null")) << '"'
+       << ",bundle_leg[1].side_leg=\"" << (msg.fields.bundle_leg[1].side_leg.get().has_value() ? itch_ntp::side_leg::to_string(msg.fields.bundle_leg[1].side_leg.get().value()) : std::string_view("null")) << '"'
+       << ",bundle_leg[2].side_leg=\"" << (msg.fields.bundle_leg[2].side_leg.get().has_value() ? itch_ntp::side_leg::to_string(msg.fields.bundle_leg[2].side_leg.get().value()) : std::string_view("null")) << '"'
+       << ",bundle_leg[3].side_leg=\"" << (msg.fields.bundle_leg[3].side_leg.get().has_value() ? itch_ntp::side_leg::to_string(msg.fields.bundle_leg[3].side_leg.get().value()) : std::string_view("null")) << '"'
+       << ",bundle_leg[4].side_leg=\"" << (msg.fields.bundle_leg[4].side_leg.get().has_value() ? itch_ntp::side_leg::to_string(msg.fields.bundle_leg[4].side_leg.get().value()) : std::string_view("null")) << '"'
+       << ",bundle_leg[5].side_leg=\"" << (msg.fields.bundle_leg[5].side_leg.get().has_value() ? itch_ntp::side_leg::to_string(msg.fields.bundle_leg[5].side_leg.get().value()) : std::string_view("null")) << '"'
+       << ",bundle_leg[6].side_leg=\"" << (msg.fields.bundle_leg[6].side_leg.get().has_value() ? itch_ntp::side_leg::to_string(msg.fields.bundle_leg[6].side_leg.get().value()) : std::string_view("null")) << '"'
+       << ",bundle_leg[7].side_leg=\"" << (msg.fields.bundle_leg[7].side_leg.get().has_value() ? itch_ntp::side_leg::to_string(msg.fields.bundle_leg[7].side_leg.get().value()) : std::string_view("null")) << '"'
+       << ",bundle_leg[8].side_leg=\"" << (msg.fields.bundle_leg[8].side_leg.get().has_value() ? itch_ntp::side_leg::to_string(msg.fields.bundle_leg[8].side_leg.get().value()) : std::string_view("null")) << '"'
+       << ",bundle_leg[9].side_leg=\"" << (msg.fields.bundle_leg[9].side_leg.get().has_value() ? itch_ntp::side_leg::to_string(msg.fields.bundle_leg[9].side_leg.get().value()) : std::string_view("null")) << '"'
+       << ",bundle_leg[10].side_leg=\"" << (msg.fields.bundle_leg[10].side_leg.get().has_value() ? itch_ntp::side_leg::to_string(msg.fields.bundle_leg[10].side_leg.get().value()) : std::string_view("null")) << '"'
+       << ",bundle_leg[11].side_leg=\"" << (msg.fields.bundle_leg[11].side_leg.get().has_value() ? itch_ntp::side_leg::to_string(msg.fields.bundle_leg[11].side_leg.get().value()) : std::string_view("null")) << '"'
+       << ",bundle_leg[12].side_leg=\"" << (msg.fields.bundle_leg[12].side_leg.get().has_value() ? itch_ntp::side_leg::to_string(msg.fields.bundle_leg[12].side_leg.get().value()) : std::string_view("null")) << '"'
+       << ",bundle_leg[13].side_leg=\"" << (msg.fields.bundle_leg[13].side_leg.get().has_value() ? itch_ntp::side_leg::to_string(msg.fields.bundle_leg[13].side_leg.get().value()) : std::string_view("null")) << '"'
+       << ",bundle_leg[14].side_leg=\"" << (msg.fields.bundle_leg[14].side_leg.get().has_value() ? itch_ntp::side_leg::to_string(msg.fields.bundle_leg[14].side_leg.get().value()) : std::string_view("null")) << '"'
+       << ",bundle_leg[15].side_leg=\"" << (msg.fields.bundle_leg[15].side_leg.get().has_value() ? itch_ntp::side_leg::to_string(msg.fields.bundle_leg[15].side_leg.get().value()) : std::string_view("null")) << '"'
+       << ",bundle_leg[16].side_leg=\"" << (msg.fields.bundle_leg[16].side_leg.get().has_value() ? itch_ntp::side_leg::to_string(msg.fields.bundle_leg[16].side_leg.get().value()) : std::string_view("null")) << '"'
+       << ",bundle_leg[17].side_leg=\"" << (msg.fields.bundle_leg[17].side_leg.get().has_value() ? itch_ntp::side_leg::to_string(msg.fields.bundle_leg[17].side_leg.get().value()) : std::string_view("null")) << '"'
+       << ",bundle_leg[18].side_leg=\"" << (msg.fields.bundle_leg[18].side_leg.get().has_value() ? itch_ntp::side_leg::to_string(msg.fields.bundle_leg[18].side_leg.get().value()) : std::string_view("null")) << '"'
+       << ",bundle_leg[19].side_leg=\"" << (msg.fields.bundle_leg[19].side_leg.get().has_value() ? itch_ntp::side_leg::to_string(msg.fields.bundle_leg[19].side_leg.get().value()) : std::string_view("null")) << '"'
+       << ",bundle_leg[0].ratio_leg=" << msg.fields.bundle_leg[0].ratio_leg.get().value()
+       << ",bundle_leg[1].ratio_leg=" << msg.fields.bundle_leg[1].ratio_leg.get().value()
+       << ",bundle_leg[2].ratio_leg=" << msg.fields.bundle_leg[2].ratio_leg.get().value()
+       << ",bundle_leg[3].ratio_leg=" << msg.fields.bundle_leg[3].ratio_leg.get().value()
+       << ",bundle_leg[4].ratio_leg=" << msg.fields.bundle_leg[4].ratio_leg.get().value()
+       << ",bundle_leg[5].ratio_leg=" << msg.fields.bundle_leg[5].ratio_leg.get().value()
+       << ",bundle_leg[6].ratio_leg=" << msg.fields.bundle_leg[6].ratio_leg.get().value()
+       << ",bundle_leg[7].ratio_leg=" << msg.fields.bundle_leg[7].ratio_leg.get().value()
+       << ",bundle_leg[8].ratio_leg=" << msg.fields.bundle_leg[8].ratio_leg.get().value()
+       << ",bundle_leg[9].ratio_leg=" << msg.fields.bundle_leg[9].ratio_leg.get().value()
+       << ",bundle_leg[10].ratio_leg=" << msg.fields.bundle_leg[10].ratio_leg.get().value()
+       << ",bundle_leg[11].ratio_leg=" << msg.fields.bundle_leg[11].ratio_leg.get().value()
+       << ",bundle_leg[12].ratio_leg=" << msg.fields.bundle_leg[12].ratio_leg.get().value()
+       << ",bundle_leg[13].ratio_leg=" << msg.fields.bundle_leg[13].ratio_leg.get().value()
+       << ",bundle_leg[14].ratio_leg=" << msg.fields.bundle_leg[14].ratio_leg.get().value()
+       << ",bundle_leg[15].ratio_leg=" << msg.fields.bundle_leg[15].ratio_leg.get().value()
+       << ",bundle_leg[16].ratio_leg=" << msg.fields.bundle_leg[16].ratio_leg.get().value()
+       << ",bundle_leg[17].ratio_leg=" << msg.fields.bundle_leg[17].ratio_leg.get().value()
+       << ",bundle_leg[18].ratio_leg=" << msg.fields.bundle_leg[18].ratio_leg.get().value()
+       << ",bundle_leg[19].ratio_leg=" << msg.fields.bundle_leg[19].ratio_leg.get().value()
+       << ",bundle_leg[0].price_leg=" << msg.fields.bundle_leg[0].price_leg.get().value()
+       << ",bundle_leg[1].price_leg=" << msg.fields.bundle_leg[1].price_leg.get().value()
+       << ",bundle_leg[2].price_leg=" << msg.fields.bundle_leg[2].price_leg.get().value()
+       << ",bundle_leg[3].price_leg=" << msg.fields.bundle_leg[3].price_leg.get().value()
+       << ",bundle_leg[4].price_leg=" << msg.fields.bundle_leg[4].price_leg.get().value()
+       << ",bundle_leg[5].price_leg=" << msg.fields.bundle_leg[5].price_leg.get().value()
+       << ",bundle_leg[6].price_leg=" << msg.fields.bundle_leg[6].price_leg.get().value()
+       << ",bundle_leg[7].price_leg=" << msg.fields.bundle_leg[7].price_leg.get().value()
+       << ",bundle_leg[8].price_leg=" << msg.fields.bundle_leg[8].price_leg.get().value()
+       << ",bundle_leg[9].price_leg=" << msg.fields.bundle_leg[9].price_leg.get().value()
+       << ",bundle_leg[10].price_leg=" << msg.fields.bundle_leg[10].price_leg.get().value()
+       << ",bundle_leg[11].price_leg=" << msg.fields.bundle_leg[11].price_leg.get().value()
+       << ",bundle_leg[12].price_leg=" << msg.fields.bundle_leg[12].price_leg.get().value()
+       << ",bundle_leg[13].price_leg=" << msg.fields.bundle_leg[13].price_leg.get().value()
+       << ",bundle_leg[14].price_leg=" << msg.fields.bundle_leg[14].price_leg.get().value()
+       << ",bundle_leg[15].price_leg=" << msg.fields.bundle_leg[15].price_leg.get().value()
+       << ",bundle_leg[16].price_leg=" << msg.fields.bundle_leg[16].price_leg.get().value()
+       << ",bundle_leg[17].price_leg=" << msg.fields.bundle_leg[17].price_leg.get().value()
+       << ",bundle_leg[18].price_leg=" << msg.fields.bundle_leg[18].price_leg.get().value()
+       << ",bundle_leg[19].price_leg=" << msg.fields.bundle_leg[19].price_leg.get().value()
        ;
     return os;
 }
@@ -327,7 +425,7 @@ inline std::ostream& operator<<(std::ostream& os, const order_executed_message& 
        << ",executed_quantity=" << msg.fields.executed_quantity.get().value()
        << ",trade_price=" << msg.fields.trade_price.get().value()
        << ",combination_trade_id=" << msg.fields.combination_trade_id.get().value()
-       << ",counter_party_id=\"" << (msg.fields.counter_party_id.get_trimmed().has_value() ? text::latin1_to_utf8(msg.fields.counter_party_id.get_trimmed().value()) : std::string_view("null")) << '"'
+       << ",counter_party_id=\"" << (msg.fields.counter_party_id.get_trimmed().has_value() ? utf8::latin1_to_utf8(msg.fields.counter_party_id.get_trimmed().value()) : std::string_view("null")) << '"'
        ;
     return os;
 }
@@ -412,8 +510,8 @@ inline std::ostream& operator<<(std::ostream& os, const trade_executed_message& 
        << ",executed_quantity=" << msg.fields.executed_quantity.get().value()
        << ",trade_price=" << msg.fields.trade_price.get().value()
        << ",combination_trade_id=" << msg.fields.combination_trade_id.get().value()
-       << ",participant_id_buyer=\"" << (msg.fields.participant_id_buyer.get_trimmed().has_value() ? text::latin1_to_utf8(msg.fields.participant_id_buyer.get_trimmed().value()) : std::string_view("null")) << '"'
-       << ",participant_id_seller=\"" << (msg.fields.participant_id_seller.get_trimmed().has_value() ? text::latin1_to_utf8(msg.fields.participant_id_seller.get_trimmed().value()) : std::string_view("null")) << '"'
+       << ",participant_id_buyer=\"" << (msg.fields.participant_id_buyer.get_trimmed().has_value() ? utf8::latin1_to_utf8(msg.fields.participant_id_buyer.get_trimmed().value()) : std::string_view("null")) << '"'
+       << ",participant_id_seller=\"" << (msg.fields.participant_id_seller.get_trimmed().has_value() ? utf8::latin1_to_utf8(msg.fields.participant_id_seller.get_trimmed().value()) : std::string_view("null")) << '"'
        ;
     return os;
 }
@@ -430,12 +528,12 @@ inline std::ostream& operator<<(std::ostream& os, const combination_trade_execut
        << ",buyer_side=\"" << itch_ntp::buyer_side::to_string(msg.fields.buyer_side.get().value()) << '"'
        << ",buyer_order_id=" << msg.fields.buyer_order_id.get().value()
        << ",buyer_combination_trade_id=" << msg.fields.buyer_combination_trade_id.get().value()
-       << ",buyer_participant_id=\"" << (msg.fields.buyer_participant_id.get_trimmed().has_value() ? text::latin1_to_utf8(msg.fields.buyer_participant_id.get_trimmed().value()) : std::string_view("null")) << '"'
+       << ",buyer_participant_id=\"" << (msg.fields.buyer_participant_id.get_trimmed().has_value() ? utf8::latin1_to_utf8(msg.fields.buyer_participant_id.get_trimmed().value()) : std::string_view("null")) << '"'
        << ",seller_tradeable_instrument_id=" << msg.fields.seller_tradeable_instrument_id.get().value()
        << ",seller_side=\"" << itch_ntp::seller_side::to_string(msg.fields.seller_side.get().value()) << '"'
        << ",seller_order_id=" << msg.fields.seller_order_id.get().value()
        << ",seller_combination_trade_id=" << msg.fields.seller_combination_trade_id.get().value()
-       << ",seller_participant_id=\"" << (msg.fields.seller_participant_id.get_trimmed().has_value() ? text::latin1_to_utf8(msg.fields.seller_participant_id.get_trimmed().value()) : std::string_view("null")) << '"'
+       << ",seller_participant_id=\"" << (msg.fields.seller_participant_id.get_trimmed().has_value() ? utf8::latin1_to_utf8(msg.fields.seller_participant_id.get_trimmed().value()) : std::string_view("null")) << '"'
        ;
     return os;
 }
@@ -492,8 +590,8 @@ inline std::ostream& operator<<(std::ostream& os, const market_settlement_messag
 inline std::ostream& operator<<(std::ostream& os, const text_message& msg) {
     os << "nanoseconds=" << msg.fields.nanoseconds.get().value()
        << ",trade_date=" << msg.fields.trade_date.get().value()
-       << ",source_id=\"" << text::latin1_to_utf8(msg.fields.source_id.get_trimmed().value()) << '"'
-       << ",text=\"" << text::latin1_to_utf8(msg.fields.text.get_trimmed().value()) << '"'
+       << ",source_id=\"" << utf8::latin1_to_utf8(msg.fields.source_id.get_trimmed().value()) << '"'
+       << ",text=\"" << utf8::latin1_to_utf8(msg.fields.text.get_trimmed().value()) << '"'
        ;
     return os;
 }

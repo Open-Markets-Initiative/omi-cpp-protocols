@@ -153,6 +153,7 @@ struct Reader {
         values[entry + ".payload.securitystatusmessage.time"] = (message.time().has_value() ? canonical::number((*message.time())) : canonical::absent());
         values[entry + ".payload.securitystatusmessage.ssrstate"] = canonical::text(canonical::character(message.ssr_state()), '\0', false);
         values[entry + ".payload.securitystatusmessage.marketstate"] = canonical::text(canonical::character(message.market_state()), '\0', false);
+        values[entry + ".payload.securitystatusmessage.sessionstate"] = canonical::opened(canonical::character(message.session_state()), '\0', true, canonical::text(canonical::character(message.session_state()), '\0', false));
     }
 
     void on(const protocol::RefreshHeaderMessage& message) {
@@ -175,7 +176,7 @@ struct Reader {
         values[entry + ".payload.imbalancemessage.marketimbalanceqty"] = canonical::number(message.market_imbalance_qty());
         values[entry + ".payload.imbalancemessage.auctiontime"] = canonical::number(message.auction_time());
         values[entry + ".payload.imbalancemessage.auctiontype"] = canonical::text(canonical::character(message.auction_type()), '\0', false);
-        values[entry + ".payload.imbalancemessage.imbalanceside"] = canonical::text(canonical::character(message.imbalance_side()), '\0', false, {std::string_view(" ", 1)});
+        values[entry + ".payload.imbalancemessage.imbalanceside"] = canonical::text(canonical::character(message.imbalance_side()), '\0', false);
         values[entry + ".payload.imbalancemessage.continuousbookclearingprice"] = canonical::number(message.continuous_book_clearing_price());
         values[entry + ".payload.imbalancemessage.closingonlyclearingprice"] = canonical::number(message.closing_only_clearing_price());
         values[entry + ".payload.imbalancemessage.ssrfilingprice"] = canonical::number(message.ssr_filing_price());

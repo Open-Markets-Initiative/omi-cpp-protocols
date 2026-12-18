@@ -22,7 +22,7 @@
 #include "TradeBreakMessage.hpp"
 #include "AuctionInformationMessage.hpp"
 #include "SnapshotEndMessage.hpp"
-#include "../json/messages/snapshot_data_message_json.hpp"
+#include "../structs/MessageHeader.hpp"
 
 namespace iex::iexequities::deep::snap::v1_6 {
 
@@ -69,7 +69,6 @@ inline std::ostream& operator<<(std::ostream& os, const snapshot_data_message& m
        << ",iex_tp_message_block_length=" << msg.fields.iex_tp_message_block_length.get().value()
        << ",iex_tp_message_length=" << msg.fields.iex_tp_message_length.get().value()
        << ",iex_tp_message_type=\"" << snap_deep::iex_tp_message_type::to_string(msg.fields.iex_tp_message_type.get().value()) << '"'
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -194,7 +193,7 @@ inline std::ostream& operator<<(std::ostream& os, const auction_information_mess
        << ",indicative_clearing_price=" << msg.fields.indicative_clearing_price.get().value()
        << ",imbalance_shares=" << msg.fields.imbalance_shares.get().value()
        << ",imbalance_side=\"" << snap_deep::imbalance_side::to_string(msg.fields.imbalance_side.get().value()) << '"'
-       << ",extension_number=\"" << msg.fields.extension_number.get().value() << '"'
+       << ",extension_number=" << static_cast<unsigned>(msg.fields.extension_number.get().value())
        << ",scheduled_auction_time=" << msg.fields.scheduled_auction_time.get().value()
        << ",auction_book_clearing_price=" << msg.fields.auction_book_clearing_price.get().value()
        << ",collar_reference_price=" << msg.fields.collar_reference_price.get().value()

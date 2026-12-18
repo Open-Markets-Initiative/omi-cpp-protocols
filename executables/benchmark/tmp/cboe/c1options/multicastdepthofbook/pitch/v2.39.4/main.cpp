@@ -440,6 +440,8 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::expanded_symbol>(); }) { checksum += bench::digest(message.template get<protocol::expanded_symbol>().value()); }
         if constexpr (requires { message.template get<protocol::long_price>(); }) { checksum += bench::digest(message.template get<protocol::long_price>().value()); }
         if constexpr (requires { message.template get<protocol::add_flags>(); }) { checksum += bench::digest(message.template get<protocol::add_flags>().template get<protocol::display>()); }
+        if constexpr (requires { message.template get<protocol::participant_id>(); }) { checksum += bench::digest(message.template get<protocol::participant_id>().value()); }
+        if constexpr (requires { message.template get<protocol::customer_indicator>(); }) { checksum += bench::digest(message.template get<protocol::customer_indicator>().value()); }
     }
 
     void operator()(const protocol::order_executed_message& message) {
@@ -577,6 +579,8 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::side_indicator>(); }) { checksum += bench::digest(message.template get<protocol::side_indicator>().value()); }
         if constexpr (requires { message.template get<protocol::long_price>(); }) { checksum += bench::digest(message.template get<protocol::long_price>().value()); }
         if constexpr (requires { message.template get<protocol::contracts>(); }) { checksum += bench::digest(message.template get<protocol::contracts>().value()); }
+        if constexpr (requires { message.template get<protocol::customer_indicator>(); }) { checksum += bench::digest(message.template get<protocol::customer_indicator>().value()); }
+        if constexpr (requires { message.template get<protocol::participant_id>(); }) { checksum += bench::digest(message.template get<protocol::participant_id>().value()); }
         if constexpr (requires { message.template get<protocol::auction_end_offset>(); }) { checksum += bench::digest(message.template get<protocol::auction_end_offset>().value()); }
     }
 

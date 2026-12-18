@@ -8,10 +8,8 @@
 #include <cstdio>
 #include <cstdlib>
 #include <fstream>
-#include <initializer_list>
 #include <map>
 #include <string>
-#include <string_view>
 #include <type_traits>
 #include <utility>
 #include <vector>
@@ -81,48 +79,36 @@ std::string character(T value) {
     }
 }
 
-// A field holding no value, as the model lists it: a nullable field's null, or blank text
+// A field holding no value, as the model lists it: a nullable field's null, or blank numeric text
 inline std::string absent() {
     return "(null)";
 }
 
-// Is the text blank: no characters, or only spaces and null characters
-inline bool unwritten(const std::string& value) {
-    return value.find_first_not_of(" \0", 0, 2) == std::string::npos;
-}
-
-// Is the text one its field's own values state, as written or with its fill taken off
-inline bool stated(const std::string& value, const std::string& kept, std::initializer_list<std::string_view> values) {
-    for (const auto written : values) {
-        if (value == written || kept == written) { return true; }
-    }
-
-    return false;
-}
-
 // Text as the model leaves it: the fill it names taken off the side its justification leaves open.
-// Blank text holds nothing and is null, unless the field's own values state those characters.
-inline std::string text(std::string value, char fill, bool right, std::initializer_list<std::string_view> values = {}) {
-    std::string kept;
-
+// Blank text is the text it is - empty where it is all fill - as the model reads it: only a field the
+// model states nullable holds no value.
+inline std::string text(std::string value, char fill, bool right) {
     if (right) {
         const auto first = value.find_first_not_of(fill);
-        kept = first == std::string::npos ? std::string{} : value.substr(first);
-    } else {
-        const auto last = value.find_last_not_of(fill);
-        kept = last == std::string::npos ? std::string{} : value.substr(0, last + 1);
+        return first == std::string::npos ? std::string{} : value.substr(first);
     }
 
-    if (unwritten(value) && !stated(value, kept, values)) { return absent(); }
-
-    return kept;
+    const auto last = value.find_last_not_of(fill);
+    return last == std::string::npos ? std::string{} : value.substr(0, last + 1);
 }
 
-// Text stating no fill: every character kept, and blank text null as above
-inline std::string text(std::string value, std::initializer_list<std::string_view> values = {}) {
-    if (unwritten(value) && !stated(value, value, values)) { return absent(); }
-
+// Text stating no fill: every character kept
+inline std::string text(std::string value) {
     return value;
+}
+
+// Text whose first byte says it holds no value - its fill, a space or the null character there -
+// written as text() writes it otherwise. The text is as the format holds it: where the format takes
+// a left-justified fill off and the marker is that fill, text that was all fill holds nothing left.
+inline std::string opened(const std::string& value, char marker, bool emptied, std::string written) {
+    if (value.empty() ? emptied : value[0] == marker) { return absent(); }
+
+    return written;
 }
 
 // Numeric text as the number it spells, without the zeros or spaces in front of it; blank numeric

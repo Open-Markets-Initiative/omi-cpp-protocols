@@ -48,6 +48,7 @@ std::uint64_t read(const packet::Frame& frame) {
             [[maybe_unused]] const auto* message = protocol::AddComplexInstrument::parse(iterator.message);
             checksum += (static_cast<std::uint64_t>(message->security_id.get()) != 0x08000000000000000ULL ? bench::digest(message->security_id.get()) : std::uint64_t{0});
             checksum += (static_cast<std::uint64_t>(message->transact_time.get()) != 0x0FFFFFFFFFFFFFFFFULL ? bench::digest(message->transact_time.get()) : std::uint64_t{0});
+            checksum += bench::digest(message->security_desc.get());
             checksum += (static_cast<std::uint32_t>(message->security_sub_type.get()) != 0x080000000U ? bench::digest(message->security_sub_type.get()) : std::uint64_t{0});
             checksum += (static_cast<std::uint8_t>(message->product_complex.get()) != 0x0FFU ? bench::digest(message->product_complex.get()) : std::uint64_t{0});
             checksum += (static_cast<std::uint8_t>(message->implied_market_indicator.get()) != 0x0FFU ? bench::digest(message->implied_market_indicator.get()) : std::uint64_t{0});
@@ -59,6 +60,7 @@ std::uint64_t read(const packet::Frame& frame) {
             [[maybe_unused]] const auto* message = protocol::AddFlexibleInstrument::parse(iterator.message);
             checksum += (static_cast<std::uint64_t>(message->security_id.get()) != 0x08000000000000000ULL ? bench::digest(message->security_id.get()) : std::uint64_t{0});
             checksum += (static_cast<std::uint64_t>(message->transact_time.get()) != 0x0FFFFFFFFFFFFFFFFULL ? bench::digest(message->transact_time.get()) : std::uint64_t{0});
+            checksum += bench::digest(message->security_desc.get());
             checksum += (static_cast<std::uint8_t>(message->security_type.get()) != 0x0FFU ? bench::digest(message->security_type.get()) : std::uint64_t{0});
             checksum += (static_cast<std::uint8_t>(message->put_or_call.get()) != 0x0FFU ? bench::digest(message->put_or_call.get()) : std::uint64_t{0});
             checksum += (static_cast<std::uint8_t>(message->exercise_style.get()) != 0x0FFU ? bench::digest(message->exercise_style.get()) : std::uint64_t{0});
@@ -72,6 +74,7 @@ std::uint64_t read(const packet::Frame& frame) {
             [[maybe_unused]] const auto* message = protocol::AddScaledSimpleInstrument::parse(iterator.message);
             checksum += (static_cast<std::uint64_t>(message->security_id.get()) != 0x08000000000000000ULL ? bench::digest(message->security_id.get()) : std::uint64_t{0});
             checksum += (static_cast<std::uint64_t>(message->transact_time.get()) != 0x0FFFFFFFFFFFFFFFFULL ? bench::digest(message->transact_time.get()) : std::uint64_t{0});
+            checksum += bench::digest(message->security_desc.get());
             checksum += (static_cast<std::uint8_t>(message->security_type.get()) != 0x0FFU ? bench::digest(message->security_type.get()) : std::uint64_t{0});
             checksum += (static_cast<std::uint16_t>(message->quantity_scaling_factor.get()) != 0x0FFFFU ? bench::digest(message->quantity_scaling_factor.get()) : std::uint64_t{0});
             checksum += (static_cast<std::uint64_t>(message->related_instrument_grp_comp.related_security_id.get()) != 0x08000000000000000ULL ? bench::digest(message->related_instrument_grp_comp.related_security_id.get()) : std::uint64_t{0});

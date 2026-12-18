@@ -128,11 +128,13 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.deprecatedsecuritydefinitionmessage.corporateactioneventid"] = (static_cast<std::uint32_t>(message->corporate_action_event_id.get()) != 0x0U ? canonical::number(message->corporate_action_event_id.get()) : canonical::absent());
             values[entry + ".payload.deprecatedsecuritydefinitionmessage.issuedate"] = canonical::number(message->issue_date.get());
             values[entry + ".payload.deprecatedsecuritydefinitionmessage.maturitydate"] = (static_cast<std::uint32_t>(message->maturity_date.get()) != 0x0U ? canonical::number(message->maturity_date.get()) : canonical::absent());
+            values[entry + ".payload.deprecatedsecuritydefinitionmessage.countryofissue"] = canonical::opened(std::string(message->country_of_issue.get()), '\0', true, canonical::text(std::string(message->country_of_issue.get()), '\0', false));
             values[entry + ".payload.deprecatedsecuritydefinitionmessage.startdate"] = (static_cast<std::uint32_t>(message->start_date.get()) != 0x0U ? canonical::number(message->start_date.get()) : canonical::absent());
             values[entry + ".payload.deprecatedsecuritydefinitionmessage.enddate"] = (static_cast<std::uint32_t>(message->end_date.get()) != 0x0U ? canonical::number(message->end_date.get()) : canonical::absent());
             values[entry + ".payload.deprecatedsecuritydefinitionmessage.settltype"] = (static_cast<std::uint16_t>(message->settl_type.get()) != 0x0FFFFU ? canonical::number(message->settl_type.get()) : canonical::absent());
             values[entry + ".payload.deprecatedsecuritydefinitionmessage.settldate"] = (static_cast<std::uint32_t>(message->settl_date.get()) != 0x0U ? canonical::number(message->settl_date.get()) : canonical::absent());
             values[entry + ".payload.deprecatedsecuritydefinitionmessage.dateddate"] = (static_cast<std::uint32_t>(message->dated_date.get()) != 0x0U ? canonical::number(message->dated_date.get()) : canonical::absent());
+            values[entry + ".payload.deprecatedsecuritydefinitionmessage.isinnumber"] = canonical::opened(std::string(message->isin_number.get()), '\0', true, canonical::text(std::string(message->isin_number.get()), '\0', false));
             values[entry + ".payload.deprecatedsecuritydefinitionmessage.asset"] = canonical::text(std::string(message->asset.get()), '\0', false);
             values[entry + ".payload.deprecatedsecuritydefinitionmessage.cficode"] = canonical::text(std::string(message->cfi_code.get()), '\0', false);
             values[entry + ".payload.deprecatedsecuritydefinitionmessage.maturitymonthyear.year"] = (static_cast<std::uint16_t>(message->maturity_month_year.year.get()) != 0x0U ? canonical::number(message->maturity_month_year.year.get()) : canonical::absent());
@@ -144,6 +146,9 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.deprecatedsecuritydefinitionmessage.contractsettlmonth.day"] = (static_cast<std::uint8_t>(message->contract_settl_month.day.get()) != 0x0U ? canonical::number(message->contract_settl_month.day.get()) : canonical::absent());
             values[entry + ".payload.deprecatedsecuritydefinitionmessage.contractsettlmonth.week"] = (static_cast<std::uint8_t>(message->contract_settl_month.week.get()) != 0x0U ? canonical::number(message->contract_settl_month.week.get()) : canonical::absent());
             values[entry + ".payload.deprecatedsecuritydefinitionmessage.currency"] = canonical::text(std::string(message->currency.get()), '\0', false);
+            values[entry + ".payload.deprecatedsecuritydefinitionmessage.strikecurrency"] = canonical::opened(std::string(message->strike_currency.get()), '\0', true, canonical::text(std::string(message->strike_currency.get()), '\0', false));
+            values[entry + ".payload.deprecatedsecuritydefinitionmessage.settlcurrency"] = canonical::opened(std::string(message->settl_currency.get()), '\0', true, canonical::text(std::string(message->settl_currency.get()), '\0', false));
+            values[entry + ".payload.deprecatedsecuritydefinitionmessage.securitystrategytype"] = canonical::opened(std::string(message->security_strategy_type.get()), '\0', true, canonical::text(std::string(message->security_strategy_type.get()), '\0', false));
             values[entry + ".payload.deprecatedsecuritydefinitionmessage.lottype"] = (static_cast<std::uint8_t>(message->lot_type.get()) != 0x0FFU ? canonical::number(message->lot_type.get()) : canonical::absent());
             values[entry + ".payload.deprecatedsecuritydefinitionmessage.ticksizedenominator"] = (static_cast<std::uint8_t>(message->tick_size_denominator.get()) != 0x0FFU ? canonical::number(message->tick_size_denominator.get()) : canonical::absent());
             values[entry + ".payload.deprecatedsecuritydefinitionmessage.product"] = canonical::number(message->product.get());
@@ -183,11 +188,13 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.securitydefinitionmessage.corporateactioneventid"] = (static_cast<std::uint32_t>(message->corporate_action_event_id.get()) != 0x0U ? canonical::number(message->corporate_action_event_id.get()) : canonical::absent());
             values[entry + ".payload.securitydefinitionmessage.issuedate"] = canonical::number(message->issue_date.get());
             values[entry + ".payload.securitydefinitionmessage.maturitydate"] = (static_cast<std::uint32_t>(message->maturity_date.get()) != 0x0U ? canonical::number(message->maturity_date.get()) : canonical::absent());
+            values[entry + ".payload.securitydefinitionmessage.countryofissue"] = canonical::opened(std::string(message->country_of_issue.get()), '\0', true, canonical::text(std::string(message->country_of_issue.get()), '\0', false));
             values[entry + ".payload.securitydefinitionmessage.startdate"] = (static_cast<std::uint32_t>(message->start_date.get()) != 0x0U ? canonical::number(message->start_date.get()) : canonical::absent());
             values[entry + ".payload.securitydefinitionmessage.enddate"] = (static_cast<std::uint32_t>(message->end_date.get()) != 0x0U ? canonical::number(message->end_date.get()) : canonical::absent());
             values[entry + ".payload.securitydefinitionmessage.settltype"] = (static_cast<std::uint16_t>(message->settl_type.get()) != 0x0FFFFU ? canonical::number(message->settl_type.get()) : canonical::absent());
             values[entry + ".payload.securitydefinitionmessage.settldate"] = (static_cast<std::uint32_t>(message->settl_date.get()) != 0x0U ? canonical::number(message->settl_date.get()) : canonical::absent());
             values[entry + ".payload.securitydefinitionmessage.dateddate"] = (static_cast<std::uint32_t>(message->dated_date.get()) != 0x0U ? canonical::number(message->dated_date.get()) : canonical::absent());
+            values[entry + ".payload.securitydefinitionmessage.isinnumber"] = canonical::opened(std::string(message->isin_number.get()), '\0', true, canonical::text(std::string(message->isin_number.get()), '\0', false));
             values[entry + ".payload.securitydefinitionmessage.asset"] = canonical::text(std::string(message->asset.get()), '\0', false);
             values[entry + ".payload.securitydefinitionmessage.cficode"] = canonical::text(std::string(message->cfi_code.get()), '\0', false);
             values[entry + ".payload.securitydefinitionmessage.maturitymonthyear.year"] = (static_cast<std::uint16_t>(message->maturity_month_year.year.get()) != 0x0U ? canonical::number(message->maturity_month_year.year.get()) : canonical::absent());
@@ -199,6 +206,9 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.securitydefinitionmessage.contractsettlmonth.day"] = (static_cast<std::uint8_t>(message->contract_settl_month.day.get()) != 0x0U ? canonical::number(message->contract_settl_month.day.get()) : canonical::absent());
             values[entry + ".payload.securitydefinitionmessage.contractsettlmonth.week"] = (static_cast<std::uint8_t>(message->contract_settl_month.week.get()) != 0x0U ? canonical::number(message->contract_settl_month.week.get()) : canonical::absent());
             values[entry + ".payload.securitydefinitionmessage.currency"] = canonical::text(std::string(message->currency.get()), '\0', false);
+            values[entry + ".payload.securitydefinitionmessage.strikecurrency"] = canonical::opened(std::string(message->strike_currency.get()), '\0', true, canonical::text(std::string(message->strike_currency.get()), '\0', false));
+            values[entry + ".payload.securitydefinitionmessage.settlcurrency"] = canonical::opened(std::string(message->settl_currency.get()), '\0', true, canonical::text(std::string(message->settl_currency.get()), '\0', false));
+            values[entry + ".payload.securitydefinitionmessage.securitystrategytype"] = canonical::opened(std::string(message->security_strategy_type.get()), '\0', true, canonical::text(std::string(message->security_strategy_type.get()), '\0', false));
             values[entry + ".payload.securitydefinitionmessage.lottype"] = (static_cast<std::uint8_t>(message->lot_type.get()) != 0x0FFU ? canonical::number(message->lot_type.get()) : canonical::absent());
             values[entry + ".payload.securitydefinitionmessage.ticksizedenominator"] = (static_cast<std::uint8_t>(message->tick_size_denominator.get()) != 0x0FFU ? canonical::number(message->tick_size_denominator.get()) : canonical::absent());
             values[entry + ".payload.securitydefinitionmessage.product"] = canonical::number(message->product.get());
@@ -224,6 +234,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.news5message.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message->match_event_indicator.RecoveryMsg()));
             values[entry + ".payload.news5message.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message->match_event_indicator.EndOfEvent()));
             values[entry + ".payload.news5message.newssource"] = canonical::number(message->news_source.get());
+            values[entry + ".payload.news5message.languagecode"] = canonical::opened(std::string(message->language_code.get()), '\0', true, canonical::text(std::string(message->language_code.get()), '\0', false));
             values[entry + ".payload.news5message.partcount"] = canonical::number(message->part_count.get());
             values[entry + ".payload.news5message.partnumber"] = canonical::number(message->part_number.get());
             values[entry + ".payload.news5message.newsid"] = (static_cast<std::uint64_t>(message->news_id.get()) != 0x0ULL ? canonical::number(message->news_id.get()) : canonical::absent());
@@ -675,6 +686,7 @@ int check(const char* name, const char* capture, const char* expected) {
 int main() {
     std::printf("== B3.B3Derivatives.BinaryUmdf.Sbe.v1.8 (modern values)\n");
     int failures = 0;
+    failures += check("SecurityDefinitionMessage", "B3/B3Derivatives.BinaryUmdf.Sbe.v1.8/SecurityDefinitionMessage.pcap", "b3/b3derivatives/binaryumdf/sbe/v1.8/SecurityDefinitionMessage.values");
     failures += check("SequenceMessage", "B3/B3Derivatives.BinaryUmdf.Sbe.v1.8/SequenceMessage.pcap", "b3/b3derivatives/binaryumdf/sbe/v1.8/SequenceMessage.values");
     return failures == 0 ? 0 : 1;
 }

@@ -587,6 +587,112 @@ struct Reader {
     void operator()(const protocol::application_message&) {
         values[entry + ".payload"] = "udppacket.machmessage.payload.applicationmessage";
     }
+
+    void operator()(const protocol::application_message_section_1& section) {
+        if constexpr (requires { section.template get<protocol::message_type>(); }) { values[entry + ".payload.applicationmessage.messagetype"] = canonical::number(section.template get<protocol::message_type>().value()); }
+    }
+
+    void operator()(const protocol::system_time_message& message) {
+        values[entry + ".payload.applicationmessage.data"] = "udppacket.machmessage.payload.applicationmessage.data.systemtimemessage";
+        if constexpr (requires { message.template get<protocol::seconds>(); }) { values[entry + ".payload.applicationmessage.data.systemtimemessage.seconds"] = canonical::number(message.template get<protocol::seconds>().value()); }
+    }
+
+    void operator()(const protocol::symbol_update_message& message) {
+        values[entry + ".payload.applicationmessage.data"] = "udppacket.machmessage.payload.applicationmessage.data.symbolupdatemessage";
+        if constexpr (requires { message.template get<protocol::nanoseconds>(); }) { values[entry + ".payload.applicationmessage.data.symbolupdatemessage.nanoseconds"] = canonical::number(message.template get<protocol::nanoseconds>().value()); }
+        if constexpr (requires { message.template get<protocol::symbol_id>(); }) { values[entry + ".payload.applicationmessage.data.symbolupdatemessage.symbolid"] = canonical::number(message.template get<protocol::symbol_id>().value()); }
+        if constexpr (requires { message.template get<protocol::ticker_symbol>(); }) { values[entry + ".payload.applicationmessage.data.symbolupdatemessage.tickersymbol"] = canonical::text(std::string(message.template get<protocol::ticker_symbol>().value()), ' ', false); }
+        if constexpr (requires { message.template get<protocol::test_security_indicator>(); }) { values[entry + ".payload.applicationmessage.data.symbolupdatemessage.testsecurityindicator"] = canonical::text(canonical::character(message.template get<protocol::test_security_indicator>().value()), ' ', false); }
+        if constexpr (requires { message.template get<protocol::lot_size>(); }) { values[entry + ".payload.applicationmessage.data.symbolupdatemessage.lotsize"] = canonical::number(message.template get<protocol::lot_size>().value()); }
+        if constexpr (requires { message.template get<protocol::opening_time>(); }) { values[entry + ".payload.applicationmessage.data.symbolupdatemessage.openingtime"] = canonical::text(std::string(message.template get<protocol::opening_time>().value()), ' ', false); }
+        if constexpr (requires { message.template get<protocol::closing_time>(); }) { values[entry + ".payload.applicationmessage.data.symbolupdatemessage.closingtime"] = canonical::text(std::string(message.template get<protocol::closing_time>().value()), ' ', false); }
+        if constexpr (requires { message.template get<protocol::primary_market_code>(); }) { values[entry + ".payload.applicationmessage.data.symbolupdatemessage.primarymarketcode"] = canonical::text(canonical::character(message.template get<protocol::primary_market_code>().value()), ' ', false); }
+    }
+
+    void operator()(const protocol::system_state_message& message) {
+        values[entry + ".payload.applicationmessage.data"] = "udppacket.machmessage.payload.applicationmessage.data.systemstatemessage";
+        if constexpr (requires { message.template get<protocol::nanoseconds>(); }) { values[entry + ".payload.applicationmessage.data.systemstatemessage.nanoseconds"] = canonical::number(message.template get<protocol::nanoseconds>().value()); }
+        if constexpr (requires { message.template get<protocol::do_m_version>(); }) { values[entry + ".payload.applicationmessage.data.systemstatemessage.domversion"] = canonical::text(std::string(message.template get<protocol::do_m_version>().value()), ' ', false); }
+        if constexpr (requires { message.template get<protocol::session_id>(); }) { values[entry + ".payload.applicationmessage.data.systemstatemessage.sessionid"] = canonical::number(message.template get<protocol::session_id>().value()); }
+        if constexpr (requires { message.template get<protocol::system_status>(); }) { values[entry + ".payload.applicationmessage.data.systemstatemessage.systemstatus"] = canonical::text(canonical::character(message.template get<protocol::system_status>().value()), ' ', false); }
+    }
+
+    void operator()(const protocol::security_trading_status_notification_message& message) {
+        values[entry + ".payload.applicationmessage.data"] = "udppacket.machmessage.payload.applicationmessage.data.securitytradingstatusnotificationmessage";
+        if constexpr (requires { message.template get<protocol::nanoseconds>(); }) { values[entry + ".payload.applicationmessage.data.securitytradingstatusnotificationmessage.nanoseconds"] = canonical::number(message.template get<protocol::nanoseconds>().value()); }
+        if constexpr (requires { message.template get<protocol::symbol_id>(); }) { values[entry + ".payload.applicationmessage.data.securitytradingstatusnotificationmessage.symbolid"] = canonical::number(message.template get<protocol::symbol_id>().value()); }
+        if constexpr (requires { message.template get<protocol::trading_status>(); }) { values[entry + ".payload.applicationmessage.data.securitytradingstatusnotificationmessage.tradingstatus"] = canonical::number(message.template get<protocol::trading_status>().value()); }
+        if constexpr (requires { message.template get<protocol::market_state>(); }) { values[entry + ".payload.applicationmessage.data.securitytradingstatusnotificationmessage.marketstate"] = canonical::number(message.template get<protocol::market_state>().value()); }
+        if constexpr (requires { message.template get<protocol::short_sale_restriction>(); }) { values[entry + ".payload.applicationmessage.data.securitytradingstatusnotificationmessage.shortsalerestriction"] = canonical::text(canonical::character(message.template get<protocol::short_sale_restriction>().value()), ' ', false); }
+    }
+
+    void operator()(const protocol::symbol_clear_message& message) {
+        values[entry + ".payload.applicationmessage.data"] = "udppacket.machmessage.payload.applicationmessage.data.symbolclearmessage";
+        if constexpr (requires { message.template get<protocol::nanoseconds>(); }) { values[entry + ".payload.applicationmessage.data.symbolclearmessage.nanoseconds"] = canonical::number(message.template get<protocol::nanoseconds>().value()); }
+        if constexpr (requires { message.template get<protocol::symbol_id>(); }) { values[entry + ".payload.applicationmessage.data.symbolclearmessage.symbolid"] = canonical::number(message.template get<protocol::symbol_id>().value()); }
+    }
+
+    void operator()(const protocol::add_order_message& message) {
+        values[entry + ".payload.applicationmessage.data"] = "udppacket.machmessage.payload.applicationmessage.data.addordermessage";
+        if constexpr (requires { message.template get<protocol::nanoseconds>(); }) { values[entry + ".payload.applicationmessage.data.addordermessage.nanoseconds"] = canonical::number(message.template get<protocol::nanoseconds>().value()); }
+        if constexpr (requires { message.template get<protocol::symbol_id>(); }) { values[entry + ".payload.applicationmessage.data.addordermessage.symbolid"] = canonical::number(message.template get<protocol::symbol_id>().value()); }
+        if constexpr (requires { message.template get<protocol::order_id>(); }) { values[entry + ".payload.applicationmessage.data.addordermessage.orderid"] = canonical::number(message.template get<protocol::order_id>().value()); }
+        if constexpr (requires { message.template get<protocol::order_side>(); }) { values[entry + ".payload.applicationmessage.data.addordermessage.orderside"] = canonical::text(canonical::character(message.template get<protocol::order_side>().value()), ' ', false); }
+        if constexpr (requires { message.template get<protocol::price>(); }) { values[entry + ".payload.applicationmessage.data.addordermessage.price"] = canonical::scaled(message.template get<protocol::price>().value(), -6); }
+        if constexpr (requires { message.template get<protocol::size_type>(); }) { values[entry + ".payload.applicationmessage.data.addordermessage.size"] = canonical::number(message.template get<protocol::size_type>().value()); }
+        if constexpr (requires { message.template get<protocol::attributable_id>(); }) { values[entry + ".payload.applicationmessage.data.addordermessage.attributableid"] = canonical::opened(std::string(message.template get<protocol::attributable_id>().value()), ' ', true, canonical::text(std::string(message.template get<protocol::attributable_id>().value()), ' ', false)); }
+    }
+
+    void operator()(const protocol::modify_order_message& message) {
+        values[entry + ".payload.applicationmessage.data"] = "udppacket.machmessage.payload.applicationmessage.data.modifyordermessage";
+        if constexpr (requires { message.template get<protocol::nanoseconds>(); }) { values[entry + ".payload.applicationmessage.data.modifyordermessage.nanoseconds"] = canonical::number(message.template get<protocol::nanoseconds>().value()); }
+        if constexpr (requires { message.template get<protocol::symbol_id>(); }) { values[entry + ".payload.applicationmessage.data.modifyordermessage.symbolid"] = canonical::number(message.template get<protocol::symbol_id>().value()); }
+        if constexpr (requires { message.template get<protocol::order_id>(); }) { values[entry + ".payload.applicationmessage.data.modifyordermessage.orderid"] = canonical::number(message.template get<protocol::order_id>().value()); }
+        if constexpr (requires { message.template get<protocol::price>(); }) { values[entry + ".payload.applicationmessage.data.modifyordermessage.price"] = canonical::scaled(message.template get<protocol::price>().value(), -6); }
+        if constexpr (requires { message.template get<protocol::size_type>(); }) { values[entry + ".payload.applicationmessage.data.modifyordermessage.size"] = canonical::number(message.template get<protocol::size_type>().value()); }
+        if constexpr (requires { message.template get<protocol::modify_order_flags>(); }) { values[entry + ".payload.applicationmessage.data.modifyordermessage.modifyorderflags.orderposition"] = canonical::number(static_cast<std::uint64_t>(message.template get<protocol::modify_order_flags>().template get<protocol::order_position>())); }
+    }
+
+    void operator()(const protocol::delete_order_message& message) {
+        values[entry + ".payload.applicationmessage.data"] = "udppacket.machmessage.payload.applicationmessage.data.deleteordermessage";
+        if constexpr (requires { message.template get<protocol::nanoseconds>(); }) { values[entry + ".payload.applicationmessage.data.deleteordermessage.nanoseconds"] = canonical::number(message.template get<protocol::nanoseconds>().value()); }
+        if constexpr (requires { message.template get<protocol::symbol_id>(); }) { values[entry + ".payload.applicationmessage.data.deleteordermessage.symbolid"] = canonical::number(message.template get<protocol::symbol_id>().value()); }
+        if constexpr (requires { message.template get<protocol::order_id>(); }) { values[entry + ".payload.applicationmessage.data.deleteordermessage.orderid"] = canonical::number(message.template get<protocol::order_id>().value()); }
+    }
+
+    void operator()(const protocol::order_execution_message& message) {
+        values[entry + ".payload.applicationmessage.data"] = "udppacket.machmessage.payload.applicationmessage.data.orderexecutionmessage";
+        if constexpr (requires { message.template get<protocol::nanoseconds>(); }) { values[entry + ".payload.applicationmessage.data.orderexecutionmessage.nanoseconds"] = canonical::number(message.template get<protocol::nanoseconds>().value()); }
+        if constexpr (requires { message.template get<protocol::symbol_id>(); }) { values[entry + ".payload.applicationmessage.data.orderexecutionmessage.symbolid"] = canonical::number(message.template get<protocol::symbol_id>().value()); }
+        if constexpr (requires { message.template get<protocol::order_id>(); }) { values[entry + ".payload.applicationmessage.data.orderexecutionmessage.orderid"] = canonical::number(message.template get<protocol::order_id>().value()); }
+        if constexpr (requires { message.template get<protocol::trade_id>(); }) { values[entry + ".payload.applicationmessage.data.orderexecutionmessage.tradeid"] = canonical::number(message.template get<protocol::trade_id>().value()); }
+        if constexpr (requires { message.template get<protocol::price>(); }) { values[entry + ".payload.applicationmessage.data.orderexecutionmessage.price"] = canonical::scaled(message.template get<protocol::price>().value(), -6); }
+        if constexpr (requires { message.template get<protocol::size_type>(); }) { values[entry + ".payload.applicationmessage.data.orderexecutionmessage.size"] = canonical::number(message.template get<protocol::size_type>().value()); }
+        if constexpr (requires { message.template get<protocol::order_execution_flags>(); }) { values[entry + ".payload.applicationmessage.data.orderexecutionmessage.orderexecutionflags.sipreporting"] = canonical::number(static_cast<std::uint64_t>(message.template get<protocol::order_execution_flags>().template get<protocol::sip_reporting>())); }
+        if constexpr (requires { message.template get<protocol::order_execution_flags>(); }) { values[entry + ".payload.applicationmessage.data.orderexecutionmessage.orderexecutionflags.tradedagainstretail"] = canonical::number(static_cast<std::uint64_t>(message.template get<protocol::order_execution_flags>().template get<protocol::traded_against_retail>())); }
+    }
+
+    void operator()(const protocol::trade_message& message) {
+        values[entry + ".payload.applicationmessage.data"] = "udppacket.machmessage.payload.applicationmessage.data.trademessage";
+        if constexpr (requires { message.template get<protocol::nanoseconds>(); }) { values[entry + ".payload.applicationmessage.data.trademessage.nanoseconds"] = canonical::number(message.template get<protocol::nanoseconds>().value()); }
+        if constexpr (requires { message.template get<protocol::symbol_id>(); }) { values[entry + ".payload.applicationmessage.data.trademessage.symbolid"] = canonical::number(message.template get<protocol::symbol_id>().value()); }
+        if constexpr (requires { message.template get<protocol::trade_id>(); }) { values[entry + ".payload.applicationmessage.data.trademessage.tradeid"] = canonical::number(message.template get<protocol::trade_id>().value()); }
+        if constexpr (requires { message.template get<protocol::correction_number>(); }) { values[entry + ".payload.applicationmessage.data.trademessage.correctionnumber"] = canonical::number(message.template get<protocol::correction_number>().value()); }
+        if constexpr (requires { message.template get<protocol::price>(); }) { values[entry + ".payload.applicationmessage.data.trademessage.price"] = canonical::scaled(message.template get<protocol::price>().value(), -6); }
+        if constexpr (requires { message.template get<protocol::size_type>(); }) { values[entry + ".payload.applicationmessage.data.trademessage.size"] = canonical::number(message.template get<protocol::size_type>().value()); }
+        if constexpr (requires { message.template get<protocol::trade_flags>(); }) { values[entry + ".payload.applicationmessage.data.trademessage.tradeflags.sipreporting"] = canonical::number(static_cast<std::uint64_t>(message.template get<protocol::trade_flags>().template get<protocol::sip_reporting>())); }
+        if constexpr (requires { message.template get<protocol::trade_flags>(); }) { values[entry + ".payload.applicationmessage.data.trademessage.tradeflags.retailtradeindicator"] = canonical::number(static_cast<std::uint64_t>(message.template get<protocol::trade_flags>().template get<protocol::retail_trade_indicator>())); }
+    }
+
+    void operator()(const protocol::trade_cancel_message& message) {
+        values[entry + ".payload.applicationmessage.data"] = "udppacket.machmessage.payload.applicationmessage.data.tradecancelmessage";
+        if constexpr (requires { message.template get<protocol::nanoseconds>(); }) { values[entry + ".payload.applicationmessage.data.tradecancelmessage.nanoseconds"] = canonical::number(message.template get<protocol::nanoseconds>().value()); }
+        if constexpr (requires { message.template get<protocol::symbol_id>(); }) { values[entry + ".payload.applicationmessage.data.tradecancelmessage.symbolid"] = canonical::number(message.template get<protocol::symbol_id>().value()); }
+        if constexpr (requires { message.template get<protocol::trade_id>(); }) { values[entry + ".payload.applicationmessage.data.tradecancelmessage.tradeid"] = canonical::number(message.template get<protocol::trade_id>().value()); }
+        if constexpr (requires { message.template get<protocol::correction_number>(); }) { values[entry + ".payload.applicationmessage.data.tradecancelmessage.correctionnumber"] = canonical::number(message.template get<protocol::correction_number>().value()); }
+        if constexpr (requires { message.template get<protocol::price>(); }) { values[entry + ".payload.applicationmessage.data.tradecancelmessage.price"] = canonical::scaled(message.template get<protocol::price>().value(), -6); }
+        if constexpr (requires { message.template get<protocol::size_type>(); }) { values[entry + ".payload.applicationmessage.data.tradecancelmessage.size"] = canonical::number(message.template get<protocol::size_type>().value()); }
+    }
 };
 
 // The values the Tmp reading reads from one datagram, by indexed address. A datagram it cannot read

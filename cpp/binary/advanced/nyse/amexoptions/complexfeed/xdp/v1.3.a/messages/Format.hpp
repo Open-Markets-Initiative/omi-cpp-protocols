@@ -14,7 +14,9 @@
 #include "ComplexSymbolDefinitionMessage.hpp"
 #include "StreamIdMessage.hpp"
 #include "SequenceNumberResetMessage.hpp"
-#include "../json/messages/complex_symbol_definition_message_json.hpp"
+#include "../structs/PacketHeader.hpp"
+#include "../structs/MessageHeader.hpp"
+#include "../structs/SendTime.hpp"
 
 namespace nyse::amexoptions::complexfeed::xdp::v1_3_a {
 
@@ -148,7 +150,6 @@ inline std::ostream& operator<<(std::ostream& os, const complex_symbol_definitio
        << ",system_id=" << static_cast<unsigned>(msg.fields.system_id.get().value())
        << ",stream_id=" << msg.fields.stream_id.get().value()
        << ",no_of_legs=" << msg.fields.no_of_legs.get().value()
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }

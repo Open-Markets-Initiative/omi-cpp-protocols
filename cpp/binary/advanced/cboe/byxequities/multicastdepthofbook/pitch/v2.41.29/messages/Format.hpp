@@ -25,6 +25,8 @@
 #include "AuctionUpdateMessage.hpp"
 #include "AuctionSummaryMessage.hpp"
 #include "RetailPriceImprovementMessage.hpp"
+#include "../structs/PacketHeader.hpp"
+#include "../structs/MessageHeader.hpp"
 
 namespace cboe::byxequities::multicastdepthofbook::pitch::v2_41_29 {
 

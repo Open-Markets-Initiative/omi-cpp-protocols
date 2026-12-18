@@ -22,29 +22,29 @@ The extractor and the tests under `tests/binary/modern/` are written against the
 
 | Parser | Protocol Count | Generated Lines |
 | --- | --- | --- |
-| Modern | 102 | 459,542 |
+| Modern | 102 | 460,797 |
 
 | Organization | Protocol Count | Generated Lines |
 | --- | --- | --- |
-| Asx | 1 | 5,204 |
-| B3 | 10 | 88,253 |
-| Bse | 1 | 3,633 |
-| Cboe | 10 | 31,149 |
+| Asx | 1 | 5,244 |
+| B3 | 10 | 88,247 |
+| Bse | 1 | 3,696 |
+| Cboe | 10 | 31,376 |
 | CixAts | 1 | 1,776 |
-| Cme | 4 | 50,096 |
-| Databento | 3 | 22,051 |
-| Eurex | 4 | 21,641 |
-| Iex | 10 | 22,497 |
-| Jnx | 3 | 7,941 |
-| Jpx | 2 | 5,846 |
-| Lseg | 2 | 6,344 |
+| Cme | 4 | 50,117 |
+| Databento | 3 | 22,195 |
+| Eurex | 4 | 21,935 |
+| Iex | 10 | 22,507 |
+| Jnx | 3 | 7,987 |
+| Jpx | 2 | 5,790 |
+| Lseg | 2 | 6,260 |
 | Memx | 1 | 1,821 |
-| Miax | 4 | 12,733 |
-| Nasdaq | 13 | 52,730 |
-| Nyse | 23 | 77,500 |
-| OtcMarkets | 1 | 4,292 |
-| Siac | 7 | 36,844 |
-| Tmx | 2 | 7,191 |
+| Miax | 4 | 12,817 |
+| Nasdaq | 13 | 52,935 |
+| Nyse | 23 | 77,596 |
+| OtcMarkets | 1 | 4,298 |
+| Siac | 7 | 36,970 |
+| Tmx | 2 | 7,230 |
 
 ## Protocols (102)
 

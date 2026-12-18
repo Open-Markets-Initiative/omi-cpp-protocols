@@ -39,7 +39,7 @@ struct mass_instrument_state_change {
         fbe_eobi::last_fragment last_fragment;
         fbe_eobi::no_related_sym no_related_sym;
         fbe_eobi::pad6 pad6;
-        fbe_eobi::sec_mass_stat_grp_comp sec_mass_stat_grp_comp;
+        fbe_eobi::sec_mass_stat_grp_comp sec_mass_stat_grp_comp[24];
     };
 
     fbe_eobi::message_header_comp header = {std::uint16_t(sizeof(fbe_eobi::message_header_comp) + sizeof(fields_type)), template_id::enum_type::mass_instrument_state_change, {}};
@@ -72,8 +72,8 @@ static_assert(offsetof(mass_instrument_state_change::fields_type, last_fragment)
 static_assert(offsetof(mass_instrument_state_change::fields_type, no_related_sym) == 17, "unexpected offset of mass_instrument_state_change::fields_type::no_related_sym");
 static_assert(offsetof(mass_instrument_state_change::fields_type, pad6) == 18, "unexpected offset of mass_instrument_state_change::fields_type::pad6");
 static_assert(offsetof(mass_instrument_state_change::fields_type, sec_mass_stat_grp_comp) == 24, "unexpected offset of mass_instrument_state_change::fields_type::sec_mass_stat_grp_comp");
-static_assert(sizeof(mass_instrument_state_change::fields_type) == 56, "unexpected sizeof mass_instrument_state_change::fields_type");
-static_assert(sizeof(mass_instrument_state_change) == sizeof(fbe_eobi::message_header_comp) + 56, "unexpected sizeof mass_instrument_state_change");
+static_assert(sizeof(mass_instrument_state_change::fields_type) == 792, "unexpected sizeof mass_instrument_state_change::fields_type");
+static_assert(sizeof(mass_instrument_state_change) == sizeof(fbe_eobi::message_header_comp) + 792, "unexpected sizeof mass_instrument_state_change");
 
 #pragma pack(pop)
 }

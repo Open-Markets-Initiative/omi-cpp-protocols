@@ -309,6 +309,7 @@ namespace {
 struct Reader {
     std::uint64_t checksum = 0;
     std::size_t index = 0;
+    std::size_t leg_information_index = 0;
 
     // a type this test prints no values of
     template <typename T>
@@ -322,6 +323,7 @@ struct Reader {
 
     void operator()(const protocol::message_header& header) {
         checksum += index++;
+        leg_information_index = 0;
         if constexpr (requires { header.template get<protocol::message_length>(); }) { checksum += bench::digest(header.template get<protocol::message_length>().value()); }
         if constexpr (requires { header.template get<protocol::message_type>(); }) { checksum += bench::digest(header.template get<protocol::message_type>().value()); }
     }
@@ -407,6 +409,29 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::low>(); }) { checksum += bench::digest(message.template get<protocol::low>().value()); }
         if constexpr (requires { message.template get<protocol::first>(); }) { checksum += bench::digest(message.template get<protocol::first>().value()); }
         if constexpr (requires { message.template get<protocol::trade_condition>(); }) { checksum += bench::digest(message.template get<protocol::trade_condition>().value()); }
+    }
+
+    void operator()(const protocol::complex_strategy_directory_message_section_1& section) {
+        if constexpr (requires { section.template get<protocol::timestamp>(); }) { checksum += bench::digest(section.template get<protocol::timestamp>().value()); }
+        if constexpr (requires { section.template get<protocol::strategy_id>(); }) { checksum += bench::digest(section.template get<protocol::strategy_id>().value()); }
+        if constexpr (requires { section.template get<protocol::strategy_type>(); }) { checksum += bench::digest(section.template get<protocol::strategy_type>().value()); }
+        if constexpr (requires { section.template get<protocol::source>(); }) { checksum += bench::digest(section.template get<protocol::source>().value()); }
+        if constexpr (requires { section.template get<protocol::underlying_symbol>(); }) { checksum += bench::digest(section.template get<protocol::underlying_symbol>().value()); }
+        if constexpr (requires { section.template get<protocol::number_of_legs>(); }) { checksum += bench::digest(section.template get<protocol::number_of_legs>().value()); }
+    }
+
+    void operator()(const protocol::leg_information& read) {
+        checksum += leg_information_index++;
+        if constexpr (requires { read.template get<protocol::option_id>(); }) { checksum += bench::digest(read.template get<protocol::option_id>().value()); }
+        if constexpr (requires { read.template get<protocol::security_symbol>(); }) { checksum += bench::digest(read.template get<protocol::security_symbol>().value()); }
+        if constexpr (requires { read.template get<protocol::leg_id>(); }) { checksum += bench::digest(read.template get<protocol::leg_id>().value()); }
+        if constexpr (requires { read.template get<protocol::expiration_year>(); }) { checksum += bench::digest(read.template get<protocol::expiration_year>().value()); }
+        if constexpr (requires { read.template get<protocol::expiration_month>(); }) { checksum += bench::digest(read.template get<protocol::expiration_month>().value()); }
+        if constexpr (requires { read.template get<protocol::expiration_day>(); }) { checksum += bench::digest(read.template get<protocol::expiration_day>().value()); }
+        if constexpr (requires { read.template get<protocol::explicit_strike_price>(); }) { checksum += bench::digest(read.template get<protocol::explicit_strike_price>().value()); }
+        if constexpr (requires { read.template get<protocol::option_type>(); }) { checksum += bench::digest(read.template get<protocol::option_type>().value()); }
+        if constexpr (requires { read.template get<protocol::side>(); }) { checksum += bench::digest(read.template get<protocol::side>().value()); }
+        if constexpr (requires { read.template get<protocol::leg_ratio>(); }) { checksum += bench::digest(read.template get<protocol::leg_ratio>().value()); }
     }
 };
 

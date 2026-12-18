@@ -7,7 +7,7 @@
 
 namespace jnx::jnxequities::pts::itch::v1_7 {
 
-UdpPayloadOrderAddedWithAttributesMessage::UdpPayloadOrderAddedWithAttributesMessage(std::chrono::nanoseconds nanoseconds, std::uint64_t order_number, BuySellIndicator buy_sell_indicator, std::uint32_t quantity, std::uint32_t orderbook_id, const std::string& group, Decimal price, const std::string& attribution, OrderType order_type)
+UdpPayloadOrderAddedWithAttributesMessage::UdpPayloadOrderAddedWithAttributesMessage(std::chrono::nanoseconds nanoseconds, std::uint64_t order_number, BuySellIndicator buy_sell_indicator, std::uint32_t quantity, std::uint32_t orderbook_id, const std::string& group, std::optional<Decimal> price, const std::string& attribution, OrderType order_type)
   : nanoseconds_(nanoseconds), order_number_(order_number), buy_sell_indicator_(buy_sell_indicator), quantity_(quantity), orderbook_id_(orderbook_id), group_(group), price_(price), attribution_(attribution), order_type_(order_type) {}
 
 std::chrono::nanoseconds UdpPayloadOrderAddedWithAttributesMessage::nanoseconds() const { return nanoseconds_; }
@@ -29,8 +29,8 @@ const std::string& UdpPayloadOrderAddedWithAttributesMessage::group() const { re
 std::string& UdpPayloadOrderAddedWithAttributesMessage::group() { return group_; }
 void UdpPayloadOrderAddedWithAttributesMessage::set_group(const std::string& value) { group_ = value; }
 
-Decimal UdpPayloadOrderAddedWithAttributesMessage::price() const { return price_; }
-void UdpPayloadOrderAddedWithAttributesMessage::set_price(Decimal value) { price_ = value; }
+std::optional<Decimal> UdpPayloadOrderAddedWithAttributesMessage::price() const { return price_; }
+void UdpPayloadOrderAddedWithAttributesMessage::set_price(std::optional<Decimal> value) { price_ = value; }
 
 const std::string& UdpPayloadOrderAddedWithAttributesMessage::attribution() const { return attribution_; }
 std::string& UdpPayloadOrderAddedWithAttributesMessage::attribution() { return attribution_; }
@@ -65,7 +65,7 @@ std::size_t UdpPayloadOrderAddedWithAttributesMessage::decode(const std::byte* d
     group_ = wire::read_text(data + offset, 4, ' ');
     offset += 4;
 
-    price_ = Decimal(static_cast<std::int64_t>(wire::read_u32_be(data + offset)), -1);
+    price_ = wire::nullable_decimal(wire::read_u32_be(data + offset), static_cast<std::uint32_t>(2147483647ULL), -1);
     offset += 4;
 
     attribution_ = wire::read_text(data + offset, 4, ' ');
@@ -99,7 +99,7 @@ std::size_t UdpPayloadOrderAddedWithAttributesMessage::encode(std::byte* data, s
     wire::write_text(data + offset, 4, ' ', group_);
     offset += 4;
 
-    wire::write_u32_be(data + offset, static_cast<std::uint32_t>(price_.mantissa()));
+    wire::write_u32_be(data + offset, price_ ? static_cast<std::uint32_t>(price_->mantissa()) : static_cast<std::uint32_t>(2147483647ULL));
     offset += 4;
 
     wire::write_text(data + offset, 4, ' ', attribution_);
@@ -138,7 +138,7 @@ void UdpPayloadOrderAddedWithAttributesMessage::print(std::ostream& out) const {
     out << ", group=";
     print::text(out, group_);
     out << ", price=";
-    out << price_;
+    print::optional(out, price_);
     out << ", attribution=";
     print::text(out, attribution_);
     out << ", order_type=";

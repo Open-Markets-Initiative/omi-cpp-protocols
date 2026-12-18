@@ -2153,7 +2153,7 @@ static_assert(sizeof(bundle_leg) == bundle_leg::size, "bundle_leg lies over its 
 // Bundles Symbol Directory: The Bundles Symbol Directory is a specialised reference data message used for defining combinations with legs greater than 6, specifically Bundle products with legs of 8, 12, 16 or 20 legs
 struct bundles_symbol_directory {
     static constexpr std::string_view name = "Bundles Symbol Directory";
-    static constexpr std::size_t size = 136;
+    static constexpr std::size_t size = 459;
     static constexpr bool is_message = true;
 
     // the types of its members, in wire order
@@ -2169,7 +2169,7 @@ struct bundles_symbol_directory {
         price_fractional_denominator,
         price_minimum_tick,
         legs,
-        bundle_leg>;
+        std::array<bundle_leg, 20>>;
 
     // the member of the type asked for
     template <typename Field>
@@ -2187,7 +2187,7 @@ struct bundles_symbol_directory {
     ITCHFIELD(price_fractional_denominator);
     ITCHFIELD(price_minimum_tick);
     ITCHFIELD(legs);
-    ITCHFIELD(bundle_leg);
+    constexpr const std::array<bundle_leg, 20>& ref(const std::array<bundle_leg, 20>*) const noexcept { return bundle_leg_; } std::array<bundle_leg, 20> bundle_leg_;
 };
 
 static_assert(sizeof(bundles_symbol_directory) == bundles_symbol_directory::size, "bundles_symbol_directory lies over its bytes exactly");
@@ -2221,7 +2221,7 @@ static_assert(sizeof(combination_leg) == combination_leg::size, "combination_leg
 // Combination Symbol Directory Message: The Combination Symbol Directory is a specialised reference data message used for defining combinations with up to 6 legs. It represents both standard combinations defined by ASX and user defined combinations created by participants
 struct combination_symbol_directory_message {
     static constexpr std::string_view name = "Combination Symbol Directory Message";
-    static constexpr std::size_t size = 136;
+    static constexpr std::size_t size = 221;
     static constexpr bool is_message = true;
 
     // the types of its members, in wire order
@@ -2237,7 +2237,7 @@ struct combination_symbol_directory_message {
         price_fractional_denominator,
         price_minimum_tick,
         legs,
-        combination_leg>;
+        std::array<combination_leg, 6>>;
 
     // the member of the type asked for
     template <typename Field>
@@ -2255,7 +2255,7 @@ struct combination_symbol_directory_message {
     ITCHFIELD(price_fractional_denominator);
     ITCHFIELD(price_minimum_tick);
     ITCHFIELD(legs);
-    ITCHFIELD(combination_leg);
+    constexpr const std::array<combination_leg, 6>& ref(const std::array<combination_leg, 6>*) const noexcept { return combination_leg_; } std::array<combination_leg, 6> combination_leg_;
 };
 
 static_assert(sizeof(combination_symbol_directory_message) == combination_symbol_directory_message::size, "combination_symbol_directory_message lies over its bytes exactly");

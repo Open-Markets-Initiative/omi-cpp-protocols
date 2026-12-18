@@ -12,7 +12,7 @@ namespace miax::miaxoptions::complextopofmarket::mach::v1_1 {
 enum class OpeningUnderlyingMarketCode : char {
     NyseAmex = 'A',          // Nyse Amex
     NasdaqOmxBx = 'B',       // Nasdaq Omx Bx
-    Nse = 'C',               // Nse
+    NseIndia = 'C',          // Nse India
     FinraAdf = 'D',          // Finra Adf
     MarketIndependent = 'E', // Market Independent
     Ise = 'I',               // Ise

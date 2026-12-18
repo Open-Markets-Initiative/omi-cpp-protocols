@@ -41,7 +41,7 @@ std::size_t OrderDetails::decode(const std::byte* data, std::size_t length) {
     wire::read_bytes(data + offset, pad_7_.data(), 7);
     offset += 7;
 
-    price_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -6);
+    price_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -8);
     offset += 8;
 
     return offset;

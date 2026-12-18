@@ -16,6 +16,7 @@ enum class MarketId : std::uint16_t {
     NyseAmericanEquities = 9,  // Nyse American Equities
     NyseNationalEquities = 10, // Nyse National Equities
     NyseTexasEquities = 11,    // Nyse Texas Equities
+    NyseOptionsSelect = 200,   // Nyse Options Select
 };
 
 // The documented name of a code, or empty for one the specification does not list

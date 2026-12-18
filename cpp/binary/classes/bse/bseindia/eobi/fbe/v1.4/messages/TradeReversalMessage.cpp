@@ -66,7 +66,7 @@ std::size_t TradeReversalMessage::decode(const std::byte* data, std::size_t leng
     last_qty_ = wire::read_i64_le(data + offset);
     offset += 8;
 
-    last_px_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -6);
+    last_px_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -8);
     offset += 8;
 
     trd_reg_ts_execution_time_ = wire::nullable_duration<std::chrono::nanoseconds>(wire::read_u64_le(data + offset), static_cast<std::uint64_t>(0xFFFFFFFFFFFFFFFFULL));

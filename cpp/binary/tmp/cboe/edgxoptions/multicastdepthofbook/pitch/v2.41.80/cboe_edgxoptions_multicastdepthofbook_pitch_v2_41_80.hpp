@@ -34,10 +34,15 @@
 
 // a day is placed in its timezone by the C++20 time zone database (std::chrono::locate_zone),
 // which needs nothing installed: MSVC reads the ICU data Windows 10 (1903) and later ship;
-// libstdc++ 14 and libc++ read the system's IANA data
-#if !defined(__cpp_lib_chrono) || __cpp_lib_chrono < 201907L
-#error "a time of day placed on a day needs the C++20 time zone database (std::chrono::locate_zone)"
-#endif
+// libstdc++ 13 and later and libc++ read the system's IANA data, and libstdc++ a copy of its own
+// where the system has none
+namespace time_zone_database_absent { void locate_zone(...); }
+namespace time_zone_database_check {
+using namespace std::chrono;
+using namespace time_zone_database_absent;
+static_assert(!std::is_void_v<decltype(locate_zone(std::string_view{}))>,
+              "a time of day placed on a day needs the C++20 time zone database (std::chrono::locate_zone): GCC 13 or newer has it");
+}
 
 // A time of day counted from midnight (Epoch Midnight) names no day: placed on one, in the zone the
 // model states its midnight in, it is an instant, UTC Unix nanoseconds
@@ -487,17 +492,13 @@ struct auction_only_price {
     type value_;
 };
 
-// Auction Type: G = GTH Opening (C1 Only), O = RTH Opening (C1 Only), H = Halt Re-Opening, V = Volatility Opening.
+// Auction Type: B = Bats Auction Mechanism (BAM) (EDGX Only) or AIM (C1 Only), S = Solicitation Auction Mechanism (C1 Only), T = Step Up Mechanism (SUM), A = SUM All or None.
 struct auction_type {
     enum class type : char {
-        opening_auction = 'O',
-        closing_auction = 'C',
-        gth_opening = 'G',
-        halt_auction = 'H',
-        ipo_auction = 'I',
-        cboe_market_close = 'M',
-        volitility_auction = 'V',
-        periodic_auction = 'P',
+        bats_auction_mechanism_bam = 'B',
+        solicitation_auction_mechanism = 'S',
+        step_up_mechanism_sum = 'T',
+        sum_all_or_none = 'A',
     };
 
     static constexpr std::size_t size = 1;

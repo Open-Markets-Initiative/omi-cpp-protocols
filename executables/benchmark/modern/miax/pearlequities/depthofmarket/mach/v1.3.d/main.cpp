@@ -75,6 +75,7 @@ std::uint64_t read(const packet::Frame& frame) {
                 checksum += bench::digest(message_2->order_side.get());
                 checksum += bench::digest(message_2->price.integer());
                 checksum += bench::digest(message_2->size.get());
+                checksum += bench::digest(message_2->attributable_id.get());
             } else if (message->message_type.get() == protocol::ModifyOrderMessage::message_type) {
                 [[maybe_unused]] const auto* message_2 = protocol::ModifyOrderMessage::parse(iterator.message + sizeof(protocol::ApplicationMessage));
                 checksum += bench::digest(message_2->nanoseconds.get());

@@ -57,14 +57,14 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->market_id.get());
             checksum += bench::digest(message->system_id.get());
             checksum += bench::digest(message->exchange_code.get());
-            checksum += bench::digest(message->price_scale_code.get());
+            checksum += bench::digest(message->symbol_price_scale_code.get());
             checksum += bench::digest(message->security_type.get());
             checksum += bench::digest(message->lot_size.get());
             checksum += bench::digest(message->prev_close_price.get());
             checksum += bench::digest(message->prev_close_volume.get());
             checksum += bench::digest(message->price_resolution.get());
             checksum += bench::digest(message->round_lot.get());
-            checksum += bench::digest(message->mpv.get());
+            checksum += bench::digest(message->mpv.integer());
             checksum += bench::digest(message->unit_of_trade.get());
             checksum += bench::digest(message->late_close_eligible.get());
             checksum += bench::digest(message->eth_eligible.get());

@@ -29,8 +29,6 @@ class Flags {
 
     std::uint8_t raw() const { return wire::read_u8(bytes_.data()); }
 
-    bool reserved_flag() const { return (raw() & static_cast<std::uint8_t>(0x1)) != 0; }
-
     bool publisher_specific() const { return (raw() & static_cast<std::uint8_t>(0x2)) != 0; }
 
     bool maybe_bad_book() const { return (raw() & static_cast<std::uint8_t>(0x4)) != 0; }
@@ -47,9 +45,7 @@ class Flags {
 
     void print(std::ostream& out) const {
         out << "Flags{";
-        out << "reserved_flag=";
-        out << (reserved_flag() ? "true" : "false");
-        out << ", publisher_specific=";
+        out << "publisher_specific=";
         out << (publisher_specific() ? "true" : "false");
         out << ", maybe_bad_book=";
         out << (maybe_bad_book() ? "true" : "false");

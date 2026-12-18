@@ -11,19 +11,26 @@ struct Mpv {
 
     static constexpr const char* name = "Mpv";
     static constexpr std::size_t size =  2;
+    static constexpr std::size_t precision = 4;
+    static constexpr double denominator = 10000;
     using type = std::uint16_t;
 
     // default constructor
     constexpr Mpv()
      : value{ 0 } {}
 
-    // standard constructor
+    // constructor for Mpv field
     constexpr explicit Mpv(const std::uint16_t value)
      : value{ value } {}
 
-    // get value of Mpv field
-    [[nodiscard]] std::uint16_t get() const {
+    // get underlying integer of Mpv field
+    [[nodiscard]] std::uint16_t integer() const {
         return value;
+    }
+
+    // decimal value of Mpv field
+    [[nodiscard]] double get() const {
+        return integer() / denominator;
     }
 
   protected:

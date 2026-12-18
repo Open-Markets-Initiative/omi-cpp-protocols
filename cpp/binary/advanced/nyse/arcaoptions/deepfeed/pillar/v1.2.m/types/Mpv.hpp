@@ -13,6 +13,7 @@ struct mpv {
     static constexpr const char* name = "mpv";
     static constexpr std::size_t size = 2;
     static constexpr bool is_optional = false;
+    static constexpr int exponent = -4;
 
     using result_type = required<std::uint16_t>;
     using storage_type = result_type;

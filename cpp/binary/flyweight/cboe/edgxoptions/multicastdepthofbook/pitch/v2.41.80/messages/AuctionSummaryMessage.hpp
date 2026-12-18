@@ -11,7 +11,7 @@
 #include "../common/Wire.hpp"
 #include "../common/Print.hpp"
 #include "../common/View.hpp"
-#include "../enums/AuctionType.hpp"
+#include "../enums/AuctionSummaryMessageAuctionType.hpp"
 #include "../common/Decimal.hpp"
 
 namespace cboe::edgxoptions::multicastdepthofbook::pitch::v2_41_80 {
@@ -39,7 +39,7 @@ class AuctionSummaryMessage {
 
     std::string_view stock_symbol() const { return view::text(at(4), 8, ' '); }
 
-    AuctionType auction_type() const { return static_cast<AuctionType>(wire::read_char(at(12))); }
+    AuctionSummaryMessageAuctionType auction_type() const { return static_cast<AuctionSummaryMessageAuctionType>(wire::read_char(at(12))); }
 
     Decimal price_long() const { return Decimal(static_cast<std::int64_t>(wire::read_u64_le(at(13))), -4); }
 

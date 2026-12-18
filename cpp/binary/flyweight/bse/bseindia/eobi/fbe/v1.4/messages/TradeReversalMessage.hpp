@@ -41,7 +41,7 @@ class TradeReversalMessage {
 
     std::int64_t last_qty() const { return wire::read_i64_le(at(24)); }
 
-    Decimal last_px() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(32))), -6); }
+    Decimal last_px() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(32))), -8); }
 
     std::optional<std::chrono::nanoseconds> trd_reg_ts_execution_time() const { return wire::nullable_duration<std::chrono::nanoseconds>(wire::read_u64_le(at(40)), static_cast<std::uint64_t>(0xFFFFFFFFFFFFFFFFULL)); }
 

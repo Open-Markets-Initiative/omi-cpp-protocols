@@ -423,6 +423,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::time>(); }) { values[entry + ".payload.securitystatusmessage.time"] = (static_cast<std::uint32_t>(message.template get<protocol::time>().value()) != 0x0U ? canonical::number(message.template get<protocol::time>().value()) : canonical::absent()); }
         if constexpr (requires { message.template get<protocol::ssr_state>(); }) { values[entry + ".payload.securitystatusmessage.ssrstate"] = canonical::text(canonical::character(message.template get<protocol::ssr_state>().value()), '\0', false); }
         if constexpr (requires { message.template get<protocol::market_state>(); }) { values[entry + ".payload.securitystatusmessage.marketstate"] = canonical::text(canonical::character(message.template get<protocol::market_state>().value()), '\0', false); }
+        if constexpr (requires { message.template get<protocol::session_state>(); }) { values[entry + ".payload.securitystatusmessage.sessionstate"] = canonical::opened(canonical::character(message.template get<protocol::session_state>().value()), '\0', true, canonical::text(canonical::character(message.template get<protocol::session_state>().value()), '\0', false)); }
     }
 
     void operator()(const protocol::refresh_header_message&) {
@@ -441,7 +442,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::market_imbalance_qty>(); }) { values[entry + ".payload.imbalancemessage.marketimbalanceqty"] = canonical::number(message.template get<protocol::market_imbalance_qty>().value()); }
         if constexpr (requires { message.template get<protocol::auction_time>(); }) { values[entry + ".payload.imbalancemessage.auctiontime"] = canonical::number(message.template get<protocol::auction_time>().value()); }
         if constexpr (requires { message.template get<protocol::auction_type>(); }) { values[entry + ".payload.imbalancemessage.auctiontype"] = canonical::text(canonical::character(message.template get<protocol::auction_type>().value()), '\0', false); }
-        if constexpr (requires { message.template get<protocol::imbalance_side>(); }) { values[entry + ".payload.imbalancemessage.imbalanceside"] = canonical::text(canonical::character(message.template get<protocol::imbalance_side>().value()), '\0', false, {std::string_view(" ", 1)}); }
+        if constexpr (requires { message.template get<protocol::imbalance_side>(); }) { values[entry + ".payload.imbalancemessage.imbalanceside"] = canonical::text(canonical::character(message.template get<protocol::imbalance_side>().value()), '\0', false); }
         if constexpr (requires { message.template get<protocol::continuous_book_clearing_price>(); }) { values[entry + ".payload.imbalancemessage.continuousbookclearingprice"] = canonical::number(message.template get<protocol::continuous_book_clearing_price>().value()); }
         if constexpr (requires { message.template get<protocol::closing_only_clearing_price>(); }) { values[entry + ".payload.imbalancemessage.closingonlyclearingprice"] = canonical::number(message.template get<protocol::closing_only_clearing_price>().value()); }
         if constexpr (requires { message.template get<protocol::ssr_filing_price>(); }) { values[entry + ".payload.imbalancemessage.ssrfilingprice"] = canonical::number(message.template get<protocol::ssr_filing_price>().value()); }
@@ -451,6 +452,16 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::auction_status>(); }) { values[entry + ".payload.imbalancemessage.auctionstatus"] = canonical::number(message.template get<protocol::auction_status>().value()); }
         if constexpr (requires { message.template get<protocol::freeze_status>(); }) { values[entry + ".payload.imbalancemessage.freezestatus"] = canonical::number(message.template get<protocol::freeze_status>().value()); }
         if constexpr (requires { message.template get<protocol::num_extensions>(); }) { values[entry + ".payload.imbalancemessage.numextensions"] = canonical::number(message.template get<protocol::num_extensions>().value()); }
+    }
+
+    void operator()(const protocol::refresh_header_message_section_1& section) {
+        if constexpr (requires { section.template get<protocol::current_refresh_pkt>(); }) { values[entry + ".payload.refreshheadermessage.currentrefreshpkt"] = canonical::number(section.template get<protocol::current_refresh_pkt>().value()); }
+        if constexpr (requires { section.template get<protocol::total_refresh_pkts>(); }) { values[entry + ".payload.refreshheadermessage.totalrefreshpkts"] = canonical::number(section.template get<protocol::total_refresh_pkts>().value()); }
+    }
+
+    void operator()(const protocol::full_refresh_header& read) {
+        if constexpr (requires { read.template get<protocol::last_seq_num>(); }) { values[entry + ".payload.refreshheadermessage.fullrefreshheader.lastseqnum"] = canonical::number(read.template get<protocol::last_seq_num>().value()); }
+        if constexpr (requires { read.template get<protocol::last_symbol_seq_num>(); }) { values[entry + ".payload.refreshheadermessage.fullrefreshheader.lastsymbolseqnum"] = canonical::number(read.template get<protocol::last_symbol_seq_num>().value()); }
     }
 };
 

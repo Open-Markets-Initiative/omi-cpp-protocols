@@ -13,7 +13,7 @@ struct last_px {
     static constexpr const char* name = "last_px";
     static constexpr std::size_t size = 8;
     static constexpr bool is_optional = false;
-    static constexpr int exponent = -6;
+    static constexpr int exponent = -8;
 
     using result_type = required<std::int64_t>;
     using storage_type = result_type;

@@ -88,6 +88,9 @@ struct Reader {
         checksum += bench::digest(message.exec_flag());
         checksum += bench::digest(message.order_capacity());
         checksum += bench::digest(message.scope());
+        checksum += bench::digest(message.owner_id());
+        checksum += bench::digest(message.giveup());
+        checksum += bench::digest(message.cmta());
     }
 
     void on(const protocol::ComplexStrategyAuctionMessage& message) {
@@ -102,6 +105,9 @@ struct Reader {
         checksum += bench::digest(message.exec_flag());
         checksum += bench::digest(message.order_capacity());
         checksum += bench::digest(message.scope());
+        checksum += bench::digest(message.owner_id());
+        checksum += bench::digest(message.giveup());
+        checksum += bench::digest(message.cmta());
         checksum += bench::digest(message.auction_event());
         checksum += bench::digest(message.auction_type());
         checksum += bench::digest(message.number_of_responses());

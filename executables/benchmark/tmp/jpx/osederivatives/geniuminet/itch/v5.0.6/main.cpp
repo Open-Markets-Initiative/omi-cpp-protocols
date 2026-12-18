@@ -403,6 +403,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::nanoseconds>(); }) { checksum += bench::digest(message.template get<protocol::nanoseconds>().value()); }
         if constexpr (requires { message.template get<protocol::order_id>(); }) { checksum += bench::digest(message.template get<protocol::order_id>().value()); }
         if constexpr (requires { message.template get<protocol::order_book_id>(); }) { checksum += bench::digest(message.template get<protocol::order_book_id>().value()); }
+        if constexpr (requires { message.template get<protocol::side>(); }) { checksum += bench::digest(message.template get<protocol::side>().value()); }
         if constexpr (requires { message.template get<protocol::order_book_position>(); }) { checksum += bench::digest(message.template get<protocol::order_book_position>().value()); }
         if constexpr (requires { message.template get<protocol::quantity>(); }) { checksum += bench::digest(message.template get<protocol::quantity>().value()); }
         if constexpr (requires { message.template get<protocol::price>(); }) { checksum += (static_cast<std::uint32_t>(message.template get<protocol::price>().value()) != 0x080000000U ? bench::digest(message.template get<protocol::price>().value()) : std::uint64_t{0}); }
@@ -419,6 +420,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::nanoseconds>(); }) { checksum += bench::digest(message.template get<protocol::nanoseconds>().value()); }
         if constexpr (requires { message.template get<protocol::order_id>(); }) { checksum += bench::digest(message.template get<protocol::order_id>().value()); }
         if constexpr (requires { message.template get<protocol::order_book_id>(); }) { checksum += bench::digest(message.template get<protocol::order_book_id>().value()); }
+        if constexpr (requires { message.template get<protocol::side>(); }) { checksum += bench::digest(message.template get<protocol::side>().value()); }
         if constexpr (requires { message.template get<protocol::order_book_position>(); }) { checksum += bench::digest(message.template get<protocol::order_book_position>().value()); }
         if constexpr (requires { message.template get<protocol::quantity>(); }) { checksum += bench::digest(message.template get<protocol::quantity>().value()); }
         if constexpr (requires { message.template get<protocol::price>(); }) { checksum += (static_cast<std::uint32_t>(message.template get<protocol::price>().value()) != 0x080000000U ? bench::digest(message.template get<protocol::price>().value()) : std::uint64_t{0}); }
@@ -436,18 +438,24 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::nanoseconds>(); }) { checksum += bench::digest(message.template get<protocol::nanoseconds>().value()); }
         if constexpr (requires { message.template get<protocol::order_id>(); }) { checksum += bench::digest(message.template get<protocol::order_id>().value()); }
         if constexpr (requires { message.template get<protocol::order_book_id>(); }) { checksum += bench::digest(message.template get<protocol::order_book_id>().value()); }
+        if constexpr (requires { message.template get<protocol::side>(); }) { checksum += bench::digest(message.template get<protocol::side>().value()); }
         if constexpr (requires { message.template get<protocol::executed_quantity>(); }) { checksum += bench::digest(message.template get<protocol::executed_quantity>().value()); }
         if constexpr (requires { message.template get<protocol::match_id>(); }) { checksum += bench::digest(message.template get<protocol::match_id>().value()); }
         if constexpr (requires { message.template get<protocol::combo_group_id>(); }) { checksum += bench::digest(message.template get<protocol::combo_group_id>().value()); }
+        if constexpr (requires { message.template get<protocol::participant_id_owner>(); }) { checksum += bench::digest(message.template get<protocol::participant_id_owner>().value()); }
+        if constexpr (requires { message.template get<protocol::participant_id_counterparty>(); }) { checksum += bench::digest(message.template get<protocol::participant_id_counterparty>().value()); }
     }
 
     void operator()(const protocol::order_executed_with_price_message& message) {
         if constexpr (requires { message.template get<protocol::nanoseconds>(); }) { checksum += bench::digest(message.template get<protocol::nanoseconds>().value()); }
         if constexpr (requires { message.template get<protocol::order_id>(); }) { checksum += bench::digest(message.template get<protocol::order_id>().value()); }
         if constexpr (requires { message.template get<protocol::order_book_id>(); }) { checksum += bench::digest(message.template get<protocol::order_book_id>().value()); }
+        if constexpr (requires { message.template get<protocol::side>(); }) { checksum += bench::digest(message.template get<protocol::side>().value()); }
         if constexpr (requires { message.template get<protocol::executed_quantity>(); }) { checksum += bench::digest(message.template get<protocol::executed_quantity>().value()); }
         if constexpr (requires { message.template get<protocol::match_id>(); }) { checksum += bench::digest(message.template get<protocol::match_id>().value()); }
         if constexpr (requires { message.template get<protocol::combo_group_id>(); }) { checksum += bench::digest(message.template get<protocol::combo_group_id>().value()); }
+        if constexpr (requires { message.template get<protocol::owner_participant_id>(); }) { checksum += bench::digest(message.template get<protocol::owner_participant_id>().value()); }
+        if constexpr (requires { message.template get<protocol::counterparty_participant_id>(); }) { checksum += bench::digest(message.template get<protocol::counterparty_participant_id>().value()); }
         if constexpr (requires { message.template get<protocol::trade_price>(); }) { checksum += (static_cast<std::uint32_t>(message.template get<protocol::trade_price>().value()) != 0x080000000U ? bench::digest(message.template get<protocol::trade_price>().value()) : std::uint64_t{0}); }
         if constexpr (requires { message.template get<protocol::occurred_at_cross>(); }) { checksum += bench::digest(message.template get<protocol::occurred_at_cross>().value()); }
         if constexpr (requires { message.template get<protocol::printable>(); }) { checksum += bench::digest(message.template get<protocol::printable>().value()); }
@@ -457,6 +465,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::nanoseconds>(); }) { checksum += bench::digest(message.template get<protocol::nanoseconds>().value()); }
         if constexpr (requires { message.template get<protocol::order_id>(); }) { checksum += bench::digest(message.template get<protocol::order_id>().value()); }
         if constexpr (requires { message.template get<protocol::order_book_id>(); }) { checksum += bench::digest(message.template get<protocol::order_book_id>().value()); }
+        if constexpr (requires { message.template get<protocol::side>(); }) { checksum += bench::digest(message.template get<protocol::side>().value()); }
         if constexpr (requires { message.template get<protocol::new_orderbook_position>(); }) { checksum += bench::digest(message.template get<protocol::new_orderbook_position>().value()); }
         if constexpr (requires { message.template get<protocol::quantity>(); }) { checksum += bench::digest(message.template get<protocol::quantity>().value()); }
         if constexpr (requires { message.template get<protocol::price>(); }) { checksum += (static_cast<std::uint32_t>(message.template get<protocol::price>().value()) != 0x080000000U ? bench::digest(message.template get<protocol::price>().value()) : std::uint64_t{0}); }
@@ -472,15 +481,19 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::nanoseconds>(); }) { checksum += bench::digest(message.template get<protocol::nanoseconds>().value()); }
         if constexpr (requires { message.template get<protocol::order_id>(); }) { checksum += bench::digest(message.template get<protocol::order_id>().value()); }
         if constexpr (requires { message.template get<protocol::order_book_id>(); }) { checksum += bench::digest(message.template get<protocol::order_book_id>().value()); }
+        if constexpr (requires { message.template get<protocol::side>(); }) { checksum += bench::digest(message.template get<protocol::side>().value()); }
     }
 
     void operator()(const protocol::trade_message& message) {
         if constexpr (requires { message.template get<protocol::nanoseconds>(); }) { checksum += bench::digest(message.template get<protocol::nanoseconds>().value()); }
         if constexpr (requires { message.template get<protocol::match_id>(); }) { checksum += bench::digest(message.template get<protocol::match_id>().value()); }
         if constexpr (requires { message.template get<protocol::combo_group_id>(); }) { checksum += bench::digest(message.template get<protocol::combo_group_id>().value()); }
+        if constexpr (requires { message.template get<protocol::side>(); }) { checksum += bench::digest(message.template get<protocol::side>().value()); }
         if constexpr (requires { message.template get<protocol::quantity>(); }) { checksum += bench::digest(message.template get<protocol::quantity>().value()); }
         if constexpr (requires { message.template get<protocol::order_book_id>(); }) { checksum += bench::digest(message.template get<protocol::order_book_id>().value()); }
         if constexpr (requires { message.template get<protocol::trade_price>(); }) { checksum += (static_cast<std::uint32_t>(message.template get<protocol::trade_price>().value()) != 0x080000000U ? bench::digest(message.template get<protocol::trade_price>().value()) : std::uint64_t{0}); }
+        if constexpr (requires { message.template get<protocol::owner_participant_id>(); }) { checksum += bench::digest(message.template get<protocol::owner_participant_id>().value()); }
+        if constexpr (requires { message.template get<protocol::counterparty_participant_id>(); }) { checksum += bench::digest(message.template get<protocol::counterparty_participant_id>().value()); }
         if constexpr (requires { message.template get<protocol::printable>(); }) { checksum += bench::digest(message.template get<protocol::printable>().value()); }
         if constexpr (requires { message.template get<protocol::occurred_at_cross>(); }) { checksum += bench::digest(message.template get<protocol::occurred_at_cross>().value()); }
     }

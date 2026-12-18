@@ -56,7 +56,7 @@ canonical::Listing read(const std::byte* data, std::size_t length) {
     const std::size_t first = start(data, length);
 
     if (first > length) {
-        values["(does not decode)"] = "the bytes end inside what the file opens with";
+        values["(does not decode)"] = "the bytes end inside what the stream opens with";
         return values;
     }
 
@@ -86,7 +86,6 @@ canonical::Listing read(const std::byte* data, std::size_t length) {
             values[entry + ".recordbody.trademsg.size"] = canonical::number(message->size.get());
             values[entry + ".recordbody.trademsg.action"] = canonical::text(canonical::character(message->action.get()));
             values[entry + ".recordbody.trademsg.side"] = canonical::text(canonical::character(message->side.get()));
-            values[entry + ".recordbody.trademsg.flags.reservedflag"] = canonical::number(static_cast<std::uint64_t>(message->flags.ReservedFlag()));
             values[entry + ".recordbody.trademsg.flags.publisherspecific"] = canonical::number(static_cast<std::uint64_t>(message->flags.PublisherSpecific()));
             values[entry + ".recordbody.trademsg.flags.maybebadbook"] = canonical::number(static_cast<std::uint64_t>(message->flags.MaybeBadBook()));
             values[entry + ".recordbody.trademsg.flags.badtsrecv"] = canonical::number(static_cast<std::uint64_t>(message->flags.BadTsRecv()));
@@ -105,7 +104,6 @@ canonical::Listing read(const std::byte* data, std::size_t length) {
             values[entry + ".recordbody.mbp1msg.size"] = canonical::number(message->size.get());
             values[entry + ".recordbody.mbp1msg.action"] = canonical::text(canonical::character(message->action.get()));
             values[entry + ".recordbody.mbp1msg.side"] = canonical::text(canonical::character(message->side.get()));
-            values[entry + ".recordbody.mbp1msg.flags.reservedflag"] = canonical::number(static_cast<std::uint64_t>(message->flags.ReservedFlag()));
             values[entry + ".recordbody.mbp1msg.flags.publisherspecific"] = canonical::number(static_cast<std::uint64_t>(message->flags.PublisherSpecific()));
             values[entry + ".recordbody.mbp1msg.flags.maybebadbook"] = canonical::number(static_cast<std::uint64_t>(message->flags.MaybeBadBook()));
             values[entry + ".recordbody.mbp1msg.flags.badtsrecv"] = canonical::number(static_cast<std::uint64_t>(message->flags.BadTsRecv()));
@@ -130,7 +128,6 @@ canonical::Listing read(const std::byte* data, std::size_t length) {
             values[entry + ".recordbody.mbp10msg.size"] = canonical::number(message->size.get());
             values[entry + ".recordbody.mbp10msg.action"] = canonical::text(canonical::character(message->action.get()));
             values[entry + ".recordbody.mbp10msg.side"] = canonical::text(canonical::character(message->side.get()));
-            values[entry + ".recordbody.mbp10msg.flags.reservedflag"] = canonical::number(static_cast<std::uint64_t>(message->flags.ReservedFlag()));
             values[entry + ".recordbody.mbp10msg.flags.publisherspecific"] = canonical::number(static_cast<std::uint64_t>(message->flags.PublisherSpecific()));
             values[entry + ".recordbody.mbp10msg.flags.maybebadbook"] = canonical::number(static_cast<std::uint64_t>(message->flags.MaybeBadBook()));
             values[entry + ".recordbody.mbp10msg.flags.badtsrecv"] = canonical::number(static_cast<std::uint64_t>(message->flags.BadTsRecv()));
@@ -217,7 +214,7 @@ canonical::Listing read(const std::byte* data, std::size_t length) {
             values[entry + ".recordbody.instrumentdefmsg.underlying"] = canonical::text(std::string(message->underlying.get()), '\0', false);
             values[entry + ".recordbody.instrumentdefmsg.strikepricecurrency"] = canonical::text(std::string(message->strike_price_currency.get()), '\0', false);
             values[entry + ".recordbody.instrumentdefmsg.instrumentclass"] = canonical::text(canonical::character(message->instrument_class.get()));
-            values[entry + ".recordbody.instrumentdefmsg.matchalgorithm"] = canonical::text(canonical::character(message->match_algorithm.get()), {std::string_view(" ", 1)});
+            values[entry + ".recordbody.instrumentdefmsg.matchalgorithm"] = canonical::text(canonical::character(message->match_algorithm.get()));
             values[entry + ".recordbody.instrumentdefmsg.mdsecuritytradingstatus"] = canonical::number(message->md_security_trading_status.get());
             values[entry + ".recordbody.instrumentdefmsg.mainfraction"] = canonical::number(message->main_fraction.get());
             values[entry + ".recordbody.instrumentdefmsg.pricedisplayformat"] = canonical::number(message->price_display_format.get());
@@ -294,7 +291,6 @@ canonical::Listing read(const std::byte* data, std::size_t length) {
             values[entry + ".recordbody.mbomsg.orderid"] = canonical::number(message->order_id.get());
             values[entry + ".recordbody.mbomsg.price"] = (static_cast<std::uint64_t>(message->price.integer()) != 0x7FFFFFFFFFFFFFFFULL ? canonical::scaled(message->price.integer(), -9) : canonical::absent());
             values[entry + ".recordbody.mbomsg.size"] = canonical::number(message->size.get());
-            values[entry + ".recordbody.mbomsg.flags.reservedflag"] = canonical::number(static_cast<std::uint64_t>(message->flags.ReservedFlag()));
             values[entry + ".recordbody.mbomsg.flags.publisherspecific"] = canonical::number(static_cast<std::uint64_t>(message->flags.PublisherSpecific()));
             values[entry + ".recordbody.mbomsg.flags.maybebadbook"] = canonical::number(static_cast<std::uint64_t>(message->flags.MaybeBadBook()));
             values[entry + ".recordbody.mbomsg.flags.badtsrecv"] = canonical::number(static_cast<std::uint64_t>(message->flags.BadTsRecv()));
@@ -315,7 +311,6 @@ canonical::Listing read(const std::byte* data, std::size_t length) {
             values[entry + ".recordbody.cmbp1msg.size"] = canonical::number(message->size.get());
             values[entry + ".recordbody.cmbp1msg.action"] = canonical::text(canonical::character(message->action.get()));
             values[entry + ".recordbody.cmbp1msg.side"] = canonical::text(canonical::character(message->side.get()));
-            values[entry + ".recordbody.cmbp1msg.flags.reservedflag"] = canonical::number(static_cast<std::uint64_t>(message->flags.ReservedFlag()));
             values[entry + ".recordbody.cmbp1msg.flags.publisherspecific"] = canonical::number(static_cast<std::uint64_t>(message->flags.PublisherSpecific()));
             values[entry + ".recordbody.cmbp1msg.flags.maybebadbook"] = canonical::number(static_cast<std::uint64_t>(message->flags.MaybeBadBook()));
             values[entry + ".recordbody.cmbp1msg.flags.badtsrecv"] = canonical::number(static_cast<std::uint64_t>(message->flags.BadTsRecv()));
@@ -337,7 +332,6 @@ canonical::Listing read(const std::byte* data, std::size_t length) {
             values[entry + ".recordbody.cbbomsg.price"] = (static_cast<std::uint64_t>(message->price.integer()) != 0x7FFFFFFFFFFFFFFFULL ? canonical::scaled(message->price.integer(), -9) : canonical::absent());
             values[entry + ".recordbody.cbbomsg.size"] = canonical::number(message->size.get());
             values[entry + ".recordbody.cbbomsg.side"] = canonical::text(canonical::character(message->side.get()));
-            values[entry + ".recordbody.cbbomsg.flags.reservedflag"] = canonical::number(static_cast<std::uint64_t>(message->flags.ReservedFlag()));
             values[entry + ".recordbody.cbbomsg.flags.publisherspecific"] = canonical::number(static_cast<std::uint64_t>(message->flags.PublisherSpecific()));
             values[entry + ".recordbody.cbbomsg.flags.maybebadbook"] = canonical::number(static_cast<std::uint64_t>(message->flags.MaybeBadBook()));
             values[entry + ".recordbody.cbbomsg.flags.badtsrecv"] = canonical::number(static_cast<std::uint64_t>(message->flags.BadTsRecv()));
@@ -358,7 +352,6 @@ canonical::Listing read(const std::byte* data, std::size_t length) {
             values[entry + ".recordbody.bbomsg.price"] = (static_cast<std::uint64_t>(message->price.integer()) != 0x7FFFFFFFFFFFFFFFULL ? canonical::scaled(message->price.integer(), -9) : canonical::absent());
             values[entry + ".recordbody.bbomsg.size"] = canonical::number(message->size.get());
             values[entry + ".recordbody.bbomsg.side"] = canonical::text(canonical::character(message->side.get()));
-            values[entry + ".recordbody.bbomsg.flags.reservedflag"] = canonical::number(static_cast<std::uint64_t>(message->flags.ReservedFlag()));
             values[entry + ".recordbody.bbomsg.flags.publisherspecific"] = canonical::number(static_cast<std::uint64_t>(message->flags.PublisherSpecific()));
             values[entry + ".recordbody.bbomsg.flags.maybebadbook"] = canonical::number(static_cast<std::uint64_t>(message->flags.MaybeBadBook()));
             values[entry + ".recordbody.bbomsg.flags.badtsrecv"] = canonical::number(static_cast<std::uint64_t>(message->flags.BadTsRecv()));

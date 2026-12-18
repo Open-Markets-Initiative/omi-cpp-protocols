@@ -121,6 +121,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += ((*message).time().has_value() ? bench::digest((*(*message).time())) : std::uint64_t{0});
             checksum += bench::digest((*message).ssr_state());
             checksum += bench::digest((*message).market_state());
+            checksum += bench::digest((*message).session_state());
         } else if (const auto* message = dynamic_cast<const protocol::RefreshHeaderMessage*>(each.message())) {
             checksum += bench::digest((*message).current_refresh_pkt());
             checksum += bench::digest((*message).total_refresh_pkts());

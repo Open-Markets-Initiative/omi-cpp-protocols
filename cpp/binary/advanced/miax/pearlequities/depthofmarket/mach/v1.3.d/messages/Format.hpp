@@ -26,11 +26,9 @@
 #include "GoodbyePacket.hpp"
 #include "TradingSessionUpdate.hpp"
 #include "TestPacket.hpp"
-#include "../json/messages/login_request_json.hpp"
-#include "../json/messages/login_response_json.hpp"
-#include "../json/messages/logout_request_json.hpp"
-#include "../json/messages/goodbye_packet_json.hpp"
-#include "../json/messages/test_packet_json.hpp"
+#include "../structs/MachPacketHeader.hpp"
+#include "../structs/EsesmPacketHeader.hpp"
+#include "../structs/ApplicationMessage.hpp"
 
 namespace miax::pearlequities::depthofmarket::mach::v1_3_d {
 
@@ -193,14 +191,12 @@ inline std::ostream& operator<<(std::ostream& os, const login_request& msg) {
        << ",computer_id=\"" << msg.fields.computer_id.get_trimmed().value() << '"'
        << ",application_protocol=\"" << msg.fields.application_protocol.get_trimmed().value() << '"'
        << ",number_of_matching_engines=" << static_cast<unsigned>(msg.fields.number_of_matching_engines.get().value())
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
 
 inline std::ostream& operator<<(std::ostream& os, const login_response& msg) {
     os << "number_of_matching_engines=" << static_cast<unsigned>(msg.fields.number_of_matching_engines.get().value())
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -220,14 +216,12 @@ inline std::ostream& operator<<(std::ostream& os, const retransmission_request& 
 
 inline std::ostream& operator<<(std::ostream& os, const logout_request& msg) {
     os << "logout_reason=\"" << mach_depthofmarket::logout_reason::to_string(msg.fields.logout_reason.get().value()) << '"'
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
 
 inline std::ostream& operator<<(std::ostream& os, const goodbye_packet& msg) {
     os << "goodbye_reason=\"" << mach_depthofmarket::goodbye_reason::to_string(msg.fields.goodbye_reason.get().value()) << '"'
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -239,9 +233,7 @@ inline std::ostream& operator<<(std::ostream& os, const trading_session_update& 
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const test_packet& msg) {
-    os << "tail=" << json::tail_to_json_string(msg)
-       ;
+inline std::ostream& operator<<(std::ostream& os, const test_packet&) {
     return os;
 }
 

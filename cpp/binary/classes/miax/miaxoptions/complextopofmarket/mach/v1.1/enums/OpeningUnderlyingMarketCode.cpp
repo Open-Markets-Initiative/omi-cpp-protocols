@@ -7,7 +7,7 @@ std::string_view to_string(OpeningUnderlyingMarketCode value) {
     switch (value) {
         case OpeningUnderlyingMarketCode::NyseAmex: return "Nyse Amex";
         case OpeningUnderlyingMarketCode::NasdaqOmxBx: return "Nasdaq Omx Bx";
-        case OpeningUnderlyingMarketCode::Nse: return "Nse";
+        case OpeningUnderlyingMarketCode::NseIndia: return "Nse India";
         case OpeningUnderlyingMarketCode::FinraAdf: return "Finra Adf";
         case OpeningUnderlyingMarketCode::MarketIndependent: return "Market Independent";
         case OpeningUnderlyingMarketCode::Ise: return "Ise";

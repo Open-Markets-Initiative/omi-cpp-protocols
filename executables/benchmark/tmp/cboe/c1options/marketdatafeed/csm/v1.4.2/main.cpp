@@ -568,6 +568,11 @@ namespace {
 struct Reader {
     std::uint64_t checksum = 0;
     std::size_t index = 0;
+    std::size_t security_definition_leg_index = 0;
+    std::size_t recap_update_md_entry_index = 0;
+    std::size_t index_value_md_entry_index = 0;
+    std::size_t settlement_value_md_entry_index = 0;
+    std::size_t summary_md_entry_index = 0;
 
     // a type this test prints no values of
     template <typename T>
@@ -583,6 +588,11 @@ struct Reader {
 
     void operator()(const protocol::message_header& header) {
         checksum += index++;
+        security_definition_leg_index = 0;
+        recap_update_md_entry_index = 0;
+        index_value_md_entry_index = 0;
+        settlement_value_md_entry_index = 0;
+        summary_md_entry_index = 0;
         if constexpr (requires { header.template get<protocol::message_length>(); }) { checksum += bench::digest(header.template get<protocol::message_length>().value()); }
         if constexpr (requires { header.template get<protocol::template_id>(); }) { checksum += bench::digest(header.template get<protocol::template_id>().value()); }
         if constexpr (requires { header.template get<protocol::message_type>(); }) { checksum += bench::digest(header.template get<protocol::message_type>().value()); }
@@ -628,6 +638,162 @@ struct Reader {
 
     void operator()(const protocol::market_data_control_message& message) {
         if constexpr (requires { message.template get<protocol::md_control_type>(); }) { checksum += bench::digest(message.template get<protocol::md_control_type>().value()); }
+    }
+
+    void operator()(const protocol::security_definition_message_section_1& section) {
+        if constexpr (requires { section.template get<protocol::security_exchange>(); }) { checksum += bench::digest(section.template get<protocol::security_exchange>().value()); }
+    }
+
+    void operator()(const protocol::security_definition_message_section_2& section) {
+        if constexpr (requires { section.template get<protocol::class_key>(); }) { checksum += bench::digest(section.template get<protocol::class_key>().value()); }
+        if constexpr (requires { section.template get<protocol::security_id>(); }) { checksum += bench::digest(section.template get<protocol::security_id>().value()); }
+        if constexpr (requires { section.template get<protocol::maturity_date>(); }) { checksum += bench::digest(section.template get<protocol::maturity_date>().value()); }
+        if constexpr (requires { section.template get<protocol::price_type>(); }) { checksum += bench::digest(section.template get<protocol::price_type>().value()); }
+        if constexpr (requires { section.template get<protocol::strike_price>().template get<protocol::strike_price_exponent>(); }) { checksum += bench::digest(section.template get<protocol::strike_price>().template get<protocol::strike_price_exponent>().value()); }
+        if constexpr (requires { section.template get<protocol::strike_price>().template get<protocol::strike_price_mantissa>(); }) { checksum += bench::digest(section.template get<protocol::strike_price>().template get<protocol::strike_price_mantissa>().value()); }
+        if constexpr (requires { section.template get<protocol::put_or_call>(); }) { checksum += bench::digest(section.template get<protocol::put_or_call>().value()); }
+        if constexpr (requires { section.template get<protocol::minimum_strike_price_fraction>().template get<protocol::minimum_strike_price_fraction_exponent>(); }) { checksum += bench::digest(section.template get<protocol::minimum_strike_price_fraction>().template get<protocol::minimum_strike_price_fraction_exponent>().value()); }
+        if constexpr (requires { section.template get<protocol::minimum_strike_price_fraction>().template get<protocol::minimum_strike_price_fraction_mantissa>(); }) { checksum += bench::digest(section.template get<protocol::minimum_strike_price_fraction>().template get<protocol::minimum_strike_price_fraction_mantissa>().value()); }
+        if constexpr (requires { section.template get<protocol::max_strike_price>().template get<protocol::max_strike_price_exponent>(); }) { checksum += bench::digest(section.template get<protocol::max_strike_price>().template get<protocol::max_strike_price_exponent>().value()); }
+        if constexpr (requires { section.template get<protocol::max_strike_price>().template get<protocol::max_strike_price_mantissa>(); }) { checksum += bench::digest(section.template get<protocol::max_strike_price>().template get<protocol::max_strike_price_mantissa>().value()); }
+        if constexpr (requires { section.template get<protocol::premium_break_point>().template get<protocol::premium_break_point_exponent>(); }) { checksum += bench::digest(section.template get<protocol::premium_break_point>().template get<protocol::premium_break_point_exponent>().value()); }
+        if constexpr (requires { section.template get<protocol::premium_break_point>().template get<protocol::premium_break_point_mantissa>(); }) { checksum += bench::digest(section.template get<protocol::premium_break_point>().template get<protocol::premium_break_point_mantissa>().value()); }
+        if constexpr (requires { section.template get<protocol::minimum_above_premium_fraction>().template get<protocol::minimum_above_premium_fraction_exponent>(); }) { checksum += bench::digest(section.template get<protocol::minimum_above_premium_fraction>().template get<protocol::minimum_above_premium_fraction_exponent>().value()); }
+        if constexpr (requires { section.template get<protocol::minimum_above_premium_fraction>().template get<protocol::minimum_above_premium_fraction_mantissa>(); }) { checksum += bench::digest(section.template get<protocol::minimum_above_premium_fraction>().template get<protocol::minimum_above_premium_fraction_mantissa>().value()); }
+        if constexpr (requires { section.template get<protocol::minimum_below_premium_fraction>().template get<protocol::minimum_below_premium_fraction_exponent>(); }) { checksum += bench::digest(section.template get<protocol::minimum_below_premium_fraction>().template get<protocol::minimum_below_premium_fraction_exponent>().value()); }
+        if constexpr (requires { section.template get<protocol::minimum_below_premium_fraction>().template get<protocol::minimum_below_premium_fraction_mantissa>(); }) { checksum += bench::digest(section.template get<protocol::minimum_below_premium_fraction>().template get<protocol::minimum_below_premium_fraction_mantissa>().value()); }
+        if constexpr (requires { section.template get<protocol::exercise_style>(); }) { checksum += bench::digest(section.template get<protocol::exercise_style>().value()); }
+    }
+
+    void operator()(const protocol::security_definition_message_section_3& section) {
+        if constexpr (requires { section.template get<protocol::contract_size>(); }) { checksum += bench::digest(section.template get<protocol::contract_size>().value()); }
+        if constexpr (requires { section.template get<protocol::no_legs>(); }) { checksum += bench::digest(section.template get<protocol::no_legs>().value()); }
+    }
+
+    void operator()(const protocol::security_type_section_1& section) {
+        if constexpr (requires { section.template get<protocol::security_type_length>(); }) { checksum += bench::digest(section.template get<protocol::security_type_length>().value()); }
+    }
+
+    void operator()(const protocol::target_location_id_section_1& section) {
+        if constexpr (requires { section.template get<protocol::target_location_id_length>(); }) { checksum += bench::digest(section.template get<protocol::target_location_id_length>().value()); }
+    }
+
+    void operator()(const protocol::currency_code_section_1& section) {
+        if constexpr (requires { section.template get<protocol::currency_code_length>(); }) { checksum += bench::digest(section.template get<protocol::currency_code_length>().value()); }
+    }
+
+    void operator()(const protocol::underlying_symbol_section_1& section) {
+        if constexpr (requires { section.template get<protocol::underlying_symbol_length>(); }) { checksum += bench::digest(section.template get<protocol::underlying_symbol_length>().value()); }
+    }
+
+    void operator()(const protocol::underlying_type_section_1& section) {
+        if constexpr (requires { section.template get<protocol::underlying_type_length>(); }) { checksum += bench::digest(section.template get<protocol::underlying_type_length>().value()); }
+    }
+
+    void operator()(const protocol::security_definition_leg& read) {
+        checksum += security_definition_leg_index++;
+        if constexpr (requires { read.template get<protocol::leg_ratio_qty>(); }) { checksum += bench::digest(read.template get<protocol::leg_ratio_qty>().value()); }
+        if constexpr (requires { read.template get<protocol::leg_security_id>(); }) { checksum += bench::digest(read.template get<protocol::leg_security_id>().value()); }
+        if constexpr (requires { read.template get<protocol::leg_side>(); }) { checksum += bench::digest(read.template get<protocol::leg_side>().value()); }
+    }
+
+    void operator()(const protocol::current_market_refresh_message_section_1& section) {
+        if constexpr (requires { section.template get<protocol::class_key>(); }) { checksum += bench::digest(section.template get<protocol::class_key>().value()); }
+        if constexpr (requires { section.template get<protocol::security_id>(); }) { checksum += bench::digest(section.template get<protocol::security_id>().value()); }
+        if constexpr (requires { section.template get<protocol::security_trading_status>(); }) { checksum += bench::digest(section.template get<protocol::security_trading_status>().value()); }
+        if constexpr (requires { section.template get<protocol::price_type>(); }) { checksum += bench::digest(section.template get<protocol::price_type>().value()); }
+        if constexpr (requires { section.template get<protocol::appl_seq_num>(); }) { checksum += bench::digest(section.template get<protocol::appl_seq_num>().value()); }
+        if constexpr (requires { section.template get<protocol::no_entries>(); }) { checksum += bench::digest(section.template get<protocol::no_entries>().value()); }
+    }
+
+    void operator()(const protocol::market_data_refresh_message_section_1& section) {
+        if constexpr (requires { section.template get<protocol::class_key>(); }) { checksum += bench::digest(section.template get<protocol::class_key>().value()); }
+        if constexpr (requires { section.template get<protocol::security_id>(); }) { checksum += bench::digest(section.template get<protocol::security_id>().value()); }
+        if constexpr (requires { section.template get<protocol::security_trading_status>(); }) { checksum += bench::digest(section.template get<protocol::security_trading_status>().value()); }
+        if constexpr (requires { section.template get<protocol::price_type>(); }) { checksum += bench::digest(section.template get<protocol::price_type>().value()); }
+        if constexpr (requires { section.template get<protocol::appl_seq_num>(); }) { checksum += bench::digest(section.template get<protocol::appl_seq_num>().value()); }
+        if constexpr (requires { section.template get<protocol::prev_close_px>().template get<protocol::prev_close_px_exponent>(); }) { checksum += bench::digest(section.template get<protocol::prev_close_px>().template get<protocol::prev_close_px_exponent>().value()); }
+        if constexpr (requires { section.template get<protocol::prev_close_px>().template get<protocol::prev_close_px_mantissa>(); }) { checksum += bench::digest(section.template get<protocol::prev_close_px>().template get<protocol::prev_close_px_mantissa>().value()); }
+        if constexpr (requires { section.template get<protocol::trade_volume>(); }) { checksum += bench::digest(section.template get<protocol::trade_volume>().value()); }
+        if constexpr (requires { section.template get<protocol::no_entries>(); }) { checksum += bench::digest(section.template get<protocol::no_entries>().value()); }
+    }
+
+    void operator()(const protocol::current_market_update_message_section_1& section) {
+        if constexpr (requires { section.template get<protocol::class_key>(); }) { checksum += bench::digest(section.template get<protocol::class_key>().value()); }
+        if constexpr (requires { section.template get<protocol::security_id>(); }) { checksum += bench::digest(section.template get<protocol::security_id>().value()); }
+        if constexpr (requires { section.template get<protocol::security_trading_status>(); }) { checksum += bench::digest(section.template get<protocol::security_trading_status>().value()); }
+        if constexpr (requires { section.template get<protocol::price_type>(); }) { checksum += bench::digest(section.template get<protocol::price_type>().value()); }
+        if constexpr (requires { section.template get<protocol::no_entries>(); }) { checksum += bench::digest(section.template get<protocol::no_entries>().value()); }
+    }
+
+    void operator()(const protocol::recap_update_message_section_1& section) {
+        if constexpr (requires { section.template get<protocol::class_key>(); }) { checksum += bench::digest(section.template get<protocol::class_key>().value()); }
+        if constexpr (requires { section.template get<protocol::security_id>(); }) { checksum += bench::digest(section.template get<protocol::security_id>().value()); }
+        if constexpr (requires { section.template get<protocol::price_type>(); }) { checksum += bench::digest(section.template get<protocol::price_type>().value()); }
+        if constexpr (requires { section.template get<protocol::prev_close_px>().template get<protocol::prev_close_px_exponent>(); }) { checksum += bench::digest(section.template get<protocol::prev_close_px>().template get<protocol::prev_close_px_exponent>().value()); }
+        if constexpr (requires { section.template get<protocol::prev_close_px>().template get<protocol::prev_close_px_mantissa>(); }) { checksum += bench::digest(section.template get<protocol::prev_close_px>().template get<protocol::prev_close_px_mantissa>().value()); }
+        if constexpr (requires { section.template get<protocol::trade_volume>(); }) { checksum += bench::digest(section.template get<protocol::trade_volume>().value()); }
+        if constexpr (requires { section.template get<protocol::no_entries>(); }) { checksum += bench::digest(section.template get<protocol::no_entries>().value()); }
+    }
+
+    void operator()(const protocol::recap_update_md_entry& read) {
+        checksum += recap_update_md_entry_index++;
+        if constexpr (requires { read.template get<protocol::md_entry_type>(); }) { checksum += bench::digest(read.template get<protocol::md_entry_type>().value()); }
+        if constexpr (requires { read.template get<protocol::md_entry_px>().template get<protocol::md_entry_px_exponent>(); }) { checksum += bench::digest(read.template get<protocol::md_entry_px>().template get<protocol::md_entry_px_exponent>().value()); }
+        if constexpr (requires { read.template get<protocol::md_entry_px>().template get<protocol::md_entry_px_mantissa>(); }) { checksum += bench::digest(read.template get<protocol::md_entry_px>().template get<protocol::md_entry_px_mantissa>().value()); }
+        if constexpr (requires { read.template get<protocol::md_entry_size>(); }) { checksum += bench::digest(read.template get<protocol::md_entry_size>().value()); }
+    }
+
+    void operator()(const protocol::ticker_message_section_1& section) {
+        if constexpr (requires { section.template get<protocol::class_key>(); }) { checksum += bench::digest(section.template get<protocol::class_key>().value()); }
+        if constexpr (requires { section.template get<protocol::security_id>(); }) { checksum += bench::digest(section.template get<protocol::security_id>().value()); }
+        if constexpr (requires { section.template get<protocol::price_type>(); }) { checksum += bench::digest(section.template get<protocol::price_type>().value()); }
+        if constexpr (requires { section.template get<protocol::no_entries>(); }) { checksum += bench::digest(section.template get<protocol::no_entries>().value()); }
+    }
+
+    void operator()(const protocol::index_value_message_section_1& section) {
+        if constexpr (requires { section.template get<protocol::no_entries>(); }) { checksum += bench::digest(section.template get<protocol::no_entries>().value()); }
+    }
+
+    void operator()(const protocol::index_value_md_entry& read) {
+        checksum += index_value_md_entry_index++;
+        if constexpr (requires { read.template get<protocol::md_entry_type>(); }) { checksum += bench::digest(read.template get<protocol::md_entry_type>().value()); }
+        if constexpr (requires { read.template get<protocol::md_entry_px>().template get<protocol::md_entry_px_exponent>(); }) { checksum += bench::digest(read.template get<protocol::md_entry_px>().template get<protocol::md_entry_px_exponent>().value()); }
+        if constexpr (requires { read.template get<protocol::md_entry_px>().template get<protocol::md_entry_px_mantissa>(); }) { checksum += bench::digest(read.template get<protocol::md_entry_px>().template get<protocol::md_entry_px_mantissa>().value()); }
+    }
+
+    void operator()(const protocol::settlement_value_message_section_1& section) {
+        if constexpr (requires { section.template get<protocol::class_key>(); }) { checksum += bench::digest(section.template get<protocol::class_key>().value()); }
+        if constexpr (requires { section.template get<protocol::security_id>(); }) { checksum += bench::digest(section.template get<protocol::security_id>().value()); }
+        if constexpr (requires { section.template get<protocol::price_type>(); }) { checksum += bench::digest(section.template get<protocol::price_type>().value()); }
+        if constexpr (requires { section.template get<protocol::no_entries>(); }) { checksum += bench::digest(section.template get<protocol::no_entries>().value()); }
+    }
+
+    void operator()(const protocol::settlement_value_md_entry& read) {
+        checksum += settlement_value_md_entry_index++;
+        if constexpr (requires { read.template get<protocol::md_entry_type>(); }) { checksum += bench::digest(read.template get<protocol::md_entry_type>().value()); }
+        if constexpr (requires { read.template get<protocol::md_entry_px>().template get<protocol::md_entry_px_exponent>(); }) { checksum += bench::digest(read.template get<protocol::md_entry_px>().template get<protocol::md_entry_px_exponent>().value()); }
+        if constexpr (requires { read.template get<protocol::md_entry_px>().template get<protocol::md_entry_px_mantissa>(); }) { checksum += bench::digest(read.template get<protocol::md_entry_px>().template get<protocol::md_entry_px_mantissa>().value()); }
+    }
+
+    void operator()(const protocol::summary_message_section_1& section) {
+        if constexpr (requires { section.template get<protocol::class_key>(); }) { checksum += bench::digest(section.template get<protocol::class_key>().value()); }
+        if constexpr (requires { section.template get<protocol::security_id>(); }) { checksum += bench::digest(section.template get<protocol::security_id>().value()); }
+        if constexpr (requires { section.template get<protocol::price_type>(); }) { checksum += bench::digest(section.template get<protocol::price_type>().value()); }
+        if constexpr (requires { section.template get<protocol::trade_volume>(); }) { checksum += bench::digest(section.template get<protocol::trade_volume>().value()); }
+        if constexpr (requires { section.template get<protocol::open_interest>(); }) { checksum += bench::digest(section.template get<protocol::open_interest>().value()); }
+        if constexpr (requires { section.template get<protocol::net_chg_prev_day>().template get<protocol::net_chg_prev_day_exponent>(); }) { checksum += bench::digest(section.template get<protocol::net_chg_prev_day>().template get<protocol::net_chg_prev_day_exponent>().value()); }
+        if constexpr (requires { section.template get<protocol::net_chg_prev_day>().template get<protocol::net_chg_prev_day_mantissa>(); }) { checksum += bench::digest(section.template get<protocol::net_chg_prev_day>().template get<protocol::net_chg_prev_day_mantissa>().value()); }
+        if constexpr (requires { section.template get<protocol::underlying_px>().template get<protocol::underlying_px_exponent>(); }) { checksum += bench::digest(section.template get<protocol::underlying_px>().template get<protocol::underlying_px_exponent>().value()); }
+        if constexpr (requires { section.template get<protocol::underlying_px>().template get<protocol::underlying_px_mantissa>(); }) { checksum += bench::digest(section.template get<protocol::underlying_px>().template get<protocol::underlying_px_mantissa>().value()); }
+        if constexpr (requires { section.template get<protocol::no_entries>(); }) { checksum += bench::digest(section.template get<protocol::no_entries>().value()); }
+    }
+
+    void operator()(const protocol::summary_md_entry& read) {
+        checksum += summary_md_entry_index++;
+        if constexpr (requires { read.template get<protocol::md_entry_type>(); }) { checksum += bench::digest(read.template get<protocol::md_entry_type>().value()); }
+        if constexpr (requires { read.template get<protocol::md_entry_px>().template get<protocol::md_entry_px_exponent>(); }) { checksum += bench::digest(read.template get<protocol::md_entry_px>().template get<protocol::md_entry_px_exponent>().value()); }
+        if constexpr (requires { read.template get<protocol::md_entry_px>().template get<protocol::md_entry_px_mantissa>(); }) { checksum += bench::digest(read.template get<protocol::md_entry_px>().template get<protocol::md_entry_px_mantissa>().value()); }
     }
 };
 

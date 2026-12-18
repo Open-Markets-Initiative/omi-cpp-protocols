@@ -215,6 +215,7 @@ struct Reader {
         checksum += bench::digest(message.fields.executed_quantity.get().value());
         checksum += bench::digest(message.fields.trade_price.get().value());
         checksum += bench::digest(message.fields.combination_trade_id.get().value());
+        checksum += bench::digest(message.fields.counter_party_id.get().value());
     }
 
     void on_message(const protocol::auction_order_executed_message& message, std::uint64_t, const protocol::packet_header&) {
@@ -305,6 +306,8 @@ struct Reader {
         checksum += bench::digest(message.fields.executed_quantity.get().value());
         checksum += bench::digest(message.fields.trade_price.get().value());
         checksum += bench::digest(message.fields.combination_trade_id.get().value());
+        checksum += bench::digest(message.fields.participant_id_buyer.get().value());
+        checksum += bench::digest(message.fields.participant_id_seller.get().value());
     }
 
     void on_message(const protocol::combination_trade_executed_message& message, std::uint64_t, const protocol::packet_header&) {
@@ -322,10 +325,12 @@ struct Reader {
         checksum += bench::digest(message.fields.buyer_side.get().value());
         checksum += bench::digest(message.fields.buyer_order_id.get().value());
         checksum += bench::digest(message.fields.buyer_combination_trade_id.get().value());
+        checksum += bench::digest(message.fields.buyer_participant_id.get().value());
         checksum += bench::digest(message.fields.seller_tradeable_instrument_id.get().value());
         checksum += bench::digest(message.fields.seller_side.get().value());
         checksum += bench::digest(message.fields.seller_order_id.get().value());
         checksum += bench::digest(message.fields.seller_combination_trade_id.get().value());
+        checksum += bench::digest(message.fields.seller_participant_id.get().value());
     }
 
     void on_message(const protocol::trade_cancellation_message& message, std::uint64_t, const protocol::packet_header&) {

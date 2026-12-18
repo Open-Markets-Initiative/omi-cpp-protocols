@@ -30,22 +30,14 @@ class OrderModifiedFlags {
 
     bool priority_flag() const { return (raw() & static_cast<std::uint8_t>(0x1)) != 0; }
 
-    std::uint8_t unused_4() const { return static_cast<std::uint8_t>((raw() & static_cast<std::uint8_t>(0x1E)) >> 1); }
-
     bool firm_quote() const { return (raw() & static_cast<std::uint8_t>(0x20)) != 0; }
-
-    std::uint8_t unused_2() const { return static_cast<std::uint8_t>((raw() & static_cast<std::uint8_t>(0xC0)) >> 6); }
 
     void print(std::ostream& out) const {
         out << "OrderModifiedFlags{";
         out << "priority_flag=";
         out << (priority_flag() ? "true" : "false");
-        out << ", unused_4=";
-        out << static_cast<unsigned long long>(unused_4());
         out << ", firm_quote=";
         out << (firm_quote() ? "true" : "false");
-        out << ", unused_2=";
-        out << static_cast<unsigned long long>(unused_2());
         out << '}';
     }
 

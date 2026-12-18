@@ -61,6 +61,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->feed_symbol.get());
             checksum += bench::digest(message->osi_symbol.get());
             checksum += bench::digest(message->symbol_condition.get());
+            checksum += bench::digest(message->underlying.get());
         } else if (iterator.message_type == protocol::AddOrderLongMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::AddOrderLongMessage::parse(iterator.message);
             checksum += bench::digest(message->time_offset.get());
@@ -85,7 +86,9 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->quantity.get());
             checksum += bench::digest(message->complex_instrument_id_8.get());
             checksum += bench::digest(message->price.integer());
+            checksum += bench::digest(message->participant_id.get());
             checksum += bench::digest(message->customer_indicator.get());
+            checksum += bench::digest(message->client_id.get());
         } else if (iterator.message_type == protocol::OrderExecutedMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::OrderExecutedMessage::parse(iterator.message);
             checksum += bench::digest(message->time_offset.get());
@@ -158,7 +161,9 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->price.integer());
             checksum += bench::digest(message->quantity.get());
             checksum += bench::digest(message->customer_indicator.get());
+            checksum += bench::digest(message->participant_id.get());
             checksum += bench::digest(message->auction_end_offset.get());
+            checksum += bench::digest(message->client_id.get());
         } else if (iterator.message_type == protocol::AuctionCancelMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::AuctionCancelMessage::parse(iterator.message);
             checksum += bench::digest(message->time_offset.get());

@@ -31,7 +31,7 @@ struct trade_reversal {
         fbe_eobi::trd_reg_ts_execution_time trd_reg_ts_execution_time;
         fbe_eobi::no_md_entries no_md_entries;
         fbe_eobi::pad7 pad7;
-        fbe_eobi::md_trade_entry_grp_comp md_trade_entry_grp_comp;
+        fbe_eobi::md_trade_entry_grp_comp md_trade_entry_grp_comp[11];
     };
 
     fbe_eobi::message_header_comp header = {std::uint16_t(sizeof(fbe_eobi::message_header_comp) + sizeof(fields_type)), template_id::enum_type::trade_reversal, {}};
@@ -60,8 +60,8 @@ static_assert(offsetof(trade_reversal::fields_type, trd_reg_ts_execution_time) =
 static_assert(offsetof(trade_reversal::fields_type, no_md_entries) == 40, "unexpected offset of trade_reversal::fields_type::no_md_entries");
 static_assert(offsetof(trade_reversal::fields_type, pad7) == 41, "unexpected offset of trade_reversal::fields_type::pad7");
 static_assert(offsetof(trade_reversal::fields_type, md_trade_entry_grp_comp) == 48, "unexpected offset of trade_reversal::fields_type::md_trade_entry_grp_comp");
-static_assert(sizeof(trade_reversal::fields_type) == 64, "unexpected sizeof trade_reversal::fields_type");
-static_assert(sizeof(trade_reversal) == sizeof(fbe_eobi::message_header_comp) + 64, "unexpected sizeof trade_reversal");
+static_assert(sizeof(trade_reversal::fields_type) == 224, "unexpected sizeof trade_reversal::fields_type");
+static_assert(sizeof(trade_reversal) == sizeof(fbe_eobi::message_header_comp) + 224, "unexpected sizeof trade_reversal");
 
 #pragma pack(pop)
 }

@@ -172,6 +172,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->executed_quantity.get());
             checksum += bench::digest(message->trade_price.integer());
             checksum += bench::digest(message->combination_trade_id.get());
+            checksum += bench::digest(message->counter_party_id.get());
         } else if (iterator.message_type == protocol::AuctionOrderExecutedMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::AuctionOrderExecutedMessage::parse(iterator.message);
             checksum += bench::digest(message->nanoseconds.get());
@@ -238,6 +239,8 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->executed_quantity.get());
             checksum += bench::digest(message->trade_price.integer());
             checksum += bench::digest(message->combination_trade_id.get());
+            checksum += bench::digest(message->participant_id_buyer.get());
+            checksum += bench::digest(message->participant_id_seller.get());
         } else if (iterator.message_type == protocol::CombinationTradeExecutedMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::CombinationTradeExecutedMessage::parse(iterator.message);
             checksum += bench::digest(message->nanoseconds.get());
@@ -251,10 +254,12 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->buyer_side.get());
             checksum += bench::digest(message->buyer_order_id.get());
             checksum += bench::digest(message->buyer_combination_trade_id.get());
+            checksum += bench::digest(message->buyer_participant_id.get());
             checksum += bench::digest(message->seller_tradeable_instrument_id.get());
             checksum += bench::digest(message->seller_side.get());
             checksum += bench::digest(message->seller_order_id.get());
             checksum += bench::digest(message->seller_combination_trade_id.get());
+            checksum += bench::digest(message->seller_participant_id.get());
         } else if (iterator.message_type == protocol::TradeCancellationMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::TradeCancellationMessage::parse(iterator.message);
             checksum += bench::digest(message->nanoseconds.get());

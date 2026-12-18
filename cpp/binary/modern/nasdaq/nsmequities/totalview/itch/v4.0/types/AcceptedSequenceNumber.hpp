@@ -27,18 +27,20 @@ struct AcceptedSequenceNumber {
 
     // get value of AcceptedSequenceNumber field
     [[nodiscard]] std::string get() const {
-        return std::string{value.data(), length()};
+        return std::string{value.data() + start(), length()};
     }
 
-    // runtime length of field: its characters up to the fill after the last of them, so a space
-    // or a null inside the text is kept
-    [[nodiscard]] std::size_t length() const {
-        std::size_t index = size;
-        for (; index > 0; --index) {
-            if (value[index - 1] != ' ') { break; }
-        }
+    // first character of the text, past the spaces ahead of it
+    [[nodiscard]] std::size_t start() const {
+        std::size_t index = 0;
+        while (index < size && value[index] == ' ') { ++index; }
 
         return index;
+    }
+
+    // runtime length of field: the text behind its leading spaces
+    [[nodiscard]] std::size_t length() const {
+        return size - start();
     }
 
   protected:

@@ -87,7 +87,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.orderaddedwithoutattributesmessage.quantity"] = canonical::number((*message).quantity());
             values[entry + ".payload.orderaddedwithoutattributesmessage.orderbookid"] = canonical::number((*message).orderbook_id());
             values[entry + ".payload.orderaddedwithoutattributesmessage.group"] = canonical::text(std::string((*message).group()), ' ', false);
-            values[entry + ".payload.orderaddedwithoutattributesmessage.price"] = canonical::scaled((*message).price().mantissa(), (*message).price().exponent());
+            values[entry + ".payload.orderaddedwithoutattributesmessage.price"] = ((*message).price().has_value() ? canonical::scaled((*(*message).price()).mantissa(), (*(*message).price()).exponent()) : canonical::absent());
         } else if (const auto* message = dynamic_cast<const protocol::OrderAddedWithAttributesMessage*>(each.message())) {
             values[entry + ".payload"] = "packet.messages.message.payload.orderaddedwithattributesmessage";
             values[entry + ".payload.orderaddedwithattributesmessage.nanoseconds"] = canonical::number((*message).nanoseconds());
@@ -96,7 +96,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.orderaddedwithattributesmessage.quantity"] = canonical::number((*message).quantity());
             values[entry + ".payload.orderaddedwithattributesmessage.orderbookid"] = canonical::number((*message).orderbook_id());
             values[entry + ".payload.orderaddedwithattributesmessage.group"] = canonical::text(std::string((*message).group()), ' ', false);
-            values[entry + ".payload.orderaddedwithattributesmessage.price"] = canonical::scaled((*message).price().mantissa(), (*message).price().exponent());
+            values[entry + ".payload.orderaddedwithattributesmessage.price"] = ((*message).price().has_value() ? canonical::scaled((*(*message).price()).mantissa(), (*(*message).price()).exponent()) : canonical::absent());
             values[entry + ".payload.orderaddedwithattributesmessage.attribution"] = canonical::text(std::string((*message).attribution()), ' ', false);
             values[entry + ".payload.orderaddedwithattributesmessage.ordertype"] = canonical::text(canonical::character((*message).order_type()), ' ', false);
         } else if (const auto* message = dynamic_cast<const protocol::OrderExecutedMessage*>(each.message())) {
@@ -115,7 +115,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.orderreplacedmessage.originalordernumber"] = canonical::number((*message).original_order_number());
             values[entry + ".payload.orderreplacedmessage.newordernumber"] = canonical::number((*message).new_order_number());
             values[entry + ".payload.orderreplacedmessage.quantity"] = canonical::number((*message).quantity());
-            values[entry + ".payload.orderreplacedmessage.price"] = canonical::scaled((*message).price().mantissa(), (*message).price().exponent());
+            values[entry + ".payload.orderreplacedmessage.price"] = ((*message).price().has_value() ? canonical::scaled((*(*message).price()).mantissa(), (*(*message).price()).exponent()) : canonical::absent());
         }
     }
 

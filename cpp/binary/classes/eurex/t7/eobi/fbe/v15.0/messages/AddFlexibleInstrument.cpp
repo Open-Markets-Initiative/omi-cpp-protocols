@@ -65,7 +65,7 @@ std::size_t AddFlexibleInstrument::decode(const std::byte* data, std::size_t len
     transact_time_ = wire::nullable_duration<std::chrono::nanoseconds>(wire::read_u64_le(data + offset), static_cast<std::uint64_t>(0xFFFFFFFFFFFFFFFFULL));
     offset += 8;
 
-    security_desc_ = wire::read_text(data + offset, 40, ' ');
+    security_desc_ = wire::read_text(data + offset, 40, '\0');
     offset += 40;
 
     security_type_ = wire::nullable_enum<SecurityType>(wire::read_u8(data + offset), static_cast<std::uint8_t>(0xFFULL));
@@ -111,7 +111,7 @@ std::size_t AddFlexibleInstrument::encode(std::byte* data, std::size_t capacity)
     wire::write_u64_le(data + offset, transact_time_ ? static_cast<std::uint64_t>(transact_time_->count()) : static_cast<std::uint64_t>(0xFFFFFFFFFFFFFFFFULL));
     offset += 8;
 
-    wire::write_text(data + offset, 40, ' ', security_desc_);
+    wire::write_text(data + offset, 40, '\0', security_desc_);
     offset += 40;
 
     wire::write_u8(data + offset, security_type_ ? static_cast<std::uint8_t>(*security_type_) : static_cast<std::uint8_t>(0xFFULL));

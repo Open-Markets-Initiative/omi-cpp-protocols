@@ -29,7 +29,7 @@ struct add_complex_instrument {
         fbe_eobi::implied_market_indicator implied_market_indicator;
         fbe_eobi::no_legs no_legs;
         fbe_eobi::pad1 pad1;
-        fbe_eobi::instrmt_leg_grp_comp instrmt_leg_grp_comp;
+        fbe_eobi::instrmt_leg_grp_comp instrmt_leg_grp_comp[20];
     };
 
     fbe_eobi::message_header_comp header = {std::uint16_t(sizeof(fbe_eobi::message_header_comp) + sizeof(fields_type)), template_id::enum_type::add_complex_instrument, {}};
@@ -57,8 +57,8 @@ static_assert(offsetof(add_complex_instrument::fields_type, implied_market_indic
 static_assert(offsetof(add_complex_instrument::fields_type, no_legs) == 22, "unexpected offset of add_complex_instrument::fields_type::no_legs");
 static_assert(offsetof(add_complex_instrument::fields_type, pad1) == 23, "unexpected offset of add_complex_instrument::fields_type::pad1");
 static_assert(offsetof(add_complex_instrument::fields_type, instrmt_leg_grp_comp) == 24, "unexpected offset of add_complex_instrument::fields_type::instrmt_leg_grp_comp");
-static_assert(sizeof(add_complex_instrument::fields_type) == 48, "unexpected sizeof add_complex_instrument::fields_type");
-static_assert(sizeof(add_complex_instrument) == sizeof(fbe_eobi::message_header_comp) + 48, "unexpected sizeof add_complex_instrument");
+static_assert(sizeof(add_complex_instrument::fields_type) == 504, "unexpected sizeof add_complex_instrument::fields_type");
+static_assert(sizeof(add_complex_instrument) == sizeof(fbe_eobi::message_header_comp) + 504, "unexpected sizeof add_complex_instrument");
 
 #pragma pack(pop)
 }

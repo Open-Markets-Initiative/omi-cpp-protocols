@@ -6,7 +6,7 @@
 namespace nyse::arcaoptions::deepfeed::pillar::v1_2_m {
 
 
-// Closing Only Indicator.
+// Closing Only Indicator. NYSE Options Select - for intraday added series, this field will be zeroed out.
 struct ClosingOnlyIndicator {
 
     static constexpr auto name = "Closing Only Indicator";

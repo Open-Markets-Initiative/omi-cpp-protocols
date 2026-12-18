@@ -6,7 +6,7 @@
 
 namespace nyse::arcaoptions::deepfeed::pillar::v1_2_m {
 
-// Number of Underlying shares per option contract
+// Number of Underlying shares per option contract. NYSE Options Select - for intraday added series, this field will be zeroed out.
 struct ContractMultiplier {
 
     static constexpr const char* name = "Contract Multiplier";

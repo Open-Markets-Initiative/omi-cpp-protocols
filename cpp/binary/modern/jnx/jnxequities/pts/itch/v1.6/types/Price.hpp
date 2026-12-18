@@ -15,10 +15,11 @@ struct Price {
     static constexpr std::size_t precision = 1;
     static constexpr double denominator = 10;
     using type = std::uint32_t;
+static const type no_value = 2147483647;
 
-    // default constructor
+    // default constructor: the null the model states, where it states one
     constexpr Price()
-     : value{ 0 } {}
+     : value{ std::byteswap(no_value) } {}
 
     // constructor for Price field
     constexpr explicit Price(const std::uint32_t value)
@@ -27,6 +28,11 @@ struct Price {
     // get underlying integer of Price field
     [[nodiscard]] std::uint32_t integer() const {
         return std::byteswap(value);
+    }
+
+    // does Price hold a value, rather than the one reserved for none
+    [[nodiscard]] bool has_value() const {
+        return integer() != no_value;
     }
 
     // decimal value of Price field

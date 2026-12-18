@@ -29,6 +29,10 @@
 #include "OrderExecutionMessage.hpp"
 #include "NonDisplayedTradeMessage.hpp"
 #include "StockSummaryMessage.hpp"
+#include "../structs/PacketHeader.hpp"
+#include "../structs/MessageHeader.hpp"
+#include "../structs/SendTime.hpp"
+#include "../structs/FullRefreshHeader.hpp"
 
 namespace nyse::nyseequities::integratedfeed::xdp::v2_1_g {
 
@@ -190,14 +194,6 @@ inline std::ostream& operator<<(std::ostream& os, const refresh_header_message& 
     os << "current_refresh_pkt=" << msg.fields.current_refresh_pkt.get().value()
        << ",total_refresh_pkts=" << msg.fields.total_refresh_pkts.get().value()
        ;
-    {
-        auto desc = msg.describe_appendages();
-        if (desc.has_bid || desc.has_offer) {
-            if (desc.has_bid == false && desc.has_offer == false) {
-                if (auto* a = msg.full_refresh_header()) os << ",full_refresh_header={" << *a << "}";
-            }
-        }
-    }
     return os;
 }
 

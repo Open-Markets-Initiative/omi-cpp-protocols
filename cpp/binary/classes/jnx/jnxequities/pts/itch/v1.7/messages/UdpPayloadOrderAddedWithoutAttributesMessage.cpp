@@ -7,7 +7,7 @@
 
 namespace jnx::jnxequities::pts::itch::v1_7 {
 
-UdpPayloadOrderAddedWithoutAttributesMessage::UdpPayloadOrderAddedWithoutAttributesMessage(std::chrono::nanoseconds nanoseconds, std::uint64_t order_number, BuySellIndicator buy_sell_indicator, std::uint32_t quantity, std::uint32_t orderbook_id, const std::string& group, Decimal price)
+UdpPayloadOrderAddedWithoutAttributesMessage::UdpPayloadOrderAddedWithoutAttributesMessage(std::chrono::nanoseconds nanoseconds, std::uint64_t order_number, BuySellIndicator buy_sell_indicator, std::uint32_t quantity, std::uint32_t orderbook_id, const std::string& group, std::optional<Decimal> price)
   : nanoseconds_(nanoseconds), order_number_(order_number), buy_sell_indicator_(buy_sell_indicator), quantity_(quantity), orderbook_id_(orderbook_id), group_(group), price_(price) {}
 
 std::chrono::nanoseconds UdpPayloadOrderAddedWithoutAttributesMessage::nanoseconds() const { return nanoseconds_; }
@@ -29,8 +29,8 @@ const std::string& UdpPayloadOrderAddedWithoutAttributesMessage::group() const {
 std::string& UdpPayloadOrderAddedWithoutAttributesMessage::group() { return group_; }
 void UdpPayloadOrderAddedWithoutAttributesMessage::set_group(const std::string& value) { group_ = value; }
 
-Decimal UdpPayloadOrderAddedWithoutAttributesMessage::price() const { return price_; }
-void UdpPayloadOrderAddedWithoutAttributesMessage::set_price(Decimal value) { price_ = value; }
+std::optional<Decimal> UdpPayloadOrderAddedWithoutAttributesMessage::price() const { return price_; }
+void UdpPayloadOrderAddedWithoutAttributesMessage::set_price(std::optional<Decimal> value) { price_ = value; }
 
 PacketMessageCode UdpPayloadOrderAddedWithoutAttributesMessage::type() const { return message_type; }
 
@@ -58,7 +58,7 @@ std::size_t UdpPayloadOrderAddedWithoutAttributesMessage::decode(const std::byte
     group_ = wire::read_text(data + offset, 4, ' ');
     offset += 4;
 
-    price_ = Decimal(static_cast<std::int64_t>(wire::read_u32_be(data + offset)), -1);
+    price_ = wire::nullable_decimal(wire::read_u32_be(data + offset), static_cast<std::uint32_t>(2147483647ULL), -1);
     offset += 4;
 
     return offset;
@@ -86,7 +86,7 @@ std::size_t UdpPayloadOrderAddedWithoutAttributesMessage::encode(std::byte* data
     wire::write_text(data + offset, 4, ' ', group_);
     offset += 4;
 
-    wire::write_u32_be(data + offset, static_cast<std::uint32_t>(price_.mantissa()));
+    wire::write_u32_be(data + offset, price_ ? static_cast<std::uint32_t>(price_->mantissa()) : static_cast<std::uint32_t>(2147483647ULL));
     offset += 4;
 
     return offset;
@@ -119,7 +119,7 @@ void UdpPayloadOrderAddedWithoutAttributesMessage::print(std::ostream& out) cons
     out << ", group=";
     print::text(out, group_);
     out << ", price=";
-    out << price_;
+    print::optional(out, price_);
     out << '}';
 }
 

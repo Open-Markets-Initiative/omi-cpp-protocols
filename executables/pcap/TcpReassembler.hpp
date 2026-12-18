@@ -3,11 +3,13 @@
 
 // Minimal per-flow TCP byte-stream reassembler.
 // Tracks one byte stream per (src_ip, src_port, dst_ip, dst_port) and delivers
-// in-order bytes via an on_data callback. Out-of-order segments are buffered
+// in-order bytes via an on_data callback. Each connection is numbered as it is first seen (its SYN,
+// or its first segment where the capture joined it open), so ports closed and dialled again carry a
+// new connection, with nothing held over from the last. Out-of-order segments are buffered
 // (sorted by sequence) and replayed when the gap fills. Duplicates are dropped.
 //
 // Scope kept tight on purpose: no SACK, no window/MSS tracking, no half-duplex
-// fan-out, no RST handling. Sufficient for replaying a single-side market data
+// fan-out (a RST ends its connection). Sufficient for replaying a single-side market data
 // pcap into a SoupBin/MoldUDP-style consumer. Extend toward Wireshark's tcp.c
 // as live-capture quirks demand.
 
@@ -42,6 +44,12 @@ struct TcpFlowKey {
 struct TcpFlow {
     std::uint32_t expected_seq = 0;
     bool initialized = false;
+
+    // where the connection's bytes begin: one past its SYN, or the first segment seen without one
+    std::uint32_t first_seq = 0;
+
+    // the connection this flow's bytes belong to, numbered as connections are first seen
+    std::uint64_t connection = 0;
     // out-of-order segments keyed by their starting sequence number
     std::map<std::uint32_t, std::vector<std::byte>> pending;
 };
@@ -56,30 +64,55 @@ struct TcpReassembler {
     // copy them out if you need to retain them past the callback.
     std::function<void(const TcpFlowKey&, const std::byte*, std::size_t)> on_data;
 
+    // Callback invoked when a connection ends (its FIN or RST, or a SYN opening another on the
+    // same ports), where the caller wants to know: unset, nothing is called.
+    std::function<void(const TcpFlowKey&, std::uint64_t)> on_close;
+
     std::unordered_map<TcpFlowKey, TcpFlow, TcpFlowKey::hash> flows;
+
+    // connections seen so far: the next one's number
+    std::uint64_t connections = 0;
 
     void process(const Frame& f) {
         if (!f.is_tcp() || !f.valid()) return;
 
         TcpFlowKey key{f.src_ip, f.dst_ip, f.src_port, f.dst_port};
-        auto& flow = flows[key];
+        auto [found, added] = flows.try_emplace(key);
+        auto& flow = found->second;
+
+        if (added) {
+            flow.connection = connections++;
+        }
 
         if (f.tcp_flags & RST) {
-            flows.erase(key);
+            close(key);
             return;
         }
 
         if (f.tcp_flags & SYN) {
+            // a SYN on a flow already open starts a new connection on the same ports, unless it is
+            // the one that opened it, sent again
+            if (flow.initialized && flow.first_seq != f.tcp_seq + 1) {
+                if (on_close) { on_close(key, flow.connection); }
+
+                flow = TcpFlow{};
+                flow.connection = connections++;
+            }
+
             // SYN consumes one sequence number — next data starts at seq+1
-            flow.expected_seq = f.tcp_seq + 1;
-            flow.initialized = true;
+            if (!flow.initialized) {
+                flow.first_seq = f.tcp_seq + 1;
+                flow.expected_seq = flow.first_seq;
+                flow.initialized = true;
+            }
             // A SYN may carry payload (rare); fall through to treat it as data
             if (f.payload_len == 0) return;
         }
 
         if (!flow.initialized) {
             // First seen segment without SYN — accept as origin
-            flow.expected_seq = f.tcp_seq;
+            flow.first_seq = f.tcp_seq;
+            flow.expected_seq = flow.first_seq;
             flow.initialized = true;
         }
 
@@ -88,11 +121,20 @@ struct TcpReassembler {
         }
 
         if (f.tcp_flags & FIN) {
-            flows.erase(key);
+            close(key);
         }
     }
 
 private:
+    void close(const TcpFlowKey& key) {
+        const auto found = flows.find(key);
+        if (found == flows.end()) return;
+
+        const auto connection = found->second.connection;
+        flows.erase(found);
+        if (on_close) { on_close(key, connection); }
+    }
+
 
     void deliver(const TcpFlowKey& key, TcpFlow& flow,
                  std::uint32_t seq, const std::byte* data, std::size_t len) {

@@ -47,7 +47,7 @@ struct instrument_summary {
         fbe_eobi::no_md_entries no_md_entries;
         fbe_eobi::tes_security_status tes_security_status;
         fbe_eobi::pad5 pad5;
-        fbe_eobi::md_instrument_entry_grp_comp md_instrument_entry_grp_comp;
+        fbe_eobi::md_instrument_entry_grp_comp md_instrument_entry_grp_comp[15];
     };
 
     fbe_eobi::message_header_comp header = {std::uint16_t(sizeof(fbe_eobi::message_header_comp) + sizeof(fields_type)), template_id::enum_type::instrument_summary, {}};
@@ -84,8 +84,8 @@ static_assert(offsetof(instrument_summary::fields_type, no_md_entries) == 49, "u
 static_assert(offsetof(instrument_summary::fields_type, tes_security_status) == 50, "unexpected offset of instrument_summary::fields_type::tes_security_status");
 static_assert(offsetof(instrument_summary::fields_type, pad5) == 51, "unexpected offset of instrument_summary::fields_type::pad5");
 static_assert(offsetof(instrument_summary::fields_type, md_instrument_entry_grp_comp) == 56, "unexpected offset of instrument_summary::fields_type::md_instrument_entry_grp_comp");
-static_assert(sizeof(instrument_summary::fields_type) == 88, "unexpected sizeof instrument_summary::fields_type");
-static_assert(sizeof(instrument_summary) == sizeof(fbe_eobi::message_header_comp) + 88, "unexpected sizeof instrument_summary");
+static_assert(sizeof(instrument_summary::fields_type) == 536, "unexpected sizeof instrument_summary::fields_type");
+static_assert(sizeof(instrument_summary) == sizeof(fbe_eobi::message_header_comp) + 536, "unexpected sizeof instrument_summary");
 
 #pragma pack(pop)
 }

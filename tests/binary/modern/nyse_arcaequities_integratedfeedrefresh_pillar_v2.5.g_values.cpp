@@ -79,11 +79,12 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.securitystatusmessage.haltcondition"] = canonical::text(canonical::character(message->halt_condition.get()), '\0', false);
             values[entry + ".payload.securitystatusmessage.price1"] = canonical::number(message->price_1.get());
             values[entry + ".payload.securitystatusmessage.price2"] = canonical::number(message->price_2.get());
-            values[entry + ".payload.securitystatusmessage.ssrtriggeringexchangeid"] = canonical::text(canonical::character(message->ssr_triggering_exchange_id.get()), '\0', false, {std::string_view(" ", 1)});
+            values[entry + ".payload.securitystatusmessage.ssrtriggeringexchangeid"] = canonical::text(canonical::character(message->ssr_triggering_exchange_id.get()), '\0', false);
             values[entry + ".payload.securitystatusmessage.ssrtriggeringvolume"] = canonical::number(message->ssr_triggering_volume.get());
             values[entry + ".payload.securitystatusmessage.time"] = (static_cast<std::uint32_t>(message->time.get()) != 0x0U ? canonical::number(message->time.get()) : canonical::absent());
             values[entry + ".payload.securitystatusmessage.ssrstate"] = canonical::text(canonical::character(message->ssr_state.get()), '\0', false);
             values[entry + ".payload.securitystatusmessage.marketstate"] = canonical::text(canonical::character(message->market_state.get()), '\0', false);
+            values[entry + ".payload.securitystatusmessage.sessionstate"] = canonical::opened(canonical::character(message->session_state.get()), '\0', true, canonical::text(canonical::character(message->session_state.get()), '\0', false));
         } else if (iterator.message_type == protocol::RefreshHeaderMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.refreshheadermessage";
             [[maybe_unused]] const auto* message = protocol::RefreshHeaderMessage::parse(iterator.message);
@@ -102,7 +103,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.imbalancemessage.marketimbalanceqty"] = canonical::number(message->market_imbalance_qty.get());
             values[entry + ".payload.imbalancemessage.auctiontime"] = canonical::number(message->auction_time.get());
             values[entry + ".payload.imbalancemessage.auctiontype"] = canonical::text(canonical::character(message->auction_type.get()), '\0', false);
-            values[entry + ".payload.imbalancemessage.imbalanceside"] = canonical::text(canonical::character(message->imbalance_side.get()), '\0', false, {std::string_view(" ", 1)});
+            values[entry + ".payload.imbalancemessage.imbalanceside"] = canonical::text(canonical::character(message->imbalance_side.get()), '\0', false);
             values[entry + ".payload.imbalancemessage.continuousbookclearingprice"] = canonical::number(message->continuous_book_clearing_price.get());
             values[entry + ".payload.imbalancemessage.auctioninterestclearingprice"] = canonical::number(message->auction_interest_clearing_price.get());
             values[entry + ".payload.imbalancemessage.ssrfilingprice"] = canonical::number(message->ssr_filing_price.get());
@@ -113,7 +114,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.imbalancemessage.freezestatus"] = canonical::number(message->freeze_status.get());
             values[entry + ".payload.imbalancemessage.numextensions"] = canonical::number(message->num_extensions.get());
             values[entry + ".payload.imbalancemessage.unpairedqty"] = canonical::number(message->unpaired_qty.get());
-            values[entry + ".payload.imbalancemessage.unpairedside"] = canonical::text(canonical::character(message->unpaired_side.get()), '\0', false, {std::string_view(" ", 1)});
+            values[entry + ".payload.imbalancemessage.unpairedside"] = canonical::text(canonical::character(message->unpaired_side.get()), '\0', false);
         } else if (iterator.message_type == protocol::AddOrderRefreshMessage::message_type) {
             values[entry + ".payload"] = "packet.messages.message.payload.addorderrefreshmessage";
             [[maybe_unused]] const auto* message = protocol::AddOrderRefreshMessage::parse(iterator.message);
@@ -125,6 +126,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".payload.addorderrefreshmessage.price"] = canonical::number(message->price.get());
             values[entry + ".payload.addorderrefreshmessage.volume"] = canonical::number(message->volume.get());
             values[entry + ".payload.addorderrefreshmessage.side"] = canonical::text(canonical::character(message->side.get()), '\0', false);
+            values[entry + ".payload.addorderrefreshmessage.firmid"] = canonical::opened(std::string(message->firm_id.get()), ' ', true, canonical::text(std::string(message->firm_id.get()), ' ', false));
         }
     }
 

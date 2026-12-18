@@ -8,7 +8,7 @@
 namespace nyse::arcaoptions::deepfeed::pillar::v1_2_m {
 
 
-// Underlying symbol for options in NYSE symbology (EX. BRK B)
+// Underlying symbol for options in NYSE symbology (EX. BRK B). NYSE Options Select - for intraday added series, this field will be zeroed out.
 struct UnderlyingSymbol {
 
     static constexpr auto name = "Underlying Symbol";

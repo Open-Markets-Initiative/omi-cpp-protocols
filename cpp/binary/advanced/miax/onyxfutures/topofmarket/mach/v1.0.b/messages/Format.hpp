@@ -11,7 +11,8 @@
 #include "BestBidAndOfferMessage.hpp"
 #include "LastSaleMessage.hpp"
 #include "TradeCancelMessage.hpp"
-#include "../json/messages/complex_instrument_definition_message_json.hpp"
+#include "../structs/MachPacketHeader.hpp"
+#include "../structs/ApplicationMessage.hpp"
 
 namespace miax::onyxfutures::topofmarket::mach::v1_0_b {
 
@@ -83,7 +84,6 @@ inline std::ostream& operator<<(std::ostream& os, const complex_instrument_defin
        << ",trading_collar_variation_type=\"" << mach_topofmarket::trading_collar_variation_type::to_string(msg.fields.trading_collar_variation_type.get().value()) << '"'
        << ",trading_collar_variation=" << msg.fields.trading_collar_variation.get().value()
        << ",number_of_legs=" << static_cast<unsigned>(msg.fields.number_of_legs.get().value())
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }

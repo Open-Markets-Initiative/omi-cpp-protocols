@@ -1,7 +1,6 @@
 // Tmx.Tsx.QuantumFeedLevel2.Xmt.v3.6: types/TradeDate.hpp
 #pragma once
 
-#include <chrono>
 #include <cstddef>
 #include <cstdint>
 

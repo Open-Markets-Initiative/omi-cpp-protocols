@@ -12,7 +12,7 @@ struct ControlFields {
 
     static constexpr auto       name       = "Control Fields";
     static constexpr std::size_t maximum    = 0;
-    static constexpr char       terminator = '\0';
+    static constexpr char       terminator = '\12';
 
     using Status = ::omi::NullTerminatedStatus;
 

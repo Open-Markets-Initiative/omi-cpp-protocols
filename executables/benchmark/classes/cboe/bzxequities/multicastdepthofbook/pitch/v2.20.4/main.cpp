@@ -72,6 +72,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest((*message).symbol_long());
             checksum += bench::digest((*message).price_long().mantissa());
             checksum += bench::digest((*message).add_flags().display());
+            checksum += bench::digest((*message).participant_id());
         } else if (const auto* message = dynamic_cast<const protocol::OrderExecutedMessage*>(each.message())) {
             checksum += bench::digest((*message).time_offset());
             checksum += bench::digest((*message).order_id());

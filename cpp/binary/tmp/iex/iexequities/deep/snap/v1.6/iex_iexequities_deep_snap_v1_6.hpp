@@ -239,14 +239,14 @@ struct extended_hours {
 
 // Extension Number: Number of extensions an auction received
 struct extension_number {
-    using type = char;
+    using type = std::uint8_t;
     static constexpr std::size_t size = 1;
 
     constexpr type value() const noexcept { return value_; }
     constexpr operator type() const noexcept { return value(); }
 
   protected:
-    char value_;
+    type value_;
 };
 
 // First Message Sequence Number: Sequence of the first message in the segment

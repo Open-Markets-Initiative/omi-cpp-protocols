@@ -28,20 +28,12 @@ class SymbolStatusFlags {
 
     std::uint8_t raw() const { return wire::read_u8(bytes_.data()); }
 
-    std::uint8_t unused_5() const { return static_cast<std::uint8_t>((raw() & static_cast<std::uint8_t>(0x1F)) >> 0); }
-
     bool firm_quote() const { return (raw() & static_cast<std::uint8_t>(0x20)) != 0; }
-
-    std::uint8_t unused_2() const { return static_cast<std::uint8_t>((raw() & static_cast<std::uint8_t>(0xC0)) >> 6); }
 
     void print(std::ostream& out) const {
         out << "SymbolStatusFlags{";
-        out << "unused_5=";
-        out << static_cast<unsigned long long>(unused_5());
-        out << ", firm_quote=";
+        out << "firm_quote=";
         out << (firm_quote() ? "true" : "false");
-        out << ", unused_2=";
-        out << static_cast<unsigned long long>(unused_2());
         out << '}';
     }
 

@@ -295,6 +295,7 @@ struct Reader {
     canonical::Listing values;
     std::size_t index = 0;
     std::string entry;
+    std::size_t leg_definition_index = 0;
 
     // a type this test prints no values of
     template <typename T>
@@ -311,6 +312,7 @@ struct Reader {
 
     void operator()(const protocol::message_header& header) {
         entry = "packet.message[" + std::to_string(index++) + "]";
+        leg_definition_index = 0;
         if constexpr (requires { header.template get<protocol::message_size>(); }) { values[entry + ".messageheader.messagesize"] = canonical::number(header.template get<protocol::message_size>().value()); }
         if constexpr (requires { header.template get<protocol::message_type>(); }) { values[entry + ".messageheader.messagetype"] = canonical::number(header.template get<protocol::message_type>().value()); }
     }
@@ -339,7 +341,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::trade_id>(); }) { values[entry + ".payload.complextrademessage.tradeid"] = canonical::number(message.template get<protocol::trade_id>().value()); }
         if constexpr (requires { message.template get<protocol::price>(); }) { values[entry + ".payload.complextrademessage.price"] = canonical::number(message.template get<protocol::price>().value()); }
         if constexpr (requires { message.template get<protocol::volume_4>(); }) { values[entry + ".payload.complextrademessage.volume4"] = canonical::number(message.template get<protocol::volume_4>().value()); }
-        if constexpr (requires { message.template get<protocol::trade_cond_1>(); }) { values[entry + ".payload.complextrademessage.tradecond1"] = canonical::text(canonical::character(message.template get<protocol::trade_cond_1>().value()), '\0', false, {std::string_view(" ", 1)}); }
+        if constexpr (requires { message.template get<protocol::trade_cond_1>(); }) { values[entry + ".payload.complextrademessage.tradecond1"] = canonical::text(canonical::character(message.template get<protocol::trade_cond_1>().value()), '\0', false); }
         if constexpr (requires { message.template get<protocol::trade_cond_2>(); }) { values[entry + ".payload.complextrademessage.tradecond2"] = canonical::text(canonical::character(message.template get<protocol::trade_cond_2>().value()), '\0', false); }
     }
 
@@ -399,7 +401,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::trade_id>(); }) { values[entry + ".payload.refreshcomplextrademessage.tradeid"] = canonical::number(message.template get<protocol::trade_id>().value()); }
         if constexpr (requires { message.template get<protocol::price>(); }) { values[entry + ".payload.refreshcomplextrademessage.price"] = canonical::number(message.template get<protocol::price>().value()); }
         if constexpr (requires { message.template get<protocol::volume_4>(); }) { values[entry + ".payload.refreshcomplextrademessage.volume4"] = canonical::number(message.template get<protocol::volume_4>().value()); }
-        if constexpr (requires { message.template get<protocol::trade_cond_1>(); }) { values[entry + ".payload.refreshcomplextrademessage.tradecond1"] = canonical::text(canonical::character(message.template get<protocol::trade_cond_1>().value()), '\0', false, {std::string_view(" ", 1)}); }
+        if constexpr (requires { message.template get<protocol::trade_cond_1>(); }) { values[entry + ".payload.refreshcomplextrademessage.tradecond1"] = canonical::text(canonical::character(message.template get<protocol::trade_cond_1>().value()), '\0', false); }
         if constexpr (requires { message.template get<protocol::trade_cond_2>(); }) { values[entry + ".payload.refreshcomplextrademessage.tradecond2"] = canonical::text(canonical::character(message.template get<protocol::trade_cond_2>().value()), '\0', false); }
     }
 
@@ -418,6 +420,24 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::source_time_ns>(); }) { values[entry + ".payload.sequencenumberresetmessage.sourcetimens"] = canonical::number(message.template get<protocol::source_time_ns>().value()); }
         if constexpr (requires { message.template get<protocol::product_id>(); }) { values[entry + ".payload.sequencenumberresetmessage.productid"] = canonical::number(message.template get<protocol::product_id>().value()); }
         if constexpr (requires { message.template get<protocol::channel_id>(); }) { values[entry + ".payload.sequencenumberresetmessage.channelid"] = canonical::number(message.template get<protocol::channel_id>().value()); }
+    }
+
+    void operator()(const protocol::complex_symbol_definition_message_section_1& section) {
+        if constexpr (requires { section.template get<protocol::complex_index>(); }) { values[entry + ".payload.complexsymboldefinitionmessage.complexindex"] = canonical::number(section.template get<protocol::complex_index>().value()); }
+        if constexpr (requires { section.template get<protocol::complex_symbol>(); }) { values[entry + ".payload.complexsymboldefinitionmessage.complexsymbol"] = canonical::text(std::string(section.template get<protocol::complex_symbol>().value()), '\0', false); }
+        if constexpr (requires { section.template get<protocol::channel_id>(); }) { values[entry + ".payload.complexsymboldefinitionmessage.channelid"] = canonical::number(section.template get<protocol::channel_id>().value()); }
+        if constexpr (requires { section.template get<protocol::market_id>(); }) { values[entry + ".payload.complexsymboldefinitionmessage.marketid"] = canonical::number(section.template get<protocol::market_id>().value()); }
+        if constexpr (requires { section.template get<protocol::system_id>(); }) { values[entry + ".payload.complexsymboldefinitionmessage.systemid"] = canonical::number(section.template get<protocol::system_id>().value()); }
+        if constexpr (requires { section.template get<protocol::stream_id>(); }) { values[entry + ".payload.complexsymboldefinitionmessage.streamid"] = canonical::number(section.template get<protocol::stream_id>().value()); }
+        if constexpr (requires { section.template get<protocol::no_of_legs>(); }) { values[entry + ".payload.complexsymboldefinitionmessage.nooflegs"] = canonical::number(section.template get<protocol::no_of_legs>().value()); }
+    }
+
+    void operator()(const protocol::leg_definition& read) {
+        const std::string leg_definition_at = std::string{entry + ".payload.complexsymboldefinitionmessage.legdefinition"} + "[" + std::to_string(leg_definition_index++) + "]";
+        if constexpr (requires { read.template get<protocol::symbol_index>(); }) { values[leg_definition_at + ".symbolindex"] = canonical::number(read.template get<protocol::symbol_index>().value()); }
+        if constexpr (requires { read.template get<protocol::leg_ratio_qty>(); }) { values[leg_definition_at + ".legratioqty"] = canonical::number(read.template get<protocol::leg_ratio_qty>().value()); }
+        if constexpr (requires { read.template get<protocol::side>(); }) { values[leg_definition_at + ".side"] = canonical::text(canonical::character(read.template get<protocol::side>().value()), '\0', false); }
+        if constexpr (requires { read.template get<protocol::leg_security_type>(); }) { values[leg_definition_at + ".legsecuritytype"] = canonical::text(canonical::character(read.template get<protocol::leg_security_type>().value()), '\0', false); }
     }
 };
 

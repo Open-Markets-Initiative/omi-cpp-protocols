@@ -21,6 +21,8 @@
 #include "NoiiMessage.hpp"
 #include "MoiiMessage.hpp"
 #include "ExecutionSummaryMessage.hpp"
+#include "../structs/PacketHeader.hpp"
+#include "../structs/MessageHeader.hpp"
 
 namespace nasdaq::nordicequities::totalview::itch::v3_04_x {
 

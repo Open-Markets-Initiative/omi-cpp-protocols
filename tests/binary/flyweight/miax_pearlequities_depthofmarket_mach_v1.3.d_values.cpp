@@ -72,6 +72,7 @@ struct DataHandler {
         values[entry + ".payload.applicationmessage.data.addordermessage.orderside"] = canonical::text(canonical::character(message.order_side()), ' ', false);
         values[entry + ".payload.applicationmessage.data.addordermessage.price"] = canonical::scaled(message.price().mantissa(), message.price().exponent());
         values[entry + ".payload.applicationmessage.data.addordermessage.size"] = canonical::number(message.size());
+        values[entry + ".payload.applicationmessage.data.addordermessage.attributableid"] = canonical::opened(std::string(message.attributable_id()), ' ', true, canonical::text(std::string(message.attributable_id()), ' ', false));
     }
 
     void on(const protocol::ModifyOrderMessage& message) {

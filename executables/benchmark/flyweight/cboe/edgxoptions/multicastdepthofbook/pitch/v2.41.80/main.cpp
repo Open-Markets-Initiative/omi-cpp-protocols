@@ -94,6 +94,9 @@ struct Reader {
         checksum += bench::digest(message.expanded_symbol());
         checksum += bench::digest(message.price_long().mantissa());
         checksum += bench::digest(message.add_flags().aon());
+        checksum += bench::digest(message.participant_id());
+        checksum += bench::digest(message.customer_indicator());
+        checksum += bench::digest(message.client_id());
     }
 
     void on(const protocol::OrderExecutedMessage& message) {
@@ -260,7 +263,10 @@ struct Reader {
         checksum += bench::digest(message.side());
         checksum += bench::digest(message.price_long().mantissa());
         checksum += bench::digest(message.contracts());
+        checksum += bench::digest(message.customer_indicator());
+        checksum += bench::digest(message.participant_id());
         checksum += bench::digest(message.auction_end_offset());
+        checksum += bench::digest(message.client_id());
     }
 
     void on(const protocol::AuctionCancelMessage& message) {

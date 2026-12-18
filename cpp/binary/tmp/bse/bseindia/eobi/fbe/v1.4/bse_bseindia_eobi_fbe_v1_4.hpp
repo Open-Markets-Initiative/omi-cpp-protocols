@@ -160,7 +160,7 @@ struct bid_px {
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
     static constexpr type no_value = static_cast<type>(0x8000000000000000LL);
-    static constexpr int exponent = -6;
+    static constexpr int exponent = -8;
 
     constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
     constexpr operator type() const noexcept { return value(); }
@@ -188,7 +188,7 @@ struct close_price {
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
     static constexpr type no_value = static_cast<type>(0x8000000000000000LL);
-    static constexpr int exponent = -6;
+    static constexpr int exponent = -8;
 
     constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
     constexpr operator type() const noexcept { return value(); }
@@ -287,7 +287,7 @@ struct last_px {
     using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
-    static constexpr int exponent = -6;
+    static constexpr int exponent = -8;
 
     constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
     constexpr operator type() const noexcept { return value(); }
@@ -372,7 +372,7 @@ struct lower_ckt_limit {
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
     static constexpr type no_value = static_cast<type>(0x8000000000000000LL);
-    static constexpr int exponent = -6;
+    static constexpr int exponent = -8;
 
     constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
     constexpr operator type() const noexcept { return value(); }
@@ -386,7 +386,7 @@ struct lower_exec_limit {
     using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
-    static constexpr int exponent = -6;
+    static constexpr int exponent = -8;
 
     constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
     constexpr operator type() const noexcept { return value(); }
@@ -414,7 +414,7 @@ struct md_entry_px {
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
     static constexpr type no_value = static_cast<type>(0x8000000000000000LL);
-    static constexpr int exponent = -6;
+    static constexpr int exponent = -8;
 
     constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
     constexpr operator type() const noexcept { return value(); }
@@ -523,7 +523,7 @@ struct offer_px {
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
     static constexpr type no_value = static_cast<type>(0x8000000000000000LL);
-    static constexpr int exponent = -6;
+    static constexpr int exponent = -8;
 
     constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
     constexpr operator type() const noexcept { return value(); }
@@ -627,7 +627,7 @@ struct prev_close_price {
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
     static constexpr type no_value = static_cast<type>(0x8000000000000000LL);
-    static constexpr int exponent = -6;
+    static constexpr int exponent = -8;
 
     constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
     constexpr operator type() const noexcept { return value(); }
@@ -654,7 +654,7 @@ struct prev_price {
     using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
-    static constexpr int exponent = -6;
+    static constexpr int exponent = -8;
 
     constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
     constexpr operator type() const noexcept { return value(); }
@@ -668,7 +668,7 @@ struct price {
     using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
-    static constexpr int exponent = -6;
+    static constexpr int exponent = -8;
 
     constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
     constexpr operator type() const noexcept { return value(); }
@@ -1022,7 +1022,7 @@ struct upper_ckt_limit {
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
     static constexpr type no_value = static_cast<type>(0x8000000000000000LL);
-    static constexpr int exponent = -6;
+    static constexpr int exponent = -8;
 
     constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
     constexpr operator type() const noexcept { return value(); }
@@ -1036,7 +1036,7 @@ struct upper_exec_limit {
     using type = std::int64_t;
     static constexpr std::size_t size = 8;
     static constexpr std::endian order = std::endian::little;
-    static constexpr int exponent = -6;
+    static constexpr int exponent = -8;
 
     constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
     constexpr operator type() const noexcept { return value(); }
@@ -1081,7 +1081,7 @@ static_assert(sizeof(instrmt_leg_grp) == instrmt_leg_grp::size, "instrmt_leg_grp
 // Add Complex Instrument Message: Published whenever a new complex instrument is created intraday or an existing complex instrument is modified.
 struct add_complex_instrument_message {
     static constexpr std::string_view name = "Add Complex Instrument Message";
-    static constexpr std::size_t size = 40;
+    static constexpr std::size_t size = 104;
     static constexpr bool is_message = true;
 
     // the types of its members, in wire order
@@ -1093,7 +1093,7 @@ struct add_complex_instrument_message {
         implied_market_indicator,
         no_legs,
         pad_1,
-        instrmt_leg_grp>;
+        std::array<instrmt_leg_grp, 5>>;
 
     // the member of the type asked for
     template <typename Field>
@@ -1107,7 +1107,7 @@ struct add_complex_instrument_message {
     EOBIFIELD(implied_market_indicator);
     EOBIFIELD(no_legs);
     EOBIFIELD(pad_1);
-    EOBIFIELD(instrmt_leg_grp);
+    constexpr const std::array<instrmt_leg_grp, 5>& ref(const std::array<instrmt_leg_grp, 5>*) const noexcept { return instrmt_leg_grp_; } std::array<instrmt_leg_grp, 5> instrmt_leg_grp_;
 };
 
 static_assert(sizeof(add_complex_instrument_message) == add_complex_instrument_message::size, "add_complex_instrument_message lies over its bytes exactly");
@@ -1289,7 +1289,7 @@ static_assert(sizeof(md_trade_entry_grp) == md_trade_entry_grp::size, "md_trade_
 // Trade Reversal Message: Published when a trade is reversed.
 struct trade_reversal_message {
     static constexpr std::string_view name = "Trade Reversal Message";
-    static constexpr std::size_t size = 80;
+    static constexpr std::size_t size = 416;
     static constexpr bool is_message = true;
 
     // the types of its members, in wire order
@@ -1303,7 +1303,7 @@ struct trade_reversal_message {
         trd_reg_ts_execution_time,
         no_md_entries,
         pad_7,
-        md_trade_entry_grp>;
+        std::array<md_trade_entry_grp, 15>>;
 
     // the member of the type asked for
     template <typename Field>
@@ -1319,7 +1319,7 @@ struct trade_reversal_message {
     EOBIFIELD(trd_reg_ts_execution_time);
     EOBIFIELD(no_md_entries);
     EOBIFIELD(pad_7);
-    EOBIFIELD(md_trade_entry_grp);
+    constexpr const std::array<md_trade_entry_grp, 15>& ref(const std::array<md_trade_entry_grp, 15>*) const noexcept { return md_trade_entry_grp_; } std::array<md_trade_entry_grp, 15> md_trade_entry_grp_;
 };
 
 static_assert(sizeof(trade_reversal_message) == trade_reversal_message::size, "trade_reversal_message lies over its bytes exactly");
@@ -1661,7 +1661,7 @@ static_assert(sizeof(md_instrument_entry_grp) == md_instrument_entry_grp::size, 
 // Instrument Summary Message: Published for each instrument in one snapshot cycle, carrying instrument state information and trade statistics.
 struct instrument_summary_message {
     static constexpr std::string_view name = "Instrument Summary Message";
-    static constexpr std::size_t size = 72;
+    static constexpr std::size_t size = 408;
     static constexpr bool is_message = true;
 
     // the types of its members, in wire order
@@ -1677,7 +1677,7 @@ struct instrument_summary_message {
         trade_volume,
         no_of_trades,
         pad_4,
-        md_instrument_entry_grp>;
+        std::array<md_instrument_entry_grp, 15>>;
 
     // the member of the type asked for
     template <typename Field>
@@ -1695,7 +1695,7 @@ struct instrument_summary_message {
     EOBIFIELD(trade_volume);
     EOBIFIELD(no_of_trades);
     EOBIFIELD(pad_4);
-    EOBIFIELD(md_instrument_entry_grp);
+    constexpr const std::array<md_instrument_entry_grp, 15>& ref(const std::array<md_instrument_entry_grp, 15>*) const noexcept { return md_instrument_entry_grp_; } std::array<md_instrument_entry_grp, 15> md_instrument_entry_grp_;
 };
 
 static_assert(sizeof(instrument_summary_message) == instrument_summary_message::size, "instrument_summary_message lies over its bytes exactly");

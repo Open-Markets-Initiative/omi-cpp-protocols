@@ -95,7 +95,7 @@ std::unique_ptr<protocol::Message> build_ProductSummaryMessage() {
 // SnapshotOrderMessage built with each field it sets
 std::unique_ptr<protocol::Message> build_SnapshotOrderMessage() {
     auto message = std::make_unique<protocol::SnapshotOrderMessage>();
-    message->set_order_details([] { protocol::OrderDetails value; value.set_trd_reg_ts_time_priority(std::chrono::nanoseconds{1}); value.set_display_qty(static_cast<std::int64_t>(2)); value.set_side(protocol::Side::Sell); value.set_price(protocol::Decimal(5, -6)); return value; }());
+    message->set_order_details([] { protocol::OrderDetails value; value.set_trd_reg_ts_time_priority(std::chrono::nanoseconds{1}); value.set_display_qty(static_cast<std::int64_t>(2)); value.set_side(protocol::Side::Sell); value.set_price(protocol::Decimal(5, -8)); return value; }());
     return message;
 }
 
@@ -120,8 +120,8 @@ std::unique_ptr<protocol::Message> build_AuctionBestBidOfferMessage() {
     auto message = std::make_unique<protocol::AuctionBestBidOfferMessage>();
     message->set_transact_time(std::chrono::nanoseconds{1});
     message->set_security_id(static_cast<std::int64_t>(2));
-    message->set_bid_px(protocol::Decimal(3, -6));
-    message->set_offer_px(protocol::Decimal(4, -6));
+    message->set_bid_px(protocol::Decimal(3, -8));
+    message->set_offer_px(protocol::Decimal(4, -8));
     return message;
 }
 
@@ -130,7 +130,7 @@ std::unique_ptr<protocol::Message> build_AuctionClearingPriceMessage() {
     auto message = std::make_unique<protocol::AuctionClearingPriceMessage>();
     message->set_transact_time(std::chrono::nanoseconds{1});
     message->set_security_id(static_cast<std::int64_t>(2));
-    message->set_last_px(protocol::Decimal(3, -6));
+    message->set_last_px(protocol::Decimal(3, -8));
     message->set_last_qty(static_cast<std::int64_t>(4));
     return message;
 }
@@ -140,8 +140,8 @@ std::unique_ptr<protocol::Message> build_TopOfBookMessage() {
     auto message = std::make_unique<protocol::TopOfBookMessage>();
     message->set_transact_time(std::chrono::nanoseconds{1});
     message->set_security_id(static_cast<std::int64_t>(2));
-    message->set_bid_px(protocol::Decimal(3, -6));
-    message->set_offer_px(protocol::Decimal(4, -6));
+    message->set_bid_px(protocol::Decimal(3, -8));
+    message->set_offer_px(protocol::Decimal(4, -8));
     return message;
 }
 
@@ -150,7 +150,7 @@ std::unique_ptr<protocol::Message> build_OrderAddMessage() {
     auto message = std::make_unique<protocol::OrderAddMessage>();
     message->set_trd_reg_ts_time_in(std::chrono::nanoseconds{1});
     message->set_security_id(static_cast<std::int64_t>(2));
-    message->set_order_details([] { protocol::OrderDetails value; value.set_trd_reg_ts_time_priority(std::chrono::nanoseconds{3}); value.set_display_qty(static_cast<std::int64_t>(4)); value.set_side(protocol::Side::Sell); value.set_price(protocol::Decimal(7, -6)); return value; }());
+    message->set_order_details([] { protocol::OrderDetails value; value.set_trd_reg_ts_time_priority(std::chrono::nanoseconds{3}); value.set_display_qty(static_cast<std::int64_t>(4)); value.set_side(protocol::Side::Sell); value.set_price(protocol::Decimal(7, -8)); return value; }());
     return message;
 }
 
@@ -159,10 +159,10 @@ std::unique_ptr<protocol::Message> build_OrderModifyMessage() {
     auto message = std::make_unique<protocol::OrderModifyMessage>();
     message->set_trd_reg_ts_time_in(std::chrono::nanoseconds{1});
     message->set_trd_reg_ts_prev_time_priority(std::chrono::nanoseconds{2});
-    message->set_prev_price(protocol::Decimal(3, -6));
+    message->set_prev_price(protocol::Decimal(3, -8));
     message->set_prev_display_qty(static_cast<std::int64_t>(4));
     message->set_security_id(static_cast<std::int64_t>(5));
-    message->set_order_details([] { protocol::OrderDetails value; value.set_trd_reg_ts_time_priority(std::chrono::nanoseconds{6}); value.set_display_qty(static_cast<std::int64_t>(7)); value.set_side(protocol::Side::Buy); value.set_price(protocol::Decimal(10, -6)); return value; }());
+    message->set_order_details([] { protocol::OrderDetails value; value.set_trd_reg_ts_time_priority(std::chrono::nanoseconds{6}); value.set_display_qty(static_cast<std::int64_t>(7)); value.set_side(protocol::Side::Buy); value.set_price(protocol::Decimal(10, -8)); return value; }());
     return message;
 }
 
@@ -173,7 +173,7 @@ std::unique_ptr<protocol::Message> build_OrderModifySamePriorityMessage() {
     message->set_transact_time(std::chrono::nanoseconds{2});
     message->set_prev_display_qty(static_cast<std::int64_t>(3));
     message->set_security_id(static_cast<std::int64_t>(4));
-    message->set_order_details([] { protocol::OrderDetails value; value.set_trd_reg_ts_time_priority(std::chrono::nanoseconds{5}); value.set_display_qty(static_cast<std::int64_t>(6)); value.set_side(protocol::Side::Sell); value.set_price(protocol::Decimal(9, -6)); return value; }());
+    message->set_order_details([] { protocol::OrderDetails value; value.set_trd_reg_ts_time_priority(std::chrono::nanoseconds{5}); value.set_display_qty(static_cast<std::int64_t>(6)); value.set_side(protocol::Side::Sell); value.set_price(protocol::Decimal(9, -8)); return value; }());
     return message;
 }
 
@@ -183,7 +183,7 @@ std::unique_ptr<protocol::Message> build_OrderDeleteMessage() {
     message->set_trd_reg_ts_time_in(std::chrono::nanoseconds{1});
     message->set_transact_time(std::chrono::nanoseconds{2});
     message->set_security_id(static_cast<std::int64_t>(3));
-    message->set_order_details([] { protocol::OrderDetails value; value.set_trd_reg_ts_time_priority(std::chrono::nanoseconds{4}); value.set_display_qty(static_cast<std::int64_t>(5)); value.set_side(protocol::Side::Buy); value.set_price(protocol::Decimal(8, -6)); return value; }());
+    message->set_order_details([] { protocol::OrderDetails value; value.set_trd_reg_ts_time_priority(std::chrono::nanoseconds{4}); value.set_display_qty(static_cast<std::int64_t>(5)); value.set_side(protocol::Side::Buy); value.set_price(protocol::Decimal(8, -8)); return value; }());
     return message;
 }
 
@@ -199,12 +199,12 @@ std::unique_ptr<protocol::Message> build_OrderMassDeleteMessage() {
 std::unique_ptr<protocol::Message> build_PartialOrderExecutionMessage() {
     auto message = std::make_unique<protocol::PartialOrderExecutionMessage>();
     message->set_side(protocol::Side::Sell);
-    message->set_price(protocol::Decimal(3, -6));
+    message->set_price(protocol::Decimal(3, -8));
     message->set_trd_reg_ts_time_priority(std::chrono::nanoseconds{4});
     message->set_security_id(static_cast<std::int64_t>(5));
     message->set_trd_match_id(static_cast<std::uint32_t>(6));
     message->set_last_qty(static_cast<std::int64_t>(8));
-    message->set_last_px(protocol::Decimal(9, -6));
+    message->set_last_px(protocol::Decimal(9, -8));
     return message;
 }
 
@@ -212,12 +212,12 @@ std::unique_ptr<protocol::Message> build_PartialOrderExecutionMessage() {
 std::unique_ptr<protocol::Message> build_FullOrderExecutionMessage() {
     auto message = std::make_unique<protocol::FullOrderExecutionMessage>();
     message->set_side(protocol::Side::Sell);
-    message->set_price(protocol::Decimal(3, -6));
+    message->set_price(protocol::Decimal(3, -8));
     message->set_trd_reg_ts_time_priority(std::chrono::nanoseconds{4});
     message->set_security_id(static_cast<std::int64_t>(5));
     message->set_trd_match_id(static_cast<std::uint32_t>(6));
     message->set_last_qty(static_cast<std::int64_t>(8));
-    message->set_last_px(protocol::Decimal(9, -6));
+    message->set_last_px(protocol::Decimal(9, -8));
     return message;
 }
 
@@ -228,7 +228,7 @@ std::unique_ptr<protocol::Message> build_TradeReversalMessage() {
     message->set_transact_time(std::chrono::nanoseconds{2});
     message->set_trd_match_id(static_cast<std::uint32_t>(3));
     message->set_last_qty(static_cast<std::int64_t>(5));
-    message->set_last_px(protocol::Decimal(6, -6));
+    message->set_last_px(protocol::Decimal(6, -8));
     message->set_trd_reg_ts_execution_time(std::chrono::nanoseconds{7});
     message->set_no_md_entries(static_cast<std::uint8_t>(8));
     return message;
@@ -243,7 +243,7 @@ std::unique_ptr<protocol::Message> build_ExecutionSummaryMessage() {
     message->set_last_qty(static_cast<std::int64_t>(4));
     message->set_aggressor_side(protocol::AggressorSide::Sell);
     message->set_trade_condition(protocol::TradeCondition::ImpliedTrade);
-    message->set_last_px(protocol::Decimal(8, -6));
+    message->set_last_px(protocol::Decimal(8, -8));
     message->set_resting_hidden_qty(static_cast<std::int64_t>(9));
     return message;
 }
@@ -252,10 +252,10 @@ std::unique_ptr<protocol::Message> build_ExecutionSummaryMessage() {
 std::unique_ptr<protocol::Message> build_InstrumentInfoMessage() {
     auto message = std::make_unique<protocol::InstrumentInfoMessage>();
     message->set_security_id(static_cast<std::int64_t>(1));
-    message->set_close_price(protocol::Decimal(2, -6));
-    message->set_prev_close_price(protocol::Decimal(3, -6));
-    message->set_upper_ckt_limit(protocol::Decimal(4, -6));
-    message->set_lower_ckt_limit(protocol::Decimal(5, -6));
+    message->set_close_price(protocol::Decimal(2, -8));
+    message->set_prev_close_price(protocol::Decimal(3, -8));
+    message->set_upper_ckt_limit(protocol::Decimal(4, -8));
+    message->set_lower_ckt_limit(protocol::Decimal(5, -8));
     return message;
 }
 
@@ -263,8 +263,8 @@ std::unique_ptr<protocol::Message> build_InstrumentInfoMessage() {
 std::unique_ptr<protocol::Message> build_LppRangeMessage() {
     auto message = std::make_unique<protocol::LppRangeMessage>();
     message->set_security_id(static_cast<std::int64_t>(1));
-    message->set_upper_exec_limit(protocol::Decimal(2, -6));
-    message->set_lower_exec_limit(protocol::Decimal(3, -6));
+    message->set_upper_exec_limit(protocol::Decimal(2, -8));
+    message->set_lower_exec_limit(protocol::Decimal(3, -8));
     return message;
 }
 
@@ -374,7 +374,7 @@ int check_SnapshotOrderMessage(const protocol::Message* read) {
         std::printf("FAIL SnapshotOrderMessage: order_details.side does not read as it was written\n");
         ++failures;
     }
-    if (!(message->order_details().price() == protocol::Decimal(5, -6))) {
+    if (!(message->order_details().price() == protocol::Decimal(5, -8))) {
         std::printf("FAIL SnapshotOrderMessage: order_details.price does not read as it was written\n");
         ++failures;
     }
@@ -452,11 +452,11 @@ int check_AuctionBestBidOfferMessage(const protocol::Message* read) {
         std::printf("FAIL AuctionBestBidOfferMessage: security_id does not read as it was written\n");
         ++failures;
     }
-    if (!(message->bid_px() == protocol::Decimal(3, -6))) {
+    if (!(message->bid_px() == protocol::Decimal(3, -8))) {
         std::printf("FAIL AuctionBestBidOfferMessage: bid_px does not read as it was written\n");
         ++failures;
     }
-    if (!(message->offer_px() == protocol::Decimal(4, -6))) {
+    if (!(message->offer_px() == protocol::Decimal(4, -8))) {
         std::printf("FAIL AuctionBestBidOfferMessage: offer_px does not read as it was written\n");
         ++failures;
     }
@@ -481,7 +481,7 @@ int check_AuctionClearingPriceMessage(const protocol::Message* read) {
         std::printf("FAIL AuctionClearingPriceMessage: security_id does not read as it was written\n");
         ++failures;
     }
-    if (!(message->last_px() == protocol::Decimal(3, -6))) {
+    if (!(message->last_px() == protocol::Decimal(3, -8))) {
         std::printf("FAIL AuctionClearingPriceMessage: last_px does not read as it was written\n");
         ++failures;
     }
@@ -510,11 +510,11 @@ int check_TopOfBookMessage(const protocol::Message* read) {
         std::printf("FAIL TopOfBookMessage: security_id does not read as it was written\n");
         ++failures;
     }
-    if (!(message->bid_px() == protocol::Decimal(3, -6))) {
+    if (!(message->bid_px() == protocol::Decimal(3, -8))) {
         std::printf("FAIL TopOfBookMessage: bid_px does not read as it was written\n");
         ++failures;
     }
-    if (!(message->offer_px() == protocol::Decimal(4, -6))) {
+    if (!(message->offer_px() == protocol::Decimal(4, -8))) {
         std::printf("FAIL TopOfBookMessage: offer_px does not read as it was written\n");
         ++failures;
     }
@@ -551,7 +551,7 @@ int check_OrderAddMessage(const protocol::Message* read) {
         std::printf("FAIL OrderAddMessage: order_details.side does not read as it was written\n");
         ++failures;
     }
-    if (!(message->order_details().price() == protocol::Decimal(7, -6))) {
+    if (!(message->order_details().price() == protocol::Decimal(7, -8))) {
         std::printf("FAIL OrderAddMessage: order_details.price does not read as it was written\n");
         ++failures;
     }
@@ -576,7 +576,7 @@ int check_OrderModifyMessage(const protocol::Message* read) {
         std::printf("FAIL OrderModifyMessage: trd_reg_ts_prev_time_priority does not read as it was written\n");
         ++failures;
     }
-    if (!(message->prev_price() == protocol::Decimal(3, -6))) {
+    if (!(message->prev_price() == protocol::Decimal(3, -8))) {
         std::printf("FAIL OrderModifyMessage: prev_price does not read as it was written\n");
         ++failures;
     }
@@ -600,7 +600,7 @@ int check_OrderModifyMessage(const protocol::Message* read) {
         std::printf("FAIL OrderModifyMessage: order_details.side does not read as it was written\n");
         ++failures;
     }
-    if (!(message->order_details().price() == protocol::Decimal(10, -6))) {
+    if (!(message->order_details().price() == protocol::Decimal(10, -8))) {
         std::printf("FAIL OrderModifyMessage: order_details.price does not read as it was written\n");
         ++failures;
     }
@@ -645,7 +645,7 @@ int check_OrderModifySamePriorityMessage(const protocol::Message* read) {
         std::printf("FAIL OrderModifySamePriorityMessage: order_details.side does not read as it was written\n");
         ++failures;
     }
-    if (!(message->order_details().price() == protocol::Decimal(9, -6))) {
+    if (!(message->order_details().price() == protocol::Decimal(9, -8))) {
         std::printf("FAIL OrderModifySamePriorityMessage: order_details.price does not read as it was written\n");
         ++failures;
     }
@@ -686,7 +686,7 @@ int check_OrderDeleteMessage(const protocol::Message* read) {
         std::printf("FAIL OrderDeleteMessage: order_details.side does not read as it was written\n");
         ++failures;
     }
-    if (!(message->order_details().price() == protocol::Decimal(8, -6))) {
+    if (!(message->order_details().price() == protocol::Decimal(8, -8))) {
         std::printf("FAIL OrderDeleteMessage: order_details.price does not read as it was written\n");
         ++failures;
     }
@@ -728,7 +728,7 @@ int check_PartialOrderExecutionMessage(const protocol::Message* read) {
         std::printf("FAIL PartialOrderExecutionMessage: side does not read as it was written\n");
         ++failures;
     }
-    if (!(message->price() == protocol::Decimal(3, -6))) {
+    if (!(message->price() == protocol::Decimal(3, -8))) {
         std::printf("FAIL PartialOrderExecutionMessage: price does not read as it was written\n");
         ++failures;
     }
@@ -748,7 +748,7 @@ int check_PartialOrderExecutionMessage(const protocol::Message* read) {
         std::printf("FAIL PartialOrderExecutionMessage: last_qty does not read as it was written\n");
         ++failures;
     }
-    if (!(message->last_px() == protocol::Decimal(9, -6))) {
+    if (!(message->last_px() == protocol::Decimal(9, -8))) {
         std::printf("FAIL PartialOrderExecutionMessage: last_px does not read as it was written\n");
         ++failures;
     }
@@ -769,7 +769,7 @@ int check_FullOrderExecutionMessage(const protocol::Message* read) {
         std::printf("FAIL FullOrderExecutionMessage: side does not read as it was written\n");
         ++failures;
     }
-    if (!(message->price() == protocol::Decimal(3, -6))) {
+    if (!(message->price() == protocol::Decimal(3, -8))) {
         std::printf("FAIL FullOrderExecutionMessage: price does not read as it was written\n");
         ++failures;
     }
@@ -789,7 +789,7 @@ int check_FullOrderExecutionMessage(const protocol::Message* read) {
         std::printf("FAIL FullOrderExecutionMessage: last_qty does not read as it was written\n");
         ++failures;
     }
-    if (!(message->last_px() == protocol::Decimal(9, -6))) {
+    if (!(message->last_px() == protocol::Decimal(9, -8))) {
         std::printf("FAIL FullOrderExecutionMessage: last_px does not read as it was written\n");
         ++failures;
     }
@@ -822,7 +822,7 @@ int check_TradeReversalMessage(const protocol::Message* read) {
         std::printf("FAIL TradeReversalMessage: last_qty does not read as it was written\n");
         ++failures;
     }
-    if (!(message->last_px() == protocol::Decimal(6, -6))) {
+    if (!(message->last_px() == protocol::Decimal(6, -8))) {
         std::printf("FAIL TradeReversalMessage: last_px does not read as it was written\n");
         ++failures;
     }
@@ -871,7 +871,7 @@ int check_ExecutionSummaryMessage(const protocol::Message* read) {
         std::printf("FAIL ExecutionSummaryMessage: trade_condition does not read as it was written\n");
         ++failures;
     }
-    if (!(message->last_px() == protocol::Decimal(8, -6))) {
+    if (!(message->last_px() == protocol::Decimal(8, -8))) {
         std::printf("FAIL ExecutionSummaryMessage: last_px does not read as it was written\n");
         ++failures;
     }
@@ -896,19 +896,19 @@ int check_InstrumentInfoMessage(const protocol::Message* read) {
         std::printf("FAIL InstrumentInfoMessage: security_id does not read as it was written\n");
         ++failures;
     }
-    if (!(message->close_price() == protocol::Decimal(2, -6))) {
+    if (!(message->close_price() == protocol::Decimal(2, -8))) {
         std::printf("FAIL InstrumentInfoMessage: close_price does not read as it was written\n");
         ++failures;
     }
-    if (!(message->prev_close_price() == protocol::Decimal(3, -6))) {
+    if (!(message->prev_close_price() == protocol::Decimal(3, -8))) {
         std::printf("FAIL InstrumentInfoMessage: prev_close_price does not read as it was written\n");
         ++failures;
     }
-    if (!(message->upper_ckt_limit() == protocol::Decimal(4, -6))) {
+    if (!(message->upper_ckt_limit() == protocol::Decimal(4, -8))) {
         std::printf("FAIL InstrumentInfoMessage: upper_ckt_limit does not read as it was written\n");
         ++failures;
     }
-    if (!(message->lower_ckt_limit() == protocol::Decimal(5, -6))) {
+    if (!(message->lower_ckt_limit() == protocol::Decimal(5, -8))) {
         std::printf("FAIL InstrumentInfoMessage: lower_ckt_limit does not read as it was written\n");
         ++failures;
     }
@@ -929,11 +929,11 @@ int check_LppRangeMessage(const protocol::Message* read) {
         std::printf("FAIL LppRangeMessage: security_id does not read as it was written\n");
         ++failures;
     }
-    if (!(message->upper_exec_limit() == protocol::Decimal(2, -6))) {
+    if (!(message->upper_exec_limit() == protocol::Decimal(2, -8))) {
         std::printf("FAIL LppRangeMessage: upper_exec_limit does not read as it was written\n");
         ++failures;
     }
-    if (!(message->lower_exec_limit() == protocol::Decimal(3, -6))) {
+    if (!(message->lower_exec_limit() == protocol::Decimal(3, -8))) {
         std::printf("FAIL LppRangeMessage: lower_exec_limit does not read as it was written\n");
         ++failures;
     }

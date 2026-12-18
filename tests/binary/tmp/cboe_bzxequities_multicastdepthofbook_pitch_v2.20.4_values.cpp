@@ -427,6 +427,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::symbol_long>(); }) { values[entry + ".payload.addorderexpandedmessage.symbollong"] = canonical::text(std::string(message.template get<protocol::symbol_long>().value()), ' ', false); }
         if constexpr (requires { message.template get<protocol::price_long>(); }) { values[entry + ".payload.addorderexpandedmessage.pricelong"] = canonical::scaled(message.template get<protocol::price_long>().value(), -4); }
         if constexpr (requires { message.template get<protocol::add_flags>(); }) { values[entry + ".payload.addorderexpandedmessage.addflags.display"] = canonical::number(static_cast<std::uint64_t>(message.template get<protocol::add_flags>().template get<protocol::display>())); }
+        if constexpr (requires { message.template get<protocol::participant_id>(); }) { values[entry + ".payload.addorderexpandedmessage.participantid"] = canonical::opened(std::string(message.template get<protocol::participant_id>().value()), ' ', true, canonical::text(std::string(message.template get<protocol::participant_id>().value()), ' ', false)); }
     }
 
     void operator()(const protocol::order_executed_message& message) {

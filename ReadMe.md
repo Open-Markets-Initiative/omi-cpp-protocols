@@ -26,7 +26,7 @@ Updates are greatly appreciated; however, this entire repository is source gener
 
 | Repository | Protocol Count | Generated Lines |
 | --- | --- | --- |
-| Omi C++ Protocols | 113 | 3,047,729 |
+| Omi C++ Protocols | 113 | 3,062,510 |
 
 ## Programs
 
@@ -81,9 +81,9 @@ makes it where zlib is found.
 
 ## Tests
 
-`tests/` holds a test per protocol and format (555 of them), each written against the
+`tests/` holds a test per protocol and format (571 of them), each written against the
 surface that format's program uses, plus one run of each program on its protocol's first
-declared capture (302 of them):
+declared capture (304 of them):
 
 - `tests/binary/modern/` walks every payload with the Modern iterator and requires the declared
   message — what extractor reads through
@@ -94,7 +94,7 @@ declared capture (302 of them):
   dump reads through
 - the program runs require dump to print the message's class, statistics to count it,
   extractor to write a sample, and verify to pass the whole capture
-- roundtrip runs without a capture (451 of them): each must read back every
+- roundtrip runs without a capture (511 of them): each must read back every
   message it wrote as it was written
 
 Every build compiles them, so a test that does not build fails the build like anything under
@@ -105,12 +105,6 @@ corpus checkout:
 cmake -S . -B build -DOMI_PACKETS_DIR=/path/to/packets
 cmake --build build --parallel && ctest --test-dir build
 ```
-
-A protocol a format's generator refuses is left out of that format, and out of the programs
-and tests that read through it:
-
-- Jpx.OseDerivatives.GeniumInet.Itch.v5.0.6, Classes: 'packet.messages.message.payload.orderbookdirectory.strikeprice' is scaled by 'packet.messages.message.payload.orderbookdirectory.decimalsinstrikeprice', which is not a member of 'packet.messages.message.payload.orderbookdirectory' decoded before it; the Classes generator reads the code before the mantissa
-- Jpx.OseDerivatives.GeniumInet.Itch.v5.0.6, Flyweight: 'packet.messages.message.payload.orderbookdirectory.strikeprice' is scaled by 'packet.messages.message.payload.orderbookdirectory.decimalsinstrikeprice', which is not a member of 'packet.messages.message.payload.orderbookdirectory' decoded before it; the Flyweight generator reads the code before the mantissa
 
 ## Organizations
 

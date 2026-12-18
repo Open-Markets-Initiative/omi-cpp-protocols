@@ -213,6 +213,10 @@ struct Reader {
         checksum += bench::digest(message.fields.market_condition.get().value());
         checksum += bench::digest(message.fields.finra_market_maker_id.get().value());
         checksum += bench::digest(message.fields.finra_bbo_indicator.get().value());
+        if (const auto timestamp_2_held = message.fields.timestamp_2.get()) {
+            checksum += bench::digest(timestamp_2_held->seconds.get().value());
+            checksum += bench::digest(timestamp_2_held->nanoseconds.get().value());
+        }
         checksum += bench::digest(message.fields.short_sale_restriction_indicator.get().value());
         checksum += bench::digest(message.fields.primary_listing_market_participant_id.get().value());
         checksum += bench::digest(message.fields.financial_status_indicator.get().value());
@@ -269,6 +273,10 @@ struct Reader {
         checksum += bench::digest(message.fields.finra_best_offer_price.get().value());
         checksum += bench::digest(message.fields.finra_best_offer_size.get().value());
         checksum += bench::digest(message.fields.finra_best_offer_market_maker_id.get().value());
+        if (const auto timestamp_2_held = message.fields.timestamp_2.get()) {
+            checksum += bench::digest(timestamp_2_held->seconds.get().value());
+            checksum += bench::digest(timestamp_2_held->nanoseconds.get().value());
+        }
         checksum += bench::digest(message.fields.short_sale_restriction_indicator.get().value());
         checksum += bench::digest(message.fields.primary_listing_market_participant_id.get().value());
         checksum += bench::digest(message.fields.financial_status_indicator.get().value());

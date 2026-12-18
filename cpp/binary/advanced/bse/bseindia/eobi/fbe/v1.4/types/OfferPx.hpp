@@ -15,7 +15,7 @@ struct offer_px {
     static constexpr std::size_t size = 8;
     static constexpr bool is_optional = true;
     static constexpr std::int64_t null_value = 0x8000000000000000LL;
-    static constexpr int exponent = -6;
+    static constexpr int exponent = -8;
 
     using result_type = std::optional<std::int64_t>;
     using storage_type = result_type;

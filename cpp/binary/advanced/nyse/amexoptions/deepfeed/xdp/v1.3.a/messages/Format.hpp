@@ -14,6 +14,9 @@
 #include "SeriesIndexMappingMessage.hpp"
 #include "StreamIdMessage.hpp"
 #include "SequenceNumberResetMessage.hpp"
+#include "../structs/PacketHeader.hpp"
+#include "../structs/MessageHeader.hpp"
+#include "../structs/SendTime.hpp"
 
 namespace nyse::amexoptions::deepfeed::xdp::v1_3_a {
 

@@ -56,44 +56,46 @@ struct short_equity_and_index_quote_message {
     const std::byte* tail_end() const { return tail + tail_capacity; }
 
     // sequential access to variable-length regions
-    // optional fixed-size appendage accessors
+    // Appendage extents: where each indicator's appendage starts in the tail, and its bytes
+    struct appendage_extent {
+        std::uint16_t offset;
+        std::uint16_t bytes;
+    };
+
+    // The appendage bbo_indicator selects
+    constexpr appendage_extent bbo_indicator_extent() const {
+        const std::uint16_t offset = 0;
+        std::uint16_t bytes = 0;
+        switch (fields.bbo_indicator.get().value()) {
+            case obi_output::bbo_indicator::enum_type::no_best_bid_change_best_offer_appendage: bytes = static_cast<std::uint16_t>(sizeof(obi_output::best_offer_appendage)); break;
+            case obi_output::bbo_indicator::enum_type::quote_contains_best_bid_best_offer_appendage: bytes = static_cast<std::uint16_t>(sizeof(obi_output::best_offer_appendage)); break;
+            case obi_output::bbo_indicator::enum_type::no_best_bid_best_offer_appendage: bytes = static_cast<std::uint16_t>(sizeof(obi_output::best_offer_appendage)); break;
+            case obi_output::bbo_indicator::enum_type::best_bid_appendage_no_best_offer_change: bytes = static_cast<std::uint16_t>(sizeof(obi_output::best_bid_appendage)); break;
+            case obi_output::bbo_indicator::enum_type::best_bid_appendage_quote_contains_best_offer: bytes = static_cast<std::uint16_t>(sizeof(obi_output::best_bid_appendage)); break;
+            case obi_output::bbo_indicator::enum_type::best_bid_appendage_best_offer_appendage: bytes = static_cast<std::uint16_t>(sizeof(obi_output::best_bid_and_offer_appendage)); break;
+            case obi_output::bbo_indicator::enum_type::best_bid_appendage_no_best_offer: bytes = static_cast<std::uint16_t>(sizeof(obi_output::best_bid_appendage)); break;
+            default: break;
+        }
+        return { offset, bytes };
+    }
+
+    // The appendages' total bytes: where the last indicator's extent ends
+    constexpr std::uint16_t appendage_bytes() const {
+        const auto last = bbo_indicator_extent();
+        return static_cast<std::uint16_t>(last.offset + last.bytes);
+    }
+
+    // optional fixed-size appendage accessors: each where its indicator's extent starts
     const obi_output::best_bid_appendage* best_bid_appendage() const {
-        return reinterpret_cast<const obi_output::best_bid_appendage*>(tail_begin());
+        return reinterpret_cast<const obi_output::best_bid_appendage*>(tail_begin() + bbo_indicator_extent().offset);
     }
 
     const obi_output::best_offer_appendage* best_offer_appendage() const {
-        return reinterpret_cast<const obi_output::best_offer_appendage*>(tail_begin());
+        return reinterpret_cast<const obi_output::best_offer_appendage*>(tail_begin() + bbo_indicator_extent().offset);
     }
 
     const obi_output::best_bid_and_offer_appendage* best_bid_and_offer_appendage() const {
-        return reinterpret_cast<const obi_output::best_bid_and_offer_appendage*>(tail_begin());
-    }
-
-    // Appendage descriptor — model-driven lookup of which optional
-    // appendages are present for each value of the gate field.
-    struct appendage_descriptor {
-        bool has_bid;
-        bool has_offer;
-        bool bid_is_long;
-        bool offer_is_long;
-        std::uint16_t total_bytes;
-    };
-
-    static constexpr appendage_descriptor describe_appendages(obi_output::bbo_indicator::enum_type code) {
-        switch (code) {
-            case obi_output::bbo_indicator::enum_type::no_best_bid_change_best_offer_appendage: return { false, true, false, false, static_cast<std::uint16_t>(sizeof(obi_output::best_offer_appendage)) };
-            case obi_output::bbo_indicator::enum_type::quote_contains_best_bid_best_offer_appendage: return { false, true, false, false, static_cast<std::uint16_t>(sizeof(obi_output::best_offer_appendage)) };
-            case obi_output::bbo_indicator::enum_type::no_best_bid_best_offer_appendage: return { false, true, false, false, static_cast<std::uint16_t>(sizeof(obi_output::best_offer_appendage)) };
-            case obi_output::bbo_indicator::enum_type::best_bid_appendage_no_best_offer_change: return { true, false, false, false, static_cast<std::uint16_t>(sizeof(obi_output::best_bid_appendage)) };
-            case obi_output::bbo_indicator::enum_type::best_bid_appendage_quote_contains_best_offer: return { true, false, false, false, static_cast<std::uint16_t>(sizeof(obi_output::best_bid_appendage)) };
-            case obi_output::bbo_indicator::enum_type::best_bid_appendage_best_offer_appendage: return { true, true, false, false, static_cast<std::uint16_t>(sizeof(obi_output::best_bid_and_offer_appendage)) };
-            case obi_output::bbo_indicator::enum_type::best_bid_appendage_no_best_offer: return { true, false, false, false, static_cast<std::uint16_t>(sizeof(obi_output::best_bid_appendage)) };
-            default: return { false, false, false, false, 0 };
-        }
-    }
-
-    constexpr appendage_descriptor describe_appendages() const {
-        return describe_appendages(fields.bbo_indicator.get().value());
+        return reinterpret_cast<const obi_output::best_bid_and_offer_appendage*>(tail_begin() + bbo_indicator_extent().offset);
     }
 
 

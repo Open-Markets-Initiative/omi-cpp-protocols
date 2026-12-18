@@ -154,11 +154,7 @@ std::size_t dispatch(Handler& handler, const std::byte* buffer, std::size_t leng
                 case long_equity_and_index_quote_message_type::enum_type::bid_side_of_quote_not_firm_offer_side_firm: {
                     const auto* msg = long_equity_and_index_quote_message::parse(buffer);
                     handler.on_message(*msg, packet_receive_time, transport);
-                    std::size_t sz = offsetof(long_equity_and_index_quote_message, tail);
-                    auto bbo = static_cast<char>(msg->fields.bbo_indicator.get().value());
-                    if (bbo >= 'M' && bbo <= 'P') sz += 10;
-                    if ((bbo & 3) == ('C' & 3)) sz += 10;
-                    return sz;
+                    return offsetof(long_equity_and_index_quote_message, tail) + msg->appendage_bytes();
                 }
                 default:
                     // Unknown Long Equity And Index Quote Message Type: nothing consumed
@@ -182,11 +178,7 @@ std::size_t dispatch(Handler& handler, const std::byte* buffer, std::size_t leng
                 case short_equity_and_index_quote_message_type::enum_type::bid_side_of_quote_not_firm_offer_side_firm: {
                     const auto* msg = short_equity_and_index_quote_message::parse(buffer);
                     handler.on_message(*msg, packet_receive_time, transport);
-                    std::size_t sz = offsetof(short_equity_and_index_quote_message, tail);
-                    auto bbo = static_cast<char>(msg->fields.bbo_indicator.get().value());
-                    if (bbo >= 'M' && bbo <= 'P') sz += 10;
-                    if ((bbo & 3) == ('C' & 3)) sz += 10;
-                    return sz;
+                    return offsetof(short_equity_and_index_quote_message, tail) + msg->appendage_bytes();
                 }
                 default:
                     // Unknown Short Equity And Index Quote Message Type: nothing consumed

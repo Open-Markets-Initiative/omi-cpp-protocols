@@ -12,6 +12,7 @@ std::string_view to_string(MarketId value) {
         case MarketId::NyseAmericanEquities: return "Nyse American Equities";
         case MarketId::NyseNationalEquities: return "Nyse National Equities";
         case MarketId::NyseTexasEquities: return "Nyse Texas Equities";
+        case MarketId::NyseOptionsSelect: return "Nyse Options Select";
         default: return {};
     }
 }

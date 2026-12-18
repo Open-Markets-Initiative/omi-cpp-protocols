@@ -31,13 +31,13 @@ class InstrumentInfoMessage {
 
     std::int64_t security_id() const { return wire::read_i64_le(at(0)); }
 
-    std::optional<Decimal> close_price() const { return wire::nullable_decimal(wire::read_i64_le(at(8)), static_cast<std::int64_t>(0x8000000000000000LL), -6); }
+    std::optional<Decimal> close_price() const { return wire::nullable_decimal(wire::read_i64_le(at(8)), static_cast<std::int64_t>(0x8000000000000000LL), -8); }
 
-    std::optional<Decimal> prev_close_price() const { return wire::nullable_decimal(wire::read_i64_le(at(16)), static_cast<std::int64_t>(0x8000000000000000LL), -6); }
+    std::optional<Decimal> prev_close_price() const { return wire::nullable_decimal(wire::read_i64_le(at(16)), static_cast<std::int64_t>(0x8000000000000000LL), -8); }
 
-    std::optional<Decimal> upper_ckt_limit() const { return wire::nullable_decimal(wire::read_i64_le(at(24)), static_cast<std::int64_t>(0x8000000000000000LL), -6); }
+    std::optional<Decimal> upper_ckt_limit() const { return wire::nullable_decimal(wire::read_i64_le(at(24)), static_cast<std::int64_t>(0x8000000000000000LL), -8); }
 
-    std::optional<Decimal> lower_ckt_limit() const { return wire::nullable_decimal(wire::read_i64_le(at(32)), static_cast<std::int64_t>(0x8000000000000000LL), -6); }
+    std::optional<Decimal> lower_ckt_limit() const { return wire::nullable_decimal(wire::read_i64_le(at(32)), static_cast<std::int64_t>(0x8000000000000000LL), -8); }
 
     void print(std::ostream& out) const {
         out << "InstrumentInfoMessage{";

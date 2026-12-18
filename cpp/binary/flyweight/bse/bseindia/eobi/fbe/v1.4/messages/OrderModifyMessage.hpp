@@ -36,7 +36,7 @@ class OrderModifyMessage {
 
     std::chrono::nanoseconds trd_reg_ts_prev_time_priority() const { return std::chrono::nanoseconds(static_cast<std::int64_t>(wire::read_u64_le(at(8)))); }
 
-    Decimal prev_price() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(16))), -6); }
+    Decimal prev_price() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(16))), -8); }
 
     std::int64_t prev_display_qty() const { return wire::read_i64_le(at(24)); }
 

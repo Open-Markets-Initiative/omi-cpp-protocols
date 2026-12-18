@@ -29,7 +29,8 @@
 #include "AuctionUpdateMessage.hpp"
 #include "AuctionSummaryMessage.hpp"
 #include "EndOfSessionMessage.hpp"
-#include "../json/messages/complex_instrument_definition_expanded_message_json.hpp"
+#include "../structs/PacketHeader.hpp"
+#include "../structs/MessageHeader.hpp"
 
 namespace cboe::c1options::complex::pitch::v2_1_18 {
 
@@ -81,7 +82,6 @@ inline std::ostream& operator<<(std::ostream& os, const complex_instrument_defin
        << ",complex_instrument_underlying=\"" << msg.fields.complex_instrument_underlying.get_trimmed().value() << '"'
        << ",complex_instrument_type=\"" << msg.fields.complex_instrument_type.get_trimmed().value() << '"'
        << ",leg_count=" << static_cast<unsigned>(msg.fields.leg_count.get().value())
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }

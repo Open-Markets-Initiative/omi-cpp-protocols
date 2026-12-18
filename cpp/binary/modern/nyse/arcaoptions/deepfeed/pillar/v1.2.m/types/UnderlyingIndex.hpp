@@ -6,7 +6,7 @@
 
 namespace nyse::arcaoptions::deepfeed::pillar::v1_2_m {
 
-// Underlying stock mapping index
+// Underlying stock mapping index. NYSE Options Select - for intraday added series, this field will be zeroed out.
 struct UnderlyingIndex {
 
     static constexpr const char* name = "Underlying Index";

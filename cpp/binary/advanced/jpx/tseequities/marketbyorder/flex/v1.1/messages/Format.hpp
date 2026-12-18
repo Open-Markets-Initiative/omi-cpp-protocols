@@ -19,7 +19,9 @@
 #include "LoginResultRejectedMessage.hpp"
 #include "MessageResponseMessage.hpp"
 #include "EndOfMessageMessage.hpp"
-#include "../json/messages/message_response_message_json.hpp"
+#include "../structs/PacketHeader.hpp"
+#include "../structs/MessageHeader.hpp"
+#include "../structs/TcpPacketHeader.hpp"
 
 namespace jpx::tseequities::marketbyorder::flex::v1_1 {
 
@@ -173,9 +175,7 @@ inline std::ostream& operator<<(std::ostream& os, const login_result_rejected_me
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const message_response_message& msg) {
-    os << "tail=" << json::tail_to_json_string(msg)
-       ;
+inline std::ostream& operator<<(std::ostream& os, const message_response_message&) {
     return os;
 }
 

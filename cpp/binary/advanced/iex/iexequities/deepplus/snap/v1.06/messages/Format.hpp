@@ -23,7 +23,7 @@
 #include "TradeBreakMessage.hpp"
 #include "ClearBookMessage.hpp"
 #include "SnapshotEndMessage.hpp"
-#include "../json/messages/snapshot_data_message_json.hpp"
+#include "../structs/MessageHeader.hpp"
 
 namespace iex::iexequities::deepplus::snap::v1_06 {
 
@@ -70,7 +70,6 @@ inline std::ostream& operator<<(std::ostream& os, const snapshot_data_message& m
        << ",iex_tp_message_block_length=" << msg.fields.iex_tp_message_block_length.get().value()
        << ",iex_tp_message_length=" << msg.fields.iex_tp_message_length.get().value()
        << ",iex_tp_message_type=\"" << snap_deepplus::iex_tp_message_type::to_string(msg.fields.iex_tp_message_type.get().value()) << '"'
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }

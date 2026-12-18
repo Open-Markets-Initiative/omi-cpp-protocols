@@ -34,9 +34,9 @@ class AuctionBestBidOfferMessage {
 
     std::int64_t security_id() const { return wire::read_i64_le(at(8)); }
 
-    std::optional<Decimal> bid_px() const { return wire::nullable_decimal(wire::read_i64_le(at(16)), static_cast<std::int64_t>(0x8000000000000000LL), -6); }
+    std::optional<Decimal> bid_px() const { return wire::nullable_decimal(wire::read_i64_le(at(16)), static_cast<std::int64_t>(0x8000000000000000LL), -8); }
 
-    std::optional<Decimal> offer_px() const { return wire::nullable_decimal(wire::read_i64_le(at(24)), static_cast<std::int64_t>(0x8000000000000000LL), -6); }
+    std::optional<Decimal> offer_px() const { return wire::nullable_decimal(wire::read_i64_le(at(24)), static_cast<std::int64_t>(0x8000000000000000LL), -8); }
 
     void print(std::ostream& out) const {
         out << "AuctionBestBidOfferMessage{";

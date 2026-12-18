@@ -147,11 +147,13 @@ struct Reader {
         values[entry + ".payload.deprecatedsecuritydefinitionmessage.corporateactioneventid"] = (message.fields.corporate_action_event_id.get().has_value() ? canonical::number(message.fields.corporate_action_event_id.get().value()) : canonical::absent());
         values[entry + ".payload.deprecatedsecuritydefinitionmessage.issuedate"] = canonical::number(message.fields.issue_date.get().value());
         values[entry + ".payload.deprecatedsecuritydefinitionmessage.maturitydate"] = (message.fields.maturity_date.get().has_value() ? canonical::number(message.fields.maturity_date.get().value()) : canonical::absent());
+        values[entry + ".payload.deprecatedsecuritydefinitionmessage.countryofissue"] = canonical::opened(std::string(message.fields.country_of_issue.get().value()), '\0', true, canonical::text(std::string(message.fields.country_of_issue.get().value()), '\0', false));
         values[entry + ".payload.deprecatedsecuritydefinitionmessage.startdate"] = (message.fields.start_date.get().has_value() ? canonical::number(message.fields.start_date.get().value()) : canonical::absent());
         values[entry + ".payload.deprecatedsecuritydefinitionmessage.enddate"] = (message.fields.end_date.get().has_value() ? canonical::number(message.fields.end_date.get().value()) : canonical::absent());
         values[entry + ".payload.deprecatedsecuritydefinitionmessage.settltype"] = (message.fields.settl_type.get().has_value() ? canonical::number(message.fields.settl_type.get().value()) : canonical::absent());
         values[entry + ".payload.deprecatedsecuritydefinitionmessage.settldate"] = (message.fields.settl_date.get().has_value() ? canonical::number(message.fields.settl_date.get().value()) : canonical::absent());
         values[entry + ".payload.deprecatedsecuritydefinitionmessage.dateddate"] = (message.fields.dated_date.get().has_value() ? canonical::number(message.fields.dated_date.get().value()) : canonical::absent());
+        values[entry + ".payload.deprecatedsecuritydefinitionmessage.isinnumber"] = canonical::opened(std::string(message.fields.isin_number.get().value()), '\0', true, canonical::text(std::string(message.fields.isin_number.get().value()), '\0', false));
         values[entry + ".payload.deprecatedsecuritydefinitionmessage.asset"] = canonical::text(std::string(message.fields.asset.get().value()), '\0', false);
         values[entry + ".payload.deprecatedsecuritydefinitionmessage.cficode"] = canonical::text(std::string(message.fields.cfi_code.get().value()), '\0', false);
         values[entry + ".payload.deprecatedsecuritydefinitionmessage.maturitymonthyear.year"] = (message.fields.maturity_month_year.year.get().has_value() ? canonical::number(message.fields.maturity_month_year.year.get().value()) : canonical::absent());
@@ -163,6 +165,9 @@ struct Reader {
         values[entry + ".payload.deprecatedsecuritydefinitionmessage.contractsettlmonth.day"] = (message.fields.contract_settl_month.day.get().has_value() ? canonical::number(message.fields.contract_settl_month.day.get().value()) : canonical::absent());
         values[entry + ".payload.deprecatedsecuritydefinitionmessage.contractsettlmonth.week"] = (message.fields.contract_settl_month.week.get().has_value() ? canonical::number(message.fields.contract_settl_month.week.get().value()) : canonical::absent());
         values[entry + ".payload.deprecatedsecuritydefinitionmessage.currency"] = canonical::text(std::string(message.fields.currency.get().value()), '\0', false);
+        values[entry + ".payload.deprecatedsecuritydefinitionmessage.strikecurrency"] = canonical::opened(std::string(message.fields.strike_currency.get().value()), '\0', true, canonical::text(std::string(message.fields.strike_currency.get().value()), '\0', false));
+        values[entry + ".payload.deprecatedsecuritydefinitionmessage.settlcurrency"] = canonical::opened(std::string(message.fields.settl_currency.get().value()), '\0', true, canonical::text(std::string(message.fields.settl_currency.get().value()), '\0', false));
+        values[entry + ".payload.deprecatedsecuritydefinitionmessage.securitystrategytype"] = canonical::opened(std::string(message.fields.security_strategy_type.get().value()), '\0', true, canonical::text(std::string(message.fields.security_strategy_type.get().value()), '\0', false));
         values[entry + ".payload.deprecatedsecuritydefinitionmessage.lottype"] = (message.fields.lot_type.get().has_value() ? canonical::number(message.fields.lot_type.get().value()) : canonical::absent());
         values[entry + ".payload.deprecatedsecuritydefinitionmessage.ticksizedenominator"] = (message.fields.tick_size_denominator.get().has_value() ? canonical::number(message.fields.tick_size_denominator.get().value()) : canonical::absent());
         values[entry + ".payload.deprecatedsecuritydefinitionmessage.product"] = canonical::number(message.fields.product.get().value());
@@ -206,11 +211,13 @@ struct Reader {
         values[entry + ".payload.securitydefinitionmessage.corporateactioneventid"] = (message.fields.corporate_action_event_id.get().has_value() ? canonical::number(message.fields.corporate_action_event_id.get().value()) : canonical::absent());
         values[entry + ".payload.securitydefinitionmessage.issuedate"] = canonical::number(message.fields.issue_date.get().value());
         values[entry + ".payload.securitydefinitionmessage.maturitydate"] = (message.fields.maturity_date.get().has_value() ? canonical::number(message.fields.maturity_date.get().value()) : canonical::absent());
+        values[entry + ".payload.securitydefinitionmessage.countryofissue"] = canonical::opened(std::string(message.fields.country_of_issue.get().value()), '\0', true, canonical::text(std::string(message.fields.country_of_issue.get().value()), '\0', false));
         values[entry + ".payload.securitydefinitionmessage.startdate"] = (message.fields.start_date.get().has_value() ? canonical::number(message.fields.start_date.get().value()) : canonical::absent());
         values[entry + ".payload.securitydefinitionmessage.enddate"] = (message.fields.end_date.get().has_value() ? canonical::number(message.fields.end_date.get().value()) : canonical::absent());
         values[entry + ".payload.securitydefinitionmessage.settltype"] = (message.fields.settl_type.get().has_value() ? canonical::number(message.fields.settl_type.get().value()) : canonical::absent());
         values[entry + ".payload.securitydefinitionmessage.settldate"] = (message.fields.settl_date.get().has_value() ? canonical::number(message.fields.settl_date.get().value()) : canonical::absent());
         values[entry + ".payload.securitydefinitionmessage.dateddate"] = (message.fields.dated_date.get().has_value() ? canonical::number(message.fields.dated_date.get().value()) : canonical::absent());
+        values[entry + ".payload.securitydefinitionmessage.isinnumber"] = canonical::opened(std::string(message.fields.isin_number.get().value()), '\0', true, canonical::text(std::string(message.fields.isin_number.get().value()), '\0', false));
         values[entry + ".payload.securitydefinitionmessage.asset"] = canonical::text(std::string(message.fields.asset.get().value()), '\0', false);
         values[entry + ".payload.securitydefinitionmessage.cficode"] = canonical::text(std::string(message.fields.cfi_code.get().value()), '\0', false);
         values[entry + ".payload.securitydefinitionmessage.maturitymonthyear.year"] = (message.fields.maturity_month_year.year.get().has_value() ? canonical::number(message.fields.maturity_month_year.year.get().value()) : canonical::absent());
@@ -222,6 +229,9 @@ struct Reader {
         values[entry + ".payload.securitydefinitionmessage.contractsettlmonth.day"] = (message.fields.contract_settl_month.day.get().has_value() ? canonical::number(message.fields.contract_settl_month.day.get().value()) : canonical::absent());
         values[entry + ".payload.securitydefinitionmessage.contractsettlmonth.week"] = (message.fields.contract_settl_month.week.get().has_value() ? canonical::number(message.fields.contract_settl_month.week.get().value()) : canonical::absent());
         values[entry + ".payload.securitydefinitionmessage.currency"] = canonical::text(std::string(message.fields.currency.get().value()), '\0', false);
+        values[entry + ".payload.securitydefinitionmessage.strikecurrency"] = canonical::opened(std::string(message.fields.strike_currency.get().value()), '\0', true, canonical::text(std::string(message.fields.strike_currency.get().value()), '\0', false));
+        values[entry + ".payload.securitydefinitionmessage.settlcurrency"] = canonical::opened(std::string(message.fields.settl_currency.get().value()), '\0', true, canonical::text(std::string(message.fields.settl_currency.get().value()), '\0', false));
+        values[entry + ".payload.securitydefinitionmessage.securitystrategytype"] = canonical::opened(std::string(message.fields.security_strategy_type.get().value()), '\0', true, canonical::text(std::string(message.fields.security_strategy_type.get().value()), '\0', false));
         values[entry + ".payload.securitydefinitionmessage.lottype"] = (message.fields.lot_type.get().has_value() ? canonical::number(message.fields.lot_type.get().value()) : canonical::absent());
         values[entry + ".payload.securitydefinitionmessage.ticksizedenominator"] = (message.fields.tick_size_denominator.get().has_value() ? canonical::number(message.fields.tick_size_denominator.get().value()) : canonical::absent());
         values[entry + ".payload.securitydefinitionmessage.product"] = canonical::number(message.fields.product.get().value());
@@ -251,6 +261,7 @@ struct Reader {
         values[entry + ".payload.news5message.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
         values[entry + ".payload.news5message.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
         values[entry + ".payload.news5message.newssource"] = canonical::number(message.fields.news_source.get().value());
+        values[entry + ".payload.news5message.languagecode"] = canonical::opened(std::string(message.fields.language_code.get().value()), '\0', true, canonical::text(std::string(message.fields.language_code.get().value()), '\0', false));
         values[entry + ".payload.news5message.partcount"] = canonical::number(message.fields.part_count.get().value());
         values[entry + ".payload.news5message.partnumber"] = canonical::number(message.fields.part_number.get().value());
         values[entry + ".payload.news5message.newsid"] = (message.fields.news_id.get().has_value() ? canonical::number(message.fields.news_id.get().value()) : canonical::absent());
@@ -794,6 +805,7 @@ int check(const char* name, const char* capture, const char* expected) {
 int main() {
     std::printf("== B3.B3Derivatives.BinaryUmdf.Sbe.v1.8 (advanced values)\n");
     int failures = 0;
+    failures += check("SecurityDefinitionMessage", "B3/B3Derivatives.BinaryUmdf.Sbe.v1.8/SecurityDefinitionMessage.pcap", "b3/b3derivatives/binaryumdf/sbe/v1.8/SecurityDefinitionMessage.values");
     failures += check("SequenceMessage", "B3/B3Derivatives.BinaryUmdf.Sbe.v1.8/SequenceMessage.pcap", "b3/b3derivatives/binaryumdf/sbe/v1.8/SequenceMessage.values");
     return failures == 0 ? 0 : 1;
 }

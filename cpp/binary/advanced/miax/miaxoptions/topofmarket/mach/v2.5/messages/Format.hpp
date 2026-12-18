@@ -19,7 +19,9 @@
 #include "RefreshRequestMessage.hpp"
 #include "RefreshResponseMessage.hpp"
 #include "EndOfRefreshNotificationMessage.hpp"
-#include "../json/messages/refresh_response_message_json.hpp"
+#include "../structs/MachPacketHeader.hpp"
+#include "../structs/SesmPacketHeader.hpp"
+#include "../structs/ApplicationMessage.hpp"
 
 namespace miax::miaxoptions::topofmarket::mach::v2_5 {
 
@@ -202,7 +204,6 @@ inline std::ostream& operator<<(std::ostream& os, const refresh_request_message&
 
 inline std::ostream& operator<<(std::ostream& os, const refresh_response_message& msg) {
     os << "sequence_number=" << msg.fields.sequence_number.get().value()
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }

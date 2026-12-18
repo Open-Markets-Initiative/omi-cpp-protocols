@@ -59,7 +59,7 @@ class AuctionClearingPriceMessage : public Message {
   private:
     std::chrono::nanoseconds transact_time_{};
     std::int64_t security_id_{};
-    Decimal last_px_{ 0, -6 };
+    Decimal last_px_{ 0, -8 };
     std::int64_t last_qty_{};
 };
 

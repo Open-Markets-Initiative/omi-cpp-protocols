@@ -14,20 +14,20 @@ struct price_1 {
     static constexpr std::size_t size = 4;
     static constexpr bool is_optional = false;
 
-    using result_type = required<std::uint32_t>;
+    using result_type = required<std::int32_t>;
     using storage_type = result_type;
 
     constexpr price_1()
      : value{ 0 } {}
 
-    constexpr price_1(std::uint32_t v)
+    constexpr price_1(std::int32_t v)
      : value{ v } {}
 
     [[nodiscard]] constexpr result_type get() const {
         return result_type{value};
     }
 
-    constexpr void set(std::uint32_t v) {
+    constexpr void set(std::int32_t v) {
         value = v;
     }
 
@@ -39,6 +39,6 @@ struct price_1 {
     }
 
   protected:
-    std::uint32_t value;
+    std::int32_t value;
 };
 }

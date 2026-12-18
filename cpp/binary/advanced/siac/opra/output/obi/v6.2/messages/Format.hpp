@@ -13,7 +13,13 @@
 #include "ShortEquityAndIndexQuoteMessage.hpp"
 #include "UnderlyingValueLastSaleMessage.hpp"
 #include "UnderlyingValueBidAndOfferMessage.hpp"
-#include "../json/messages/administrative_message_json.hpp"
+#include "../structs/BlockHeader.hpp"
+#include "../structs/MessageHeader.hpp"
+#include "../structs/AdministrativeCategory.hpp"
+#include "../structs/BlockTimestamp.hpp"
+#include "../structs/BestBidAppendage.hpp"
+#include "../structs/BestOfferAppendage.hpp"
+#include "../structs/BestBidAndOfferAppendage.hpp"
 
 namespace siac::opra::output::obi::v6_2 {
 
@@ -177,19 +183,21 @@ inline std::ostream& operator<<(std::ostream& os, const long_equity_and_index_qu
        << ",offer_price=" << msg.fields.offer_price.get().value()
        << ",offer_size=" << msg.fields.offer_size.get().value()
        ;
-    {
-        auto desc = msg.describe_appendages();
-        if (desc.has_bid || desc.has_offer) {
-            if (desc.has_bid == true && desc.has_offer == false) {
-                if (auto* a = msg.best_bid_appendage()) os << ",best_bid_appendage={" << *a << "}";
-            }
-            if (desc.has_bid == false && desc.has_offer == true) {
-                if (auto* a = msg.best_offer_appendage()) os << ",best_offer_appendage={" << *a << "}";
-            }
-            if (desc.has_bid == true && desc.has_offer == true) {
-                if (auto* a = msg.best_bid_and_offer_appendage()) os << ",best_bid_and_offer_appendage={" << *a << "}";
-            }
-        }
+    switch (msg.fields.bbo_indicator.get().value()) {
+        case obi_output::bbo_indicator::enum_type::no_best_bid_change_best_offer_appendage:
+        case obi_output::bbo_indicator::enum_type::quote_contains_best_bid_best_offer_appendage:
+        case obi_output::bbo_indicator::enum_type::no_best_bid_best_offer_appendage:
+            if (auto* a = msg.best_offer_appendage()) os << ",best_offer_appendage={" << *a << "}";
+            break;
+        case obi_output::bbo_indicator::enum_type::best_bid_appendage_no_best_offer_change:
+        case obi_output::bbo_indicator::enum_type::best_bid_appendage_quote_contains_best_offer:
+        case obi_output::bbo_indicator::enum_type::best_bid_appendage_no_best_offer:
+            if (auto* a = msg.best_bid_appendage()) os << ",best_bid_appendage={" << *a << "}";
+            break;
+        case obi_output::bbo_indicator::enum_type::best_bid_appendage_best_offer_appendage:
+            if (auto* a = msg.best_bid_and_offer_appendage()) os << ",best_bid_and_offer_appendage={" << *a << "}";
+            break;
+        default: break;
     }
     return os;
 }
@@ -208,19 +216,21 @@ inline std::ostream& operator<<(std::ostream& os, const short_equity_and_index_q
        << ",offer_price_short=" << msg.fields.offer_price_short.get().value()
        << ",offer_size_short=" << msg.fields.offer_size_short.get().value()
        ;
-    {
-        auto desc = msg.describe_appendages();
-        if (desc.has_bid || desc.has_offer) {
-            if (desc.has_bid == true && desc.has_offer == false) {
-                if (auto* a = msg.best_bid_appendage()) os << ",best_bid_appendage={" << *a << "}";
-            }
-            if (desc.has_bid == false && desc.has_offer == true) {
-                if (auto* a = msg.best_offer_appendage()) os << ",best_offer_appendage={" << *a << "}";
-            }
-            if (desc.has_bid == true && desc.has_offer == true) {
-                if (auto* a = msg.best_bid_and_offer_appendage()) os << ",best_bid_and_offer_appendage={" << *a << "}";
-            }
-        }
+    switch (msg.fields.bbo_indicator.get().value()) {
+        case obi_output::bbo_indicator::enum_type::no_best_bid_change_best_offer_appendage:
+        case obi_output::bbo_indicator::enum_type::quote_contains_best_bid_best_offer_appendage:
+        case obi_output::bbo_indicator::enum_type::no_best_bid_best_offer_appendage:
+            if (auto* a = msg.best_offer_appendage()) os << ",best_offer_appendage={" << *a << "}";
+            break;
+        case obi_output::bbo_indicator::enum_type::best_bid_appendage_no_best_offer_change:
+        case obi_output::bbo_indicator::enum_type::best_bid_appendage_quote_contains_best_offer:
+        case obi_output::bbo_indicator::enum_type::best_bid_appendage_no_best_offer:
+            if (auto* a = msg.best_bid_appendage()) os << ",best_bid_appendage={" << *a << "}";
+            break;
+        case obi_output::bbo_indicator::enum_type::best_bid_appendage_best_offer_appendage:
+            if (auto* a = msg.best_bid_and_offer_appendage()) os << ",best_bid_and_offer_appendage={" << *a << "}";
+            break;
+        default: break;
     }
     return os;
 }

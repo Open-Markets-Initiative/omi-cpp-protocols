@@ -16,25 +16,13 @@ class AddOrderFlags {
     AddOrderFlags() = default;
     explicit AddOrderFlags(std::uint8_t raw);
 
-    // Unused 4: Unused
-    std::uint8_t unused_4() const;
-    void set_unused_4(std::uint8_t value);
-
     // Market Order: Market Order
     bool market_order() const;
     void set_market_order(bool value);
 
-    // Unused 1: Unused
-    bool unused_1() const;
-    void set_unused_1(bool value);
-
     // Private Rfq: Private RFQ
     bool private_rfq() const;
     void set_private_rfq(bool value);
-
-    // Second Unused 1: Unused
-    bool second_unused_1() const;
-    void set_second_unused_1(bool value);
 
     // The whole bitfield as its wire integer
     std::uint8_t raw() const;

@@ -84,6 +84,7 @@ struct Reader {
         checksum += bench::digest(message.symbol_long());
         checksum += bench::digest(message.price_long().mantissa());
         checksum += bench::digest(message.add_flags().display());
+        checksum += bench::digest(message.participant_id());
     }
 
     void on(const protocol::OrderExecutedMessage& message) {

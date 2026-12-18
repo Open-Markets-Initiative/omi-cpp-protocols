@@ -27,7 +27,6 @@
 #include "enums/OptionsStatusHaltCondition.hpp"
 #include "enums/OptionsStatusMarketState.hpp"
 #include "enums/PriceResolution.hpp"
-#include "enums/PriceScaleCode.hpp"
 #include "enums/PriceType.hpp"
 #include "enums/PrintableFlag.hpp"
 #include "enums/PutOrCall.hpp"
@@ -43,6 +42,7 @@
 #include "enums/SsrState.hpp"
 #include "enums/SsrTriggeringExchangeId.hpp"
 #include "enums/Status.hpp"
+#include "enums/SymbolPriceScaleCode.hpp"
 #include "enums/TradeCond1.hpp"
 #include "enums/Type.hpp"
 

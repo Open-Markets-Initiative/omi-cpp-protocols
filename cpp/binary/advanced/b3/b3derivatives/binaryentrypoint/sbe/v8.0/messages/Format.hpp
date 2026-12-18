@@ -43,31 +43,12 @@
 #include "AllocationReportMessage.hpp"
 #include "OrderMassActionRequestMessage.hpp"
 #include "OrderMassActionReportMessage.hpp"
-#include "../json/messages/negotiate_message_json.hpp"
-#include "../json/messages/establish_message_json.hpp"
-#include "../json/messages/simple_new_order_message_json.hpp"
-#include "../json/messages/simple_modify_order_message_json.hpp"
-#include "../json/messages/new_order_single_message_json.hpp"
-#include "../json/messages/order_cancel_replace_request_message_json.hpp"
-#include "../json/messages/order_cancel_request_message_json.hpp"
-#include "../json/messages/new_order_cross_message_json.hpp"
-#include "../json/messages/execution_report_new_message_json.hpp"
-#include "../json/messages/execution_report_modify_message_json.hpp"
-#include "../json/messages/execution_report_cancel_message_json.hpp"
-#include "../json/messages/execution_report_trade_message_json.hpp"
-#include "../json/messages/execution_report_reject_message_json.hpp"
-#include "../json/messages/execution_report_forward_message_json.hpp"
-#include "../json/messages/business_message_reject_message_json.hpp"
-#include "../json/messages/security_definition_request_message_json.hpp"
-#include "../json/messages/quote_request_message_json.hpp"
-#include "../json/messages/quote_status_report_message_json.hpp"
-#include "../json/messages/quote_message_json.hpp"
-#include "../json/messages/quote_cancel_message_json.hpp"
-#include "../json/messages/quote_request_reject_message_json.hpp"
-#include "../json/messages/position_maintenance_request_message_json.hpp"
-#include "../json/messages/position_maintenance_report_message_json.hpp"
-#include "../json/messages/allocation_instruction_message_json.hpp"
-#include "../json/messages/order_mass_action_report_message_json.hpp"
+#include "../structs/SimpleOpenFramingHeader.hpp"
+#include "../structs/MessageHeader.hpp"
+#include "../structs/CrossSidesGroups.hpp"
+#include "../structs/LegsGroups.hpp"
+#include "../structs/SidesGroups.hpp"
+#include "../structs/PositionsGroups.hpp"
 
 namespace b3::b3derivatives::binaryentrypoint::sbe::v8_0 {
 
@@ -123,7 +104,6 @@ inline std::ostream& operator<<(std::ostream& os, const negotiate_message& msg) 
        << ",timestamp=" << msg.fields.timestamp.get().value()
        << ",entering_firm=" << msg.fields.entering_firm.get().value()
        << ",onbehalf_firm=" << (msg.fields.onbehalf_firm.get().has_value() ? std::to_string(msg.fields.onbehalf_firm.get().value()) : std::string_view("null"))
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -156,7 +136,6 @@ inline std::ostream& operator<<(std::ostream& os, const establish_message& msg) 
        << ",next_seq_no=" << msg.fields.next_seq_no.get().value()
        << ",cancel_on_disconnect_type=\"" << sbe_binaryentrypoint::cancel_on_disconnect_type::to_string(msg.fields.cancel_on_disconnect_type.get().value()) << '"'
        << ",cod_timeout_window=" << msg.fields.cod_timeout_window.get().value()
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -251,7 +230,6 @@ inline std::ostream& operator<<(std::ostream& os, const simple_new_order_message
        << ",price_optional=" << (msg.fields.price_optional.get().has_value() ? std::to_string(msg.fields.price_optional.get().value()) : std::string_view("null"))
        << ",investor_id.prefix=" << (msg.fields.investor_id.prefix.get().has_value() ? std::to_string(msg.fields.investor_id.prefix.get().value()) : std::string_view("null"))
        << ",investor_id.document=" << (msg.fields.investor_id.document.get().has_value() ? std::to_string(msg.fields.investor_id.document.get().value()) : std::string_view("null"))
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -280,7 +258,6 @@ inline std::ostream& operator<<(std::ostream& os, const simple_modify_order_mess
        << ",origclordid=" << (msg.fields.origclordid.get().has_value() ? std::to_string(msg.fields.origclordid.get().value()) : std::string_view("null"))
        << ",investor_id.prefix=" << (msg.fields.investor_id.prefix.get().has_value() ? std::to_string(msg.fields.investor_id.prefix.get().value()) : std::string_view("null"))
        << ",investor_id.document=" << (msg.fields.investor_id.document.get().has_value() ? std::to_string(msg.fields.investor_id.document.get().value()) : std::string_view("null"))
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -315,7 +292,6 @@ inline std::ostream& operator<<(std::ostream& os, const new_order_single_message
        << ",custodian_info.custody_allocation_type=" << (msg.fields.custodian_info.custody_allocation_type.get().has_value() ? std::to_string(msg.fields.custodian_info.custody_allocation_type.get().value()) : std::string_view("null"))
        << ",investor_id.prefix=" << (msg.fields.investor_id.prefix.get().has_value() ? std::to_string(msg.fields.investor_id.prefix.get().value()) : std::string_view("null"))
        << ",investor_id.document=" << (msg.fields.investor_id.document.get().has_value() ? std::to_string(msg.fields.investor_id.document.get().value()) : std::string_view("null"))
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -353,7 +329,6 @@ inline std::ostream& operator<<(std::ostream& os, const order_cancel_replace_req
        << ",custodian_info.custody_allocation_type=" << (msg.fields.custodian_info.custody_allocation_type.get().has_value() ? std::to_string(msg.fields.custodian_info.custody_allocation_type.get().value()) : std::string_view("null"))
        << ",investor_id.prefix=" << (msg.fields.investor_id.prefix.get().has_value() ? std::to_string(msg.fields.investor_id.prefix.get().value()) : std::string_view("null"))
        << ",investor_id.document=" << (msg.fields.investor_id.document.get().has_value() ? std::to_string(msg.fields.investor_id.document.get().value()) : std::string_view("null"))
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -373,7 +348,6 @@ inline std::ostream& operator<<(std::ostream& os, const order_cancel_request_mes
        << ",sender_location=\"" << msg.fields.sender_location.get_trimmed().value() << '"'
        << ",entering_trader=\"" << msg.fields.entering_trader.get_trimmed().value() << '"'
        << ",executing_trader_optional=\"" << (msg.fields.executing_trader_optional.get_trimmed().has_value() ? msg.fields.executing_trader_optional.get_trimmed().value() : std::string_view("null")) << '"'
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -392,7 +366,6 @@ inline std::ostream& operator<<(std::ostream& os, const new_order_cross_message&
        << ",order_qty=" << msg.fields.order_qty.get().value()
        << ",price=" << msg.fields.price.get().value()
        << ",crossed_indicator=\"" << (msg.fields.crossed_indicator.get().has_value() ? sbe_binaryentrypoint::crossed_indicator::to_string(msg.fields.crossed_indicator.get().value()) : std::string_view("null")) << '"'
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -426,7 +399,6 @@ inline std::ostream& operator<<(std::ostream& os, const execution_report_new_mes
        << ",min_qty=" << (msg.fields.min_qty.get().has_value() ? std::to_string(msg.fields.min_qty.get().value()) : std::string_view("null"))
        << ",max_floor=" << (msg.fields.max_floor.get().has_value() ? std::to_string(msg.fields.max_floor.get().value()) : std::string_view("null"))
        << ",cross_id_optional=" << (msg.fields.cross_id_optional.get().has_value() ? std::to_string(msg.fields.cross_id_optional.get().value()) : std::string_view("null"))
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -462,7 +434,6 @@ inline std::ostream& operator<<(std::ostream& os, const execution_report_modify_
        << ",stop_px=" << (msg.fields.stop_px.get().has_value() ? std::to_string(msg.fields.stop_px.get().value()) : std::string_view("null"))
        << ",min_qty=" << (msg.fields.min_qty.get().has_value() ? std::to_string(msg.fields.min_qty.get().value()) : std::string_view("null"))
        << ",max_floor=" << (msg.fields.max_floor.get().has_value() ? std::to_string(msg.fields.max_floor.get().value()) : std::string_view("null"))
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -497,7 +468,6 @@ inline std::ostream& operator<<(std::ostream& os, const execution_report_cancel_
        << ",stop_px=" << (msg.fields.stop_px.get().has_value() ? std::to_string(msg.fields.stop_px.get().value()) : std::string_view("null"))
        << ",min_qty=" << (msg.fields.min_qty.get().has_value() ? std::to_string(msg.fields.min_qty.get().value()) : std::string_view("null"))
        << ",max_floor=" << (msg.fields.max_floor.get().has_value() ? std::to_string(msg.fields.max_floor.get().value()) : std::string_view("null"))
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -534,7 +504,6 @@ inline std::ostream& operator<<(std::ostream& os, const execution_report_trade_m
        << ",cross_id_optional=" << (msg.fields.cross_id_optional.get().has_value() ? std::to_string(msg.fields.cross_id_optional.get().value()) : std::string_view("null"))
        << ",crossed_indicator=\"" << (msg.fields.crossed_indicator.get().has_value() ? sbe_binaryentrypoint::crossed_indicator::to_string(msg.fields.crossed_indicator.get().value()) : std::string_view("null")) << '"'
        << ",order_qty=" << msg.fields.order_qty.get().value()
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -566,7 +535,6 @@ inline std::ostream& operator<<(std::ostream& os, const execution_report_reject_
        << ",max_floor=" << (msg.fields.max_floor.get().has_value() ? std::to_string(msg.fields.max_floor.get().value()) : std::string_view("null"))
        << ",cross_id_optional=" << (msg.fields.cross_id_optional.get().has_value() ? std::to_string(msg.fields.cross_id_optional.get().value()) : std::string_view("null"))
        << ",crossed_indicator=\"" << (msg.fields.crossed_indicator.get().has_value() ? sbe_binaryentrypoint::crossed_indicator::to_string(msg.fields.crossed_indicator.get().value()) : std::string_view("null")) << '"'
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -600,7 +568,6 @@ inline std::ostream& operator<<(std::ostream& os, const execution_report_forward
        << ",exec_ref_id=" << (msg.fields.exec_ref_id.get().has_value() ? std::to_string(msg.fields.exec_ref_id.get().value()) : std::string_view("null"))
        << ",fixed_rate_optional=" << (msg.fields.fixed_rate_optional.get().has_value() ? std::to_string(msg.fields.fixed_rate_optional.get().value()) : std::string_view("null"))
        << ",order_qty=" << msg.fields.order_qty.get().value()
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -615,7 +582,6 @@ inline std::ostream& operator<<(std::ostream& os, const business_message_reject_
        << ",ref_seq_num=" << msg.fields.ref_seq_num.get().value()
        << ",business_reject_ref_id=" << (msg.fields.business_reject_ref_id.get().has_value() ? std::to_string(msg.fields.business_reject_ref_id.get().value()) : std::string_view("null"))
        << ",business_reject_reason=" << msg.fields.business_reject_reason.get().value()
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -629,7 +595,6 @@ inline std::ostream& operator<<(std::ostream& os, const security_definition_requ
        << ",security_req_id=" << msg.fields.security_req_id.get().value()
        << ",sender_location=\"" << msg.fields.sender_location.get_trimmed().value() << '"'
        << ",entering_trader=\"" << msg.fields.entering_trader.get_trimmed().value() << '"'
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -673,7 +638,6 @@ inline std::ostream& operator<<(std::ostream& os, const quote_request_message& m
        << ",executing_trader=\"" << msg.fields.executing_trader.get_trimmed().value() << '"'
        << ",fixed_rate=" << msg.fields.fixed_rate.get().value()
        << ",days_to_settlement=" << msg.fields.days_to_settlement.get().value()
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -704,7 +668,6 @@ inline std::ostream& operator<<(std::ostream& os, const quote_status_report_mess
        << ",fixed_rate_optional=" << (msg.fields.fixed_rate_optional.get().has_value() ? std::to_string(msg.fields.fixed_rate_optional.get().value()) : std::string_view("null"))
        << ",execute_underlying_trade=\"" << (msg.fields.execute_underlying_trade.get().has_value() ? sbe_binaryentrypoint::execute_underlying_trade::to_string(msg.fields.execute_underlying_trade.get().value()) : std::string_view("null")) << '"'
        << ",days_to_settlement_optional=" << (msg.fields.days_to_settlement_optional.get().has_value() ? std::to_string(msg.fields.days_to_settlement_optional.get().value()) : std::string_view("null"))
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -730,7 +693,6 @@ inline std::ostream& operator<<(std::ostream& os, const quote_message& msg) {
        << ",fixed_rate=" << msg.fields.fixed_rate.get().value()
        << ",execute_underlying_trade=\"" << (msg.fields.execute_underlying_trade.get().has_value() ? sbe_binaryentrypoint::execute_underlying_trade::to_string(msg.fields.execute_underlying_trade.get().value()) : std::string_view("null")) << '"'
        << ",days_to_settlement=" << msg.fields.days_to_settlement.get().value()
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -748,7 +710,6 @@ inline std::ostream& operator<<(std::ostream& os, const quote_cancel_message& ms
        << ",sender_location=\"" << msg.fields.sender_location.get_trimmed().value() << '"'
        << ",entering_trader=\"" << msg.fields.entering_trader.get_trimmed().value() << '"'
        << ",executing_trader=\"" << msg.fields.executing_trader.get_trimmed().value() << '"'
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -774,7 +735,6 @@ inline std::ostream& operator<<(std::ostream& os, const quote_request_reject_mes
        << ",executing_trader=\"" << msg.fields.executing_trader.get_trimmed().value() << '"'
        << ",fixed_rate_optional=" << (msg.fields.fixed_rate_optional.get().has_value() ? std::to_string(msg.fields.fixed_rate_optional.get().value()) : std::string_view("null"))
        << ",days_to_settlement_optional=" << (msg.fields.days_to_settlement_optional.get().has_value() ? std::to_string(msg.fields.days_to_settlement_optional.get().value()) : std::string_view("null"))
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -811,7 +771,6 @@ inline std::ostream& operator<<(std::ostream& os, const position_maintenance_req
        << ",contrary_instruction_indicator=\"" << sbe_binaryentrypoint::contrary_instruction_indicator::to_string(msg.fields.contrary_instruction_indicator.get().value()) << '"'
        << ",entering_trader=\"" << msg.fields.entering_trader.get_trimmed().value() << '"'
        << ",long_qty=" << msg.fields.long_qty.get().value()
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -838,7 +797,6 @@ inline std::ostream& operator<<(std::ostream& os, const position_maintenance_rep
        << ",sender_location=\"" << msg.fields.sender_location.get_trimmed().value() << '"'
        << ",pos_maint_result=" << (msg.fields.pos_maint_result.get().has_value() ? std::to_string(msg.fields.pos_maint_result.get().value()) : std::string_view("null"))
        << ",contrary_instruction_indicator=\"" << sbe_binaryentrypoint::contrary_instruction_indicator::to_string(msg.fields.contrary_instruction_indicator.get().value()) << '"'
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -862,7 +820,6 @@ inline std::ostream& operator<<(std::ostream& os, const allocation_instruction_m
        << ",individual_alloc_id=" << msg.fields.individual_alloc_id.get().value()
        << ",alloc_account=" << msg.fields.alloc_account.get().value()
        << ",alloc_qty=" << msg.fields.alloc_qty.get().value()
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -931,7 +888,6 @@ inline std::ostream& operator<<(std::ostream& os, const order_mass_action_report
        << ",security_id_optional=" << (msg.fields.security_id_optional.get().has_value() ? std::to_string(msg.fields.security_id_optional.get().value()) : std::string_view("null"))
        << ",investor_id.prefix=" << (msg.fields.investor_id.prefix.get().has_value() ? std::to_string(msg.fields.investor_id.prefix.get().value()) : std::string_view("null"))
        << ",investor_id.document=" << (msg.fields.investor_id.document.get().has_value() ? std::to_string(msg.fields.investor_id.document.get().value()) : std::string_view("null"))
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }

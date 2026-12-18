@@ -53,6 +53,7 @@ struct Reader {
         values[entry + ".payload"] = "packet.message.payload.addcomplexinstrument";
         values[entry + ".payload.addcomplexinstrument.securityid"] = (message.security_id().has_value() ? canonical::number((*message.security_id())) : canonical::absent());
         values[entry + ".payload.addcomplexinstrument.transacttime"] = (message.transact_time().has_value() ? canonical::number((*message.transact_time())) : canonical::absent());
+        values[entry + ".payload.addcomplexinstrument.securitydesc"] = canonical::opened(std::string(message.security_desc()), '\0', true, canonical::text(std::string(message.security_desc()), '\0', false));
         values[entry + ".payload.addcomplexinstrument.securitysubtype"] = (message.security_sub_type().has_value() ? canonical::number((*message.security_sub_type())) : canonical::absent());
         values[entry + ".payload.addcomplexinstrument.productcomplex"] = (message.product_complex().has_value() ? canonical::number((*message.product_complex())) : canonical::absent());
         values[entry + ".payload.addcomplexinstrument.impliedmarketindicator"] = (message.implied_market_indicator().has_value() ? canonical::number((*message.implied_market_indicator())) : canonical::absent());
@@ -67,6 +68,7 @@ struct Reader {
         values[entry + ".payload"] = "packet.message.payload.addflexibleinstrument";
         values[entry + ".payload.addflexibleinstrument.securityid"] = (message.security_id().has_value() ? canonical::number((*message.security_id())) : canonical::absent());
         values[entry + ".payload.addflexibleinstrument.transacttime"] = (message.transact_time().has_value() ? canonical::number((*message.transact_time())) : canonical::absent());
+        values[entry + ".payload.addflexibleinstrument.securitydesc"] = canonical::opened(std::string(message.security_desc()), '\0', true, canonical::text(std::string(message.security_desc()), '\0', false));
         values[entry + ".payload.addflexibleinstrument.securitytype"] = (message.security_type().has_value() ? canonical::number((*message.security_type())) : canonical::absent());
         values[entry + ".payload.addflexibleinstrument.putorcall"] = (message.put_or_call().has_value() ? canonical::number((*message.put_or_call())) : canonical::absent());
         values[entry + ".payload.addflexibleinstrument.exercisestyle"] = (message.exercise_style().has_value() ? canonical::number((*message.exercise_style())) : canonical::absent());
@@ -83,6 +85,7 @@ struct Reader {
         values[entry + ".payload"] = "packet.message.payload.addscaledsimpleinstrument";
         values[entry + ".payload.addscaledsimpleinstrument.securityid"] = (message.security_id().has_value() ? canonical::number((*message.security_id())) : canonical::absent());
         values[entry + ".payload.addscaledsimpleinstrument.transacttime"] = (message.transact_time().has_value() ? canonical::number((*message.transact_time())) : canonical::absent());
+        values[entry + ".payload.addscaledsimpleinstrument.securitydesc"] = canonical::opened(std::string(message.security_desc()), '\0', true, canonical::text(std::string(message.security_desc()), '\0', false));
         values[entry + ".payload.addscaledsimpleinstrument.securitytype"] = (message.security_type().has_value() ? canonical::number((*message.security_type())) : canonical::absent());
         values[entry + ".payload.addscaledsimpleinstrument.quantityscalingfactor"] = (message.quantity_scaling_factor().has_value() ? canonical::number((*message.quantity_scaling_factor())) : canonical::absent());
         values[entry + ".payload.addscaledsimpleinstrument.relatedinstrumentgrpcomp.relatedsecurityid"] = (message.related_instrument_grp_comp().related_security_id().has_value() ? canonical::number((*message.related_instrument_grp_comp().related_security_id())) : canonical::absent());

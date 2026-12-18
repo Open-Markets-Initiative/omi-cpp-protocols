@@ -70,6 +70,8 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->symbol_long.get());
             checksum += bench::digest(message->price.integer());
             checksum += bench::digest(message->add_flags.Display());
+            checksum += bench::digest(message->participant_id.get());
+            checksum += bench::digest(message->customer_indicator.get());
         } else if (iterator.message_type == protocol::OrderExecutedMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::OrderExecutedMessage::parse(iterator.message);
             checksum += bench::digest(message->time_offset.get());

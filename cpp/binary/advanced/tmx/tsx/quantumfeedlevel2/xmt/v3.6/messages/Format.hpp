@@ -26,7 +26,9 @@
 #include "TradeCancelledTermsMessage.hpp"
 #include "TradeCorrectionMessage.hpp"
 #include "TradeCorrectionTermsMessage.hpp"
-#include "../json/messages/heartbeat_body_json.hpp"
+#include "../structs/FrameHeader.hpp"
+#include "../structs/BodyHeader.hpp"
+#include "../structs/BusinessHeader.hpp"
 
 namespace tmx::tsx::quantumfeedlevel2::xmt::v3_6 {
 
@@ -66,7 +68,6 @@ inline std::ostream& operator<<(std::ostream& os, const heartbeat_body& msg) {
        << ",body_header.msg_type=\"" << xmt_quantumfeedlevel2::msg_type::to_string(msg.fields.body_header.msg_type.get().value()) << '"'
        << ",admin_id=" << static_cast<unsigned>(msg.fields.admin_id.get().value())
        << ",hb_interval=" << msg.fields.hb_interval.get().value()
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -123,8 +124,36 @@ inline std::ostream& operator<<(std::ostream& os, const assign_cop_orders_messag
     os << "symbol=\"" << msg.fields.symbol.get_trimmed().value() << '"'
        << ",calculated_opening_price=" << (msg.fields.calculated_opening_price.get().has_value() ? std::to_string(msg.fields.calculated_opening_price.get().value()) : std::string_view("null"))
        << ",order_side=\"" << xmt_quantumfeedlevel2::order_side::to_string(msg.fields.order_side.get().value()) << '"'
-       << ",cop_order.broker_number=" << (msg.fields.cop_order.broker_number.get().has_value() ? std::to_string(msg.fields.cop_order.broker_number.get().value()) : std::string_view("null"))
-       << ",cop_order.order_id=" << (msg.fields.cop_order.order_id.get().has_value() ? std::to_string(msg.fields.cop_order.order_id.get().value()) : std::string_view("null"))
+       << ",cop_order[0].broker_number=" << (msg.fields.cop_order[0].broker_number.get().has_value() ? std::to_string(msg.fields.cop_order[0].broker_number.get().value()) : std::string_view("null"))
+       << ",cop_order[1].broker_number=" << (msg.fields.cop_order[1].broker_number.get().has_value() ? std::to_string(msg.fields.cop_order[1].broker_number.get().value()) : std::string_view("null"))
+       << ",cop_order[2].broker_number=" << (msg.fields.cop_order[2].broker_number.get().has_value() ? std::to_string(msg.fields.cop_order[2].broker_number.get().value()) : std::string_view("null"))
+       << ",cop_order[3].broker_number=" << (msg.fields.cop_order[3].broker_number.get().has_value() ? std::to_string(msg.fields.cop_order[3].broker_number.get().value()) : std::string_view("null"))
+       << ",cop_order[4].broker_number=" << (msg.fields.cop_order[4].broker_number.get().has_value() ? std::to_string(msg.fields.cop_order[4].broker_number.get().value()) : std::string_view("null"))
+       << ",cop_order[5].broker_number=" << (msg.fields.cop_order[5].broker_number.get().has_value() ? std::to_string(msg.fields.cop_order[5].broker_number.get().value()) : std::string_view("null"))
+       << ",cop_order[6].broker_number=" << (msg.fields.cop_order[6].broker_number.get().has_value() ? std::to_string(msg.fields.cop_order[6].broker_number.get().value()) : std::string_view("null"))
+       << ",cop_order[7].broker_number=" << (msg.fields.cop_order[7].broker_number.get().has_value() ? std::to_string(msg.fields.cop_order[7].broker_number.get().value()) : std::string_view("null"))
+       << ",cop_order[8].broker_number=" << (msg.fields.cop_order[8].broker_number.get().has_value() ? std::to_string(msg.fields.cop_order[8].broker_number.get().value()) : std::string_view("null"))
+       << ",cop_order[9].broker_number=" << (msg.fields.cop_order[9].broker_number.get().has_value() ? std::to_string(msg.fields.cop_order[9].broker_number.get().value()) : std::string_view("null"))
+       << ",cop_order[10].broker_number=" << (msg.fields.cop_order[10].broker_number.get().has_value() ? std::to_string(msg.fields.cop_order[10].broker_number.get().value()) : std::string_view("null"))
+       << ",cop_order[11].broker_number=" << (msg.fields.cop_order[11].broker_number.get().has_value() ? std::to_string(msg.fields.cop_order[11].broker_number.get().value()) : std::string_view("null"))
+       << ",cop_order[12].broker_number=" << (msg.fields.cop_order[12].broker_number.get().has_value() ? std::to_string(msg.fields.cop_order[12].broker_number.get().value()) : std::string_view("null"))
+       << ",cop_order[13].broker_number=" << (msg.fields.cop_order[13].broker_number.get().has_value() ? std::to_string(msg.fields.cop_order[13].broker_number.get().value()) : std::string_view("null"))
+       << ",cop_order[14].broker_number=" << (msg.fields.cop_order[14].broker_number.get().has_value() ? std::to_string(msg.fields.cop_order[14].broker_number.get().value()) : std::string_view("null"))
+       << ",cop_order[0].order_id=" << (msg.fields.cop_order[0].order_id.get().has_value() ? std::to_string(msg.fields.cop_order[0].order_id.get().value()) : std::string_view("null"))
+       << ",cop_order[1].order_id=" << (msg.fields.cop_order[1].order_id.get().has_value() ? std::to_string(msg.fields.cop_order[1].order_id.get().value()) : std::string_view("null"))
+       << ",cop_order[2].order_id=" << (msg.fields.cop_order[2].order_id.get().has_value() ? std::to_string(msg.fields.cop_order[2].order_id.get().value()) : std::string_view("null"))
+       << ",cop_order[3].order_id=" << (msg.fields.cop_order[3].order_id.get().has_value() ? std::to_string(msg.fields.cop_order[3].order_id.get().value()) : std::string_view("null"))
+       << ",cop_order[4].order_id=" << (msg.fields.cop_order[4].order_id.get().has_value() ? std::to_string(msg.fields.cop_order[4].order_id.get().value()) : std::string_view("null"))
+       << ",cop_order[5].order_id=" << (msg.fields.cop_order[5].order_id.get().has_value() ? std::to_string(msg.fields.cop_order[5].order_id.get().value()) : std::string_view("null"))
+       << ",cop_order[6].order_id=" << (msg.fields.cop_order[6].order_id.get().has_value() ? std::to_string(msg.fields.cop_order[6].order_id.get().value()) : std::string_view("null"))
+       << ",cop_order[7].order_id=" << (msg.fields.cop_order[7].order_id.get().has_value() ? std::to_string(msg.fields.cop_order[7].order_id.get().value()) : std::string_view("null"))
+       << ",cop_order[8].order_id=" << (msg.fields.cop_order[8].order_id.get().has_value() ? std::to_string(msg.fields.cop_order[8].order_id.get().value()) : std::string_view("null"))
+       << ",cop_order[9].order_id=" << (msg.fields.cop_order[9].order_id.get().has_value() ? std::to_string(msg.fields.cop_order[9].order_id.get().value()) : std::string_view("null"))
+       << ",cop_order[10].order_id=" << (msg.fields.cop_order[10].order_id.get().has_value() ? std::to_string(msg.fields.cop_order[10].order_id.get().value()) : std::string_view("null"))
+       << ",cop_order[11].order_id=" << (msg.fields.cop_order[11].order_id.get().has_value() ? std::to_string(msg.fields.cop_order[11].order_id.get().value()) : std::string_view("null"))
+       << ",cop_order[12].order_id=" << (msg.fields.cop_order[12].order_id.get().has_value() ? std::to_string(msg.fields.cop_order[12].order_id.get().value()) : std::string_view("null"))
+       << ",cop_order[13].order_id=" << (msg.fields.cop_order[13].order_id.get().has_value() ? std::to_string(msg.fields.cop_order[13].order_id.get().value()) : std::string_view("null"))
+       << ",cop_order[14].order_id=" << (msg.fields.cop_order[14].order_id.get().has_value() ? std::to_string(msg.fields.cop_order[14].order_id.get().value()) : std::string_view("null"))
        << ",trading_system_time_stamp=" << (msg.fields.trading_system_time_stamp.get().has_value() ? std::to_string(msg.fields.trading_system_time_stamp.get().value()) : std::string_view("null"))
        ;
     return os;
@@ -142,9 +171,51 @@ inline std::ostream& operator<<(std::ostream& os, const assign_limit_message& ms
     os << "symbol=\"" << msg.fields.symbol.get_trimmed().value() << '"'
        << ",calculated_opening_price=" << (msg.fields.calculated_opening_price.get().has_value() ? std::to_string(msg.fields.calculated_opening_price.get().value()) : std::string_view("null"))
        << ",order_side=\"" << xmt_quantumfeedlevel2::order_side::to_string(msg.fields.order_side.get().value()) << '"'
-       << ",cop_limit.broker_number=" << (msg.fields.cop_limit.broker_number.get().has_value() ? std::to_string(msg.fields.cop_limit.broker_number.get().value()) : std::string_view("null"))
-       << ",cop_limit.order_id=" << (msg.fields.cop_limit.order_id.get().has_value() ? std::to_string(msg.fields.cop_limit.order_id.get().value()) : std::string_view("null"))
-       << ",cop_limit.price=" << (msg.fields.cop_limit.price.get().has_value() ? std::to_string(msg.fields.cop_limit.price.get().value()) : std::string_view("null"))
+       << ",cop_limit[0].broker_number=" << (msg.fields.cop_limit[0].broker_number.get().has_value() ? std::to_string(msg.fields.cop_limit[0].broker_number.get().value()) : std::string_view("null"))
+       << ",cop_limit[1].broker_number=" << (msg.fields.cop_limit[1].broker_number.get().has_value() ? std::to_string(msg.fields.cop_limit[1].broker_number.get().value()) : std::string_view("null"))
+       << ",cop_limit[2].broker_number=" << (msg.fields.cop_limit[2].broker_number.get().has_value() ? std::to_string(msg.fields.cop_limit[2].broker_number.get().value()) : std::string_view("null"))
+       << ",cop_limit[3].broker_number=" << (msg.fields.cop_limit[3].broker_number.get().has_value() ? std::to_string(msg.fields.cop_limit[3].broker_number.get().value()) : std::string_view("null"))
+       << ",cop_limit[4].broker_number=" << (msg.fields.cop_limit[4].broker_number.get().has_value() ? std::to_string(msg.fields.cop_limit[4].broker_number.get().value()) : std::string_view("null"))
+       << ",cop_limit[5].broker_number=" << (msg.fields.cop_limit[5].broker_number.get().has_value() ? std::to_string(msg.fields.cop_limit[5].broker_number.get().value()) : std::string_view("null"))
+       << ",cop_limit[6].broker_number=" << (msg.fields.cop_limit[6].broker_number.get().has_value() ? std::to_string(msg.fields.cop_limit[6].broker_number.get().value()) : std::string_view("null"))
+       << ",cop_limit[7].broker_number=" << (msg.fields.cop_limit[7].broker_number.get().has_value() ? std::to_string(msg.fields.cop_limit[7].broker_number.get().value()) : std::string_view("null"))
+       << ",cop_limit[8].broker_number=" << (msg.fields.cop_limit[8].broker_number.get().has_value() ? std::to_string(msg.fields.cop_limit[8].broker_number.get().value()) : std::string_view("null"))
+       << ",cop_limit[9].broker_number=" << (msg.fields.cop_limit[9].broker_number.get().has_value() ? std::to_string(msg.fields.cop_limit[9].broker_number.get().value()) : std::string_view("null"))
+       << ",cop_limit[10].broker_number=" << (msg.fields.cop_limit[10].broker_number.get().has_value() ? std::to_string(msg.fields.cop_limit[10].broker_number.get().value()) : std::string_view("null"))
+       << ",cop_limit[11].broker_number=" << (msg.fields.cop_limit[11].broker_number.get().has_value() ? std::to_string(msg.fields.cop_limit[11].broker_number.get().value()) : std::string_view("null"))
+       << ",cop_limit[12].broker_number=" << (msg.fields.cop_limit[12].broker_number.get().has_value() ? std::to_string(msg.fields.cop_limit[12].broker_number.get().value()) : std::string_view("null"))
+       << ",cop_limit[13].broker_number=" << (msg.fields.cop_limit[13].broker_number.get().has_value() ? std::to_string(msg.fields.cop_limit[13].broker_number.get().value()) : std::string_view("null"))
+       << ",cop_limit[14].broker_number=" << (msg.fields.cop_limit[14].broker_number.get().has_value() ? std::to_string(msg.fields.cop_limit[14].broker_number.get().value()) : std::string_view("null"))
+       << ",cop_limit[0].order_id=" << (msg.fields.cop_limit[0].order_id.get().has_value() ? std::to_string(msg.fields.cop_limit[0].order_id.get().value()) : std::string_view("null"))
+       << ",cop_limit[1].order_id=" << (msg.fields.cop_limit[1].order_id.get().has_value() ? std::to_string(msg.fields.cop_limit[1].order_id.get().value()) : std::string_view("null"))
+       << ",cop_limit[2].order_id=" << (msg.fields.cop_limit[2].order_id.get().has_value() ? std::to_string(msg.fields.cop_limit[2].order_id.get().value()) : std::string_view("null"))
+       << ",cop_limit[3].order_id=" << (msg.fields.cop_limit[3].order_id.get().has_value() ? std::to_string(msg.fields.cop_limit[3].order_id.get().value()) : std::string_view("null"))
+       << ",cop_limit[4].order_id=" << (msg.fields.cop_limit[4].order_id.get().has_value() ? std::to_string(msg.fields.cop_limit[4].order_id.get().value()) : std::string_view("null"))
+       << ",cop_limit[5].order_id=" << (msg.fields.cop_limit[5].order_id.get().has_value() ? std::to_string(msg.fields.cop_limit[5].order_id.get().value()) : std::string_view("null"))
+       << ",cop_limit[6].order_id=" << (msg.fields.cop_limit[6].order_id.get().has_value() ? std::to_string(msg.fields.cop_limit[6].order_id.get().value()) : std::string_view("null"))
+       << ",cop_limit[7].order_id=" << (msg.fields.cop_limit[7].order_id.get().has_value() ? std::to_string(msg.fields.cop_limit[7].order_id.get().value()) : std::string_view("null"))
+       << ",cop_limit[8].order_id=" << (msg.fields.cop_limit[8].order_id.get().has_value() ? std::to_string(msg.fields.cop_limit[8].order_id.get().value()) : std::string_view("null"))
+       << ",cop_limit[9].order_id=" << (msg.fields.cop_limit[9].order_id.get().has_value() ? std::to_string(msg.fields.cop_limit[9].order_id.get().value()) : std::string_view("null"))
+       << ",cop_limit[10].order_id=" << (msg.fields.cop_limit[10].order_id.get().has_value() ? std::to_string(msg.fields.cop_limit[10].order_id.get().value()) : std::string_view("null"))
+       << ",cop_limit[11].order_id=" << (msg.fields.cop_limit[11].order_id.get().has_value() ? std::to_string(msg.fields.cop_limit[11].order_id.get().value()) : std::string_view("null"))
+       << ",cop_limit[12].order_id=" << (msg.fields.cop_limit[12].order_id.get().has_value() ? std::to_string(msg.fields.cop_limit[12].order_id.get().value()) : std::string_view("null"))
+       << ",cop_limit[13].order_id=" << (msg.fields.cop_limit[13].order_id.get().has_value() ? std::to_string(msg.fields.cop_limit[13].order_id.get().value()) : std::string_view("null"))
+       << ",cop_limit[14].order_id=" << (msg.fields.cop_limit[14].order_id.get().has_value() ? std::to_string(msg.fields.cop_limit[14].order_id.get().value()) : std::string_view("null"))
+       << ",cop_limit[0].price=" << (msg.fields.cop_limit[0].price.get().has_value() ? std::to_string(msg.fields.cop_limit[0].price.get().value()) : std::string_view("null"))
+       << ",cop_limit[1].price=" << (msg.fields.cop_limit[1].price.get().has_value() ? std::to_string(msg.fields.cop_limit[1].price.get().value()) : std::string_view("null"))
+       << ",cop_limit[2].price=" << (msg.fields.cop_limit[2].price.get().has_value() ? std::to_string(msg.fields.cop_limit[2].price.get().value()) : std::string_view("null"))
+       << ",cop_limit[3].price=" << (msg.fields.cop_limit[3].price.get().has_value() ? std::to_string(msg.fields.cop_limit[3].price.get().value()) : std::string_view("null"))
+       << ",cop_limit[4].price=" << (msg.fields.cop_limit[4].price.get().has_value() ? std::to_string(msg.fields.cop_limit[4].price.get().value()) : std::string_view("null"))
+       << ",cop_limit[5].price=" << (msg.fields.cop_limit[5].price.get().has_value() ? std::to_string(msg.fields.cop_limit[5].price.get().value()) : std::string_view("null"))
+       << ",cop_limit[6].price=" << (msg.fields.cop_limit[6].price.get().has_value() ? std::to_string(msg.fields.cop_limit[6].price.get().value()) : std::string_view("null"))
+       << ",cop_limit[7].price=" << (msg.fields.cop_limit[7].price.get().has_value() ? std::to_string(msg.fields.cop_limit[7].price.get().value()) : std::string_view("null"))
+       << ",cop_limit[8].price=" << (msg.fields.cop_limit[8].price.get().has_value() ? std::to_string(msg.fields.cop_limit[8].price.get().value()) : std::string_view("null"))
+       << ",cop_limit[9].price=" << (msg.fields.cop_limit[9].price.get().has_value() ? std::to_string(msg.fields.cop_limit[9].price.get().value()) : std::string_view("null"))
+       << ",cop_limit[10].price=" << (msg.fields.cop_limit[10].price.get().has_value() ? std::to_string(msg.fields.cop_limit[10].price.get().value()) : std::string_view("null"))
+       << ",cop_limit[11].price=" << (msg.fields.cop_limit[11].price.get().has_value() ? std::to_string(msg.fields.cop_limit[11].price.get().value()) : std::string_view("null"))
+       << ",cop_limit[12].price=" << (msg.fields.cop_limit[12].price.get().has_value() ? std::to_string(msg.fields.cop_limit[12].price.get().value()) : std::string_view("null"))
+       << ",cop_limit[13].price=" << (msg.fields.cop_limit[13].price.get().has_value() ? std::to_string(msg.fields.cop_limit[13].price.get().value()) : std::string_view("null"))
+       << ",cop_limit[14].price=" << (msg.fields.cop_limit[14].price.get().has_value() ? std::to_string(msg.fields.cop_limit[14].price.get().value()) : std::string_view("null"))
        << ",trading_system_time_stamp=" << (msg.fields.trading_system_time_stamp.get().has_value() ? std::to_string(msg.fields.trading_system_time_stamp.get().value()) : std::string_view("null"))
        ;
     return os;

@@ -7,7 +7,7 @@
 
 namespace nyse::arcaoptions::deepfeed::pillar::v1_2_m {
 
-SecurityStatusMessage::SecurityStatusMessage(std::chrono::seconds source_time, std::chrono::nanoseconds source_time_ns, std::uint32_t symbol_index, std::uint32_t symbol_seq_num, SecurityStatus security_status, HaltCondition halt_condition, const std::array<std::byte, 4>& reserved_4, std::uint32_t price_1, std::uint32_t price_2, SsrTriggeringExchangeId ssr_triggering_exchange_id, std::uint32_t ssr_triggering_volume, std::optional<std::uint32_t> time, SsrState ssr_state, MarketState market_state, char session_state)
+SecurityStatusMessage::SecurityStatusMessage(std::chrono::seconds source_time, std::chrono::nanoseconds source_time_ns, std::uint32_t symbol_index, std::uint32_t symbol_seq_num, SecurityStatus security_status, HaltCondition halt_condition, const std::array<std::byte, 4>& reserved_4, std::int32_t price_1, std::int32_t price_2, SsrTriggeringExchangeId ssr_triggering_exchange_id, std::uint32_t ssr_triggering_volume, std::optional<std::uint32_t> time, SsrState ssr_state, MarketState market_state, char session_state)
   : source_time_(source_time), source_time_ns_(source_time_ns), symbol_index_(symbol_index), symbol_seq_num_(symbol_seq_num), security_status_(security_status), halt_condition_(halt_condition), reserved_4_(reserved_4), price_1_(price_1), price_2_(price_2), ssr_triggering_exchange_id_(ssr_triggering_exchange_id), ssr_triggering_volume_(ssr_triggering_volume), time_(time), ssr_state_(ssr_state), market_state_(market_state), session_state_(session_state) {}
 
 std::chrono::seconds SecurityStatusMessage::source_time() const { return source_time_; }
@@ -32,11 +32,11 @@ const std::array<std::byte, 4>& SecurityStatusMessage::reserved_4() const { retu
 std::array<std::byte, 4>& SecurityStatusMessage::reserved_4() { return reserved_4_; }
 void SecurityStatusMessage::set_reserved_4(const std::array<std::byte, 4>& value) { reserved_4_ = value; }
 
-std::uint32_t SecurityStatusMessage::price_1() const { return price_1_; }
-void SecurityStatusMessage::set_price_1(std::uint32_t value) { price_1_ = value; }
+std::int32_t SecurityStatusMessage::price_1() const { return price_1_; }
+void SecurityStatusMessage::set_price_1(std::int32_t value) { price_1_ = value; }
 
-std::uint32_t SecurityStatusMessage::price_2() const { return price_2_; }
-void SecurityStatusMessage::set_price_2(std::uint32_t value) { price_2_ = value; }
+std::int32_t SecurityStatusMessage::price_2() const { return price_2_; }
+void SecurityStatusMessage::set_price_2(std::int32_t value) { price_2_ = value; }
 
 SsrTriggeringExchangeId SecurityStatusMessage::ssr_triggering_exchange_id() const { return ssr_triggering_exchange_id_; }
 void SecurityStatusMessage::set_ssr_triggering_exchange_id(SsrTriggeringExchangeId value) { ssr_triggering_exchange_id_ = value; }
@@ -85,10 +85,10 @@ std::size_t SecurityStatusMessage::decode(const std::byte* data, std::size_t len
     wire::read_bytes(data + offset, reserved_4_.data(), 4);
     offset += 4;
 
-    price_1_ = wire::read_u32_le(data + offset);
+    price_1_ = wire::read_i32_le(data + offset);
     offset += 4;
 
-    price_2_ = wire::read_u32_le(data + offset);
+    price_2_ = wire::read_i32_le(data + offset);
     offset += 4;
 
     ssr_triggering_exchange_id_ = static_cast<SsrTriggeringExchangeId>(wire::read_char(data + offset));
@@ -137,10 +137,10 @@ std::size_t SecurityStatusMessage::encode(std::byte* data, std::size_t capacity)
     wire::write_bytes(data + offset, reserved_4_.data(), 4);
     offset += 4;
 
-    wire::write_u32_le(data + offset, static_cast<std::uint32_t>(price_1_));
+    wire::write_i32_le(data + offset, static_cast<std::int32_t>(price_1_));
     offset += 4;
 
-    wire::write_u32_le(data + offset, static_cast<std::uint32_t>(price_2_));
+    wire::write_i32_le(data + offset, static_cast<std::int32_t>(price_2_));
     offset += 4;
 
     wire::write_char(data + offset, static_cast<char>(ssr_triggering_exchange_id_));

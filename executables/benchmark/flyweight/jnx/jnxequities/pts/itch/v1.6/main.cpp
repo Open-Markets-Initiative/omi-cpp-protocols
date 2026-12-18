@@ -99,7 +99,7 @@ struct Reader {
         checksum += bench::digest(message.quantity());
         checksum += bench::digest(message.orderbook_id());
         checksum += bench::digest(message.group());
-        checksum += bench::digest(message.price().mantissa());
+        checksum += (message.price().has_value() ? bench::digest((*message.price()).mantissa()) : std::uint64_t{0});
     }
 
     void on(const protocol::OrderAddedWithAttributesMessage& message) {
@@ -110,7 +110,7 @@ struct Reader {
         checksum += bench::digest(message.quantity());
         checksum += bench::digest(message.orderbook_id());
         checksum += bench::digest(message.group());
-        checksum += bench::digest(message.price().mantissa());
+        checksum += (message.price().has_value() ? bench::digest((*message.price()).mantissa()) : std::uint64_t{0});
         checksum += bench::digest(message.attribution());
         checksum += bench::digest(message.order_type());
     }
@@ -135,7 +135,7 @@ struct Reader {
         checksum += bench::digest(message.original_order_number());
         checksum += bench::digest(message.new_order_number());
         checksum += bench::digest(message.quantity());
-        checksum += bench::digest(message.price().mantissa());
+        checksum += (message.price().has_value() ? bench::digest((*message.price()).mantissa()) : std::uint64_t{0});
     }
 };
 

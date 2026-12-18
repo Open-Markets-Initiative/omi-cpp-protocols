@@ -72,6 +72,8 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest((*message).expanded_symbol());
             checksum += bench::digest((*message).long_price().mantissa());
             checksum += bench::digest((*message).add_flags().display());
+            checksum += bench::digest((*message).participant_id());
+            checksum += bench::digest((*message).customer_indicator());
         } else if (const auto* message = dynamic_cast<const protocol::OrderExecutedMessage*>(each.message())) {
             checksum += bench::digest((*message).time_offset());
             checksum += bench::digest((*message).order_id());
@@ -175,6 +177,8 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest((*message).side_indicator());
             checksum += bench::digest((*message).long_price().mantissa());
             checksum += bench::digest((*message).contracts());
+            checksum += bench::digest((*message).customer_indicator());
+            checksum += bench::digest((*message).participant_id());
             checksum += bench::digest((*message).auction_end_offset());
         } else if (const auto* message = dynamic_cast<const protocol::AuctionCancelMessage*>(each.message())) {
             checksum += bench::digest((*message).time_offset());

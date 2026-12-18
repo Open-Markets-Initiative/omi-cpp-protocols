@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <memory>
+#include <optional>
 #include <ostream>
 #include <string_view>
 
@@ -24,7 +25,7 @@ class UdpPayloadOrderReplacedMessage : public PacketMessage {
     static constexpr std::size_t wire_size = 28;
 
     UdpPayloadOrderReplacedMessage() = default;
-    UdpPayloadOrderReplacedMessage(std::chrono::nanoseconds nanoseconds, std::uint64_t original_order_number, std::uint64_t new_order_number, std::uint32_t quantity, Decimal price);
+    UdpPayloadOrderReplacedMessage(std::chrono::nanoseconds nanoseconds, std::uint64_t original_order_number, std::uint64_t new_order_number, std::uint32_t quantity, std::optional<Decimal> price);
 
     // Nanoseconds: Number of nanoseconds since last Timestamp Seconds Message.
     std::chrono::nanoseconds nanoseconds() const;
@@ -44,8 +45,8 @@ class UdpPayloadOrderReplacedMessage : public PacketMessage {
 
     // Price: Price of the order; for a reference price message, a value of 214,748,364.7
     // (7FFFFFFF hex) denotes no reference price available.
-    Decimal price() const;
-    void set_price(Decimal value);
+    std::optional<Decimal> price() const;
+    void set_price(std::optional<Decimal> value);
 
     // PacketMessage
     PacketMessageCode type() const override;
@@ -66,7 +67,7 @@ class UdpPayloadOrderReplacedMessage : public PacketMessage {
     std::uint64_t original_order_number_{};
     std::uint64_t new_order_number_{};
     std::uint32_t quantity_{};
-    Decimal price_{ 0, -1 };
+    std::optional<Decimal> price_{};
 };
 
 } // namespace jnx::jnxequities::pts::itch::v1_7

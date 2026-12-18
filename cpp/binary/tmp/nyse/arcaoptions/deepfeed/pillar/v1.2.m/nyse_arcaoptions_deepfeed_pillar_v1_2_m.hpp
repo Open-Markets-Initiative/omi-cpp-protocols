@@ -220,7 +220,7 @@ struct close {
     type value_;
 };
 
-// Closing Only Indicator: Closing Only Indicator.
+// Closing Only Indicator: Closing Only Indicator. NYSE Options Select - for intraday added series, this field will be zeroed out.
 struct closing_only_indicator {
     enum class type : char {
         normal_series = '0',
@@ -250,7 +250,7 @@ struct continuous_book_clearing_price {
     type value_;
 };
 
-// Contract Multiplier: Number of Underlying shares per option contract
+// Contract Multiplier: Number of Underlying shares per option contract. NYSE Options Select - for intraday added series, this field will be zeroed out.
 struct contract_multiplier {
     using type = std::uint16_t;
     static constexpr std::size_t size = 2;
@@ -648,6 +648,7 @@ struct market_id {
         nyse_american_equities = 9,
         nyse_national_equities = 10,
         nyse_texas_equities = 11,
+        nyse_options_select = 200,
     };
 
     static constexpr std::size_t size = 2;
@@ -768,6 +769,7 @@ struct mpv {
     using type = std::uint16_t;
     static constexpr std::size_t size = 2;
     static constexpr std::endian order = std::endian::little;
+    static constexpr int exponent = -4;
 
     constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
     constexpr operator type() const noexcept { return value(); }
@@ -1002,7 +1004,7 @@ struct position_change {
 
 // Prev Close Price: The previous day's closing price for this security.
 struct prev_close_price {
-    using type = std::uint32_t;
+    using type = std::int32_t;
     static constexpr std::size_t size = 4;
     static constexpr std::endian order = std::endian::little;
 
@@ -1041,7 +1043,7 @@ struct price {
 
 // Price 1: Default value is 0. SSR Triggering Trade Price or Indication Low Price depending on Security Status.
 struct price_1 {
-    using type = std::uint32_t;
+    using type = std::int32_t;
     static constexpr std::size_t size = 4;
     static constexpr std::endian order = std::endian::little;
 
@@ -1054,7 +1056,7 @@ struct price_1 {
 
 // Price 2: Default value is 0. Indication High Price if securityStatus = G or I.
 struct price_2 {
-    using type = std::uint32_t;
+    using type = std::int32_t;
     static constexpr std::size_t size = 4;
     static constexpr std::endian order = std::endian::little;
 
@@ -1085,20 +1087,14 @@ struct price_resolution {
 
 // Price Scale Code: Specifies placement of the decimal point in price fields for this security.
 struct price_scale_code {
-    enum class type : std::uint8_t {
-        low_priced_securities = 6,
-        medium_priced_securities = 4,
-        high_priced_securities = 3,
-    };
-
+    using type = std::uint8_t;
     static constexpr std::size_t size = 1;
 
-    constexpr type value() const noexcept { return static_cast<type>(raw()); }
+    constexpr type value() const noexcept { return value_; }
     constexpr operator type() const noexcept { return value(); }
-    constexpr std::underlying_type_t<type> raw() const noexcept { return value_; }
 
   protected:
-    std::underlying_type_t<type> value_;
+    type value_;
 };
 
 // Price Type: Price type indicator.
@@ -1665,6 +1661,24 @@ struct symbol_index {
     type value_;
 };
 
+// Symbol Price Scale Code: Specifies placement of the decimal point in price fields for this security.
+struct symbol_price_scale_code {
+    enum class type : std::uint8_t {
+        low_priced_securities = 6,
+        medium_priced_securities = 4,
+        high_priced_securities = 3,
+    };
+
+    static constexpr std::size_t size = 1;
+
+    constexpr type value() const noexcept { return static_cast<type>(raw()); }
+    constexpr operator type() const noexcept { return value(); }
+    constexpr std::underlying_type_t<type> raw() const noexcept { return value_; }
+
+  protected:
+    std::underlying_type_t<type> value_;
+};
+
 // Symbol Seq Num: Reserved for future use. Ignore any content.
 struct symbol_seq_num {
     using type = std::uint32_t;
@@ -1820,7 +1834,7 @@ struct type_type {
     std::underlying_type_t<type> value_;
 };
 
-// Underlying Index: Underlying stock mapping index
+// Underlying Index: Underlying stock mapping index. NYSE Options Select - for intraday added series, this field will be zeroed out.
 struct underlying_index {
     using type = std::uint32_t;
     static constexpr std::size_t size = 4;
@@ -1833,7 +1847,7 @@ struct underlying_index {
     type value_;
 };
 
-// Underlying Symbol: Underlying symbol for options in NYSE symbology (EX. BRK B)
+// Underlying Symbol: Underlying symbol for options in NYSE symbology (EX. BRK B). NYSE Options Select - for intraday added series, this field will be zeroed out.
 struct underlying_symbol {
     using type = std::string_view;
     static constexpr std::size_t size = 11;
@@ -2792,7 +2806,7 @@ struct symbol_index_mapping_message {
         market_id,
         system_id,
         exchange_code,
-        price_scale_code,
+        symbol_price_scale_code,
         security_type,
         lot_size,
         prev_close_price,
@@ -2815,7 +2829,7 @@ struct symbol_index_mapping_message {
     PILLARFIELD(market_id);
     PILLARFIELD(system_id);
     PILLARFIELD(exchange_code);
-    PILLARFIELD(price_scale_code);
+    PILLARFIELD(symbol_price_scale_code);
     PILLARFIELD(security_type);
     PILLARFIELD(lot_size);
     PILLARFIELD(prev_close_price);

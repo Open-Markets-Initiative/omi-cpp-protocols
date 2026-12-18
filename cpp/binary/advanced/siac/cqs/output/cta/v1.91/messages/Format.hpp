@@ -3,6 +3,8 @@
 
 #include <ostream>
 #include <string_view>
+#include <optional>
+#include <utility>
 
 #include "AdministrativeUnformattedMessage.hpp"
 #include "StartOfDayMessage.hpp"
@@ -20,10 +22,39 @@
 #include "LongQuoteMessage.hpp"
 #include "ShortQuoteMessage.hpp"
 #include "SpecialLongQuoteMessage.hpp"
+#include "../structs/BlockHeader.hpp"
+#include "../structs/Message.hpp"
+#include "../structs/AdministrativeMessage.hpp"
+#include "../structs/SipBlockTimestamp.hpp"
+#include "../structs/ParticipantTimestamp.hpp"
+#include "../structs/AdfTimestamp.hpp"
+#include "../structs/NationalBestBidLongAppendage.hpp"
+#include "../structs/NationalBestOfferLongAppendage.hpp"
+#include "../structs/NationalBestBidShortAppendage.hpp"
+#include "../structs/NationalBestOfferShortAppendage.hpp"
 
 namespace siac::cqs::output::cta::v1_91 {
 
 namespace cta_output = ::siac::cqs::output::cta::v1_91;
+
+// A composite that may hold no value, as it is written: its parts between braces, or null
+template <typename T>
+struct held_composite {
+    std::optional<T> value;
+};
+
+template <typename T>
+inline held_composite<T> held(std::optional<T> value) {
+    return held_composite<T>{ std::move(value) };
+}
+
+template <typename T>
+inline std::ostream& operator<<(std::ostream& os, const held_composite<T>& held) {
+    if (!held.value.has_value()) {
+        return os << "null";
+    }
+    return os << '{' << *held.value << '}';
+}
 
 inline std::ostream& operator<<(std::ostream& os, const block_header& value) {
     os << "version=" << static_cast<unsigned>(value.version.get().value())
@@ -111,7 +142,7 @@ inline std::ostream& operator<<(std::ostream& os, const national_best_offer_shor
 
 inline std::ostream& operator<<(std::ostream& os, const administrative_unformatted_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",participant_timestamp=" << (msg.fields.participant_timestamp.get().has_value() ? std::to_string(msg.fields.participant_timestamp.get().value()) : std::string_view("null"))
+       << ",participant_timestamp=" << cta_output::held(msg.fields.participant_timestamp.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -122,7 +153,7 @@ inline std::ostream& operator<<(std::ostream& os, const administrative_unformatt
 
 inline std::ostream& operator<<(std::ostream& os, const start_of_day_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",participant_timestamp=" << (msg.fields.participant_timestamp.get().has_value() ? std::to_string(msg.fields.participant_timestamp.get().value()) : std::string_view("null"))
+       << ",participant_timestamp=" << cta_output::held(msg.fields.participant_timestamp.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -132,7 +163,7 @@ inline std::ostream& operator<<(std::ostream& os, const start_of_day_message& ms
 
 inline std::ostream& operator<<(std::ostream& os, const finra_close_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",participant_timestamp=" << (msg.fields.participant_timestamp.get().has_value() ? std::to_string(msg.fields.participant_timestamp.get().value()) : std::string_view("null"))
+       << ",participant_timestamp=" << cta_output::held(msg.fields.participant_timestamp.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -142,7 +173,7 @@ inline std::ostream& operator<<(std::ostream& os, const finra_close_message& msg
 
 inline std::ostream& operator<<(std::ostream& os, const reset_block_sequence_number_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",participant_timestamp=" << (msg.fields.participant_timestamp.get().has_value() ? std::to_string(msg.fields.participant_timestamp.get().value()) : std::string_view("null"))
+       << ",participant_timestamp=" << cta_output::held(msg.fields.participant_timestamp.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -152,7 +183,7 @@ inline std::ostream& operator<<(std::ostream& os, const reset_block_sequence_num
 
 inline std::ostream& operator<<(std::ostream& os, const start_of_test_cycle_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",participant_timestamp=" << (msg.fields.participant_timestamp.get().has_value() ? std::to_string(msg.fields.participant_timestamp.get().value()) : std::string_view("null"))
+       << ",participant_timestamp=" << cta_output::held(msg.fields.participant_timestamp.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -162,7 +193,7 @@ inline std::ostream& operator<<(std::ostream& os, const start_of_test_cycle_mess
 
 inline std::ostream& operator<<(std::ostream& os, const end_of_test_cycle_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",participant_timestamp=" << (msg.fields.participant_timestamp.get().has_value() ? std::to_string(msg.fields.participant_timestamp.get().value()) : std::string_view("null"))
+       << ",participant_timestamp=" << cta_output::held(msg.fields.participant_timestamp.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -172,7 +203,7 @@ inline std::ostream& operator<<(std::ostream& os, const end_of_test_cycle_messag
 
 inline std::ostream& operator<<(std::ostream& os, const finra_open_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",participant_timestamp=" << (msg.fields.participant_timestamp.get().has_value() ? std::to_string(msg.fields.participant_timestamp.get().value()) : std::string_view("null"))
+       << ",participant_timestamp=" << cta_output::held(msg.fields.participant_timestamp.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -182,7 +213,7 @@ inline std::ostream& operator<<(std::ostream& os, const finra_open_message& msg)
 
 inline std::ostream& operator<<(std::ostream& os, const disaster_recovery_data_center_activation_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",participant_timestamp=" << (msg.fields.participant_timestamp.get().has_value() ? std::to_string(msg.fields.participant_timestamp.get().value()) : std::string_view("null"))
+       << ",participant_timestamp=" << cta_output::held(msg.fields.participant_timestamp.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -192,7 +223,7 @@ inline std::ostream& operator<<(std::ostream& os, const disaster_recovery_data_c
 
 inline std::ostream& operator<<(std::ostream& os, const line_integrity_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",participant_timestamp=" << (msg.fields.participant_timestamp.get().has_value() ? std::to_string(msg.fields.participant_timestamp.get().value()) : std::string_view("null"))
+       << ",participant_timestamp=" << cta_output::held(msg.fields.participant_timestamp.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -202,7 +233,7 @@ inline std::ostream& operator<<(std::ostream& os, const line_integrity_message& 
 
 inline std::ostream& operator<<(std::ostream& os, const end_of_day_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",participant_timestamp=" << (msg.fields.participant_timestamp.get().has_value() ? std::to_string(msg.fields.participant_timestamp.get().value()) : std::string_view("null"))
+       << ",participant_timestamp=" << cta_output::held(msg.fields.participant_timestamp.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -212,7 +243,7 @@ inline std::ostream& operator<<(std::ostream& os, const end_of_day_message& msg)
 
 inline std::ostream& operator<<(std::ostream& os, const market_wide_circuit_breaker_decline_level_status_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",participant_timestamp=" << (msg.fields.participant_timestamp.get().has_value() ? std::to_string(msg.fields.participant_timestamp.get().value()) : std::string_view("null"))
+       << ",participant_timestamp=" << cta_output::held(msg.fields.participant_timestamp.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -225,7 +256,7 @@ inline std::ostream& operator<<(std::ostream& os, const market_wide_circuit_brea
 
 inline std::ostream& operator<<(std::ostream& os, const market_wide_circuit_breaker_status_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",participant_timestamp=" << (msg.fields.participant_timestamp.get().has_value() ? std::to_string(msg.fields.participant_timestamp.get().value()) : std::string_view("null"))
+       << ",participant_timestamp=" << cta_output::held(msg.fields.participant_timestamp.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -236,7 +267,7 @@ inline std::ostream& operator<<(std::ostream& os, const market_wide_circuit_brea
 
 inline std::ostream& operator<<(std::ostream& os, const auction_status_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",participant_timestamp=" << (msg.fields.participant_timestamp.get().has_value() ? std::to_string(msg.fields.participant_timestamp.get().value()) : std::string_view("null"))
+       << ",participant_timestamp=" << cta_output::held(msg.fields.participant_timestamp.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -256,7 +287,7 @@ inline std::ostream& operator<<(std::ostream& os, const auction_status_message& 
 
 inline std::ostream& operator<<(std::ostream& os, const long_quote_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",participant_timestamp=" << (msg.fields.participant_timestamp.get().has_value() ? std::to_string(msg.fields.participant_timestamp.get().value()) : std::string_view("null"))
+       << ",participant_timestamp=" << cta_output::held(msg.fields.participant_timestamp.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -283,29 +314,21 @@ inline std::ostream& operator<<(std::ostream& os, const long_quote_message& msg)
        << ",national_bbo_luld_indicator=\"" << cta_output::national_bbo_luld_indicator::to_string(msg.fields.national_bbo_luld_indicator.get().value()) << '"'
        << ",national_bbo_indicator=\"" << cta_output::national_bbo_indicator::to_string(msg.fields.national_bbo_indicator.get().value()) << '"'
        ;
-    {
-        auto desc = msg.describe_appendages();
-        if (desc.has_bid || desc.has_offer) {
-            if (desc.has_bid == true && desc.has_offer == false && desc.bid_is_long == true && desc.offer_is_long == false) {
-                if (auto* a = msg.national_best_bid_long_appendage()) os << ",national_best_bid_long_appendage={" << *a << "}";
-            }
-            if (desc.has_bid == false && desc.has_offer == true && desc.bid_is_long == false && desc.offer_is_long == true) {
-                if (auto* a = msg.national_best_offer_long_appendage()) os << ",national_best_offer_long_appendage={" << *a << "}";
-            }
-            if (desc.has_bid == true && desc.has_offer == false && desc.bid_is_long == false && desc.offer_is_long == false) {
-                if (auto* a = msg.national_best_bid_short_appendage()) os << ",national_best_bid_short_appendage={" << *a << "}";
-            }
-            if (desc.has_bid == false && desc.has_offer == true && desc.bid_is_long == false && desc.offer_is_long == false) {
-                if (auto* a = msg.national_best_offer_short_appendage()) os << ",national_best_offer_short_appendage={" << *a << "}";
-            }
-        }
+    switch (msg.fields.national_bbo_indicator.get().value()) {
+        case cta_output::national_bbo_indicator::enum_type::best_bid_short_appendage_best_offer_short_appendage:
+            if (auto* a = msg.national_best_offer_short_appendage()) os << ",national_best_offer_short_appendage={" << *a << "}";
+            break;
+        case cta_output::national_bbo_indicator::enum_type::best_bid_long_appendage_best_offer_long_appendage:
+            if (auto* a = msg.national_best_offer_long_appendage()) os << ",national_best_offer_long_appendage={" << *a << "}";
+            break;
+        default: break;
     }
     return os;
 }
 
 inline std::ostream& operator<<(std::ostream& os, const short_quote_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",participant_timestamp=" << (msg.fields.participant_timestamp.get().has_value() ? std::to_string(msg.fields.participant_timestamp.get().value()) : std::string_view("null"))
+       << ",participant_timestamp=" << cta_output::held(msg.fields.participant_timestamp.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -317,29 +340,21 @@ inline std::ostream& operator<<(std::ostream& os, const short_quote_message& msg
        << ",primary_listing_market_participant_id=\"" << cta_output::primary_listing_market_participant_id::to_string(msg.fields.primary_listing_market_participant_id.get().value()) << '"'
        << ",national_bbo_indicator=\"" << cta_output::national_bbo_indicator::to_string(msg.fields.national_bbo_indicator.get().value()) << '"'
        ;
-    {
-        auto desc = msg.describe_appendages();
-        if (desc.has_bid || desc.has_offer) {
-            if (desc.has_bid == true && desc.has_offer == false && desc.bid_is_long == true && desc.offer_is_long == false) {
-                if (auto* a = msg.national_best_bid_long_appendage()) os << ",national_best_bid_long_appendage={" << *a << "}";
-            }
-            if (desc.has_bid == false && desc.has_offer == true && desc.bid_is_long == false && desc.offer_is_long == true) {
-                if (auto* a = msg.national_best_offer_long_appendage()) os << ",national_best_offer_long_appendage={" << *a << "}";
-            }
-            if (desc.has_bid == true && desc.has_offer == false && desc.bid_is_long == false && desc.offer_is_long == false) {
-                if (auto* a = msg.national_best_bid_short_appendage()) os << ",national_best_bid_short_appendage={" << *a << "}";
-            }
-            if (desc.has_bid == false && desc.has_offer == true && desc.bid_is_long == false && desc.offer_is_long == false) {
-                if (auto* a = msg.national_best_offer_short_appendage()) os << ",national_best_offer_short_appendage={" << *a << "}";
-            }
-        }
+    switch (msg.fields.national_bbo_indicator.get().value()) {
+        case cta_output::national_bbo_indicator::enum_type::best_bid_short_appendage_best_offer_short_appendage:
+            if (auto* a = msg.national_best_offer_short_appendage()) os << ",national_best_offer_short_appendage={" << *a << "}";
+            break;
+        case cta_output::national_bbo_indicator::enum_type::best_bid_long_appendage_best_offer_long_appendage:
+            if (auto* a = msg.national_best_offer_long_appendage()) os << ",national_best_offer_long_appendage={" << *a << "}";
+            break;
+        default: break;
     }
     return os;
 }
 
 inline std::ostream& operator<<(std::ostream& os, const special_long_quote_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",participant_timestamp=" << (msg.fields.participant_timestamp.get().has_value() ? std::to_string(msg.fields.participant_timestamp.get().value()) : std::string_view("null"))
+       << ",participant_timestamp=" << cta_output::held(msg.fields.participant_timestamp.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -373,22 +388,14 @@ inline std::ostream& operator<<(std::ostream& os, const special_long_quote_messa
        << ",national_bbo_luld_indicator=\"" << cta_output::national_bbo_luld_indicator::to_string(msg.fields.national_bbo_luld_indicator.get().value()) << '"'
        << ",national_bbo_indicator=\"" << cta_output::national_bbo_indicator::to_string(msg.fields.national_bbo_indicator.get().value()) << '"'
        ;
-    {
-        auto desc = msg.describe_appendages();
-        if (desc.has_bid || desc.has_offer) {
-            if (desc.has_bid == true && desc.has_offer == false && desc.bid_is_long == true && desc.offer_is_long == false) {
-                if (auto* a = msg.national_best_bid_long_appendage()) os << ",national_best_bid_long_appendage={" << *a << "}";
-            }
-            if (desc.has_bid == false && desc.has_offer == true && desc.bid_is_long == false && desc.offer_is_long == true) {
-                if (auto* a = msg.national_best_offer_long_appendage()) os << ",national_best_offer_long_appendage={" << *a << "}";
-            }
-            if (desc.has_bid == true && desc.has_offer == false && desc.bid_is_long == false && desc.offer_is_long == false) {
-                if (auto* a = msg.national_best_bid_short_appendage()) os << ",national_best_bid_short_appendage={" << *a << "}";
-            }
-            if (desc.has_bid == false && desc.has_offer == true && desc.bid_is_long == false && desc.offer_is_long == false) {
-                if (auto* a = msg.national_best_offer_short_appendage()) os << ",national_best_offer_short_appendage={" << *a << "}";
-            }
-        }
+    switch (msg.fields.national_bbo_indicator.get().value()) {
+        case cta_output::national_bbo_indicator::enum_type::best_bid_short_appendage_best_offer_short_appendage:
+            if (auto* a = msg.national_best_offer_short_appendage()) os << ",national_best_offer_short_appendage={" << *a << "}";
+            break;
+        case cta_output::national_bbo_indicator::enum_type::best_bid_long_appendage_best_offer_long_appendage:
+            if (auto* a = msg.national_best_offer_long_appendage()) os << ",national_best_offer_long_appendage={" << *a << "}";
+            break;
+        default: break;
     }
     return os;
 }

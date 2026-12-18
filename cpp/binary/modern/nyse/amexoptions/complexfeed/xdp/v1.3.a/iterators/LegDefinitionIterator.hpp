@@ -8,6 +8,8 @@ namespace nyse::amexoptions::complexfeed::xdp::v1_3_a {
 struct LegDefinitionIterator {
 
     const std::byte* current = nullptr;
+    // where the bytes walked end, or null where the caller states none
+    const std::byte* end = nullptr;
 
     const ComplexSymbolDefinitionMessage* complex_symbol_definition_message = nullptr;
 
@@ -15,10 +17,23 @@ struct LegDefinitionIterator {
     std::uint16_t entry_index = 0;
     const std::byte* entry = nullptr;
 
+    // initialize iterator over a packet's bytes
+    void initialize(const std::byte* data, std::size_t length) {
+        // a packet too short for the header holds no entries
+        if (length < sizeof(ComplexSymbolDefinitionMessage)) {
+            reset();
+            return;
+        }
+
+        initialize(data);
+        end = data + length;
+    }
+
     // initialize iterator
     void initialize(const std::byte* data) {
 
         current = data;
+        end = nullptr;
 
         complex_symbol_definition_message = ComplexSymbolDefinitionMessage::parse(current);
         current += sizeof(ComplexSymbolDefinitionMessage);
@@ -32,6 +47,11 @@ struct LegDefinitionIterator {
     bool next() {
 
         if (entry_index >= no_of_legs) {
+            return false;
+        }
+
+        // a count the bytes cannot hold (a corrupt packet) ends the walk where they end
+        if (end != nullptr && current >= end) {
             return false;
         }
 
@@ -49,6 +69,7 @@ struct LegDefinitionIterator {
     // reset iterator
     void reset() {
         current = nullptr;
+        end = nullptr;
 
         complex_symbol_definition_message = nullptr;
 

@@ -81,7 +81,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest((*message).quantity());
             checksum += bench::digest((*message).orderbook_id());
             checksum += bench::digest((*message).group());
-            checksum += bench::digest((*message).price().mantissa());
+            checksum += ((*message).price().has_value() ? bench::digest((*(*message).price()).mantissa()) : std::uint64_t{0});
         } else if (const auto* message = dynamic_cast<const protocol::UdpPayloadOrderAddedWithAttributesMessage*>(each.message())) {
             checksum += bench::digest((*message).nanoseconds());
             checksum += bench::digest((*message).order_number());
@@ -89,7 +89,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest((*message).quantity());
             checksum += bench::digest((*message).orderbook_id());
             checksum += bench::digest((*message).group());
-            checksum += bench::digest((*message).price().mantissa());
+            checksum += ((*message).price().has_value() ? bench::digest((*(*message).price()).mantissa()) : std::uint64_t{0});
             checksum += bench::digest((*message).attribution());
             checksum += bench::digest((*message).order_type());
         } else if (const auto* message = dynamic_cast<const protocol::UdpPayloadOrderExecutedMessage*>(each.message())) {
@@ -105,7 +105,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest((*message).original_order_number());
             checksum += bench::digest((*message).new_order_number());
             checksum += bench::digest((*message).quantity());
-            checksum += bench::digest((*message).price().mantissa());
+            checksum += ((*message).price().has_value() ? bench::digest((*(*message).price()).mantissa()) : std::uint64_t{0});
         }
     }
 

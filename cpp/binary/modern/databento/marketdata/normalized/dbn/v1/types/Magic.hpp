@@ -16,6 +16,7 @@ struct Magic {
 
     // underlying type
     using type = std::array<char, size>;
+static constexpr type static_value = { { 'D', 'B', 'N' } };
 
     // default constructor
     constexpr Magic()

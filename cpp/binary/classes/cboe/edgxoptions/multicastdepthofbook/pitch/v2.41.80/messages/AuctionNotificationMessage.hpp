@@ -10,7 +10,7 @@
 #include <string_view>
 
 #include "../common/Decimal.hpp"
-#include "../enums/AuctionType.hpp"
+#include "../enums/AuctionNotificationMessageAuctionType.hpp"
 #include "../enums/CustomerIndicator.hpp"
 #include "../enums/Side.hpp"
 #include "../messages/Message.hpp"
@@ -30,7 +30,7 @@ class AuctionNotificationMessage : public Message {
     static constexpr std::size_t wire_size = 45;
 
     AuctionNotificationMessage() = default;
-    AuctionNotificationMessage(std::chrono::nanoseconds time_offset, const std::string& symbol, std::uint64_t auction_id, AuctionType auction_type, Side side, Decimal price_long, std::uint32_t contracts, CustomerIndicator customer_indicator, const std::string& participant_id, std::chrono::nanoseconds auction_end_offset, const std::string& client_id);
+    AuctionNotificationMessage(std::chrono::nanoseconds time_offset, const std::string& symbol, std::uint64_t auction_id, AuctionNotificationMessageAuctionType auction_type, Side side, Decimal price_long, std::uint32_t contracts, CustomerIndicator customer_indicator, const std::string& participant_id, std::chrono::nanoseconds auction_end_offset, const std::string& client_id);
 
     // Time Offset: Nanosecond offset from last unit timestamp.
     std::chrono::nanoseconds time_offset() const;
@@ -45,10 +45,11 @@ class AuctionNotificationMessage : public Message {
     std::uint64_t auction_id() const;
     void set_auction_id(std::uint64_t value);
 
-    // Auction Type: G = GTH Opening (C1 Only), O = RTH Opening (C1 Only), H = Halt Re-Opening,
-    // V = Volatility Opening.
-    AuctionType auction_type() const;
-    void set_auction_type(AuctionType value);
+    // Auction Type: B = Bats Auction Mechanism (BAM) (EDGX Only) or AIM (C1 Only), S =
+    // Solicitation Auction Mechanism (C1 Only), T = Step Up Mechanism (SUM), A = SUM All or
+    // None.
+    AuctionNotificationMessageAuctionType auction_type() const;
+    void set_auction_type(AuctionNotificationMessageAuctionType value);
 
     // Side: B or S.
     Side side() const;
@@ -103,7 +104,7 @@ class AuctionNotificationMessage : public Message {
     std::chrono::nanoseconds time_offset_{};
     std::string symbol_{};
     std::uint64_t auction_id_{};
-    AuctionType auction_type_{};
+    AuctionNotificationMessageAuctionType auction_type_{};
     Side side_{};
     Decimal price_long_{ 0, -4 };
     std::uint32_t contracts_{};

@@ -507,7 +507,7 @@ struct opening_underlying_market_code {
     enum class type : char {
         nyse_amex = 'A',
         nasdaq_omx_bx = 'B',
-        nse = 'C',
+        nse_india = 'C',
         finra_adf = 'D',
         market_independent = 'E',
         ise = 'I',

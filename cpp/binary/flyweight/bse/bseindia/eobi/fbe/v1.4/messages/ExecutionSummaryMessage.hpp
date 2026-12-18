@@ -47,7 +47,7 @@ class ExecutionSummaryMessage {
 
     std::span<const std::byte, 6> pad_6() const { return bytes_.subspan(34).template first<6>(); }
 
-    Decimal last_px() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(40))), -6); }
+    Decimal last_px() const { return Decimal(static_cast<std::int64_t>(wire::read_i64_le(at(40))), -8); }
 
     std::optional<std::int64_t> resting_hidden_qty() const { return wire::nullable(wire::read_i64_le(at(48)), static_cast<std::int64_t>(0x8000000000000000LL)); }
 

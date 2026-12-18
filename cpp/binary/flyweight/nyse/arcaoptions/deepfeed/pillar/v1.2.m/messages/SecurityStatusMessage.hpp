@@ -49,9 +49,9 @@ class SecurityStatusMessage {
 
     std::span<const std::byte, 4> reserved_4() const { return bytes_.subspan(18).template first<4>(); }
 
-    std::uint32_t price_1() const { return wire::read_u32_le(at(22)); }
+    std::int32_t price_1() const { return wire::read_i32_le(at(22)); }
 
-    std::uint32_t price_2() const { return wire::read_u32_le(at(26)); }
+    std::int32_t price_2() const { return wire::read_i32_le(at(26)); }
 
     SsrTriggeringExchangeId ssr_triggering_exchange_id() const { return static_cast<SsrTriggeringExchangeId>(wire::read_char(at(30))); }
 

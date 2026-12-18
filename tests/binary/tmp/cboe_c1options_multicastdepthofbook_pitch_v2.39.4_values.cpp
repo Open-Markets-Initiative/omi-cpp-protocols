@@ -445,6 +445,8 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::expanded_symbol>(); }) { values[entry + ".payload.addorderexpandedmessage.expandedsymbol"] = canonical::text(std::string(message.template get<protocol::expanded_symbol>().value()), ' ', false); }
         if constexpr (requires { message.template get<protocol::long_price>(); }) { values[entry + ".payload.addorderexpandedmessage.longprice"] = canonical::scaled(message.template get<protocol::long_price>().value(), -4); }
         if constexpr (requires { message.template get<protocol::add_flags>(); }) { values[entry + ".payload.addorderexpandedmessage.addflags.display"] = canonical::number(static_cast<std::uint64_t>(message.template get<protocol::add_flags>().template get<protocol::display>())); }
+        if constexpr (requires { message.template get<protocol::participant_id>(); }) { values[entry + ".payload.addorderexpandedmessage.participantid"] = canonical::opened(std::string(message.template get<protocol::participant_id>().value()), ' ', true, canonical::text(std::string(message.template get<protocol::participant_id>().value()), ' ', false)); }
+        if constexpr (requires { message.template get<protocol::customer_indicator>(); }) { values[entry + ".payload.addorderexpandedmessage.customerindicator"] = canonical::opened(canonical::character(message.template get<protocol::customer_indicator>().value()), ' ', true, canonical::text(canonical::character(message.template get<protocol::customer_indicator>().value()), ' ', false)); }
     }
 
     void operator()(const protocol::order_executed_message& message) {
@@ -453,7 +455,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::order_id>(); }) { values[entry + ".payload.orderexecutedmessage.orderid"] = canonical::number(message.template get<protocol::order_id>().value()); }
         if constexpr (requires { message.template get<protocol::executed_quantity>(); }) { values[entry + ".payload.orderexecutedmessage.executedquantity"] = canonical::number(message.template get<protocol::executed_quantity>().value()); }
         if constexpr (requires { message.template get<protocol::execution_id>(); }) { values[entry + ".payload.orderexecutedmessage.executionid"] = canonical::number(message.template get<protocol::execution_id>().value()); }
-        if constexpr (requires { message.template get<protocol::trade_condition>(); }) { values[entry + ".payload.orderexecutedmessage.tradecondition"] = canonical::text(canonical::character(message.template get<protocol::trade_condition>().value()), ' ', false, {std::string_view(" ", 1), std::string_view("", 0)}); }
+        if constexpr (requires { message.template get<protocol::trade_condition>(); }) { values[entry + ".payload.orderexecutedmessage.tradecondition"] = canonical::text(canonical::character(message.template get<protocol::trade_condition>().value()), ' ', false); }
     }
 
     void operator()(const protocol::order_executed_at_price_size_message& message) {
@@ -464,7 +466,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::remaining_quantity>(); }) { values[entry + ".payload.orderexecutedatpricesizemessage.remainingquantity"] = canonical::number(message.template get<protocol::remaining_quantity>().value()); }
         if constexpr (requires { message.template get<protocol::execution_id>(); }) { values[entry + ".payload.orderexecutedatpricesizemessage.executionid"] = canonical::number(message.template get<protocol::execution_id>().value()); }
         if constexpr (requires { message.template get<protocol::long_price>(); }) { values[entry + ".payload.orderexecutedatpricesizemessage.longprice"] = canonical::scaled(message.template get<protocol::long_price>().value(), -4); }
-        if constexpr (requires { message.template get<protocol::trade_condition>(); }) { values[entry + ".payload.orderexecutedatpricesizemessage.tradecondition"] = canonical::text(canonical::character(message.template get<protocol::trade_condition>().value()), ' ', false, {std::string_view(" ", 1), std::string_view("", 0)}); }
+        if constexpr (requires { message.template get<protocol::trade_condition>(); }) { values[entry + ".payload.orderexecutedatpricesizemessage.tradecondition"] = canonical::text(canonical::character(message.template get<protocol::trade_condition>().value()), ' ', false); }
     }
 
     void operator()(const protocol::reduce_size_long_message& message) {
@@ -516,7 +518,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::symbol>(); }) { values[entry + ".payload.tradelongmessage.symbol"] = canonical::text(std::string(message.template get<protocol::symbol>().value()), ' ', false); }
         if constexpr (requires { message.template get<protocol::long_price>(); }) { values[entry + ".payload.tradelongmessage.longprice"] = canonical::scaled(message.template get<protocol::long_price>().value(), -4); }
         if constexpr (requires { message.template get<protocol::execution_id>(); }) { values[entry + ".payload.tradelongmessage.executionid"] = canonical::number(message.template get<protocol::execution_id>().value()); }
-        if constexpr (requires { message.template get<protocol::trade_condition>(); }) { values[entry + ".payload.tradelongmessage.tradecondition"] = canonical::text(canonical::character(message.template get<protocol::trade_condition>().value()), ' ', false, {std::string_view(" ", 1), std::string_view("", 0)}); }
+        if constexpr (requires { message.template get<protocol::trade_condition>(); }) { values[entry + ".payload.tradelongmessage.tradecondition"] = canonical::text(canonical::character(message.template get<protocol::trade_condition>().value()), ' ', false); }
     }
 
     void operator()(const protocol::trade_short_message& message) {
@@ -528,7 +530,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::symbol>(); }) { values[entry + ".payload.tradeshortmessage.symbol"] = canonical::text(std::string(message.template get<protocol::symbol>().value()), ' ', false); }
         if constexpr (requires { message.template get<protocol::short_price>(); }) { values[entry + ".payload.tradeshortmessage.shortprice"] = canonical::scaled(message.template get<protocol::short_price>().value(), -2); }
         if constexpr (requires { message.template get<protocol::execution_id>(); }) { values[entry + ".payload.tradeshortmessage.executionid"] = canonical::number(message.template get<protocol::execution_id>().value()); }
-        if constexpr (requires { message.template get<protocol::trade_condition>(); }) { values[entry + ".payload.tradeshortmessage.tradecondition"] = canonical::text(canonical::character(message.template get<protocol::trade_condition>().value()), ' ', false, {std::string_view(" ", 1), std::string_view("", 0)}); }
+        if constexpr (requires { message.template get<protocol::trade_condition>(); }) { values[entry + ".payload.tradeshortmessage.tradecondition"] = canonical::text(canonical::character(message.template get<protocol::trade_condition>().value()), ' ', false); }
     }
 
     void operator()(const protocol::trade_expanded_message& message) {
@@ -540,7 +542,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::expanded_symbol>(); }) { values[entry + ".payload.tradeexpandedmessage.expandedsymbol"] = canonical::text(std::string(message.template get<protocol::expanded_symbol>().value()), ' ', false); }
         if constexpr (requires { message.template get<protocol::long_price>(); }) { values[entry + ".payload.tradeexpandedmessage.longprice"] = canonical::scaled(message.template get<protocol::long_price>().value(), -4); }
         if constexpr (requires { message.template get<protocol::execution_id>(); }) { values[entry + ".payload.tradeexpandedmessage.executionid"] = canonical::number(message.template get<protocol::execution_id>().value()); }
-        if constexpr (requires { message.template get<protocol::trade_condition>(); }) { values[entry + ".payload.tradeexpandedmessage.tradecondition"] = canonical::text(canonical::character(message.template get<protocol::trade_condition>().value()), ' ', false, {std::string_view(" ", 1), std::string_view("", 0)}); }
+        if constexpr (requires { message.template get<protocol::trade_condition>(); }) { values[entry + ".payload.tradeexpandedmessage.tradecondition"] = canonical::text(canonical::character(message.template get<protocol::trade_condition>().value()), ' ', false); }
     }
 
     void operator()(const protocol::trade_break_message& message) {
@@ -599,6 +601,8 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::side_indicator>(); }) { values[entry + ".payload.auctionnotificationmessage.sideindicator"] = canonical::text(canonical::character(message.template get<protocol::side_indicator>().value()), ' ', false); }
         if constexpr (requires { message.template get<protocol::long_price>(); }) { values[entry + ".payload.auctionnotificationmessage.longprice"] = canonical::scaled(message.template get<protocol::long_price>().value(), -4); }
         if constexpr (requires { message.template get<protocol::contracts>(); }) { values[entry + ".payload.auctionnotificationmessage.contracts"] = canonical::number(message.template get<protocol::contracts>().value()); }
+        if constexpr (requires { message.template get<protocol::customer_indicator>(); }) { values[entry + ".payload.auctionnotificationmessage.customerindicator"] = canonical::opened(canonical::character(message.template get<protocol::customer_indicator>().value()), ' ', true, canonical::text(canonical::character(message.template get<protocol::customer_indicator>().value()), ' ', false)); }
+        if constexpr (requires { message.template get<protocol::participant_id>(); }) { values[entry + ".payload.auctionnotificationmessage.participantid"] = canonical::opened(std::string(message.template get<protocol::participant_id>().value()), ' ', true, canonical::text(std::string(message.template get<protocol::participant_id>().value()), ' ', false)); }
         if constexpr (requires { message.template get<protocol::auction_end_offset>(); }) { values[entry + ".payload.auctionnotificationmessage.auctionendoffset"] = canonical::number(message.template get<protocol::auction_end_offset>().value()); }
     }
 

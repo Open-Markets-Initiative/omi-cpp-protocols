@@ -8,7 +8,8 @@
 //
 // Caller threads a `size_t&` offset through each variable field of the enclosing
 // message, so the offset is always anchored to the previous field's end. The parser
-// scans up to `maximum + 1` bytes (or fewer if the buffer ends sooner) and either:
+// scans up to `maximum + 1` bytes (or fewer if the buffer ends sooner; a maximum of 0
+// states none, and the scan runs to the end of what is available) and either:
 //   - finds the terminator → length is bytes-before-terminator, offset is past it (Ok)
 //   - exhausts buffer       → length is what we read, offset clamps to `available`  (Truncated)
 //   - no terminator in max  → length is `maximum`, offset is `start + maximum`      (MissingTerminator)
@@ -45,7 +46,7 @@ struct NullTerminatedResult {
         return { 0, NullTerminatedStatus::Truncated };
     }
 
-    const std::size_t scan  = std::min(maximum + 1, available - start);
+    const std::size_t scan  = maximum == 0 ? available - start : std::min(maximum + 1, available - start);
     const auto*       begin = reinterpret_cast<const char*>(data + start);
     const auto*       term  = static_cast<const char*>(std::memchr(begin, terminator, scan));
 
@@ -55,12 +56,12 @@ struct NullTerminatedResult {
         return { length, NullTerminatedStatus::Ok };
     }
 
-    const std::size_t length = std::min(maximum, available - start);
+    const std::size_t length = maximum == 0 ? available - start : std::min(maximum, available - start);
     offset = start + length;
     return {
         length,
-        (available - start < maximum + 1) ? NullTerminatedStatus::Truncated
-                                          : NullTerminatedStatus::MissingTerminator
+        (maximum == 0 || available - start < maximum + 1) ? NullTerminatedStatus::Truncated
+                                                          : NullTerminatedStatus::MissingTerminator
     };
 }
 

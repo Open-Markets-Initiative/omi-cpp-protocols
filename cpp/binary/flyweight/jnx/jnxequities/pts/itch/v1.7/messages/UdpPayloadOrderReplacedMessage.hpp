@@ -4,6 +4,7 @@
 #include <chrono>
 #include <cstddef>
 #include <cstdint>
+#include <optional>
 #include <ostream>
 #include <span>
 
@@ -37,7 +38,7 @@ class UdpPayloadOrderReplacedMessage {
 
     std::uint32_t quantity() const { return wire::read_u32_be(at(20)); }
 
-    Decimal price() const { return Decimal(static_cast<std::int64_t>(wire::read_u32_be(at(24))), -1); }
+    std::optional<Decimal> price() const { return wire::nullable_decimal(wire::read_u32_be(at(24)), static_cast<std::uint32_t>(2147483647ULL), -1); }
 
     void print(std::ostream& out) const {
         out << "UdpPayloadOrderReplacedMessage{";
@@ -50,7 +51,7 @@ class UdpPayloadOrderReplacedMessage {
         out << ", quantity=";
         out << quantity();
         out << ", price=";
-        out << price();
+        print::optional(out, price());
         out << '}';
     }
 

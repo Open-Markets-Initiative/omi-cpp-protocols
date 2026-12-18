@@ -313,6 +313,8 @@ struct Reader {
     canonical::Listing values;
     std::size_t index = 0;
     std::string entry;
+    std::size_t leg_information_index = 0;
+    std::size_t auction_response_index = 0;
 
     // a type this test prints no values of
     template <typename T>
@@ -326,6 +328,8 @@ struct Reader {
 
     void operator()(const protocol::message_header& header) {
         entry = "packet.messages.message[" + std::to_string(index++) + "]";
+        leg_information_index = 0;
+        auction_response_index = 0;
         if constexpr (requires { header.template get<protocol::message_length>(); }) { values[entry + ".messageheader.messagelength"] = canonical::number(header.template get<protocol::message_length>().value()); }
         if constexpr (requires { header.template get<protocol::message_type>(); }) { values[entry + ".messageheader.messagetype"] = canonical::text(canonical::character(header.template get<protocol::message_type>().value())); }
     }
@@ -364,16 +368,67 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::timestamp>(); }) { values[entry + ".payload.complexstrategyorderonbookmessage.timestamp"] = canonical::number(message.template get<protocol::timestamp>().value()); }
         if constexpr (requires { message.template get<protocol::strategy_id>(); }) { values[entry + ".payload.complexstrategyorderonbookmessage.strategyid"] = canonical::number(message.template get<protocol::strategy_id>().value()); }
         if constexpr (requires { message.template get<protocol::order_type>(); }) { values[entry + ".payload.complexstrategyorderonbookmessage.ordertype"] = canonical::text(canonical::character(message.template get<protocol::order_type>().value()), ' ', false); }
-        if constexpr (requires { message.template get<protocol::side>(); }) { values[entry + ".payload.complexstrategyorderonbookmessage.side"] = canonical::text(canonical::character(message.template get<protocol::side>().value()), ' ', false, {std::string_view(" ", 1), std::string_view("", 0)}); }
+        if constexpr (requires { message.template get<protocol::side>(); }) { values[entry + ".payload.complexstrategyorderonbookmessage.side"] = canonical::text(canonical::character(message.template get<protocol::side>().value()), ' ', false); }
         if constexpr (requires { message.template get<protocol::price>(); }) { values[entry + ".payload.complexstrategyorderonbookmessage.price"] = canonical::scaled(message.template get<protocol::price>().value(), -4); }
         if constexpr (requires { message.template get<protocol::size_type>(); }) { values[entry + ".payload.complexstrategyorderonbookmessage.size"] = canonical::number(message.template get<protocol::size_type>().value()); }
         if constexpr (requires { message.template get<protocol::exec_flag>(); }) { values[entry + ".payload.complexstrategyorderonbookmessage.execflag"] = canonical::text(canonical::character(message.template get<protocol::exec_flag>().value()), ' ', false); }
         if constexpr (requires { message.template get<protocol::order_capacity>(); }) { values[entry + ".payload.complexstrategyorderonbookmessage.ordercapacity"] = canonical::text(canonical::character(message.template get<protocol::order_capacity>().value()), ' ', false); }
         if constexpr (requires { message.template get<protocol::scope>(); }) { values[entry + ".payload.complexstrategyorderonbookmessage.scope"] = canonical::text(canonical::character(message.template get<protocol::scope>().value()), ' ', false); }
+        if constexpr (requires { message.template get<protocol::owner_id>(); }) { values[entry + ".payload.complexstrategyorderonbookmessage.ownerid"] = canonical::opened(std::string(message.template get<protocol::owner_id>().value()), ' ', true, canonical::text(std::string(message.template get<protocol::owner_id>().value()), ' ', false)); }
+        if constexpr (requires { message.template get<protocol::giveup>(); }) { values[entry + ".payload.complexstrategyorderonbookmessage.giveup"] = canonical::opened(std::string(message.template get<protocol::giveup>().value()), ' ', true, canonical::text(std::string(message.template get<protocol::giveup>().value()), ' ', false)); }
+        if constexpr (requires { message.template get<protocol::cmta>(); }) { values[entry + ".payload.complexstrategyorderonbookmessage.cmta"] = canonical::opened(std::string(message.template get<protocol::cmta>().value()), ' ', true, canonical::text(std::string(message.template get<protocol::cmta>().value()), ' ', false)); }
     }
 
     void operator()(const protocol::complex_strategy_auction_message&) {
         values[entry + ".payload"] = "packet.messages.message.payload.complexstrategyauctionmessage";
+    }
+
+    void operator()(const protocol::complex_strategy_directory_message_section_1& section) {
+        if constexpr (requires { section.template get<protocol::timestamp>(); }) { values[entry + ".payload.complexstrategydirectorymessage.timestamp"] = canonical::number(section.template get<protocol::timestamp>().value()); }
+        if constexpr (requires { section.template get<protocol::strategy_id>(); }) { values[entry + ".payload.complexstrategydirectorymessage.strategyid"] = canonical::number(section.template get<protocol::strategy_id>().value()); }
+        if constexpr (requires { section.template get<protocol::strategy_type>(); }) { values[entry + ".payload.complexstrategydirectorymessage.strategytype"] = canonical::text(canonical::character(section.template get<protocol::strategy_type>().value()), ' ', false); }
+        if constexpr (requires { section.template get<protocol::source>(); }) { values[entry + ".payload.complexstrategydirectorymessage.source"] = canonical::number(section.template get<protocol::source>().value()); }
+        if constexpr (requires { section.template get<protocol::underlying_symbol>(); }) { values[entry + ".payload.complexstrategydirectorymessage.underlyingsymbol"] = canonical::text(std::string(section.template get<protocol::underlying_symbol>().value()), ' ', false); }
+        if constexpr (requires { section.template get<protocol::number_of_legs>(); }) { values[entry + ".payload.complexstrategydirectorymessage.numberoflegs"] = canonical::number(section.template get<protocol::number_of_legs>().value()); }
+    }
+
+    void operator()(const protocol::leg_information& read) {
+        const std::string leg_information_at = std::string{entry + ".payload.complexstrategydirectorymessage.leginformation"} + "[" + std::to_string(leg_information_index++) + "]";
+        if constexpr (requires { read.template get<protocol::option_id>(); }) { values[leg_information_at + ".optionid"] = canonical::number(read.template get<protocol::option_id>().value()); }
+        if constexpr (requires { read.template get<protocol::security_symbol>(); }) { values[leg_information_at + ".securitysymbol"] = canonical::text(std::string(read.template get<protocol::security_symbol>().value()), ' ', false); }
+        if constexpr (requires { read.template get<protocol::leg_id>(); }) { values[leg_information_at + ".legid"] = canonical::number(read.template get<protocol::leg_id>().value()); }
+        if constexpr (requires { read.template get<protocol::expiration_year>(); }) { values[leg_information_at + ".expirationyear"] = canonical::number(read.template get<protocol::expiration_year>().value()); }
+        if constexpr (requires { read.template get<protocol::expiration_month>(); }) { values[leg_information_at + ".expirationmonth"] = canonical::number(read.template get<protocol::expiration_month>().value()); }
+        if constexpr (requires { read.template get<protocol::expiration_day>(); }) { values[leg_information_at + ".expirationday"] = canonical::number(read.template get<protocol::expiration_day>().value()); }
+        if constexpr (requires { read.template get<protocol::explicit_strike_price>(); }) { values[leg_information_at + ".explicitstrikeprice"] = canonical::scaled(read.template get<protocol::explicit_strike_price>().value(), -8); }
+        if constexpr (requires { read.template get<protocol::option_type>(); }) { values[leg_information_at + ".optiontype"] = canonical::text(canonical::character(read.template get<protocol::option_type>().value()), ' ', false); }
+        if constexpr (requires { read.template get<protocol::leg_side>(); }) { values[leg_information_at + ".legside"] = canonical::text(canonical::character(read.template get<protocol::leg_side>().value()), ' ', false); }
+        if constexpr (requires { read.template get<protocol::leg_ratio>(); }) { values[leg_information_at + ".legratio"] = canonical::number(read.template get<protocol::leg_ratio>().value()); }
+    }
+
+    void operator()(const protocol::complex_strategy_auction_message_section_1& section) {
+        if constexpr (requires { section.template get<protocol::timestamp>(); }) { values[entry + ".payload.complexstrategyauctionmessage.timestamp"] = canonical::number(section.template get<protocol::timestamp>().value()); }
+        if constexpr (requires { section.template get<protocol::strategy_id>(); }) { values[entry + ".payload.complexstrategyauctionmessage.strategyid"] = canonical::number(section.template get<protocol::strategy_id>().value()); }
+        if constexpr (requires { section.template get<protocol::auction_id>(); }) { values[entry + ".payload.complexstrategyauctionmessage.auctionid"] = canonical::number(section.template get<protocol::auction_id>().value()); }
+        if constexpr (requires { section.template get<protocol::order_type>(); }) { values[entry + ".payload.complexstrategyauctionmessage.ordertype"] = canonical::text(canonical::character(section.template get<protocol::order_type>().value()), ' ', false); }
+        if constexpr (requires { section.template get<protocol::side>(); }) { values[entry + ".payload.complexstrategyauctionmessage.side"] = canonical::text(canonical::character(section.template get<protocol::side>().value()), ' ', false); }
+        if constexpr (requires { section.template get<protocol::price>(); }) { values[entry + ".payload.complexstrategyauctionmessage.price"] = canonical::scaled(section.template get<protocol::price>().value(), -4); }
+        if constexpr (requires { section.template get<protocol::size_type>(); }) { values[entry + ".payload.complexstrategyauctionmessage.size"] = canonical::number(section.template get<protocol::size_type>().value()); }
+        if constexpr (requires { section.template get<protocol::exec_flag>(); }) { values[entry + ".payload.complexstrategyauctionmessage.execflag"] = canonical::text(canonical::character(section.template get<protocol::exec_flag>().value()), ' ', false); }
+        if constexpr (requires { section.template get<protocol::order_capacity>(); }) { values[entry + ".payload.complexstrategyauctionmessage.ordercapacity"] = canonical::text(canonical::character(section.template get<protocol::order_capacity>().value()), ' ', false); }
+        if constexpr (requires { section.template get<protocol::scope>(); }) { values[entry + ".payload.complexstrategyauctionmessage.scope"] = canonical::text(canonical::character(section.template get<protocol::scope>().value()), ' ', false); }
+        if constexpr (requires { section.template get<protocol::owner_id>(); }) { values[entry + ".payload.complexstrategyauctionmessage.ownerid"] = canonical::opened(std::string(section.template get<protocol::owner_id>().value()), ' ', true, canonical::text(std::string(section.template get<protocol::owner_id>().value()), ' ', false)); }
+        if constexpr (requires { section.template get<protocol::giveup>(); }) { values[entry + ".payload.complexstrategyauctionmessage.giveup"] = canonical::opened(std::string(section.template get<protocol::giveup>().value()), ' ', true, canonical::text(std::string(section.template get<protocol::giveup>().value()), ' ', false)); }
+        if constexpr (requires { section.template get<protocol::cmta>(); }) { values[entry + ".payload.complexstrategyauctionmessage.cmta"] = canonical::opened(std::string(section.template get<protocol::cmta>().value()), ' ', true, canonical::text(std::string(section.template get<protocol::cmta>().value()), ' ', false)); }
+        if constexpr (requires { section.template get<protocol::auction_event>(); }) { values[entry + ".payload.complexstrategyauctionmessage.auctionevent"] = canonical::text(canonical::character(section.template get<protocol::auction_event>().value()), ' ', false); }
+        if constexpr (requires { section.template get<protocol::auction_type>(); }) { values[entry + ".payload.complexstrategyauctionmessage.auctiontype"] = canonical::text(canonical::character(section.template get<protocol::auction_type>().value()), ' ', false); }
+        if constexpr (requires { section.template get<protocol::number_of_responses>(); }) { values[entry + ".payload.complexstrategyauctionmessage.numberofresponses"] = canonical::number(section.template get<protocol::number_of_responses>().value()); }
+    }
+
+    void operator()(const protocol::auction_response& read) {
+        const std::string auction_response_at = std::string{entry + ".payload.complexstrategyauctionmessage.auctionresponse"} + "[" + std::to_string(auction_response_index++) + "]";
+        if constexpr (requires { read.template get<protocol::response_price>(); }) { values[auction_response_at + ".responseprice"] = canonical::scaled(read.template get<protocol::response_price>().value(), -4); }
+        if constexpr (requires { read.template get<protocol::response_size>(); }) { values[auction_response_at + ".responsesize"] = canonical::number(read.template get<protocol::response_size>().value()); }
     }
 };
 

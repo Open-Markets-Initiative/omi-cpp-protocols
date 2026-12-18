@@ -413,6 +413,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::time>(); }) { checksum += (static_cast<std::uint32_t>(message.template get<protocol::time>().value()) != 0x0U ? bench::digest(message.template get<protocol::time>().value()) : std::uint64_t{0}); }
         if constexpr (requires { message.template get<protocol::ssr_state>(); }) { checksum += bench::digest(message.template get<protocol::ssr_state>().value()); }
         if constexpr (requires { message.template get<protocol::market_state>(); }) { checksum += bench::digest(message.template get<protocol::market_state>().value()); }
+        if constexpr (requires { message.template get<protocol::session_state>(); }) { checksum += bench::digest(message.template get<protocol::session_state>().value()); }
     }
 
     void operator()(const protocol::refresh_header_message&) {
@@ -439,6 +440,16 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::auction_status>(); }) { checksum += bench::digest(message.template get<protocol::auction_status>().value()); }
         if constexpr (requires { message.template get<protocol::freeze_status>(); }) { checksum += bench::digest(message.template get<protocol::freeze_status>().value()); }
         if constexpr (requires { message.template get<protocol::num_extensions>(); }) { checksum += bench::digest(message.template get<protocol::num_extensions>().value()); }
+    }
+
+    void operator()(const protocol::refresh_header_message_section_1& section) {
+        if constexpr (requires { section.template get<protocol::current_refresh_pkt>(); }) { checksum += bench::digest(section.template get<protocol::current_refresh_pkt>().value()); }
+        if constexpr (requires { section.template get<protocol::total_refresh_pkts>(); }) { checksum += bench::digest(section.template get<protocol::total_refresh_pkts>().value()); }
+    }
+
+    void operator()(const protocol::full_refresh_header& read) {
+        if constexpr (requires { read.template get<protocol::last_seq_num>(); }) { checksum += bench::digest(read.template get<protocol::last_seq_num>().value()); }
+        if constexpr (requires { read.template get<protocol::last_symbol_seq_num>(); }) { checksum += bench::digest(read.template get<protocol::last_symbol_seq_num>().value()); }
     }
 };
 

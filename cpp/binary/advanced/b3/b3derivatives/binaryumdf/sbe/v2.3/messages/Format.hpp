@@ -33,9 +33,14 @@
 #include "ExecutionStatistics56Message.hpp"
 #include "TradeBust57Message.hpp"
 #include "SnapshotFullRefreshOrdersMbO71Message.hpp"
-#include "../json/messages/security_definition_message_json.hpp"
-#include "../json/messages/news_5_message_json.hpp"
-#include "../json/messages/snapshot_full_refresh_orders_mb_o_71_message_json.hpp"
+#include "../structs/PacketHeader.hpp"
+#include "../structs/MessageHeader.hpp"
+#include "../structs/UnderlyingsGroups.hpp"
+#include "../structs/LegsGroups.hpp"
+#include "../structs/InstrAttribsGroups.hpp"
+#include "../structs/SnapshotFullRefreshOrdersMbO71MessageNoMDEntriesGroups.hpp"
+#include "../structs/MaturityMonthYear.hpp"
+#include "../structs/ContractSettlMonth.hpp"
 
 namespace b3::b3derivatives::binaryumdf::sbe::v2_3 {
 
@@ -217,7 +222,6 @@ inline std::ostream& operator<<(std::ostream& os, const security_definition_mess
        << ",min_cross_qty=" << (msg.fields.min_cross_qty.get().has_value() ? std::to_string(msg.fields.min_cross_qty.get().value()) : std::string_view("null"))
        << ",implied_market_indicator=\"" << (msg.fields.implied_market_indicator.get().has_value() ? sbe_binaryumdf::implied_market_indicator::to_string(msg.fields.implied_market_indicator.get().value()) : std::string_view("null")) << '"'
        << ",opt_payout_type=\"" << (msg.fields.opt_payout_type.get().has_value() ? sbe_binaryumdf::opt_payout_type::to_string(msg.fields.opt_payout_type.get().value()) : std::string_view("null")) << '"'
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -232,7 +236,6 @@ inline std::ostream& operator<<(std::ostream& os, const news_5_message& msg) {
        << ",news_id=" << (msg.fields.news_id.get().has_value() ? std::to_string(msg.fields.news_id.get().value()) : std::string_view("null"))
        << ",orig_time=" << (msg.fields.orig_time.get().has_value() ? std::to_string(msg.fields.orig_time.get().value()) : std::string_view("null"))
        << ",total_text_length=" << msg.fields.total_text_length.get().value()
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
@@ -522,7 +525,6 @@ inline std::ostream& operator<<(std::ostream& os, const trade_bust_57_message& m
 
 inline std::ostream& operator<<(std::ostream& os, const snapshot_full_refresh_orders_mb_o_71_message& msg) {
     os << "security_id=" << msg.fields.security_id.get().value()
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }

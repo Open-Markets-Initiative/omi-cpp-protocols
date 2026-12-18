@@ -76,7 +76,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".messagedata.shortsalepriceteststatusmessage.shortsalepriceteststatus"] = canonical::number(message->short_sale_price_test_status.get());
             values[entry + ".messagedata.shortsalepriceteststatusmessage.timestamp"] = canonical::number(message->timestamp.get());
             values[entry + ".messagedata.shortsalepriceteststatusmessage.symbol"] = canonical::text(std::string(message->symbol.get()), ' ', false);
-            values[entry + ".messagedata.shortsalepriceteststatusmessage.detail"] = canonical::text(canonical::character(message->detail.get()), {std::string_view(" ", 1)});
+            values[entry + ".messagedata.shortsalepriceteststatusmessage.detail"] = canonical::text(canonical::character(message->detail.get()));
         } else if (iterator.message_type == protocol::SecurityEventMessage::message_type) {
             values[entry + ".messagedata"] = "packet.messages.message.messagedata.securityeventmessage";
             [[maybe_unused]] const auto* message = protocol::SecurityEventMessage::parse(iterator.message);
@@ -138,7 +138,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".messagedata.auctioninformationmessage.indicativeclearingprice"] = canonical::scaled(message->indicative_clearing_price.integer(), -4);
             values[entry + ".messagedata.auctioninformationmessage.imbalanceshares"] = canonical::number(message->imbalance_shares.get());
             values[entry + ".messagedata.auctioninformationmessage.imbalanceside"] = canonical::text(canonical::character(message->imbalance_side.get()));
-            values[entry + ".messagedata.auctioninformationmessage.extensionnumber"] = canonical::text(canonical::character(message->extension_number.get()));
+            values[entry + ".messagedata.auctioninformationmessage.extensionnumber"] = canonical::number(message->extension_number.get());
             values[entry + ".messagedata.auctioninformationmessage.scheduledauctiontime"] = canonical::number(message->scheduled_auction_time.get());
             values[entry + ".messagedata.auctioninformationmessage.auctionbookclearingprice"] = canonical::scaled(message->auction_book_clearing_price.integer(), -4);
             values[entry + ".messagedata.auctioninformationmessage.collarreferenceprice"] = canonical::scaled(message->collar_reference_price.integer(), -4);

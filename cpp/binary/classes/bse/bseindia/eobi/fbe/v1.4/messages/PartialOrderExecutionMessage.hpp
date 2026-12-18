@@ -83,13 +83,13 @@ class PartialOrderExecutionMessage : public Message {
   private:
     Side side_{};
     std::array<std::byte, 7> pad_7_{};
-    Decimal price_{ 0, -6 };
+    Decimal price_{ 0, -8 };
     std::chrono::nanoseconds trd_reg_ts_time_priority_{};
     std::int64_t security_id_{};
     std::uint32_t trd_match_id_{};
     std::array<std::byte, 4> pad_4_{};
     std::int64_t last_qty_{};
-    Decimal last_px_{ 0, -6 };
+    Decimal last_px_{ 0, -8 };
 };
 
 } // namespace bse::bseindia::eobi::fbe::v1_4

@@ -68,7 +68,7 @@ struct Reader {
         checksum += bench::digest(message.fields.market_id.get().value());
         checksum += bench::digest(message.fields.system_id.get().value());
         checksum += bench::digest(message.fields.exchange_code.get().value());
-        checksum += bench::digest(message.fields.price_scale_code.get().value());
+        checksum += bench::digest(message.fields.symbol_price_scale_code.get().value());
         checksum += bench::digest(message.fields.security_type.get().value());
         checksum += bench::digest(message.fields.lot_size.get().value());
         checksum += bench::digest(message.fields.prev_close_price.get().value());

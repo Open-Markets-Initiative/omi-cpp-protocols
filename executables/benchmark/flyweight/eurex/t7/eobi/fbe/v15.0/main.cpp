@@ -53,6 +53,7 @@ struct Reader {
         checksum += index++;
         checksum += (message.security_id().has_value() ? bench::digest((*message.security_id())) : std::uint64_t{0});
         checksum += (message.transact_time().has_value() ? bench::digest((*message.transact_time())) : std::uint64_t{0});
+        checksum += bench::digest(message.security_desc());
         checksum += (message.security_sub_type().has_value() ? bench::digest((*message.security_sub_type())) : std::uint64_t{0});
         checksum += (message.product_complex().has_value() ? bench::digest((*message.product_complex())) : std::uint64_t{0});
         checksum += (message.implied_market_indicator().has_value() ? bench::digest((*message.implied_market_indicator())) : std::uint64_t{0});
@@ -66,6 +67,7 @@ struct Reader {
         checksum += index++;
         checksum += (message.security_id().has_value() ? bench::digest((*message.security_id())) : std::uint64_t{0});
         checksum += (message.transact_time().has_value() ? bench::digest((*message.transact_time())) : std::uint64_t{0});
+        checksum += bench::digest(message.security_desc());
         checksum += (message.security_type().has_value() ? bench::digest((*message.security_type())) : std::uint64_t{0});
         checksum += (message.put_or_call().has_value() ? bench::digest((*message.put_or_call())) : std::uint64_t{0});
         checksum += (message.exercise_style().has_value() ? bench::digest((*message.exercise_style())) : std::uint64_t{0});
@@ -81,6 +83,7 @@ struct Reader {
         checksum += index++;
         checksum += (message.security_id().has_value() ? bench::digest((*message.security_id())) : std::uint64_t{0});
         checksum += (message.transact_time().has_value() ? bench::digest((*message.transact_time())) : std::uint64_t{0});
+        checksum += bench::digest(message.security_desc());
         checksum += (message.security_type().has_value() ? bench::digest((*message.security_type())) : std::uint64_t{0});
         checksum += (message.quantity_scaling_factor().has_value() ? bench::digest((*message.quantity_scaling_factor())) : std::uint64_t{0});
         checksum += (message.related_instrument_grp_comp().related_security_id().has_value() ? bench::digest((*message.related_instrument_grp_comp().related_security_id())) : std::uint64_t{0});

@@ -3,6 +3,8 @@
 
 #include <ostream>
 #include <string_view>
+#include <optional>
+#include <utility>
 
 #include "StartOfEndOfDaySummaryMessage.hpp"
 #include "EndOfEndOfDaySummaryMessage.hpp"
@@ -36,11 +38,36 @@
 #include "TradingStatusMessage.hpp"
 #include "ShortTradeMessage.hpp"
 #include "TradeCancelErrorMessage.hpp"
-#include "../json/messages/approximate_adjusted_volume_market_center_message_json.hpp"
+#include "../structs/BlockHeader.hpp"
+#include "../structs/Message.hpp"
+#include "../structs/AdministrativeMessage.hpp"
+#include "../structs/SipBlockTimestamp.hpp"
+#include "../structs/Timestamp1.hpp"
+#include "../structs/PriorDayTradeDateAndTime.hpp"
+#include "../structs/Timestamp2.hpp"
 
 namespace siac::cts::output::cta::v1_91 {
 
 namespace cta_output = ::siac::cts::output::cta::v1_91;
+
+// A composite that may hold no value, as it is written: its parts between braces, or null
+template <typename T>
+struct held_composite {
+    std::optional<T> value;
+};
+
+template <typename T>
+inline held_composite<T> held(std::optional<T> value) {
+    return held_composite<T>{ std::move(value) };
+}
+
+template <typename T>
+inline std::ostream& operator<<(std::ostream& os, const held_composite<T>& held) {
+    if (!held.value.has_value()) {
+        return os << "null";
+    }
+    return os << '{' << *held.value << '}';
+}
 
 inline std::ostream& operator<<(std::ostream& os, const block_header& value) {
     os << "version=" << static_cast<unsigned>(value.version.get().value())
@@ -99,7 +126,7 @@ inline std::ostream& operator<<(std::ostream& os, const timestamp_2& value) {
 
 inline std::ostream& operator<<(std::ostream& os, const start_of_end_of_day_summary_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -109,7 +136,7 @@ inline std::ostream& operator<<(std::ostream& os, const start_of_end_of_day_summ
 
 inline std::ostream& operator<<(std::ostream& os, const end_of_end_of_day_summary_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -119,7 +146,7 @@ inline std::ostream& operator<<(std::ostream& os, const end_of_end_of_day_summar
 
 inline std::ostream& operator<<(std::ostream& os, const start_of_start_of_day_summary_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -129,7 +156,7 @@ inline std::ostream& operator<<(std::ostream& os, const start_of_start_of_day_su
 
 inline std::ostream& operator<<(std::ostream& os, const end_of_start_of_day_summary_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -139,7 +166,7 @@ inline std::ostream& operator<<(std::ostream& os, const end_of_start_of_day_summ
 
 inline std::ostream& operator<<(std::ostream& os, const administrative_unformatted_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -150,7 +177,7 @@ inline std::ostream& operator<<(std::ostream& os, const administrative_unformatt
 
 inline std::ostream& operator<<(std::ostream& os, const start_of_day_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -160,7 +187,7 @@ inline std::ostream& operator<<(std::ostream& os, const start_of_day_message& ms
 
 inline std::ostream& operator<<(std::ostream& os, const reset_block_sequence_number_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -170,7 +197,7 @@ inline std::ostream& operator<<(std::ostream& os, const reset_block_sequence_num
 
 inline std::ostream& operator<<(std::ostream& os, const start_of_test_cycle_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -180,7 +207,7 @@ inline std::ostream& operator<<(std::ostream& os, const start_of_test_cycle_mess
 
 inline std::ostream& operator<<(std::ostream& os, const end_of_test_cycle_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -190,7 +217,7 @@ inline std::ostream& operator<<(std::ostream& os, const end_of_test_cycle_messag
 
 inline std::ostream& operator<<(std::ostream& os, const disaster_recovery_data_center_activation_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -200,7 +227,7 @@ inline std::ostream& operator<<(std::ostream& os, const disaster_recovery_data_c
 
 inline std::ostream& operator<<(std::ostream& os, const line_integrity_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -210,7 +237,7 @@ inline std::ostream& operator<<(std::ostream& os, const line_integrity_message& 
 
 inline std::ostream& operator<<(std::ostream& os, const end_of_day_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -220,7 +247,7 @@ inline std::ostream& operator<<(std::ostream& os, const end_of_day_message& msg)
 
 inline std::ostream& operator<<(std::ostream& os, const index_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -232,7 +259,7 @@ inline std::ostream& operator<<(std::ostream& os, const index_message& msg) {
 
 inline std::ostream& operator<<(std::ostream& os, const bid_and_offer_index_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -245,7 +272,7 @@ inline std::ostream& operator<<(std::ostream& os, const bid_and_offer_index_mess
 
 inline std::ostream& operator<<(std::ostream& os, const market_wide_circuit_breaker_decline_level_status_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -258,7 +285,7 @@ inline std::ostream& operator<<(std::ostream& os, const market_wide_circuit_brea
 
 inline std::ostream& operator<<(std::ostream& os, const market_wide_circuit_breaker_status_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -269,19 +296,18 @@ inline std::ostream& operator<<(std::ostream& os, const market_wide_circuit_brea
 
 inline std::ostream& operator<<(std::ostream& os, const approximate_adjusted_volume_market_center_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
        << ",number_of_participants=" << static_cast<unsigned>(msg.fields.number_of_participants.get().value())
-       << ",tail=" << json::tail_to_json_string(msg)
        ;
     return os;
 }
 
 inline std::ostream& operator<<(std::ostream& os, const approximate_trades_and_total_dollar_value_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -293,7 +319,7 @@ inline std::ostream& operator<<(std::ostream& os, const approximate_trades_and_t
 
 inline std::ostream& operator<<(std::ostream& os, const crossing_session_summary_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -306,7 +332,7 @@ inline std::ostream& operator<<(std::ostream& os, const crossing_session_summary
 
 inline std::ostream& operator<<(std::ostream& os, const prior_day_trade_correction_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -322,7 +348,7 @@ inline std::ostream& operator<<(std::ostream& os, const prior_day_trade_correcti
        << ",corrected_trade.stop_stock_indicator=\"" << cta_output::stop_stock_indicator::to_string(msg.fields.corrected_trade.stop_stock_indicator.get().value()) << '"'
        << ",corrected_trade.trade_through_exempt_indicator=\"" << cta_output::trade_through_exempt_indicator::to_string(msg.fields.corrected_trade.trade_through_exempt_indicator.get().value()) << '"'
        << ",corrected_trade.short_sale_restriction_indicator=\"" << cta_output::short_sale_restriction_indicator::to_string(msg.fields.corrected_trade.short_sale_restriction_indicator.get().value()) << '"'
-       << ",corrected_trade.prior_day_trade_date_and_time=" << (msg.fields.corrected_trade.prior_day_trade_date_and_time.get().has_value() ? std::to_string(msg.fields.corrected_trade.prior_day_trade_date_and_time.get().value()) : std::string_view("null"))
+       << ",corrected_trade.prior_day_trade_date_and_time=" << cta_output::held(msg.fields.corrected_trade.prior_day_trade_date_and_time.get())
        << ",trade_reporting_facility_id=\"" << cta_output::trade_reporting_facility_id::to_string(msg.fields.trade_reporting_facility_id.get().value()) << '"'
        << ",original_trade.sale_conditions.category_1=\"" << msg.fields.original_trade.sale_conditions.category_1.get().value() << '"'
        << ",original_trade.sale_conditions.category_2=\"" << cta_output::category_2::to_string(msg.fields.original_trade.sale_conditions.category_2.get().value()) << '"'
@@ -334,14 +360,14 @@ inline std::ostream& operator<<(std::ostream& os, const prior_day_trade_correcti
        << ",original_trade.stop_stock_indicator=\"" << cta_output::stop_stock_indicator::to_string(msg.fields.original_trade.stop_stock_indicator.get().value()) << '"'
        << ",original_trade.trade_through_exempt_indicator=\"" << cta_output::trade_through_exempt_indicator::to_string(msg.fields.original_trade.trade_through_exempt_indicator.get().value()) << '"'
        << ",original_trade.short_sale_restriction_indicator=\"" << cta_output::short_sale_restriction_indicator::to_string(msg.fields.original_trade.short_sale_restriction_indicator.get().value()) << '"'
-       << ",original_trade.prior_day_trade_date_and_time=" << (msg.fields.original_trade.prior_day_trade_date_and_time.get().has_value() ? std::to_string(msg.fields.original_trade.prior_day_trade_date_and_time.get().value()) : std::string_view("null"))
+       << ",original_trade.prior_day_trade_date_and_time=" << cta_output::held(msg.fields.original_trade.prior_day_trade_date_and_time.get())
        ;
     return os;
 }
 
 inline std::ostream& operator<<(std::ostream& os, const prior_day_trade_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -358,14 +384,14 @@ inline std::ostream& operator<<(std::ostream& os, const prior_day_trade_message&
        << ",trade_through_exempt_indicator=\"" << cta_output::trade_through_exempt_indicator::to_string(msg.fields.trade_through_exempt_indicator.get().value()) << '"'
        << ",short_sale_restriction_indicator=\"" << cta_output::short_sale_restriction_indicator::to_string(msg.fields.short_sale_restriction_indicator.get().value()) << '"'
        << ",trade_reporting_facility_id=\"" << cta_output::trade_reporting_facility_id::to_string(msg.fields.trade_reporting_facility_id.get().value()) << '"'
-       << ",prior_day_trade_date_and_time=" << (msg.fields.prior_day_trade_date_and_time.get().has_value() ? std::to_string(msg.fields.prior_day_trade_date_and_time.get().value()) : std::string_view("null"))
+       << ",prior_day_trade_date_and_time=" << cta_output::held(msg.fields.prior_day_trade_date_and_time.get())
        ;
     return os;
 }
 
 inline std::ostream& operator<<(std::ostream& os, const prior_day_trade_cancel_error_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -382,7 +408,7 @@ inline std::ostream& operator<<(std::ostream& os, const prior_day_trade_cancel_e
        << ",trade_through_exempt_indicator=\"" << cta_output::trade_through_exempt_indicator::to_string(msg.fields.trade_through_exempt_indicator.get().value()) << '"'
        << ",short_sale_restriction_indicator=\"" << cta_output::short_sale_restriction_indicator::to_string(msg.fields.short_sale_restriction_indicator.get().value()) << '"'
        << ",trade_reporting_facility_id=\"" << cta_output::trade_reporting_facility_id::to_string(msg.fields.trade_reporting_facility_id.get().value()) << '"'
-       << ",prior_day_trade_date_and_time=" << (msg.fields.prior_day_trade_date_and_time.get().has_value() ? std::to_string(msg.fields.prior_day_trade_date_and_time.get().value()) : std::string_view("null"))
+       << ",prior_day_trade_date_and_time=" << cta_output::held(msg.fields.prior_day_trade_date_and_time.get())
        << ",cancel_error_action=\"" << cta_output::cancel_error_action::to_string(msg.fields.cancel_error_action.get().value()) << '"'
        ;
     return os;
@@ -390,7 +416,7 @@ inline std::ostream& operator<<(std::ostream& os, const prior_day_trade_cancel_e
 
 inline std::ostream& operator<<(std::ostream& os, const consolidated_start_of_day_summary_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -409,7 +435,7 @@ inline std::ostream& operator<<(std::ostream& os, const consolidated_start_of_da
 
 inline std::ostream& operator<<(std::ostream& os, const participant_start_of_day_summary_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -424,7 +450,7 @@ inline std::ostream& operator<<(std::ostream& os, const participant_start_of_day
 
 inline std::ostream& operator<<(std::ostream& os, const consolidated_end_of_day_summary_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -446,7 +472,7 @@ inline std::ostream& operator<<(std::ostream& os, const consolidated_end_of_day_
 
 inline std::ostream& operator<<(std::ostream& os, const participant_end_of_day_summary_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -466,7 +492,7 @@ inline std::ostream& operator<<(std::ostream& os, const participant_end_of_day_s
 
 inline std::ostream& operator<<(std::ostream& os, const auction_status_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -486,7 +512,7 @@ inline std::ostream& operator<<(std::ostream& os, const auction_status_message& 
 
 inline std::ostream& operator<<(std::ostream& os, const trade_correction_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -502,9 +528,9 @@ inline std::ostream& operator<<(std::ostream& os, const trade_correction_message
        << ",corrected_trade.stop_stock_indicator=\"" << cta_output::stop_stock_indicator::to_string(msg.fields.corrected_trade.stop_stock_indicator.get().value()) << '"'
        << ",corrected_trade.trade_through_exempt_indicator=\"" << cta_output::trade_through_exempt_indicator::to_string(msg.fields.corrected_trade.trade_through_exempt_indicator.get().value()) << '"'
        << ",corrected_trade.short_sale_restriction_indicator=\"" << cta_output::short_sale_restriction_indicator::to_string(msg.fields.corrected_trade.short_sale_restriction_indicator.get().value()) << '"'
-       << ",corrected_trade.prior_day_trade_date_and_time=" << (msg.fields.corrected_trade.prior_day_trade_date_and_time.get().has_value() ? std::to_string(msg.fields.corrected_trade.prior_day_trade_date_and_time.get().value()) : std::string_view("null"))
+       << ",corrected_trade.prior_day_trade_date_and_time=" << cta_output::held(msg.fields.corrected_trade.prior_day_trade_date_and_time.get())
        << ",trade_reporting_facility_id=\"" << cta_output::trade_reporting_facility_id::to_string(msg.fields.trade_reporting_facility_id.get().value()) << '"'
-       << ",timestamp_2=" << (msg.fields.timestamp_2.get().has_value() ? std::to_string(msg.fields.timestamp_2.get().value()) : std::string_view("null"))
+       << ",timestamp_2=" << cta_output::held(msg.fields.timestamp_2.get())
        << ",original_participant_reference_number=" << msg.fields.original_participant_reference_number.get().value()
        << ",original_trade.sale_conditions.category_1=\"" << msg.fields.original_trade.sale_conditions.category_1.get().value() << '"'
        << ",original_trade.sale_conditions.category_2=\"" << cta_output::category_2::to_string(msg.fields.original_trade.sale_conditions.category_2.get().value()) << '"'
@@ -516,7 +542,7 @@ inline std::ostream& operator<<(std::ostream& os, const trade_correction_message
        << ",original_trade.stop_stock_indicator=\"" << cta_output::stop_stock_indicator::to_string(msg.fields.original_trade.stop_stock_indicator.get().value()) << '"'
        << ",original_trade.trade_through_exempt_indicator=\"" << cta_output::trade_through_exempt_indicator::to_string(msg.fields.original_trade.trade_through_exempt_indicator.get().value()) << '"'
        << ",original_trade.short_sale_restriction_indicator=\"" << cta_output::short_sale_restriction_indicator::to_string(msg.fields.original_trade.short_sale_restriction_indicator.get().value()) << '"'
-       << ",original_trade.prior_day_trade_date_and_time=" << (msg.fields.original_trade.prior_day_trade_date_and_time.get().has_value() ? std::to_string(msg.fields.original_trade.prior_day_trade_date_and_time.get().value()) : std::string_view("null"))
+       << ",original_trade.prior_day_trade_date_and_time=" << cta_output::held(msg.fields.original_trade.prior_day_trade_date_and_time.get())
        << ",primary_listing_market_participant_id=\"" << cta_output::primary_listing_market_participant_id::to_string(msg.fields.primary_listing_market_participant_id.get().value()) << '"'
        << ",financial_status_indicator=\"" << cta_output::financial_status_indicator::to_string(msg.fields.financial_status_indicator.get().value()) << '"'
        << ",consolidated_data.previous_close_price_date=" << msg.fields.consolidated_data.previous_close_price_date.get().value()
@@ -539,7 +565,7 @@ inline std::ostream& operator<<(std::ostream& os, const trade_correction_message
 
 inline std::ostream& operator<<(std::ostream& os, const long_trade_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -555,7 +581,7 @@ inline std::ostream& operator<<(std::ostream& os, const long_trade_message& msg)
        << ",stop_stock_indicator=\"" << cta_output::stop_stock_indicator::to_string(msg.fields.stop_stock_indicator.get().value()) << '"'
        << ",trade_through_exempt_indicator=\"" << cta_output::trade_through_exempt_indicator::to_string(msg.fields.trade_through_exempt_indicator.get().value()) << '"'
        << ",trade_reporting_facility_id=\"" << cta_output::trade_reporting_facility_id::to_string(msg.fields.trade_reporting_facility_id.get().value()) << '"'
-       << ",timestamp_2=" << (msg.fields.timestamp_2.get().has_value() ? std::to_string(msg.fields.timestamp_2.get().value()) : std::string_view("null"))
+       << ",timestamp_2=" << cta_output::held(msg.fields.timestamp_2.get())
        << ",short_sale_restriction_indicator=\"" << cta_output::short_sale_restriction_indicator::to_string(msg.fields.short_sale_restriction_indicator.get().value()) << '"'
        << ",primary_listing_market_participant_id=\"" << cta_output::primary_listing_market_participant_id::to_string(msg.fields.primary_listing_market_participant_id.get().value()) << '"'
        << ",financial_status_indicator=\"" << cta_output::financial_status_indicator::to_string(msg.fields.financial_status_indicator.get().value()) << '"'
@@ -568,7 +594,7 @@ inline std::ostream& operator<<(std::ostream& os, const long_trade_message& msg)
 
 inline std::ostream& operator<<(std::ostream& os, const trading_status_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -591,7 +617,7 @@ inline std::ostream& operator<<(std::ostream& os, const trading_status_message& 
 
 inline std::ostream& operator<<(std::ostream& os, const short_trade_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -609,7 +635,7 @@ inline std::ostream& operator<<(std::ostream& os, const short_trade_message& msg
 
 inline std::ostream& operator<<(std::ostream& os, const trade_cancel_error_message& msg) {
     os << "participant_id=\"" << cta_output::participant_id::to_string(msg.fields.participant_id.get().value()) << '"'
-       << ",timestamp_1=" << (msg.fields.timestamp_1.get().has_value() ? std::to_string(msg.fields.timestamp_1.get().value()) : std::string_view("null"))
+       << ",timestamp_1=" << cta_output::held(msg.fields.timestamp_1.get())
        << ",message_id=" << static_cast<unsigned>(msg.fields.message_id.get().value())
        << ",transaction_id=" << msg.fields.transaction_id.get().value()
        << ",participant_reference_number=" << msg.fields.participant_reference_number.get().value()
@@ -626,7 +652,7 @@ inline std::ostream& operator<<(std::ostream& os, const trade_cancel_error_messa
        << ",trade_through_exempt_indicator=\"" << cta_output::trade_through_exempt_indicator::to_string(msg.fields.trade_through_exempt_indicator.get().value()) << '"'
        << ",trade_reporting_facility_id=\"" << cta_output::trade_reporting_facility_id::to_string(msg.fields.trade_reporting_facility_id.get().value()) << '"'
        << ",original_participant_reference_number=" << msg.fields.original_participant_reference_number.get().value()
-       << ",timestamp_2=" << (msg.fields.timestamp_2.get().has_value() ? std::to_string(msg.fields.timestamp_2.get().value()) : std::string_view("null"))
+       << ",timestamp_2=" << cta_output::held(msg.fields.timestamp_2.get())
        << ",cancel_error_action=\"" << cta_output::cancel_error_action::to_string(msg.fields.cancel_error_action.get().value()) << '"'
        << ",short_sale_restriction_indicator=\"" << cta_output::short_sale_restriction_indicator::to_string(msg.fields.short_sale_restriction_indicator.get().value()) << '"'
        << ",primary_listing_market_participant_id=\"" << cta_output::primary_listing_market_participant_id::to_string(msg.fields.primary_listing_market_participant_id.get().value()) << '"'

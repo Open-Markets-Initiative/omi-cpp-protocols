@@ -1,6 +1,7 @@
 // Nyse.NyseEquities.IntegratedFeed.Xdp.v2.3.a: types/AuctionTime.hpp
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 

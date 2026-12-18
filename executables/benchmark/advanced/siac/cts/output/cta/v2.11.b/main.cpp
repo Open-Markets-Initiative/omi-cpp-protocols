@@ -290,6 +290,10 @@ struct Reader {
         checksum += bench::digest(message.fields.corrected_stop_stock_indicator.get().value());
         checksum += bench::digest(message.fields.corrected_trade_through_exempt_indicator.get().value());
         checksum += bench::digest(message.fields.corrected_short_sale_restriction_indicator.get().value());
+        if (const auto corrected_prior_day_trade_date_and_time_held = message.fields.corrected_prior_day_trade_date_and_time.get()) {
+            checksum += bench::digest(corrected_prior_day_trade_date_and_time_held->seconds.get().value());
+            checksum += bench::digest(corrected_prior_day_trade_date_and_time_held->nanoseconds.get().value());
+        }
         checksum += bench::digest(message.fields.trade_reporting_facility_id.get().value());
         checksum += bench::digest(message.fields.original_sale_condition.get().value());
         checksum += bench::digest(message.fields.original_trade_price.get().value());
@@ -298,6 +302,10 @@ struct Reader {
         checksum += bench::digest(message.fields.original_stop_stock_indicator.get().value());
         checksum += bench::digest(message.fields.original_trade_through_exempt_indicator.get().value());
         checksum += bench::digest(message.fields.original_short_sale_restriction_indicator.get().value());
+        if (const auto original_prior_day_trade_date_and_time_held = message.fields.original_prior_day_trade_date_and_time.get()) {
+            checksum += bench::digest(original_prior_day_trade_date_and_time_held->seconds.get().value());
+            checksum += bench::digest(original_prior_day_trade_date_and_time_held->nanoseconds.get().value());
+        }
     }
 
     void on_message(const protocol::prior_day_trade_message& message, std::uint64_t, const protocol::block_header&) {
@@ -322,6 +330,10 @@ struct Reader {
         checksum += bench::digest(message.fields.trade_through_exempt_indicator.get().value());
         checksum += bench::digest(message.fields.short_sale_restriction_indicator.get().value());
         checksum += bench::digest(message.fields.trade_reporting_facility_id.get().value());
+        if (const auto prior_day_trade_date_and_time_held = message.fields.prior_day_trade_date_and_time.get()) {
+            checksum += bench::digest(prior_day_trade_date_and_time_held->seconds.get().value());
+            checksum += bench::digest(prior_day_trade_date_and_time_held->nanoseconds.get().value());
+        }
     }
 
     void on_message(const protocol::prior_day_trade_cancel_error_message& message, std::uint64_t, const protocol::block_header&) {
@@ -346,6 +358,10 @@ struct Reader {
         checksum += bench::digest(message.fields.trade_through_exempt_indicator.get().value());
         checksum += bench::digest(message.fields.short_sale_restriction_indicator.get().value());
         checksum += bench::digest(message.fields.trade_reporting_facility_id.get().value());
+        if (const auto prior_day_trade_date_and_time_held = message.fields.prior_day_trade_date_and_time.get()) {
+            checksum += bench::digest(prior_day_trade_date_and_time_held->seconds.get().value());
+            checksum += bench::digest(prior_day_trade_date_and_time_held->nanoseconds.get().value());
+        }
         checksum += bench::digest(message.fields.cancel_error_action.get().value());
     }
 
@@ -367,6 +383,10 @@ struct Reader {
         checksum += bench::digest(message.fields.corrected_stop_stock_indicator.get().value());
         checksum += bench::digest(message.fields.corrected_trade_through_exempt_indicator.get().value());
         checksum += bench::digest(message.fields.corrected_short_sale_restriction_indicator.get().value());
+        if (const auto corrected_prior_day_trade_date_and_time_held = message.fields.corrected_prior_day_trade_date_and_time.get()) {
+            checksum += bench::digest(corrected_prior_day_trade_date_and_time_held->seconds.get().value());
+            checksum += bench::digest(corrected_prior_day_trade_date_and_time_held->nanoseconds.get().value());
+        }
         checksum += bench::digest(message.fields.trade_reporting_facility_id.get().value());
         checksum += bench::digest(message.fields.original_sale_condition.get().value());
         checksum += bench::digest(message.fields.original_trade_price.get().value());
@@ -375,6 +395,10 @@ struct Reader {
         checksum += bench::digest(message.fields.original_stop_stock_indicator.get().value());
         checksum += bench::digest(message.fields.original_trade_through_exempt_indicator.get().value());
         checksum += bench::digest(message.fields.original_short_sale_restriction_indicator.get().value());
+        if (const auto original_prior_day_trade_date_and_time_held = message.fields.original_prior_day_trade_date_and_time.get()) {
+            checksum += bench::digest(original_prior_day_trade_date_and_time_held->seconds.get().value());
+            checksum += bench::digest(original_prior_day_trade_date_and_time_held->nanoseconds.get().value());
+        }
     }
 
     void on_message(const protocol::fractional_prior_day_trade_message& message, std::uint64_t, const protocol::block_header&) {
@@ -399,6 +423,10 @@ struct Reader {
         checksum += bench::digest(message.fields.trade_through_exempt_indicator.get().value());
         checksum += bench::digest(message.fields.short_sale_restriction_indicator.get().value());
         checksum += bench::digest(message.fields.trade_reporting_facility_id.get().value());
+        if (const auto prior_day_trade_date_and_time_held = message.fields.prior_day_trade_date_and_time.get()) {
+            checksum += bench::digest(prior_day_trade_date_and_time_held->seconds.get().value());
+            checksum += bench::digest(prior_day_trade_date_and_time_held->nanoseconds.get().value());
+        }
     }
 
     void on_message(const protocol::fractional_prior_day_trade_cancel_error_message& message, std::uint64_t, const protocol::block_header&) {
@@ -423,6 +451,10 @@ struct Reader {
         checksum += bench::digest(message.fields.trade_through_exempt_indicator.get().value());
         checksum += bench::digest(message.fields.short_sale_restriction_indicator.get().value());
         checksum += bench::digest(message.fields.trade_reporting_facility_id.get().value());
+        if (const auto prior_day_trade_date_and_time_held = message.fields.prior_day_trade_date_and_time.get()) {
+            checksum += bench::digest(prior_day_trade_date_and_time_held->seconds.get().value());
+            checksum += bench::digest(prior_day_trade_date_and_time_held->nanoseconds.get().value());
+        }
         checksum += bench::digest(message.fields.cancel_error_action.get().value());
     }
 
@@ -589,6 +621,10 @@ struct Reader {
         checksum += bench::digest(message.fields.corrected_trade_through_exempt_indicator.get().value());
         checksum += bench::digest(message.fields.corrected_short_sale_restriction_indicator.get().value());
         checksum += bench::digest(message.fields.trade_reporting_facility_id.get().value());
+        if (const auto timestamp_2_held = message.fields.timestamp_2.get()) {
+            checksum += bench::digest(timestamp_2_held->seconds.get().value());
+            checksum += bench::digest(timestamp_2_held->nanoseconds.get().value());
+        }
         checksum += bench::digest(message.fields.original_participant_reference_number.get().value());
         checksum += bench::digest(message.fields.original_sale_condition.get().value());
         checksum += bench::digest(message.fields.original_trade_price.get().value());
@@ -636,6 +672,10 @@ struct Reader {
         checksum += bench::digest(message.fields.stop_stock_indicator.get().value());
         checksum += bench::digest(message.fields.trade_through_exempt_indicator.get().value());
         checksum += bench::digest(message.fields.trade_reporting_facility_id.get().value());
+        if (const auto timestamp_2_held = message.fields.timestamp_2.get()) {
+            checksum += bench::digest(timestamp_2_held->seconds.get().value());
+            checksum += bench::digest(timestamp_2_held->nanoseconds.get().value());
+        }
         checksum += bench::digest(message.fields.short_sale_restriction_indicator.get().value());
         checksum += bench::digest(message.fields.primary_listing_market_participant_id.get().value());
         checksum += bench::digest(message.fields.financial_status_indicator.get().value());
@@ -685,6 +725,10 @@ struct Reader {
         checksum += bench::digest(message.fields.trade_through_exempt_indicator.get().value());
         checksum += bench::digest(message.fields.trade_reporting_facility_id.get().value());
         checksum += bench::digest(message.fields.original_participant_reference_number.get().value());
+        if (const auto timestamp_2_held = message.fields.timestamp_2.get()) {
+            checksum += bench::digest(timestamp_2_held->seconds.get().value());
+            checksum += bench::digest(timestamp_2_held->nanoseconds.get().value());
+        }
         checksum += bench::digest(message.fields.cancel_error_action.get().value());
         checksum += bench::digest(message.fields.short_sale_restriction_indicator.get().value());
         checksum += bench::digest(message.fields.primary_listing_market_participant_id.get().value());
@@ -724,6 +768,10 @@ struct Reader {
         checksum += bench::digest(message.fields.corrected_trade_through_exempt_indicator.get().value());
         checksum += bench::digest(message.fields.corrected_short_sale_restriction_indicator.get().value());
         checksum += bench::digest(message.fields.trade_reporting_facility_id.get().value());
+        if (const auto timestamp_2_held = message.fields.timestamp_2.get()) {
+            checksum += bench::digest(timestamp_2_held->seconds.get().value());
+            checksum += bench::digest(timestamp_2_held->nanoseconds.get().value());
+        }
         checksum += bench::digest(message.fields.original_participant_reference_number.get().value());
         checksum += bench::digest(message.fields.original_sale_condition.get().value());
         checksum += bench::digest(message.fields.original_trade_price.get().value());
@@ -771,6 +819,10 @@ struct Reader {
         checksum += bench::digest(message.fields.stop_stock_indicator.get().value());
         checksum += bench::digest(message.fields.trade_through_exempt_indicator.get().value());
         checksum += bench::digest(message.fields.trade_reporting_facility_id.get().value());
+        if (const auto timestamp_2_held = message.fields.timestamp_2.get()) {
+            checksum += bench::digest(timestamp_2_held->seconds.get().value());
+            checksum += bench::digest(timestamp_2_held->nanoseconds.get().value());
+        }
         checksum += bench::digest(message.fields.short_sale_restriction_indicator.get().value());
         checksum += bench::digest(message.fields.primary_listing_market_participant_id.get().value());
         checksum += bench::digest(message.fields.financial_status_indicator.get().value());
@@ -844,6 +896,10 @@ struct Reader {
         checksum += bench::digest(message.fields.trade_through_exempt_indicator.get().value());
         checksum += bench::digest(message.fields.trade_reporting_facility_id.get().value());
         checksum += bench::digest(message.fields.original_participant_reference_number.get().value());
+        if (const auto timestamp_2_held = message.fields.timestamp_2.get()) {
+            checksum += bench::digest(timestamp_2_held->seconds.get().value());
+            checksum += bench::digest(timestamp_2_held->nanoseconds.get().value());
+        }
         checksum += bench::digest(message.fields.cancel_error_action.get().value());
         checksum += bench::digest(message.fields.short_sale_restriction_indicator.get().value());
         checksum += bench::digest(message.fields.primary_listing_market_participant_id.get().value());

@@ -87,7 +87,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".udppayload.orderaddedwithoutattributesmessage.quantity"] = canonical::number(message->quantity.get());
             values[entry + ".udppayload.orderaddedwithoutattributesmessage.orderbookid"] = canonical::number(message->orderbook_id.get());
             values[entry + ".udppayload.orderaddedwithoutattributesmessage.group"] = canonical::text(std::string(message->group.get()), ' ', false);
-            values[entry + ".udppayload.orderaddedwithoutattributesmessage.price"] = canonical::scaled(message->price.integer(), -1);
+            values[entry + ".udppayload.orderaddedwithoutattributesmessage.price"] = (static_cast<std::uint32_t>(message->price.integer()) != 0x7FFFFFFFU ? canonical::scaled(message->price.integer(), -1) : canonical::absent());
         } else if (iterator.message_type == protocol::OrderAddedWithAttributesMessage::message_type) {
             values[entry + ".udppayload"] = "packet.messages.message.udppayload.orderaddedwithattributesmessage";
             [[maybe_unused]] const auto* message = protocol::OrderAddedWithAttributesMessage::parse(iterator.message);
@@ -97,7 +97,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".udppayload.orderaddedwithattributesmessage.quantity"] = canonical::number(message->quantity.get());
             values[entry + ".udppayload.orderaddedwithattributesmessage.orderbookid"] = canonical::number(message->orderbook_id.get());
             values[entry + ".udppayload.orderaddedwithattributesmessage.group"] = canonical::text(std::string(message->group.get()), ' ', false);
-            values[entry + ".udppayload.orderaddedwithattributesmessage.price"] = canonical::scaled(message->price.integer(), -1);
+            values[entry + ".udppayload.orderaddedwithattributesmessage.price"] = (static_cast<std::uint32_t>(message->price.integer()) != 0x7FFFFFFFU ? canonical::scaled(message->price.integer(), -1) : canonical::absent());
             values[entry + ".udppayload.orderaddedwithattributesmessage.attribution"] = canonical::text(std::string(message->attribution.get()), ' ', false);
             values[entry + ".udppayload.orderaddedwithattributesmessage.ordertype"] = canonical::text(canonical::character(message->order_type.get()), ' ', false);
         } else if (iterator.message_type == protocol::OrderExecutedMessage::message_type) {
@@ -119,7 +119,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".udppayload.orderreplacedmessage.originalordernumber"] = canonical::number(message->original_order_number.get());
             values[entry + ".udppayload.orderreplacedmessage.newordernumber"] = canonical::number(message->new_order_number.get());
             values[entry + ".udppayload.orderreplacedmessage.quantity"] = canonical::number(message->quantity.get());
-            values[entry + ".udppayload.orderreplacedmessage.price"] = canonical::scaled(message->price.integer(), -1);
+            values[entry + ".udppayload.orderreplacedmessage.price"] = (static_cast<std::uint32_t>(message->price.integer()) != 0x7FFFFFFFU ? canonical::scaled(message->price.integer(), -1) : canonical::absent());
         }
     }
 

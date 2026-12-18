@@ -368,7 +368,7 @@ struct Reader {
 
     void operator()(const protocol::retail_liquidity_indicator_message& message) {
         values[entry + ".messagedata"] = "packet.messages.message.messagedata.retailliquidityindicatormessage";
-        if constexpr (requires { message.template get<protocol::retail_liquidity_indicator>(); }) { values[entry + ".messagedata.retailliquidityindicatormessage.retailliquidityindicator"] = canonical::text(canonical::character(message.template get<protocol::retail_liquidity_indicator>().value()), {std::string_view(" ", 1)}); }
+        if constexpr (requires { message.template get<protocol::retail_liquidity_indicator>(); }) { values[entry + ".messagedata.retailliquidityindicatormessage.retailliquidityindicator"] = canonical::text(canonical::character(message.template get<protocol::retail_liquidity_indicator>().value())); }
         if constexpr (requires { message.template get<protocol::timestamp>(); }) { values[entry + ".messagedata.retailliquidityindicatormessage.timestamp"] = canonical::number(message.template get<protocol::timestamp>().value()); }
         if constexpr (requires { message.template get<protocol::symbol>(); }) { values[entry + ".messagedata.retailliquidityindicatormessage.symbol"] = canonical::text(std::string(message.template get<protocol::symbol>().value()), ' ', false); }
     }
@@ -385,7 +385,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::short_sale_price_test_status>(); }) { values[entry + ".messagedata.shortsalepriceteststatusmessage.shortsalepriceteststatus"] = canonical::number(message.template get<protocol::short_sale_price_test_status>().value()); }
         if constexpr (requires { message.template get<protocol::timestamp>(); }) { values[entry + ".messagedata.shortsalepriceteststatusmessage.timestamp"] = canonical::number(message.template get<protocol::timestamp>().value()); }
         if constexpr (requires { message.template get<protocol::symbol>(); }) { values[entry + ".messagedata.shortsalepriceteststatusmessage.symbol"] = canonical::text(std::string(message.template get<protocol::symbol>().value()), ' ', false); }
-        if constexpr (requires { message.template get<protocol::detail>(); }) { values[entry + ".messagedata.shortsalepriceteststatusmessage.detail"] = canonical::text(canonical::character(message.template get<protocol::detail>().value()), {std::string_view(" ", 1)}); }
+        if constexpr (requires { message.template get<protocol::detail>(); }) { values[entry + ".messagedata.shortsalepriceteststatusmessage.detail"] = canonical::text(canonical::character(message.template get<protocol::detail>().value())); }
     }
 
     void operator()(const protocol::security_event_message& message) {
@@ -459,7 +459,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::indicative_clearing_price>(); }) { values[entry + ".messagedata.auctioninformationmessage.indicativeclearingprice"] = canonical::scaled(message.template get<protocol::indicative_clearing_price>().value(), -4); }
         if constexpr (requires { message.template get<protocol::imbalance_shares>(); }) { values[entry + ".messagedata.auctioninformationmessage.imbalanceshares"] = canonical::number(message.template get<protocol::imbalance_shares>().value()); }
         if constexpr (requires { message.template get<protocol::imbalance_side>(); }) { values[entry + ".messagedata.auctioninformationmessage.imbalanceside"] = canonical::text(canonical::character(message.template get<protocol::imbalance_side>().value())); }
-        if constexpr (requires { message.template get<protocol::extension_number>(); }) { values[entry + ".messagedata.auctioninformationmessage.extensionnumber"] = canonical::text(canonical::character(message.template get<protocol::extension_number>().value())); }
+        if constexpr (requires { message.template get<protocol::extension_number>(); }) { values[entry + ".messagedata.auctioninformationmessage.extensionnumber"] = canonical::number(message.template get<protocol::extension_number>().value()); }
         if constexpr (requires { message.template get<protocol::scheduled_auction_time>(); }) { values[entry + ".messagedata.auctioninformationmessage.scheduledauctiontime"] = canonical::number(message.template get<protocol::scheduled_auction_time>().value()); }
         if constexpr (requires { message.template get<protocol::auction_book_clearing_price>(); }) { values[entry + ".messagedata.auctioninformationmessage.auctionbookclearingprice"] = canonical::scaled(message.template get<protocol::auction_book_clearing_price>().value(), -4); }
         if constexpr (requires { message.template get<protocol::collar_reference_price>(); }) { values[entry + ".messagedata.auctioninformationmessage.collarreferenceprice"] = canonical::scaled(message.template get<protocol::collar_reference_price>().value(), -4); }

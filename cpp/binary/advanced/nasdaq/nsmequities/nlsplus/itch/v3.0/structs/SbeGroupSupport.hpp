@@ -33,6 +33,8 @@ class sbe_group_iterator {
         index_ = 0;
     }
 
+    // The entries the group's header states (the whole group, however many have been read)
+    uint16_t count() const { return num_in_group_; }
     bool has_next() const { return index_ < num_in_group_; }
 
     const Entry& next() {

@@ -385,7 +385,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::quantity>(); }) { values[entry + ".payload.orderaddedwithoutattributesmessage.quantity"] = canonical::number(message.template get<protocol::quantity>().value()); }
         if constexpr (requires { message.template get<protocol::orderbook_id>(); }) { values[entry + ".payload.orderaddedwithoutattributesmessage.orderbookid"] = canonical::number(message.template get<protocol::orderbook_id>().value()); }
         if constexpr (requires { message.template get<protocol::group>(); }) { values[entry + ".payload.orderaddedwithoutattributesmessage.group"] = canonical::text(std::string(message.template get<protocol::group>().value()), ' ', false); }
-        if constexpr (requires { message.template get<protocol::price>(); }) { values[entry + ".payload.orderaddedwithoutattributesmessage.price"] = canonical::scaled(message.template get<protocol::price>().value(), -1); }
+        if constexpr (requires { message.template get<protocol::price>(); }) { values[entry + ".payload.orderaddedwithoutattributesmessage.price"] = (static_cast<std::uint32_t>(message.template get<protocol::price>().value()) != 0x7FFFFFFFU ? canonical::scaled(message.template get<protocol::price>().value(), -1) : canonical::absent()); }
     }
 
     void operator()(const protocol::order_added_with_attributes_message& message) {
@@ -396,7 +396,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::quantity>(); }) { values[entry + ".payload.orderaddedwithattributesmessage.quantity"] = canonical::number(message.template get<protocol::quantity>().value()); }
         if constexpr (requires { message.template get<protocol::orderbook_id>(); }) { values[entry + ".payload.orderaddedwithattributesmessage.orderbookid"] = canonical::number(message.template get<protocol::orderbook_id>().value()); }
         if constexpr (requires { message.template get<protocol::group>(); }) { values[entry + ".payload.orderaddedwithattributesmessage.group"] = canonical::text(std::string(message.template get<protocol::group>().value()), ' ', false); }
-        if constexpr (requires { message.template get<protocol::price>(); }) { values[entry + ".payload.orderaddedwithattributesmessage.price"] = canonical::scaled(message.template get<protocol::price>().value(), -1); }
+        if constexpr (requires { message.template get<protocol::price>(); }) { values[entry + ".payload.orderaddedwithattributesmessage.price"] = (static_cast<std::uint32_t>(message.template get<protocol::price>().value()) != 0x7FFFFFFFU ? canonical::scaled(message.template get<protocol::price>().value(), -1) : canonical::absent()); }
         if constexpr (requires { message.template get<protocol::attribution>(); }) { values[entry + ".payload.orderaddedwithattributesmessage.attribution"] = canonical::text(std::string(message.template get<protocol::attribution>().value()), ' ', false); }
         if constexpr (requires { message.template get<protocol::order_type>(); }) { values[entry + ".payload.orderaddedwithattributesmessage.ordertype"] = canonical::text(canonical::character(message.template get<protocol::order_type>().value()), ' ', false); }
     }
@@ -421,7 +421,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::original_order_number>(); }) { values[entry + ".payload.orderreplacedmessage.originalordernumber"] = canonical::number(message.template get<protocol::original_order_number>().value()); }
         if constexpr (requires { message.template get<protocol::new_order_number>(); }) { values[entry + ".payload.orderreplacedmessage.newordernumber"] = canonical::number(message.template get<protocol::new_order_number>().value()); }
         if constexpr (requires { message.template get<protocol::quantity>(); }) { values[entry + ".payload.orderreplacedmessage.quantity"] = canonical::number(message.template get<protocol::quantity>().value()); }
-        if constexpr (requires { message.template get<protocol::price>(); }) { values[entry + ".payload.orderreplacedmessage.price"] = canonical::scaled(message.template get<protocol::price>().value(), -1); }
+        if constexpr (requires { message.template get<protocol::price>(); }) { values[entry + ".payload.orderreplacedmessage.price"] = (static_cast<std::uint32_t>(message.template get<protocol::price>().value()) != 0x7FFFFFFFU ? canonical::scaled(message.template get<protocol::price>().value(), -1) : canonical::absent()); }
     }
 };
 

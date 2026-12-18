@@ -37,7 +37,7 @@ class AddComplexInstrument {
 
     std::optional<std::chrono::nanoseconds> transact_time() const { return wire::nullable_duration<std::chrono::nanoseconds>(wire::read_u64_le(at(8)), static_cast<std::uint64_t>(0xFFFFFFFFFFFFFFFFULL)); }
 
-    std::string_view security_desc() const { return view::text(at(16), 40, ' '); }
+    std::string_view security_desc() const { return view::text(at(16), 40, '\0'); }
 
     std::optional<std::int32_t> security_sub_type() const { return wire::nullable(wire::read_i32_le(at(56)), static_cast<std::int32_t>(0x80000000LL)); }
 

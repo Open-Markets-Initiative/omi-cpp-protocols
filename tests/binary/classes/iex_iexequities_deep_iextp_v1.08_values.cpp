@@ -70,7 +70,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".messagedata.tradingstatusmessage.reason"] = canonical::text(std::string((*message).reason()), ' ', false);
         } else if (const auto* message = dynamic_cast<const protocol::RetailLiquidityIndicatorMessage*>(each.message())) {
             values[entry + ".messagedata"] = "packet.messages.message.messagedata.retailliquidityindicatormessage";
-            values[entry + ".messagedata.retailliquidityindicatormessage.retailliquidityindicator"] = canonical::text(canonical::character((*message).retail_liquidity_indicator()), {std::string_view(" ", 1)});
+            values[entry + ".messagedata.retailliquidityindicatormessage.retailliquidityindicator"] = canonical::text(canonical::character((*message).retail_liquidity_indicator()));
             values[entry + ".messagedata.retailliquidityindicatormessage.timestamp"] = canonical::number((*message).timestamp());
             values[entry + ".messagedata.retailliquidityindicatormessage.symbol"] = canonical::text(std::string((*message).symbol()), ' ', false);
         } else if (const auto* message = dynamic_cast<const protocol::OperationalHaltStatusMessage*>(each.message())) {
@@ -83,7 +83,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".messagedata.shortsalepriceteststatusmessage.shortsalepriceteststatus"] = canonical::number((*message).short_sale_price_test_status());
             values[entry + ".messagedata.shortsalepriceteststatusmessage.timestamp"] = canonical::number((*message).timestamp());
             values[entry + ".messagedata.shortsalepriceteststatusmessage.symbol"] = canonical::text(std::string((*message).symbol()), ' ', false);
-            values[entry + ".messagedata.shortsalepriceteststatusmessage.detail"] = canonical::text(canonical::character((*message).detail()), {std::string_view(" ", 1)});
+            values[entry + ".messagedata.shortsalepriceteststatusmessage.detail"] = canonical::text(canonical::character((*message).detail()));
         } else if (const auto* message = dynamic_cast<const protocol::SecurityEventMessage*>(each.message())) {
             values[entry + ".messagedata"] = "packet.messages.message.messagedata.securityeventmessage";
             values[entry + ".messagedata.securityeventmessage.securityevent"] = canonical::text(canonical::character((*message).security_event()));
@@ -143,7 +143,7 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".messagedata.auctioninformationmessage.indicativeclearingprice"] = canonical::scaled((*message).indicative_clearing_price().mantissa(), (*message).indicative_clearing_price().exponent());
             values[entry + ".messagedata.auctioninformationmessage.imbalanceshares"] = canonical::number((*message).imbalance_shares());
             values[entry + ".messagedata.auctioninformationmessage.imbalanceside"] = canonical::text(canonical::character((*message).imbalance_side()));
-            values[entry + ".messagedata.auctioninformationmessage.extensionnumber"] = canonical::text(canonical::character((*message).extension_number()));
+            values[entry + ".messagedata.auctioninformationmessage.extensionnumber"] = canonical::number((*message).extension_number());
             values[entry + ".messagedata.auctioninformationmessage.scheduledauctiontime"] = canonical::number((*message).scheduled_auction_time());
             values[entry + ".messagedata.auctioninformationmessage.auctionbookclearingprice"] = canonical::scaled((*message).auction_book_clearing_price().mantissa(), (*message).auction_book_clearing_price().exponent());
             values[entry + ".messagedata.auctioninformationmessage.collarreferenceprice"] = canonical::scaled((*message).collar_reference_price().mantissa(), (*message).collar_reference_price().exponent());

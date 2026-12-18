@@ -7,6 +7,8 @@
 #include "QuoteUpdateMessage.hpp"
 #include "TradeReportMessage.hpp"
 #include "TradeBreakMessage.hpp"
+#include "../structs/IextpHeader.hpp"
+#include "../structs/MessageHeader.hpp"
 
 namespace iex::iexequities::tops::iextp::v1_56 {
 

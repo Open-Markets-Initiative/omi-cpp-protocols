@@ -12,10 +12,11 @@
 #include "../common/View.hpp"
 #include "../enums/MarketId.hpp"
 #include "../enums/ExchangeCode.hpp"
-#include "../enums/PriceScaleCode.hpp"
+#include "../enums/SymbolPriceScaleCode.hpp"
 #include "../enums/SecurityType.hpp"
 #include "../enums/PriceResolution.hpp"
 #include "../enums/RoundLot.hpp"
+#include "../common/Decimal.hpp"
 #include "../enums/LateCloseEligible.hpp"
 #include "../enums/EthEligible.hpp"
 
@@ -49,13 +50,13 @@ class SymbolIndexMappingMessage {
 
     ExchangeCode exchange_code() const { return static_cast<ExchangeCode>(wire::read_char(at(19))); }
 
-    PriceScaleCode price_scale_code() const { return static_cast<PriceScaleCode>(wire::read_u8(at(20))); }
+    SymbolPriceScaleCode symbol_price_scale_code() const { return static_cast<SymbolPriceScaleCode>(wire::read_u8(at(20))); }
 
     SecurityType security_type() const { return static_cast<SecurityType>(wire::read_char(at(21))); }
 
     std::uint16_t lot_size() const { return wire::read_u16_le(at(22)); }
 
-    std::uint32_t prev_close_price() const { return wire::read_u32_le(at(24)); }
+    std::int32_t prev_close_price() const { return wire::read_i32_le(at(24)); }
 
     std::uint32_t prev_close_volume() const { return wire::read_u32_le(at(28)); }
 
@@ -63,7 +64,7 @@ class SymbolIndexMappingMessage {
 
     RoundLot round_lot() const { return static_cast<RoundLot>(wire::read_char(at(33))); }
 
-    std::uint16_t mpv() const { return wire::read_u16_le(at(34)); }
+    Decimal mpv() const { return Decimal(static_cast<std::int64_t>(wire::read_u16_le(at(34))), -4); }
 
     std::uint16_t unit_of_trade() const { return wire::read_u16_le(at(36)); }
 
@@ -85,8 +86,8 @@ class SymbolIndexMappingMessage {
         out << static_cast<int>(system_id());
         out << ", exchange_code=";
         out << exchange_code();
-        out << ", price_scale_code=";
-        out << price_scale_code();
+        out << ", symbol_price_scale_code=";
+        out << symbol_price_scale_code();
         out << ", security_type=";
         out << security_type();
         out << ", lot_size=";

@@ -75,7 +75,7 @@ canonical::Listing read(const std::byte* data, std::size_t length) {
                 values[entry + ".serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.price"] = canonical::scaled(message_2->price.integer(), -1);
                 values[entry + ".serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.timeinforce"] = canonical::number(message_2->time_in_force.get());
                 values[entry + ".serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.firmid"] = canonical::number(message_2->firm_id.get());
-                values[entry + ".serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.display"] = canonical::text(canonical::character(message_2->display.get()), ' ', false, {std::string_view(" ", 1), std::string_view("", 0)});
+                values[entry + ".serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.display"] = canonical::text(canonical::character(message_2->display.get()), ' ', false);
                 values[entry + ".serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.capacity"] = canonical::text(canonical::character(message_2->capacity.get()), ' ', false);
                 values[entry + ".serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.ordernumber"] = canonical::number(message_2->order_number.get());
                 values[entry + ".serverpayload.sequenceddatapacket.sequencedmessage.orderacceptedmessage.minimumquantity"] = canonical::number(message_2->minimum_quantity.get());
@@ -93,7 +93,7 @@ canonical::Listing read(const std::byte* data, std::size_t length) {
                 values[entry + ".serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.group"] = canonical::text(std::string(message_2->group.get()), ' ', false);
                 values[entry + ".serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.price"] = canonical::scaled(message_2->price.integer(), -1);
                 values[entry + ".serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.timeinforce"] = canonical::number(message_2->time_in_force.get());
-                values[entry + ".serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.display"] = canonical::text(canonical::character(message_2->display.get()), ' ', false, {std::string_view(" ", 1), std::string_view("", 0)});
+                values[entry + ".serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.display"] = canonical::text(canonical::character(message_2->display.get()), ' ', false);
                 values[entry + ".serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.ordernumber"] = canonical::number(message_2->order_number.get());
                 values[entry + ".serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.minimumquantity"] = canonical::number(message_2->minimum_quantity.get());
                 values[entry + ".serverpayload.sequenceddatapacket.sequencedmessage.orderreplacedmessage.orderstate"] = canonical::text(canonical::character(message_2->order_state.get()), ' ', false);

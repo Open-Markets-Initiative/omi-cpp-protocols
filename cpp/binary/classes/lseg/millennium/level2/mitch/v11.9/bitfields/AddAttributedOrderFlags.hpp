@@ -16,10 +16,6 @@ class AddAttributedOrderFlags {
     AddAttributedOrderFlags() = default;
     explicit AddAttributedOrderFlags(std::uint8_t raw);
 
-    // Unused 4: Unused
-    std::uint8_t unused_4() const;
-    void set_unused_4(std::uint8_t value);
-
     // Named Market Order: Named Market Order
     bool named_market_order() const;
     void set_named_market_order(bool value);
@@ -27,10 +23,6 @@ class AddAttributedOrderFlags {
     // Firm Quote: Firm Quote
     bool firm_quote() const;
     void set_firm_quote(bool value);
-
-    // Unused 2: Unused
-    std::uint8_t unused_2() const;
-    void set_unused_2(std::uint8_t value);
 
     // The whole bitfield as its wire integer
     std::uint8_t raw() const;

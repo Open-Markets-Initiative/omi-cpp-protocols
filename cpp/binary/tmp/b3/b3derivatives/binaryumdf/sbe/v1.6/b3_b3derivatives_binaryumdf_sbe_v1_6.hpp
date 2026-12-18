@@ -1768,6 +1768,13 @@ struct reserved_16 {
     static constexpr int shift = 15;
 };
 
+// Reserved 7: 1 reserved bit
+struct reserved_7 {
+    using type = bool;
+    static constexpr std::uint64_t mask = 0x40ULL;
+    static constexpr int shift = 6;
+};
+
 // Rpt Seq: rptSeq
 struct rpt_seq {
     using type = std::uint32_t;
@@ -2570,13 +2577,6 @@ struct underlying_symbol {
 
   protected:
     std::array<char, 20> value_;
-};
-
-// Unused
-struct unused {
-    using type = bool;
-    static constexpr std::uint64_t mask = 0x40ULL;
-    static constexpr int shift = 6;
 };
 
 // Unused Bits 1 To 8: 8 unused bits

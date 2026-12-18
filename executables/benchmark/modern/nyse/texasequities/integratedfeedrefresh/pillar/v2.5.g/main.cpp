@@ -81,6 +81,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += (static_cast<std::uint32_t>(message->time.get()) != 0x0U ? bench::digest(message->time.get()) : std::uint64_t{0});
             checksum += bench::digest(message->ssr_state.get());
             checksum += bench::digest(message->market_state.get());
+            checksum += bench::digest(message->session_state.get());
         } else if (iterator.message_type == protocol::RefreshHeaderMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::RefreshHeaderMessage::parse(iterator.message);
             checksum += bench::digest(message->current_refresh_pkt.get());
@@ -119,6 +120,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->price.get());
             checksum += bench::digest(message->volume.get());
             checksum += bench::digest(message->side.get());
+            checksum += bench::digest(message->firm_id.get());
         }
     }
 

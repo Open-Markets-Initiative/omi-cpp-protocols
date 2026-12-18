@@ -67,7 +67,7 @@ canonical::Listing read(const std::byte* data, std::size_t length) {
                 values[entry + ".clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.price"] = canonical::scaled(message_2->price.integer(), -1);
                 values[entry + ".clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.timeinforce"] = canonical::number(message_2->time_in_force.get());
                 values[entry + ".clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.firmid"] = canonical::number(message_2->firm_id.get());
-                values[entry + ".clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.display"] = canonical::text(canonical::character(message_2->display.get()), ' ', false, {std::string_view(" ", 1), std::string_view("", 0)});
+                values[entry + ".clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.display"] = canonical::text(canonical::character(message_2->display.get()), ' ', false);
                 values[entry + ".clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.capacity"] = canonical::text(canonical::character(message_2->capacity.get()), ' ', false);
                 values[entry + ".clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.minimumquantity"] = canonical::number(message_2->minimum_quantity.get());
                 values[entry + ".clientpayload.unsequenceddatapacket.unsequencedmessage.enterordermessage.orderclassification"] = canonical::text(canonical::character(message_2->order_classification.get()), ' ', false);
@@ -80,7 +80,7 @@ canonical::Listing read(const std::byte* data, std::size_t length) {
                 values[entry + ".clientpayload.unsequenceddatapacket.unsequencedmessage.replaceordermessage.quantity"] = canonical::number(message_2->quantity.get());
                 values[entry + ".clientpayload.unsequenceddatapacket.unsequencedmessage.replaceordermessage.price"] = canonical::scaled(message_2->price.integer(), -1);
                 values[entry + ".clientpayload.unsequenceddatapacket.unsequencedmessage.replaceordermessage.timeinforce"] = canonical::number(message_2->time_in_force.get());
-                values[entry + ".clientpayload.unsequenceddatapacket.unsequencedmessage.replaceordermessage.display"] = canonical::text(canonical::character(message_2->display.get()), ' ', false, {std::string_view(" ", 1), std::string_view("", 0)});
+                values[entry + ".clientpayload.unsequenceddatapacket.unsequencedmessage.replaceordermessage.display"] = canonical::text(canonical::character(message_2->display.get()), ' ', false);
                 values[entry + ".clientpayload.unsequenceddatapacket.unsequencedmessage.replaceordermessage.minimumquantity"] = canonical::number(message_2->minimum_quantity.get());
             } else if (message->unsequenced_message_type.get() == protocol::CancelOrderMessage::message_type) {
                 values[entry + ".clientpayload.unsequenceddatapacket.unsequencedmessage"] = "clientpacket.clientsoupbintcppacket.clientpayload.unsequenceddatapacket.unsequencedmessage.cancelordermessage";

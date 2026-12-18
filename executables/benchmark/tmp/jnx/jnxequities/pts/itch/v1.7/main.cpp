@@ -642,7 +642,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::quantity>(); }) { checksum += bench::digest(message.template get<protocol::quantity>().value()); }
         if constexpr (requires { message.template get<protocol::orderbook_id>(); }) { checksum += bench::digest(message.template get<protocol::orderbook_id>().value()); }
         if constexpr (requires { message.template get<protocol::group>(); }) { checksum += bench::digest(message.template get<protocol::group>().value()); }
-        if constexpr (requires { message.template get<protocol::price>(); }) { checksum += bench::digest(message.template get<protocol::price>().value()); }
+        if constexpr (requires { message.template get<protocol::price>(); }) { checksum += (static_cast<std::uint32_t>(message.template get<protocol::price>().value()) != 0x7FFFFFFFU ? bench::digest(message.template get<protocol::price>().value()) : std::uint64_t{0}); }
     }
 
     void operator()(const protocol::order_added_with_attributes_message& message) {
@@ -652,7 +652,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::quantity>(); }) { checksum += bench::digest(message.template get<protocol::quantity>().value()); }
         if constexpr (requires { message.template get<protocol::orderbook_id>(); }) { checksum += bench::digest(message.template get<protocol::orderbook_id>().value()); }
         if constexpr (requires { message.template get<protocol::group>(); }) { checksum += bench::digest(message.template get<protocol::group>().value()); }
-        if constexpr (requires { message.template get<protocol::price>(); }) { checksum += bench::digest(message.template get<protocol::price>().value()); }
+        if constexpr (requires { message.template get<protocol::price>(); }) { checksum += (static_cast<std::uint32_t>(message.template get<protocol::price>().value()) != 0x7FFFFFFFU ? bench::digest(message.template get<protocol::price>().value()) : std::uint64_t{0}); }
         if constexpr (requires { message.template get<protocol::attribution>(); }) { checksum += bench::digest(message.template get<protocol::attribution>().value()); }
         if constexpr (requires { message.template get<protocol::order_type>(); }) { checksum += bench::digest(message.template get<protocol::order_type>().value()); }
     }
@@ -674,7 +674,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::original_order_number>(); }) { checksum += bench::digest(message.template get<protocol::original_order_number>().value()); }
         if constexpr (requires { message.template get<protocol::new_order_number>(); }) { checksum += bench::digest(message.template get<protocol::new_order_number>().value()); }
         if constexpr (requires { message.template get<protocol::quantity>(); }) { checksum += bench::digest(message.template get<protocol::quantity>().value()); }
-        if constexpr (requires { message.template get<protocol::price>(); }) { checksum += bench::digest(message.template get<protocol::price>().value()); }
+        if constexpr (requires { message.template get<protocol::price>(); }) { checksum += (static_cast<std::uint32_t>(message.template get<protocol::price>().value()) != 0x7FFFFFFFU ? bench::digest(message.template get<protocol::price>().value()) : std::uint64_t{0}); }
     }
 };
 

@@ -5,9 +5,8 @@
 #include <cstddef>
 
 #include "Definitions.hpp"
-#include "../structs/EobiHeader.hpp"
+#include "../structs/MessageHeader.hpp"
 #include "../structs/PacketHeader.hpp"
-#include "../types/BodyLen.hpp"
 
 namespace bse::bseindia::eobi::fbe::v1_4 {
 
@@ -17,7 +16,7 @@ namespace bse::bseindia::eobi::fbe::v1_4 {
 template<typename Handler>
 void dispatch(Handler& handler, const std::byte* buffer, std::size_t length, std::uint64_t packet_receive_time, const packet_header& transport) {
     (void)length;
-    const auto* header = eobi_header::parse(buffer);
+    const auto* header = message_header::parse(buffer);
 
     switch (header->template_id.get().value()) {
         case template_id::enum_type::heartbeat_message:

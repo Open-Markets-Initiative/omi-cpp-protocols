@@ -30,10 +30,10 @@ std::size_t LppRangeMessage::decode(const std::byte* data, std::size_t length) {
     security_id_ = wire::read_i64_le(data + offset);
     offset += 8;
 
-    upper_exec_limit_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -6);
+    upper_exec_limit_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -8);
     offset += 8;
 
-    lower_exec_limit_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -6);
+    lower_exec_limit_ = Decimal(static_cast<std::int64_t>(wire::read_i64_le(data + offset)), -8);
     offset += 8;
 
     return offset;

@@ -4,6 +4,7 @@
 #include <chrono>
 #include <cstddef>
 #include <cstdint>
+#include <optional>
 #include <ostream>
 #include <span>
 #include <string_view>
@@ -46,7 +47,7 @@ class OrderAddedWithAttributesMessage {
 
     std::string_view group() const { return view::text(at(21), 4, ' '); }
 
-    Decimal price() const { return Decimal(static_cast<std::int64_t>(wire::read_u32_be(at(25))), -1); }
+    std::optional<Decimal> price() const { return wire::nullable_decimal(wire::read_u32_be(at(25)), static_cast<std::uint32_t>(2147483647ULL), -1); }
 
     std::string_view attribution() const { return view::text(at(29), 4, ' '); }
 
@@ -67,7 +68,7 @@ class OrderAddedWithAttributesMessage {
         out << ", group=";
         print::text(out, group());
         out << ", price=";
-        out << price();
+        print::optional(out, price());
         out << ", attribution=";
         print::text(out, attribution());
         out << ", order_type=";

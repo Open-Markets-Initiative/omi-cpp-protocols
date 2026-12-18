@@ -410,6 +410,8 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::symbol_long>(); }) { checksum += bench::digest(message.template get<protocol::symbol_long>().value()); }
         if constexpr (requires { message.template get<protocol::price>(); }) { checksum += bench::digest(message.template get<protocol::price>().value()); }
         if constexpr (requires { message.template get<protocol::add_flags>(); }) { checksum += bench::digest(message.template get<protocol::add_flags>().template get<protocol::display>()); }
+        if constexpr (requires { message.template get<protocol::participant_id>(); }) { checksum += bench::digest(message.template get<protocol::participant_id>().value()); }
+        if constexpr (requires { message.template get<protocol::customer_indicator>(); }) { checksum += bench::digest(message.template get<protocol::customer_indicator>().value()); }
     }
 
     void operator()(const protocol::order_executed_message& message) {

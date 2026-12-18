@@ -84,6 +84,7 @@ struct Reader {
         checksum += bench::digest(message.fields.feed_symbol.get().value());
         checksum += bench::digest(message.fields.osi_symbol.get().value());
         checksum += bench::digest(message.fields.symbol_condition.get().value());
+        checksum += bench::digest(message.fields.underlying.get().value());
     }
 
     void on_message(const protocol::add_order_long_message& message, std::uint64_t, const protocol::packet_header&) {
@@ -120,7 +121,9 @@ struct Reader {
         checksum += bench::digest(message.fields.quantity.get().value());
         checksum += bench::digest(message.fields.complex_instrument_id_8.get().value());
         checksum += bench::digest(message.fields.price.get().value());
+        checksum += bench::digest(message.fields.participant_id.get().value());
         checksum += bench::digest(message.fields.customer_indicator.get().value());
+        checksum += bench::digest(message.fields.client_id.get().value());
     }
 
     void on_message(const protocol::order_executed_message& message, std::uint64_t, const protocol::packet_header&) {
@@ -233,7 +236,9 @@ struct Reader {
         checksum += bench::digest(message.fields.price.get().value());
         checksum += bench::digest(message.fields.quantity.get().value());
         checksum += bench::digest(message.fields.customer_indicator.get().value());
+        checksum += bench::digest(message.fields.participant_id.get().value());
         checksum += bench::digest(message.fields.auction_end_offset.get().value());
+        checksum += bench::digest(message.fields.client_id.get().value());
     }
 
     void on_message(const protocol::auction_cancel_message& message, std::uint64_t, const protocol::packet_header&) {

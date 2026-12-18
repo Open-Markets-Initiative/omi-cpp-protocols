@@ -48,6 +48,7 @@ canonical::Listing read(const packet::Frame& frame) {
             [[maybe_unused]] const auto* message = protocol::AddComplexInstrument::parse(iterator.message);
             values[entry + ".payload.addcomplexinstrument.securityid"] = (static_cast<std::uint64_t>(message->security_id.get()) != 0x08000000000000000ULL ? canonical::number(message->security_id.get()) : canonical::absent());
             values[entry + ".payload.addcomplexinstrument.transacttime"] = (static_cast<std::uint64_t>(message->transact_time.get()) != 0x0FFFFFFFFFFFFFFFFULL ? canonical::number(message->transact_time.get()) : canonical::absent());
+            values[entry + ".payload.addcomplexinstrument.securitydesc"] = canonical::opened(std::string(message->security_desc.get()), '\0', true, canonical::text(std::string(message->security_desc.get()), '\0', false));
             values[entry + ".payload.addcomplexinstrument.securitysubtype"] = (static_cast<std::uint32_t>(message->security_sub_type.get()) != 0x080000000U ? canonical::number(message->security_sub_type.get()) : canonical::absent());
             values[entry + ".payload.addcomplexinstrument.productcomplex"] = (static_cast<std::uint8_t>(message->product_complex.get()) != 0x0FFU ? canonical::number(message->product_complex.get()) : canonical::absent());
             values[entry + ".payload.addcomplexinstrument.impliedmarketindicator"] = (static_cast<std::uint8_t>(message->implied_market_indicator.get()) != 0x0FFU ? canonical::number(message->implied_market_indicator.get()) : canonical::absent());
@@ -60,6 +61,7 @@ canonical::Listing read(const packet::Frame& frame) {
             [[maybe_unused]] const auto* message = protocol::AddFlexibleInstrument::parse(iterator.message);
             values[entry + ".payload.addflexibleinstrument.securityid"] = (static_cast<std::uint64_t>(message->security_id.get()) != 0x08000000000000000ULL ? canonical::number(message->security_id.get()) : canonical::absent());
             values[entry + ".payload.addflexibleinstrument.transacttime"] = (static_cast<std::uint64_t>(message->transact_time.get()) != 0x0FFFFFFFFFFFFFFFFULL ? canonical::number(message->transact_time.get()) : canonical::absent());
+            values[entry + ".payload.addflexibleinstrument.securitydesc"] = canonical::opened(std::string(message->security_desc.get()), '\0', true, canonical::text(std::string(message->security_desc.get()), '\0', false));
             values[entry + ".payload.addflexibleinstrument.securitytype"] = (static_cast<std::uint8_t>(message->security_type.get()) != 0x0FFU ? canonical::number(message->security_type.get()) : canonical::absent());
             values[entry + ".payload.addflexibleinstrument.putorcall"] = (static_cast<std::uint8_t>(message->put_or_call.get()) != 0x0FFU ? canonical::number(message->put_or_call.get()) : canonical::absent());
             values[entry + ".payload.addflexibleinstrument.exercisestyle"] = (static_cast<std::uint8_t>(message->exercise_style.get()) != 0x0FFU ? canonical::number(message->exercise_style.get()) : canonical::absent());
@@ -74,6 +76,7 @@ canonical::Listing read(const packet::Frame& frame) {
             [[maybe_unused]] const auto* message = protocol::AddScaledSimpleInstrument::parse(iterator.message);
             values[entry + ".payload.addscaledsimpleinstrument.securityid"] = (static_cast<std::uint64_t>(message->security_id.get()) != 0x08000000000000000ULL ? canonical::number(message->security_id.get()) : canonical::absent());
             values[entry + ".payload.addscaledsimpleinstrument.transacttime"] = (static_cast<std::uint64_t>(message->transact_time.get()) != 0x0FFFFFFFFFFFFFFFFULL ? canonical::number(message->transact_time.get()) : canonical::absent());
+            values[entry + ".payload.addscaledsimpleinstrument.securitydesc"] = canonical::opened(std::string(message->security_desc.get()), '\0', true, canonical::text(std::string(message->security_desc.get()), '\0', false));
             values[entry + ".payload.addscaledsimpleinstrument.securitytype"] = (static_cast<std::uint8_t>(message->security_type.get()) != 0x0FFU ? canonical::number(message->security_type.get()) : canonical::absent());
             values[entry + ".payload.addscaledsimpleinstrument.quantityscalingfactor"] = (static_cast<std::uint16_t>(message->quantity_scaling_factor.get()) != 0x0FFFFU ? canonical::number(message->quantity_scaling_factor.get()) : canonical::absent());
             values[entry + ".payload.addscaledsimpleinstrument.relatedinstrumentgrpcomp.relatedsecurityid"] = (static_cast<std::uint64_t>(message->related_instrument_grp_comp.related_security_id.get()) != 0x08000000000000000ULL ? canonical::number(message->related_instrument_grp_comp.related_security_id.get()) : canonical::absent());

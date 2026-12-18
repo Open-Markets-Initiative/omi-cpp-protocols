@@ -1217,7 +1217,7 @@ static_assert(sizeof(md_trade_entry_grp_comp) == md_trade_entry_grp_comp::size, 
 // Trade Reversal
 struct trade_reversal {
     static constexpr std::string_view name = "Trade Reversal";
-    static constexpr std::size_t size = 64;
+    static constexpr std::size_t size = 224;
     static constexpr bool is_message = true;
 
     // the types of its members, in wire order
@@ -1230,7 +1230,7 @@ struct trade_reversal {
         trd_reg_ts_execution_time,
         no_md_entries,
         pad7,
-        md_trade_entry_grp_comp>;
+        std::array<md_trade_entry_grp_comp, 11>>;
 
     // the member of the type asked for
     template <typename Field>
@@ -1245,7 +1245,7 @@ struct trade_reversal {
     EOBIFIELD(trd_reg_ts_execution_time);
     EOBIFIELD(no_md_entries);
     EOBIFIELD(pad7);
-    EOBIFIELD(md_trade_entry_grp_comp);
+    constexpr const std::array<md_trade_entry_grp_comp, 11>& ref(const std::array<md_trade_entry_grp_comp, 11>*) const noexcept { return md_trade_entry_grp_comp_; } std::array<md_trade_entry_grp_comp, 11> md_trade_entry_grp_comp_;
 };
 
 static_assert(sizeof(trade_reversal) == trade_reversal::size, "trade_reversal lies over its bytes exactly");
@@ -1641,7 +1641,7 @@ static_assert(sizeof(md_instrument_entry_grp_comp) == md_instrument_entry_grp_co
 // Instrument Summary
 struct instrument_summary {
     static constexpr std::string_view name = "Instrument Summary";
-    static constexpr std::size_t size = 48;
+    static constexpr std::size_t size = 208;
     static constexpr bool is_message = true;
 
     // the types of its members, in wire order
@@ -1655,7 +1655,7 @@ struct instrument_summary {
         fast_market_indicator,
         no_md_entries,
         pad2,
-        md_instrument_entry_grp_comp>;
+        std::array<md_instrument_entry_grp_comp, 11>>;
 
     // the member of the type asked for
     template <typename Field>
@@ -1671,7 +1671,7 @@ struct instrument_summary {
     EOBIFIELD(fast_market_indicator);
     EOBIFIELD(no_md_entries);
     EOBIFIELD(pad2);
-    EOBIFIELD(md_instrument_entry_grp_comp);
+    constexpr const std::array<md_instrument_entry_grp_comp, 11>& ref(const std::array<md_instrument_entry_grp_comp, 11>*) const noexcept { return md_instrument_entry_grp_comp_; } std::array<md_instrument_entry_grp_comp, 11> md_instrument_entry_grp_comp_;
 };
 
 static_assert(sizeof(instrument_summary) == instrument_summary::size, "instrument_summary lies over its bytes exactly");
@@ -1911,7 +1911,7 @@ static_assert(sizeof(instrmt_leg_grp_comp) == instrmt_leg_grp_comp::size, "instr
 // Add Complex Instrument
 struct add_complex_instrument {
     static constexpr std::string_view name = "Add Complex Instrument";
-    static constexpr std::size_t size = 48;
+    static constexpr std::size_t size = 504;
     static constexpr bool is_message = true;
 
     // the types of its members, in wire order
@@ -1923,7 +1923,7 @@ struct add_complex_instrument {
         implied_market_indicator,
         no_legs,
         pad1,
-        instrmt_leg_grp_comp>;
+        std::array<instrmt_leg_grp_comp, 20>>;
 
     // the member of the type asked for
     template <typename Field>
@@ -1937,7 +1937,7 @@ struct add_complex_instrument {
     EOBIFIELD(implied_market_indicator);
     EOBIFIELD(no_legs);
     EOBIFIELD(pad1);
-    EOBIFIELD(instrmt_leg_grp_comp);
+    constexpr const std::array<instrmt_leg_grp_comp, 20>& ref(const std::array<instrmt_leg_grp_comp, 20>*) const noexcept { return instrmt_leg_grp_comp_; } std::array<instrmt_leg_grp_comp, 20> instrmt_leg_grp_comp_;
 };
 
 static_assert(sizeof(add_complex_instrument) == add_complex_instrument::size, "add_complex_instrument lies over its bytes exactly");

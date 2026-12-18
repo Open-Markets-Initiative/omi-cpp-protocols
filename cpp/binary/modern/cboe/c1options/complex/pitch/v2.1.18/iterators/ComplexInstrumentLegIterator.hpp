@@ -8,6 +8,8 @@ namespace cboe::c1options::complex::pitch::v2_1_18 {
 struct ComplexInstrumentLegIterator {
 
     const std::byte* current = nullptr;
+    // where the bytes walked end, or null where the caller states none
+    const std::byte* end = nullptr;
 
     const ComplexInstrumentDefinitionExpandedMessage* complex_instrument_definition_expanded_message = nullptr;
 
@@ -15,10 +17,23 @@ struct ComplexInstrumentLegIterator {
     std::uint8_t entry_index = 0;
     const std::byte* entry = nullptr;
 
+    // initialize iterator over a packet's bytes
+    void initialize(const std::byte* data, std::size_t length) {
+        // a packet too short for the header holds no entries
+        if (length < sizeof(ComplexInstrumentDefinitionExpandedMessage)) {
+            reset();
+            return;
+        }
+
+        initialize(data);
+        end = data + length;
+    }
+
     // initialize iterator
     void initialize(const std::byte* data) {
 
         current = data;
+        end = nullptr;
 
         complex_instrument_definition_expanded_message = ComplexInstrumentDefinitionExpandedMessage::parse(current);
         current += sizeof(ComplexInstrumentDefinitionExpandedMessage);
@@ -32,6 +47,11 @@ struct ComplexInstrumentLegIterator {
     bool next() {
 
         if (entry_index >= leg_count) {
+            return false;
+        }
+
+        // a count the bytes cannot hold (a corrupt packet) ends the walk where they end
+        if (end != nullptr && current >= end) {
             return false;
         }
 
@@ -49,6 +69,7 @@ struct ComplexInstrumentLegIterator {
     // reset iterator
     void reset() {
         current = nullptr;
+        end = nullptr;
 
         complex_instrument_definition_expanded_message = nullptr;
 

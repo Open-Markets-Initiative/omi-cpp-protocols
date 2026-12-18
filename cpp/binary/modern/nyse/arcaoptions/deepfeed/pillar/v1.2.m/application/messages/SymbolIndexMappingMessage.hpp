@@ -7,7 +7,7 @@
 #include "../../types/MarketId.hpp"
 #include "../../types/SystemId.hpp"
 #include "../../types/ExchangeCode.hpp"
-#include "../../types/PriceScaleCode.hpp"
+#include "../../types/SymbolPriceScaleCode.hpp"
 #include "../../types/SecurityType.hpp"
 #include "../../types/LotSize.hpp"
 #include "../../types/PrevClosePrice.hpp"
@@ -33,7 +33,7 @@ struct SymbolIndexMappingMessage {
     MarketId market_id;
     SystemId system_id;
     ExchangeCode exchange_code;
-    PriceScaleCode price_scale_code;
+    SymbolPriceScaleCode symbol_price_scale_code;
     SecurityType security_type;
     LotSize lot_size;
     PrevClosePrice prev_close_price;
