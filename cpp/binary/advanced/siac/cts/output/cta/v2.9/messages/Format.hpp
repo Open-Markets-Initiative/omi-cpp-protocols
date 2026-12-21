@@ -409,7 +409,7 @@ inline std::ostream& operator<<(std::ostream& os, const consolidated_start_of_da
        << ",security_symbol=\"" << msg.fields.security_symbol.get_trimmed().value() << '"'
        << ",instrument_type=\"" << cta_output::instrument_type::to_string(msg.fields.instrument_type.get().value()) << '"'
        << ",summary_participant_id=\"" << msg.fields.summary_participant_id.get().value() << '"'
-       << ",previous_close_price_date=" << msg.fields.previous_close_price_date.get().value()
+       << ",previous_close_price_date=" << (msg.fields.previous_close_price_date.get().has_value() ? std::to_string(msg.fields.previous_close_price_date.get().value()) : std::string_view("null"))
        << ",previous_close_price=" << msg.fields.previous_close_price.get().value()
        << ",short_sale_restriction_indicator=\"" << cta_output::short_sale_restriction_indicator::to_string(msg.fields.short_sale_restriction_indicator.get().value()) << '"'
        << ",primary_listing_market_participant_id=\"" << cta_output::primary_listing_market_participant_id::to_string(msg.fields.primary_listing_market_participant_id.get().value()) << '"'
@@ -429,7 +429,7 @@ inline std::ostream& operator<<(std::ostream& os, const participant_start_of_day
        << ",security_symbol=\"" << msg.fields.security_symbol.get_trimmed().value() << '"'
        << ",instrument_type=\"" << cta_output::instrument_type::to_string(msg.fields.instrument_type.get().value()) << '"'
        << ",summary_participant_id=\"" << msg.fields.summary_participant_id.get().value() << '"'
-       << ",previous_close_price_date=" << msg.fields.previous_close_price_date.get().value()
+       << ",previous_close_price_date=" << (msg.fields.previous_close_price_date.get().has_value() ? std::to_string(msg.fields.previous_close_price_date.get().value()) : std::string_view("null"))
        << ",previous_close_price=" << msg.fields.previous_close_price.get().value()
        ;
     return os;
@@ -445,7 +445,7 @@ inline std::ostream& operator<<(std::ostream& os, const consolidated_end_of_day_
        << ",security_symbol=\"" << msg.fields.security_symbol.get_trimmed().value() << '"'
        << ",instrument_type=\"" << cta_output::instrument_type::to_string(msg.fields.instrument_type.get().value()) << '"'
        << ",last_participant_id=\"" << cta_output::last_participant_id::to_string(msg.fields.last_participant_id.get().value()) << '"'
-       << ",previous_close_price_date=" << msg.fields.previous_close_price_date.get().value()
+       << ",previous_close_price_date=" << (msg.fields.previous_close_price_date.get().has_value() ? std::to_string(msg.fields.previous_close_price_date.get().value()) : std::string_view("null"))
        << ",last_price=" << msg.fields.last_price.get().value()
        << ",high_price=" << msg.fields.high_price.get().value()
        << ",low_price=" << msg.fields.low_price.get().value()
@@ -468,7 +468,7 @@ inline std::ostream& operator<<(std::ostream& os, const participant_end_of_day_s
        << ",security_symbol=\"" << msg.fields.security_symbol.get_trimmed().value() << '"'
        << ",instrument_type=\"" << cta_output::instrument_type::to_string(msg.fields.instrument_type.get().value()) << '"'
        << ",initiating_participant_id=\"" << cta_output::initiating_participant_id::to_string(msg.fields.initiating_participant_id.get().value()) << '"'
-       << ",previous_close_price_date=" << msg.fields.previous_close_price_date.get().value()
+       << ",previous_close_price_date=" << (msg.fields.previous_close_price_date.get().has_value() ? std::to_string(msg.fields.previous_close_price_date.get().value()) : std::string_view("null"))
        << ",last_price=" << msg.fields.last_price.get().value()
        << ",high_price=" << msg.fields.high_price.get().value()
        << ",low_price=" << msg.fields.low_price.get().value()
@@ -536,14 +536,14 @@ inline std::ostream& operator<<(std::ostream& os, const trade_correction_message
        << ",original_trade.prior_day_trade_date_and_time=" << cta_output::held(msg.fields.original_trade.prior_day_trade_date_and_time.get())
        << ",primary_listing_market_participant_id=\"" << cta_output::primary_listing_market_participant_id::to_string(msg.fields.primary_listing_market_participant_id.get().value()) << '"'
        << ",financial_status_indicator=\"" << cta_output::financial_status_indicator::to_string(msg.fields.financial_status_indicator.get().value()) << '"'
-       << ",consolidated_data.previous_close_price_date=" << msg.fields.consolidated_data.previous_close_price_date.get().value()
+       << ",consolidated_data.previous_close_price_date=" << (msg.fields.consolidated_data.previous_close_price_date.get().has_value() ? std::to_string(msg.fields.consolidated_data.previous_close_price_date.get().value()) : std::string_view("null"))
        << ",consolidated_data.last_participant_id=\"" << cta_output::last_participant_id::to_string(msg.fields.consolidated_data.last_participant_id.get().value()) << '"'
        << ",consolidated_data.last_price=" << msg.fields.consolidated_data.last_price.get().value()
        << ",consolidated_data.high_price=" << msg.fields.consolidated_data.high_price.get().value()
        << ",consolidated_data.low_price=" << msg.fields.consolidated_data.low_price.get().value()
        << ",consolidated_data.total_volume_short=" << msg.fields.consolidated_data.total_volume_short.get().value()
        << ",consolidated_data.tick=\"" << cta_output::tick::to_string(msg.fields.consolidated_data.tick.get().value()) << '"'
-       << ",participant_data.previous_close_price_date=" << msg.fields.participant_data.previous_close_price_date.get().value()
+       << ",participant_data.previous_close_price_date=" << (msg.fields.participant_data.previous_close_price_date.get().has_value() ? std::to_string(msg.fields.participant_data.previous_close_price_date.get().value()) : std::string_view("null"))
        << ",participant_data.last_price=" << msg.fields.participant_data.last_price.get().value()
        << ",participant_data.high_price=" << msg.fields.participant_data.high_price.get().value()
        << ",participant_data.low_price=" << msg.fields.participant_data.low_price.get().value()
@@ -652,14 +652,14 @@ inline std::ostream& operator<<(std::ostream& os, const trade_cancel_error_messa
        << ",short_sale_restriction_indicator=\"" << cta_output::short_sale_restriction_indicator::to_string(msg.fields.short_sale_restriction_indicator.get().value()) << '"'
        << ",primary_listing_market_participant_id=\"" << cta_output::primary_listing_market_participant_id::to_string(msg.fields.primary_listing_market_participant_id.get().value()) << '"'
        << ",financial_status_indicator=\"" << cta_output::financial_status_indicator::to_string(msg.fields.financial_status_indicator.get().value()) << '"'
-       << ",consolidated_data.previous_close_price_date=" << msg.fields.consolidated_data.previous_close_price_date.get().value()
+       << ",consolidated_data.previous_close_price_date=" << (msg.fields.consolidated_data.previous_close_price_date.get().has_value() ? std::to_string(msg.fields.consolidated_data.previous_close_price_date.get().value()) : std::string_view("null"))
        << ",consolidated_data.last_participant_id=\"" << cta_output::last_participant_id::to_string(msg.fields.consolidated_data.last_participant_id.get().value()) << '"'
        << ",consolidated_data.last_price=" << msg.fields.consolidated_data.last_price.get().value()
        << ",consolidated_data.high_price=" << msg.fields.consolidated_data.high_price.get().value()
        << ",consolidated_data.low_price=" << msg.fields.consolidated_data.low_price.get().value()
        << ",consolidated_data.total_volume_short=" << msg.fields.consolidated_data.total_volume_short.get().value()
        << ",consolidated_data.tick=\"" << cta_output::tick::to_string(msg.fields.consolidated_data.tick.get().value()) << '"'
-       << ",participant_data.previous_close_price_date=" << msg.fields.participant_data.previous_close_price_date.get().value()
+       << ",participant_data.previous_close_price_date=" << (msg.fields.participant_data.previous_close_price_date.get().has_value() ? std::to_string(msg.fields.participant_data.previous_close_price_date.get().value()) : std::string_view("null"))
        << ",participant_data.last_price=" << msg.fields.participant_data.last_price.get().value()
        << ",participant_data.high_price=" << msg.fields.participant_data.high_price.get().value()
        << ",participant_data.low_price=" << msg.fields.participant_data.low_price.get().value()

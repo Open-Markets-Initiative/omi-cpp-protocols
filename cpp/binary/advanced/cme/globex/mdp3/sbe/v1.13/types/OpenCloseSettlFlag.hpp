@@ -19,7 +19,7 @@ struct open_close_settl_flag {
         daily_open_price = 0,
         indicative_opening_price = 5,
         intraday_vwap = 100,
-        repo_average_830_am = 101,
+        repo_average_8_30_am = 101,
         repo_average_10_am = 102,
         prev_session_repo_average_10_am = 103
     };
@@ -31,7 +31,7 @@ struct open_close_settl_flag {
         {"No Value", enum_type::no_value},
         {"Prev Session Repo Average 10 Am", enum_type::prev_session_repo_average_10_am},
         {"Repo Average 10 Am", enum_type::repo_average_10_am},
-        {"Repo Average 830 Am", enum_type::repo_average_830_am}
+        {"Repo Average 8 30 Am", enum_type::repo_average_8_30_am}
     }};
 
     static constexpr std::string_view to_string(enum_type value) {
@@ -40,7 +40,7 @@ struct open_close_settl_flag {
             case enum_type::daily_open_price: return "Daily Open Price";
             case enum_type::indicative_opening_price: return "Indicative Opening Price";
             case enum_type::intraday_vwap: return "Intraday Vwap";
-            case enum_type::repo_average_830_am: return "Repo Average 830 Am";
+            case enum_type::repo_average_8_30_am: return "Repo Average 8 30 Am";
             case enum_type::repo_average_10_am: return "Repo Average 10 Am";
             case enum_type::prev_session_repo_average_10_am: return "Prev Session Repo Average 10 Am";
             default: return "unknown";

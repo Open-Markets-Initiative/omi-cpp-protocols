@@ -30,34 +30,34 @@ struct Statistics {
     uint64_t sequence_reset_message = 0;
     uint64_t sequence_message = 0;
     uint64_t empty_book_message = 0;
-    uint64_t channel_reset_11_message = 0;
-    uint64_t security_status_3_message = 0;
-    uint64_t security_group_phase_10_message = 0;
+    uint64_t channel_reset_message = 0;
+    uint64_t security_status_message = 0;
+    uint64_t security_group_phase_message = 0;
     uint64_t deprecated_security_definition_message = 0;
     uint64_t security_definition_message = 0;
-    uint64_t news_5_message = 0;
-    uint64_t opening_price_15_message = 0;
-    uint64_t theoretical_opening_price_16_message = 0;
-    uint64_t closing_price_17_message = 0;
-    uint64_t auction_imbalance_19_message = 0;
-    uint64_t price_band_20_message = 0;
-    uint64_t quantity_band_21_message = 0;
-    uint64_t price_band_22_message = 0;
-    uint64_t high_price_24_message = 0;
-    uint64_t low_price_25_message = 0;
-    uint64_t last_trade_price_27_message = 0;
-    uint64_t settlement_price_28_message = 0;
-    uint64_t open_interest_29_message = 0;
-    uint64_t snapshot_full_refresh_header_30_message = 0;
-    uint64_t order_mb_o_50_message = 0;
-    uint64_t delete_order_mb_o_51_message = 0;
-    uint64_t mass_delete_orders_mb_o_52_message = 0;
-    uint64_t trade_53_message = 0;
-    uint64_t forward_trade_54_message = 0;
-    uint64_t execution_summary_55_message = 0;
-    uint64_t execution_statistics_56_message = 0;
-    uint64_t trade_bust_57_message = 0;
-    uint64_t snapshot_full_refresh_orders_mb_o_71_message = 0;
+    uint64_t news_message = 0;
+    uint64_t opening_price_message = 0;
+    uint64_t theoretical_opening_price_message = 0;
+    uint64_t closing_price_message = 0;
+    uint64_t auction_imbalance_message = 0;
+    uint64_t deprecated_price_band_message = 0;
+    uint64_t quantity_band_message = 0;
+    uint64_t price_band_message = 0;
+    uint64_t high_price_message = 0;
+    uint64_t low_price_message = 0;
+    uint64_t last_trade_price_message = 0;
+    uint64_t settlement_price_message = 0;
+    uint64_t open_interest_message = 0;
+    uint64_t snapshot_full_refresh_header_message = 0;
+    uint64_t order_mbo_message = 0;
+    uint64_t delete_order_mbo_message = 0;
+    uint64_t mass_delete_orders_mbo_message = 0;
+    uint64_t trade_message = 0;
+    uint64_t forward_trade_message = 0;
+    uint64_t execution_summary_message = 0;
+    uint64_t execution_statistics_message = 0;
+    uint64_t trade_bust_message = 0;
+    uint64_t snapshot_full_refresh_orders_mbo_message = 0;
 
     explicit Statistics(const statistics::Options& options, packet::Parser& parser)
      : parser{ parser }, options{ options } {}
@@ -87,62 +87,62 @@ struct Statistics {
         { ++sequence_message; ++matched_messages; ++total_messages; }
     void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::empty_book_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
         { ++empty_book_message; ++matched_messages; ++total_messages; }
-    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::channel_reset_11_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
-        { ++channel_reset_11_message; ++matched_messages; ++total_messages; }
-    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::security_status_3_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
-        { ++security_status_3_message; ++matched_messages; ++total_messages; }
-    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::security_group_phase_10_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
-        { ++security_group_phase_10_message; ++matched_messages; ++total_messages; }
+    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::channel_reset_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
+        { ++channel_reset_message; ++matched_messages; ++total_messages; }
+    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::security_status_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
+        { ++security_status_message; ++matched_messages; ++total_messages; }
+    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::security_group_phase_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
+        { ++security_group_phase_message; ++matched_messages; ++total_messages; }
     void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::deprecated_security_definition_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
         { ++deprecated_security_definition_message; ++matched_messages; ++total_messages; }
     void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::security_definition_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
         { ++security_definition_message; ++matched_messages; ++total_messages; }
-    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::news_5_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
-        { ++news_5_message; ++matched_messages; ++total_messages; }
-    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::opening_price_15_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
-        { ++opening_price_15_message; ++matched_messages; ++total_messages; }
-    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::theoretical_opening_price_16_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
-        { ++theoretical_opening_price_16_message; ++matched_messages; ++total_messages; }
-    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::closing_price_17_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
-        { ++closing_price_17_message; ++matched_messages; ++total_messages; }
-    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::auction_imbalance_19_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
-        { ++auction_imbalance_19_message; ++matched_messages; ++total_messages; }
-    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::price_band_20_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
-        { ++price_band_20_message; ++matched_messages; ++total_messages; }
-    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::quantity_band_21_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
-        { ++quantity_band_21_message; ++matched_messages; ++total_messages; }
-    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::price_band_22_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
-        { ++price_band_22_message; ++matched_messages; ++total_messages; }
-    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::high_price_24_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
-        { ++high_price_24_message; ++matched_messages; ++total_messages; }
-    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::low_price_25_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
-        { ++low_price_25_message; ++matched_messages; ++total_messages; }
-    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::last_trade_price_27_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
-        { ++last_trade_price_27_message; ++matched_messages; ++total_messages; }
-    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::settlement_price_28_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
-        { ++settlement_price_28_message; ++matched_messages; ++total_messages; }
-    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::open_interest_29_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
-        { ++open_interest_29_message; ++matched_messages; ++total_messages; }
-    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::snapshot_full_refresh_header_30_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
-        { ++snapshot_full_refresh_header_30_message; ++matched_messages; ++total_messages; }
-    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::order_mb_o_50_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
-        { ++order_mb_o_50_message; ++matched_messages; ++total_messages; }
-    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::delete_order_mb_o_51_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
-        { ++delete_order_mb_o_51_message; ++matched_messages; ++total_messages; }
-    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::mass_delete_orders_mb_o_52_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
-        { ++mass_delete_orders_mb_o_52_message; ++matched_messages; ++total_messages; }
-    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::trade_53_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
-        { ++trade_53_message; ++matched_messages; ++total_messages; }
-    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::forward_trade_54_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
-        { ++forward_trade_54_message; ++matched_messages; ++total_messages; }
-    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::execution_summary_55_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
-        { ++execution_summary_55_message; ++matched_messages; ++total_messages; }
-    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::execution_statistics_56_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
-        { ++execution_statistics_56_message; ++matched_messages; ++total_messages; }
-    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::trade_bust_57_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
-        { ++trade_bust_57_message; ++matched_messages; ++total_messages; }
-    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::snapshot_full_refresh_orders_mb_o_71_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
-        { ++snapshot_full_refresh_orders_mb_o_71_message; ++matched_messages; ++total_messages; }
+    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::news_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
+        { ++news_message; ++matched_messages; ++total_messages; }
+    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::opening_price_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
+        { ++opening_price_message; ++matched_messages; ++total_messages; }
+    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::theoretical_opening_price_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
+        { ++theoretical_opening_price_message; ++matched_messages; ++total_messages; }
+    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::closing_price_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
+        { ++closing_price_message; ++matched_messages; ++total_messages; }
+    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::auction_imbalance_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
+        { ++auction_imbalance_message; ++matched_messages; ++total_messages; }
+    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::deprecated_price_band_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
+        { ++deprecated_price_band_message; ++matched_messages; ++total_messages; }
+    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::quantity_band_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
+        { ++quantity_band_message; ++matched_messages; ++total_messages; }
+    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::price_band_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
+        { ++price_band_message; ++matched_messages; ++total_messages; }
+    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::high_price_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
+        { ++high_price_message; ++matched_messages; ++total_messages; }
+    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::low_price_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
+        { ++low_price_message; ++matched_messages; ++total_messages; }
+    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::last_trade_price_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
+        { ++last_trade_price_message; ++matched_messages; ++total_messages; }
+    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::settlement_price_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
+        { ++settlement_price_message; ++matched_messages; ++total_messages; }
+    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::open_interest_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
+        { ++open_interest_message; ++matched_messages; ++total_messages; }
+    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::snapshot_full_refresh_header_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
+        { ++snapshot_full_refresh_header_message; ++matched_messages; ++total_messages; }
+    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::order_mbo_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
+        { ++order_mbo_message; ++matched_messages; ++total_messages; }
+    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::delete_order_mbo_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
+        { ++delete_order_mbo_message; ++matched_messages; ++total_messages; }
+    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::mass_delete_orders_mbo_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
+        { ++mass_delete_orders_mbo_message; ++matched_messages; ++total_messages; }
+    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::trade_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
+        { ++trade_message; ++matched_messages; ++total_messages; }
+    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::forward_trade_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
+        { ++forward_trade_message; ++matched_messages; ++total_messages; }
+    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::execution_summary_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
+        { ++execution_summary_message; ++matched_messages; ++total_messages; }
+    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::execution_statistics_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
+        { ++execution_statistics_message; ++matched_messages; ++total_messages; }
+    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::trade_bust_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
+        { ++trade_bust_message; ++matched_messages; ++total_messages; }
+    void on_message(const b3::b3derivatives::binaryumdf::sbe::v1_8::snapshot_full_refresh_orders_mbo_message&, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
+        { ++snapshot_full_refresh_orders_mbo_message; ++matched_messages; ++total_messages; }
 
     // a code none of the messages answer to: counted, so what the walk found adds up
     void on_unknown(const std::byte*, std::size_t, std::uint64_t, const b3::b3derivatives::binaryumdf::sbe::v1_8::packet_header&)
@@ -162,37 +162,37 @@ struct Statistics {
         std::cout << std::endl;
         std::cout << "Message Counts:" << std::endl;
         std::cout << "--------------" << std::endl;
-        std::cout << "  SequenceResetMessage                   " << sequence_reset_message << std::endl;
-        std::cout << "  SequenceMessage                        " << sequence_message << std::endl;
-        std::cout << "  EmptyBookMessage                       " << empty_book_message << std::endl;
-        std::cout << "  ChannelReset11Message                  " << channel_reset_11_message << std::endl;
-        std::cout << "  SecurityStatus3Message                 " << security_status_3_message << std::endl;
-        std::cout << "  SecurityGroupPhase10Message            " << security_group_phase_10_message << std::endl;
-        std::cout << "  DeprecatedSecurityDefinitionMessage    " << deprecated_security_definition_message << std::endl;
-        std::cout << "  SecurityDefinitionMessage              " << security_definition_message << std::endl;
-        std::cout << "  News5Message                           " << news_5_message << std::endl;
-        std::cout << "  OpeningPrice15Message                  " << opening_price_15_message << std::endl;
-        std::cout << "  TheoreticalOpeningPrice16Message       " << theoretical_opening_price_16_message << std::endl;
-        std::cout << "  ClosingPrice17Message                  " << closing_price_17_message << std::endl;
-        std::cout << "  AuctionImbalance19Message              " << auction_imbalance_19_message << std::endl;
-        std::cout << "  PriceBand20Message                     " << price_band_20_message << std::endl;
-        std::cout << "  QuantityBand21Message                  " << quantity_band_21_message << std::endl;
-        std::cout << "  PriceBand22Message                     " << price_band_22_message << std::endl;
-        std::cout << "  HighPrice24Message                     " << high_price_24_message << std::endl;
-        std::cout << "  LowPrice25Message                      " << low_price_25_message << std::endl;
-        std::cout << "  LastTradePrice27Message                " << last_trade_price_27_message << std::endl;
-        std::cout << "  SettlementPrice28Message               " << settlement_price_28_message << std::endl;
-        std::cout << "  OpenInterest29Message                  " << open_interest_29_message << std::endl;
-        std::cout << "  SnapshotFullRefreshHeader30Message     " << snapshot_full_refresh_header_30_message << std::endl;
-        std::cout << "  OrderMbO50Message                      " << order_mb_o_50_message << std::endl;
-        std::cout << "  DeleteOrderMbO51Message                " << delete_order_mb_o_51_message << std::endl;
-        std::cout << "  MassDeleteOrdersMbO52Message           " << mass_delete_orders_mb_o_52_message << std::endl;
-        std::cout << "  Trade53Message                         " << trade_53_message << std::endl;
-        std::cout << "  ForwardTrade54Message                  " << forward_trade_54_message << std::endl;
-        std::cout << "  ExecutionSummary55Message              " << execution_summary_55_message << std::endl;
-        std::cout << "  ExecutionStatistics56Message           " << execution_statistics_56_message << std::endl;
-        std::cout << "  TradeBust57Message                     " << trade_bust_57_message << std::endl;
-        std::cout << "  SnapshotFullRefreshOrdersMbO71Message  " << snapshot_full_refresh_orders_mb_o_71_message << std::endl;
+        std::cout << "  SequenceResetMessage                 " << sequence_reset_message << std::endl;
+        std::cout << "  SequenceMessage                      " << sequence_message << std::endl;
+        std::cout << "  EmptyBookMessage                     " << empty_book_message << std::endl;
+        std::cout << "  ChannelResetMessage                  " << channel_reset_message << std::endl;
+        std::cout << "  SecurityStatusMessage                " << security_status_message << std::endl;
+        std::cout << "  SecurityGroupPhaseMessage            " << security_group_phase_message << std::endl;
+        std::cout << "  DeprecatedSecurityDefinitionMessage  " << deprecated_security_definition_message << std::endl;
+        std::cout << "  SecurityDefinitionMessage            " << security_definition_message << std::endl;
+        std::cout << "  NewsMessage                          " << news_message << std::endl;
+        std::cout << "  OpeningPriceMessage                  " << opening_price_message << std::endl;
+        std::cout << "  TheoreticalOpeningPriceMessage       " << theoretical_opening_price_message << std::endl;
+        std::cout << "  ClosingPriceMessage                  " << closing_price_message << std::endl;
+        std::cout << "  AuctionImbalanceMessage              " << auction_imbalance_message << std::endl;
+        std::cout << "  DeprecatedPriceBandMessage           " << deprecated_price_band_message << std::endl;
+        std::cout << "  QuantityBandMessage                  " << quantity_band_message << std::endl;
+        std::cout << "  PriceBandMessage                     " << price_band_message << std::endl;
+        std::cout << "  HighPriceMessage                     " << high_price_message << std::endl;
+        std::cout << "  LowPriceMessage                      " << low_price_message << std::endl;
+        std::cout << "  LastTradePriceMessage                " << last_trade_price_message << std::endl;
+        std::cout << "  SettlementPriceMessage               " << settlement_price_message << std::endl;
+        std::cout << "  OpenInterestMessage                  " << open_interest_message << std::endl;
+        std::cout << "  SnapshotFullRefreshHeaderMessage     " << snapshot_full_refresh_header_message << std::endl;
+        std::cout << "  OrderMboMessage                      " << order_mbo_message << std::endl;
+        std::cout << "  DeleteOrderMboMessage                " << delete_order_mbo_message << std::endl;
+        std::cout << "  MassDeleteOrdersMboMessage           " << mass_delete_orders_mbo_message << std::endl;
+        std::cout << "  TradeMessage                         " << trade_message << std::endl;
+        std::cout << "  ForwardTradeMessage                  " << forward_trade_message << std::endl;
+        std::cout << "  ExecutionSummaryMessage              " << execution_summary_message << std::endl;
+        std::cout << "  ExecutionStatisticsMessage           " << execution_statistics_message << std::endl;
+        std::cout << "  TradeBustMessage                     " << trade_bust_message << std::endl;
+        std::cout << "  SnapshotFullRefreshOrdersMboMessage  " << snapshot_full_refresh_orders_mbo_message << std::endl;
     }
 };
 }

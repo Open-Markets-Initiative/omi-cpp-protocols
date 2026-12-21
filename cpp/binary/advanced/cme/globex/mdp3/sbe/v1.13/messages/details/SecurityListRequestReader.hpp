@@ -10,29 +10,29 @@ namespace cme::mdp3::v13 {
 
 namespace sbe_mdp3 = ::cme::mdp3::v13;
 
-class security_list_request_security_groups_entry_reader {
+class security_list_request_requested_security_groups_entry_reader {
     const std::byte* pos_;
     const std::byte* end_;
     uint16_t block_length_;
 
 public:
-    security_list_request_security_groups_entry_reader(const std::byte* pos, const std::byte* end, uint16_t block_length)
+    security_list_request_requested_security_groups_entry_reader(const std::byte* pos, const std::byte* end, uint16_t block_length)
         : pos_(pos), end_(end), block_length_(block_length) {
     }
 
-    const security_list_request_security_groups_entry& entry() const {
-        return *reinterpret_cast<const security_list_request_security_groups_entry*>(pos_);
+    const security_list_request_requested_security_groups_entry& entry() const {
+        return *reinterpret_cast<const security_list_request_requested_security_groups_entry*>(pos_);
     }
 
     std::string_view security_group() const {
-        auto* entry = reinterpret_cast<const security_list_request_security_groups_entry*>(pos_);
+        auto* entry = reinterpret_cast<const security_list_request_requested_security_groups_entry*>(pos_);
         return entry->security_group.get().value();
     }
 
     const std::byte* end_position() const { return pos_ + block_length_; }
 };
 
-class security_list_request_security_groups_reader {
+class security_list_request_requested_security_groups_reader {
     const std::byte* pos_;
     const std::byte* end_;
     uint16_t block_length_;
@@ -40,7 +40,7 @@ class security_list_request_security_groups_reader {
     uint16_t index_;
 
 public:
-    security_list_request_security_groups_reader(const std::byte* data, const std::byte* end)
+    security_list_request_requested_security_groups_reader(const std::byte* data, const std::byte* end)
         : end_(end) {
         if (data + sizeof(sbe_mdp3::group_size) > end_)
             throw std::runtime_error("buffer overrun reading group header");
@@ -55,9 +55,9 @@ public:
 
     bool has_next() const { return index_ < count_; }
 
-    security_list_request_security_groups_entry_reader next() {
+    security_list_request_requested_security_groups_entry_reader next() {
         if (!has_next()) throw std::runtime_error("no more entries in group");
-        security_list_request_security_groups_entry_reader entry(pos_, end_, block_length_);
+        security_list_request_requested_security_groups_entry_reader entry(pos_, end_, block_length_);
         pos_ = entry.end_position();
         ++index_;
         return entry;
@@ -131,7 +131,7 @@ public:
 };
 
 
-inline security_list_request_security_groups_reader read_security(const security_list_request& msg) {
+inline security_list_request_requested_security_groups_reader read_requested_security(const security_list_request& msg) {
     return { msg.tail_begin(), msg.tail_end() };
 }
 

@@ -634,48 +634,48 @@ add_library(classes_b3_b3derivatives_binaryumdf_sbe_v1.6 STATIC
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/structs/MessageHeader.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/SequenceMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/bitfields/MatchEventIndicator.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/SecurityStatus3Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/SecurityGroupPhase10Message.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/SecurityStatusMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/SecurityGroupPhaseMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/structs/MaturityMonthYear.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/structs/ContractSettlMonth.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/structs/GroupSizeEncoding.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/groups/DeprecatedUnderlyingsGroup.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/structs/DeprecatedUnderlyingsGroups.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/groups/DeprecatedLegsGroup.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/structs/DeprecatedLegsGroups.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/groups/DeprecatedInstrAttribsGroup.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/structs/DeprecatedInstrAttribsGroups.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/groups/LegsGroup.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/structs/LegsGroups.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/groups/InstrAttribsGroup.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/structs/InstrAttribsGroups.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/structs/SecurityDesc.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/DeprecatedSecurityDefinitionMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/structs/Headline.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/structs/Text.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/structs/UrlLink.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/News5Message.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/NewsMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/EmptyBookMessage.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/ChannelReset11Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/OpeningPrice15Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/TheoreticalOpeningPrice16Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/ClosingPrice17Message.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/ChannelResetMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/OpeningPriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/TheoreticalOpeningPriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/ClosingPriceMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/bitfields/ImbalanceCondition.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/AuctionImbalance19Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/PriceBand20Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/QuantityBand21Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/HighPrice24Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/LowPrice25Message.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/AuctionImbalanceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/DeprecatedPriceBandMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/QuantityBandMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/HighPriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/LowPriceMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/bitfields/TradeCondition.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/LastTradePrice27Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/SnapshotFullRefreshHeader30Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/OrderMbO50Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/DeleteOrderMbO51Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/MassDeleteOrdersMbO52Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/Trade53Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/ForwardTrade54Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/ExecutionSummary55Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/ExecutionStatistics56Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/TradeBust57Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/groups/SnapshotFullRefreshOrdersMbO71MessageNoMDEntriesGroup.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/structs/SnapshotFullRefreshOrdersMbO71MessageNoMDEntriesGroups.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/SnapshotFullRefreshOrdersMbO71Message.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/LastTradePriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/SnapshotFullRefreshHeaderMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/OrderMboMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/DeleteOrderMboMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/MassDeleteOrdersMboMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/TradeMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/ForwardTradeMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/ExecutionSummaryMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/ExecutionStatisticsMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/TradeBustMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/groups/MdEntriesGroup.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/structs/MdEntriesGroups.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/SnapshotFullRefreshOrdersMboMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/messages/UnknownMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/Factory.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.6/Packet.cpp
@@ -769,55 +769,51 @@ add_library(classes_b3_b3derivatives_binaryumdf_sbe_v1.7 STATIC
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/SequenceMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/bitfields/MatchEventIndicator.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/EmptyBookMessage.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/ChannelReset11Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/SecurityStatus3Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/SecurityGroupPhase10Message.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/ChannelResetMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/SecurityStatusMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/SecurityGroupPhaseMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/structs/MaturityMonthYear.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/structs/ContractSettlMonth.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/structs/GroupSizeEncoding.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/groups/DeprecatedUnderlyingsGroup.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/structs/DeprecatedUnderlyingsGroups.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/groups/DeprecatedLegsGroup.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/structs/DeprecatedLegsGroups.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/groups/DeprecatedInstrAttribsGroup.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/structs/DeprecatedInstrAttribsGroups.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/structs/SecurityDesc.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/DeprecatedSecurityDefinitionMessage.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/groups/UnderlyingsGroup.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/structs/UnderlyingsGroups.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/groups/LegsGroup.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/structs/LegsGroups.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/groups/InstrAttribsGroup.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/structs/InstrAttribsGroups.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/structs/SecurityDesc.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/DeprecatedSecurityDefinitionMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/groups/UnderlyingsGroup.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/structs/UnderlyingsGroups.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/SecurityDefinitionMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/structs/Headline.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/structs/Text.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/structs/UrlLink.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/News5Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/OpeningPrice15Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/TheoreticalOpeningPrice16Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/ClosingPrice17Message.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/NewsMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/OpeningPriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/TheoreticalOpeningPriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/ClosingPriceMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/bitfields/ImbalanceCondition.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/AuctionImbalance19Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/PriceBand20Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/QuantityBand21Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/PriceBand22Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/HighPrice24Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/LowPrice25Message.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/AuctionImbalanceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/DeprecatedPriceBandMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/QuantityBandMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/PriceBandMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/HighPriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/LowPriceMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/bitfields/TradeCondition.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/LastTradePrice27Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/SnapshotFullRefreshHeader30Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/OrderMbO50Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/DeleteOrderMbO51Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/MassDeleteOrdersMbO52Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/Trade53Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/ForwardTrade54Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/ExecutionSummary55Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/ExecutionStatistics56Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/TradeBust57Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/groups/SnapshotFullRefreshOrdersMbO71MessageNoMDEntriesGroup.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/structs/SnapshotFullRefreshOrdersMbO71MessageNoMDEntriesGroups.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/SnapshotFullRefreshOrdersMbO71Message.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/LastTradePriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/SnapshotFullRefreshHeaderMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/OrderMboMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/DeleteOrderMboMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/MassDeleteOrdersMboMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/TradeMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/ForwardTradeMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/ExecutionSummaryMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/ExecutionStatisticsMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/TradeBustMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/groups/MdEntriesGroup.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/structs/MdEntriesGroups.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/SnapshotFullRefreshOrdersMboMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/messages/UnknownMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/Factory.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.7/Packet.cpp
@@ -913,57 +909,53 @@ add_library(classes_b3_b3derivatives_binaryumdf_sbe_v1.8 STATIC
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/SequenceMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/bitfields/MatchEventIndicator.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/EmptyBookMessage.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/ChannelReset11Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/SecurityStatus3Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/SecurityGroupPhase10Message.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/ChannelResetMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/SecurityStatusMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/SecurityGroupPhaseMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/structs/MaturityMonthYear.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/structs/ContractSettlMonth.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/structs/GroupSizeEncoding.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/groups/DeprecatedUnderlyingsGroup.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/structs/DeprecatedUnderlyingsGroups.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/groups/DeprecatedLegsGroup.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/structs/DeprecatedLegsGroups.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/groups/DeprecatedInstrAttribsGroup.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/structs/DeprecatedInstrAttribsGroups.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/structs/SecurityDesc.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/DeprecatedSecurityDefinitionMessage.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/groups/UnderlyingsGroup.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/structs/UnderlyingsGroups.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/groups/LegsGroup.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/structs/LegsGroups.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/groups/InstrAttribsGroup.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/structs/InstrAttribsGroups.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/structs/SecurityDesc.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/DeprecatedSecurityDefinitionMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/groups/UnderlyingsGroup.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/structs/UnderlyingsGroups.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/SecurityDefinitionMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/structs/Headline.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/structs/Text.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/structs/UrlLink.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/News5Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/OpeningPrice15Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/TheoreticalOpeningPrice16Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/ClosingPrice17Message.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/NewsMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/OpeningPriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/TheoreticalOpeningPriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/ClosingPriceMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/bitfields/ImbalanceCondition.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/AuctionImbalance19Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/PriceBand20Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/QuantityBand21Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/PriceBand22Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/HighPrice24Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/LowPrice25Message.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/AuctionImbalanceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/DeprecatedPriceBandMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/QuantityBandMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/PriceBandMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/HighPriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/LowPriceMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/bitfields/TradeCondition.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/LastTradePrice27Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/SettlementPrice28Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/OpenInterest29Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/SnapshotFullRefreshHeader30Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/OrderMbO50Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/DeleteOrderMbO51Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/MassDeleteOrdersMbO52Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/Trade53Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/ForwardTrade54Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/ExecutionSummary55Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/ExecutionStatistics56Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/TradeBust57Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/groups/SnapshotFullRefreshOrdersMbO71MessageNoMDEntriesGroup.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/structs/SnapshotFullRefreshOrdersMbO71MessageNoMDEntriesGroups.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/SnapshotFullRefreshOrdersMbO71Message.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/LastTradePriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/SettlementPriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/OpenInterestMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/SnapshotFullRefreshHeaderMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/OrderMboMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/DeleteOrderMboMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/MassDeleteOrdersMboMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/TradeMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/ForwardTradeMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/ExecutionSummaryMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/ExecutionStatisticsMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/TradeBustMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/groups/MdEntriesGroup.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/structs/MdEntriesGroups.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/SnapshotFullRefreshOrdersMboMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/messages/UnknownMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/Factory.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.8/Packet.cpp
@@ -1062,9 +1054,9 @@ add_library(classes_b3_b3derivatives_binaryumdf_sbe_v1.9 STATIC
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/SequenceMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/bitfields/MatchEventIndicator.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/EmptyBookMessage.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/ChannelReset11Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/SecurityStatus3Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/SecurityGroupPhase10Message.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/ChannelResetMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/SecurityStatusMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/SecurityGroupPhaseMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/structs/MaturityMonthYear.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/structs/ContractSettlMonth.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/structs/GroupSizeEncoding.cpp
@@ -1079,33 +1071,33 @@ add_library(classes_b3_b3derivatives_binaryumdf_sbe_v1.9 STATIC
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/structs/Headline.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/structs/Text.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/structs/UrlLink.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/News5Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/OpeningPrice15Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/TheoreticalOpeningPrice16Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/ClosingPrice17Message.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/NewsMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/OpeningPriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/TheoreticalOpeningPriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/ClosingPriceMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/bitfields/ImbalanceCondition.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/AuctionImbalance19Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/QuantityBand21Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/PriceBand22Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/HighPrice24Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/LowPrice25Message.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/AuctionImbalanceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/QuantityBandMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/PriceBandMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/HighPriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/LowPriceMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/bitfields/TradeCondition.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/LastTradePrice27Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/SettlementPrice28Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/OpenInterest29Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/SnapshotFullRefreshHeader30Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/OrderMbO50Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/DeleteOrderMbO51Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/MassDeleteOrdersMbO52Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/Trade53Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/ForwardTrade54Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/ExecutionSummary55Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/ExecutionStatistics56Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/TradeBust57Message.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/LastTradePriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/SettlementPriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/OpenInterestMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/SnapshotFullRefreshHeaderMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/OrderMboMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/DeleteOrderMboMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/MassDeleteOrdersMboMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/TradeMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/ForwardTradeMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/ExecutionSummaryMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/ExecutionStatisticsMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/TradeBustMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/bitfields/MatchEventIndicatorOptional.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/groups/SnapshotFullRefreshOrdersMbO71MessageNoMDEntriesGroup.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/structs/SnapshotFullRefreshOrdersMbO71MessageNoMDEntriesGroups.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/SnapshotFullRefreshOrdersMbO71Message.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/groups/MdEntriesGroup.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/structs/MdEntriesGroups.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/SnapshotFullRefreshOrdersMboMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/messages/UnknownMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/Factory.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v1.9/Packet.cpp
@@ -1205,9 +1197,9 @@ add_library(classes_b3_b3derivatives_binaryumdf_sbe_v2.1 STATIC
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/SequenceMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/bitfields/MatchEventIndicator.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/EmptyBookMessage.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/ChannelReset11Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/SecurityStatus3Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/SecurityGroupPhase10Message.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/ChannelResetMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/SecurityStatusMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/SecurityGroupPhaseMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/structs/MaturityMonthYear.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/structs/ContractSettlMonth.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/structs/GroupSizeEncoding.cpp
@@ -1222,32 +1214,32 @@ add_library(classes_b3_b3derivatives_binaryumdf_sbe_v2.1 STATIC
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/structs/Headline.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/structs/Text.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/structs/UrlLink.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/News5Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/OpeningPrice15Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/TheoreticalOpeningPrice16Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/ClosingPrice17Message.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/NewsMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/OpeningPriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/TheoreticalOpeningPriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/ClosingPriceMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/bitfields/ImbalanceCondition.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/AuctionImbalance19Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/QuantityBand21Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/PriceBand22Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/HighPrice24Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/LowPrice25Message.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/AuctionImbalanceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/QuantityBandMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/PriceBandMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/HighPriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/LowPriceMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/bitfields/TradeCondition.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/LastTradePrice27Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/SettlementPrice28Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/OpenInterest29Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/SnapshotFullRefreshHeader30Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/OrderMbO50Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/DeleteOrderMbO51Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/MassDeleteOrdersMbO52Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/Trade53Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/ForwardTrade54Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/ExecutionSummary55Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/ExecutionStatistics56Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/TradeBust57Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/groups/SnapshotFullRefreshOrdersMbO71MessageNoMDEntriesGroup.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/structs/SnapshotFullRefreshOrdersMbO71MessageNoMDEntriesGroups.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/SnapshotFullRefreshOrdersMbO71Message.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/LastTradePriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/SettlementPriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/OpenInterestMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/SnapshotFullRefreshHeaderMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/OrderMboMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/DeleteOrderMboMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/MassDeleteOrdersMboMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/TradeMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/ForwardTradeMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/ExecutionSummaryMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/ExecutionStatisticsMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/TradeBustMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/groups/MdEntriesGroup.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/structs/MdEntriesGroups.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/SnapshotFullRefreshOrdersMboMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/messages/UnknownMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/Factory.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.1/Packet.cpp
@@ -1348,9 +1340,9 @@ add_library(classes_b3_b3derivatives_binaryumdf_sbe_v2.2 STATIC
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/SequenceMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/bitfields/MatchEventIndicator.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/EmptyBookMessage.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/ChannelReset11Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/SecurityStatus3Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/SecurityGroupPhase10Message.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/ChannelResetMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/SecurityStatusMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/SecurityGroupPhaseMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/structs/MaturityMonthYear.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/structs/ContractSettlMonth.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/structs/GroupSizeEncoding.cpp
@@ -1365,32 +1357,32 @@ add_library(classes_b3_b3derivatives_binaryumdf_sbe_v2.2 STATIC
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/structs/Headline.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/structs/Text.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/structs/UrlLink.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/News5Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/OpeningPrice15Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/TheoreticalOpeningPrice16Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/ClosingPrice17Message.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/NewsMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/OpeningPriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/TheoreticalOpeningPriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/ClosingPriceMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/bitfields/ImbalanceCondition.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/AuctionImbalance19Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/QuantityBand21Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/PriceBand22Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/HighPrice24Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/LowPrice25Message.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/AuctionImbalanceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/QuantityBandMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/PriceBandMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/HighPriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/LowPriceMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/bitfields/TradeCondition.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/LastTradePrice27Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/SettlementPrice28Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/OpenInterest29Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/SnapshotFullRefreshHeader30Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/OrderMbO50Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/DeleteOrderMbO51Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/MassDeleteOrdersMbO52Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/Trade53Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/ForwardTrade54Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/ExecutionSummary55Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/ExecutionStatistics56Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/TradeBust57Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/groups/SnapshotFullRefreshOrdersMbO71MessageNoMDEntriesGroup.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/structs/SnapshotFullRefreshOrdersMbO71MessageNoMDEntriesGroups.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/SnapshotFullRefreshOrdersMbO71Message.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/LastTradePriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/SettlementPriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/OpenInterestMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/SnapshotFullRefreshHeaderMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/OrderMboMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/DeleteOrderMboMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/MassDeleteOrdersMboMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/TradeMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/ForwardTradeMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/ExecutionSummaryMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/ExecutionStatisticsMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/TradeBustMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/groups/MdEntriesGroup.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/structs/MdEntriesGroups.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/SnapshotFullRefreshOrdersMboMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/messages/UnknownMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/Factory.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.2/Packet.cpp
@@ -1493,9 +1485,9 @@ add_library(classes_b3_b3derivatives_binaryumdf_sbe_v2.3 STATIC
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/SequenceMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/bitfields/MatchEventIndicator.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/EmptyBookMessage.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/ChannelReset11Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/SecurityStatus3Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/SecurityGroupPhase10Message.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/ChannelResetMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/SecurityStatusMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/SecurityGroupPhaseMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/structs/MaturityMonthYear.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/structs/ContractSettlMonth.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/structs/GroupSizeEncoding.cpp
@@ -1510,32 +1502,32 @@ add_library(classes_b3_b3derivatives_binaryumdf_sbe_v2.3 STATIC
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/structs/Headline.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/structs/Text.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/structs/UrlLink.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/News5Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/OpeningPrice15Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/TheoreticalOpeningPrice16Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/ClosingPrice17Message.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/NewsMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/OpeningPriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/TheoreticalOpeningPriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/ClosingPriceMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/bitfields/ImbalanceCondition.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/AuctionImbalance19Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/QuantityBand21Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/PriceBand22Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/HighPrice24Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/LowPrice25Message.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/AuctionImbalanceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/QuantityBandMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/PriceBandMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/HighPriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/LowPriceMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/bitfields/TradeCondition.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/LastTradePrice27Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/SettlementPrice28Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/OpenInterest29Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/SnapshotFullRefreshHeader30Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/OrderMbO50Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/DeleteOrderMbO51Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/MassDeleteOrdersMbO52Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/Trade53Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/ForwardTrade54Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/ExecutionSummary55Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/ExecutionStatistics56Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/TradeBust57Message.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/groups/SnapshotFullRefreshOrdersMbO71MessageNoMDEntriesGroup.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/structs/SnapshotFullRefreshOrdersMbO71MessageNoMDEntriesGroups.cpp
-  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/SnapshotFullRefreshOrdersMbO71Message.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/LastTradePriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/SettlementPriceMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/OpenInterestMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/SnapshotFullRefreshHeaderMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/OrderMboMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/DeleteOrderMboMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/MassDeleteOrdersMboMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/TradeMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/ForwardTradeMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/ExecutionSummaryMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/ExecutionStatisticsMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/TradeBustMessage.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/groups/MdEntriesGroup.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/structs/MdEntriesGroups.cpp
+  cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/SnapshotFullRefreshOrdersMboMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/messages/UnknownMessage.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/Factory.cpp
   cpp/binary/classes/b3/b3derivatives/binaryumdf/sbe/v2.3/Packet.cpp
@@ -2884,10 +2876,10 @@ add_library(classes_cme_globex_mdp3_sbe_v1.8 STATIC
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.8/messages/NegotiationReject.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.8/messages/NegotiationResponse.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.8/messages/Terminate.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.8/groups/MarketDataRequestSecurityGroup.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.8/structs/MarketDataRequestSecurityGroups.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.8/groups/MarketDataRequestRelatedSymbolGroup.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.8/structs/MarketDataRequestRelatedSymbolGroups.cpp
+  cpp/binary/classes/cme/globex/mdp3/sbe/v1.8/groups/RequestedSecurityGroup.cpp
+  cpp/binary/classes/cme/globex/mdp3/sbe/v1.8/structs/RequestedSecurityGroups.cpp
+  cpp/binary/classes/cme/globex/mdp3/sbe/v1.8/groups/RelatedSymbolGroup.cpp
+  cpp/binary/classes/cme/globex/mdp3/sbe/v1.8/structs/RelatedSymbolGroups.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.8/messages/MarketDataRequest.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.8/groups/RequestAckSecurityGroup.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.8/structs/RequestAckSecurityGroups.cpp
@@ -2895,15 +2887,7 @@ add_library(classes_cme_globex_mdp3_sbe_v1.8 STATIC
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.8/structs/RequestAckRelatedSymbolGroups.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.8/messages/RequestAck.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.8/messages/RequestReject.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.8/groups/SecurityListRequestSecurityGroup.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.8/structs/SecurityListRequestSecurityGroups.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.8/groups/SecurityListRequestRelatedSymbolGroup.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.8/structs/SecurityListRequestRelatedSymbolGroups.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.8/messages/SecurityListRequest.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.8/groups/SecurityStatusRequestSecurityGroup.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.8/structs/SecurityStatusRequestSecurityGroups.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.8/groups/SecurityStatusRequestRelatedSymbolGroup.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.8/structs/SecurityStatusRequestRelatedSymbolGroups.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.8/messages/SecurityStatusRequest.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.8/messages/SubscriberHeartbeat.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.8/messages/MdpsessionmgmtMessage.cpp
@@ -3099,10 +3083,10 @@ add_library(classes_cme_globex_mdp3_sbe_v1.9 STATIC
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.9/messages/NegotiationReject.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.9/messages/NegotiationResponse.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.9/messages/Terminate.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.9/groups/MarketDataRequestSecurityGroup.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.9/structs/MarketDataRequestSecurityGroups.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.9/groups/MarketDataRequestRelatedSymbolGroup.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.9/structs/MarketDataRequestRelatedSymbolGroups.cpp
+  cpp/binary/classes/cme/globex/mdp3/sbe/v1.9/groups/RequestedSecurityGroup.cpp
+  cpp/binary/classes/cme/globex/mdp3/sbe/v1.9/structs/RequestedSecurityGroups.cpp
+  cpp/binary/classes/cme/globex/mdp3/sbe/v1.9/groups/RelatedSymbolGroup.cpp
+  cpp/binary/classes/cme/globex/mdp3/sbe/v1.9/structs/RelatedSymbolGroups.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.9/messages/MarketDataRequest.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.9/groups/RequestAckSecurityGroup.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.9/structs/RequestAckSecurityGroups.cpp
@@ -3110,15 +3094,7 @@ add_library(classes_cme_globex_mdp3_sbe_v1.9 STATIC
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.9/structs/RequestAckRelatedSymbolGroups.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.9/messages/RequestAck.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.9/messages/RequestReject.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.9/groups/SecurityListRequestSecurityGroup.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.9/structs/SecurityListRequestSecurityGroups.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.9/groups/SecurityListRequestRelatedSymbolGroup.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.9/structs/SecurityListRequestRelatedSymbolGroups.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.9/messages/SecurityListRequest.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.9/groups/SecurityStatusRequestSecurityGroup.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.9/structs/SecurityStatusRequestSecurityGroups.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.9/groups/SecurityStatusRequestRelatedSymbolGroup.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.9/structs/SecurityStatusRequestRelatedSymbolGroups.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.9/messages/SecurityStatusRequest.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.9/messages/SubscriberHeartbeat.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.9/messages/MdpsessionmgmtMessage.cpp
@@ -3325,13 +3301,9 @@ add_library(classes_cme_globex_mdp3_sbe_v1.13 STATIC
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/messages/MdInstrumentDefinitionFx.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/groups/IncrementalRefreshBookLongGroup.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/structs/IncrementalRefreshBookLongGroups.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/groups/IncrementalRefreshBookLongOrderIdGroup.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/structs/IncrementalRefreshBookLongOrderIdGroups.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/messages/MdIncrementalRefreshBookLongQty.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/groups/IncrementalRefreshTradeSummaryLongGroup.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/structs/IncrementalRefreshTradeSummaryLongGroups.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/groups/IncrementalRefreshTradeSummaryLongOrderIdGroup.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/structs/IncrementalRefreshTradeSummaryLongOrderIdGroups.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/messages/MdIncrementalRefreshTradeSummaryLongQty.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/groups/IncrementalRefreshVolumeLongGroup.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/structs/IncrementalRefreshVolumeLongGroups.cpp
@@ -3339,21 +3311,19 @@ add_library(classes_cme_globex_mdp3_sbe_v1.13 STATIC
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/groups/IncrementalRefreshSessionStatisticsLongGroup.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/structs/IncrementalRefreshSessionStatisticsLongGroups.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/messages/MdIncrementalRefreshSessionStatisticsLongQty.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/groups/SnapshotfullRefreshTcpLongGroup.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/structs/SnapshotfullRefreshTcpLongGroups.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/messages/SnapshotFullRefreshTcpLongQty.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/groups/SnapshotFullRefreshLongGroup.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/structs/SnapshotFullRefreshLongGroups.cpp
+  cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/messages/SnapshotFullRefreshTcpLongQty.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/messages/SnapshotFullRefreshLongQty.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/messages/MktdataMessage.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/messages/Negotiate.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/messages/NegotiationReject.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/messages/NegotiationResponse.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/messages/Terminate.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/groups/MarketDataRequestSecurityGroup.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/structs/MarketDataRequestSecurityGroups.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/groups/MarketDataRequestRelatedSymbolGroup.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/structs/MarketDataRequestRelatedSymbolGroups.cpp
+  cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/groups/RequestedSecurityGroup.cpp
+  cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/structs/RequestedSecurityGroups.cpp
+  cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/groups/RelatedSymbolGroup.cpp
+  cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/structs/RelatedSymbolGroups.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/messages/MarketDataRequest.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/groups/RequestAckSecurityGroup.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/structs/RequestAckSecurityGroups.cpp
@@ -3361,15 +3331,7 @@ add_library(classes_cme_globex_mdp3_sbe_v1.13 STATIC
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/structs/RequestAckRelatedSymbolGroups.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/messages/RequestAck.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/messages/RequestReject.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/groups/SecurityListRequestSecurityGroup.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/structs/SecurityListRequestSecurityGroups.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/groups/SecurityListRequestRelatedSymbolGroup.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/structs/SecurityListRequestRelatedSymbolGroups.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/messages/SecurityListRequest.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/groups/SecurityStatusRequestSecurityGroup.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/structs/SecurityStatusRequestSecurityGroups.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/groups/SecurityStatusRequestRelatedSymbolGroup.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/structs/SecurityStatusRequestRelatedSymbolGroups.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/messages/SecurityStatusRequest.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/messages/SubscriberHeartbeat.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.13/messages/MdpsessionmgmtMessage.cpp
@@ -3548,10 +3510,10 @@ add_library(classes_cme_globex_mdp3_sbe_v1.5 STATIC
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.5/messages/NegotiationReject.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.5/messages/NegotiationResponse.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.5/messages/Terminate.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.5/groups/MarketDataRequestSecurityGroup.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.5/structs/MarketDataRequestSecurityGroups.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.5/groups/MarketDataRequestRelatedSymbolGroup.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.5/structs/MarketDataRequestRelatedSymbolGroups.cpp
+  cpp/binary/classes/cme/globex/mdp3/sbe/v1.5/groups/RequestedSecurityGroup.cpp
+  cpp/binary/classes/cme/globex/mdp3/sbe/v1.5/structs/RequestedSecurityGroups.cpp
+  cpp/binary/classes/cme/globex/mdp3/sbe/v1.5/groups/RelatedSymbolGroup.cpp
+  cpp/binary/classes/cme/globex/mdp3/sbe/v1.5/structs/RelatedSymbolGroups.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.5/messages/MarketDataRequest.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.5/groups/RequestAckSecurityGroup.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.5/structs/RequestAckSecurityGroups.cpp
@@ -3559,15 +3521,7 @@ add_library(classes_cme_globex_mdp3_sbe_v1.5 STATIC
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.5/structs/RequestAckRelatedSymbolGroups.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.5/messages/RequestAck.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.5/messages/RequestReject.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.5/groups/SecurityListRequestSecurityGroup.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.5/structs/SecurityListRequestSecurityGroups.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.5/groups/SecurityListRequestRelatedSymbolGroup.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.5/structs/SecurityListRequestRelatedSymbolGroups.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.5/messages/SecurityListRequest.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.5/groups/SecurityStatusRequestSecurityGroup.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.5/structs/SecurityStatusRequestSecurityGroups.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.5/groups/SecurityStatusRequestRelatedSymbolGroup.cpp
-  cpp/binary/classes/cme/globex/mdp3/sbe/v1.5/structs/SecurityStatusRequestRelatedSymbolGroups.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.5/messages/SecurityStatusRequest.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.5/messages/SubscriberHeartbeat.cpp
   cpp/binary/classes/cme/globex/mdp3/sbe/v1.5/messages/MdpsessionmgmtMessage.cpp
@@ -4743,7 +4697,6 @@ add_library(classes_iex_iexequities_tops_iextp_v1.64 STATIC
   cpp/binary/classes/iex/iexequities/tops/iextp/v1.64/enums/OperationalHaltStatus.cpp
   cpp/binary/classes/iex/iexequities/tops/iextp/v1.64/enums/ShortSalePriceTestStatus.cpp
   cpp/binary/classes/iex/iexequities/tops/iextp/v1.64/enums/Detail.cpp
-  cpp/binary/classes/iex/iexequities/tops/iextp/v1.64/enums/SecurityEvent.cpp
   cpp/binary/classes/iex/iexequities/tops/iextp/v1.64/enums/PriceType.cpp
   cpp/binary/classes/iex/iexequities/tops/iextp/v1.64/enums/AuctionType.cpp
   cpp/binary/classes/iex/iexequities/tops/iextp/v1.64/enums/ImbalanceSide.cpp
@@ -4755,7 +4708,6 @@ add_library(classes_iex_iexequities_tops_iextp_v1.64 STATIC
   cpp/binary/classes/iex/iexequities/tops/iextp/v1.64/messages/TradingStatusMessage.cpp
   cpp/binary/classes/iex/iexequities/tops/iextp/v1.64/messages/OperationalHaltStatusMessage.cpp
   cpp/binary/classes/iex/iexequities/tops/iextp/v1.64/messages/ShortSalePriceTestStatusMessage.cpp
-  cpp/binary/classes/iex/iexequities/tops/iextp/v1.64/messages/SecurityEventMessage.cpp
   cpp/binary/classes/iex/iexequities/tops/iextp/v1.64/bitfields/QuoteUpdateFlags.cpp
   cpp/binary/classes/iex/iexequities/tops/iextp/v1.64/messages/QuoteUpdateMessage.cpp
   cpp/binary/classes/iex/iexequities/tops/iextp/v1.64/bitfields/SaleConditionFlags.cpp
@@ -4777,7 +4729,6 @@ add_library(flyweight_iex_iexequities_tops_iextp_v1.64 STATIC
   cpp/binary/flyweight/iex/iexequities/tops/iextp/v1.64/enums/OperationalHaltStatus.cpp
   cpp/binary/flyweight/iex/iexequities/tops/iextp/v1.64/enums/ShortSalePriceTestStatus.cpp
   cpp/binary/flyweight/iex/iexequities/tops/iextp/v1.64/enums/Detail.cpp
-  cpp/binary/flyweight/iex/iexequities/tops/iextp/v1.64/enums/SecurityEvent.cpp
   cpp/binary/flyweight/iex/iexequities/tops/iextp/v1.64/enums/PriceType.cpp
   cpp/binary/flyweight/iex/iexequities/tops/iextp/v1.64/enums/AuctionType.cpp
   cpp/binary/flyweight/iex/iexequities/tops/iextp/v1.64/enums/ImbalanceSide.cpp

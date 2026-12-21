@@ -7,8 +7,8 @@
 
 namespace cme::globex::mdp3::sbe::v1_13 {
 
-ServerPayloadSnapshotFullRefreshTcpLongQty::ServerPayloadSnapshotFullRefreshTcpLongQty(std::chrono::nanoseconds transact_time, const MatchEventIndicator& match_event_indicator, std::int32_t security_id, std::optional<Decimal> high_limit_price, std::optional<Decimal> low_limit_price, std::optional<Decimal> max_price_variation, const SnapshotfullRefreshTcpLongGroups& snapshotfull_refresh_tcp_long_groups)
-  : transact_time_(transact_time), match_event_indicator_(match_event_indicator), security_id_(security_id), high_limit_price_(high_limit_price), low_limit_price_(low_limit_price), max_price_variation_(max_price_variation), snapshotfull_refresh_tcp_long_groups_(snapshotfull_refresh_tcp_long_groups) {}
+ServerPayloadSnapshotFullRefreshTcpLongQty::ServerPayloadSnapshotFullRefreshTcpLongQty(std::chrono::nanoseconds transact_time, const MatchEventIndicator& match_event_indicator, std::int32_t security_id, std::optional<Decimal> high_limit_price, std::optional<Decimal> low_limit_price, std::optional<Decimal> max_price_variation, const SnapshotFullRefreshLongGroups& snapshot_full_refresh_long_groups)
+  : transact_time_(transact_time), match_event_indicator_(match_event_indicator), security_id_(security_id), high_limit_price_(high_limit_price), low_limit_price_(low_limit_price), max_price_variation_(max_price_variation), snapshot_full_refresh_long_groups_(snapshot_full_refresh_long_groups) {}
 
 std::chrono::nanoseconds ServerPayloadSnapshotFullRefreshTcpLongQty::transact_time() const { return transact_time_; }
 void ServerPayloadSnapshotFullRefreshTcpLongQty::set_transact_time(std::chrono::nanoseconds value) { transact_time_ = value; }
@@ -29,9 +29,9 @@ void ServerPayloadSnapshotFullRefreshTcpLongQty::set_low_limit_price(std::option
 std::optional<Decimal> ServerPayloadSnapshotFullRefreshTcpLongQty::max_price_variation() const { return max_price_variation_; }
 void ServerPayloadSnapshotFullRefreshTcpLongQty::set_max_price_variation(std::optional<Decimal> value) { max_price_variation_ = value; }
 
-const SnapshotfullRefreshTcpLongGroups& ServerPayloadSnapshotFullRefreshTcpLongQty::snapshotfull_refresh_tcp_long_groups() const { return snapshotfull_refresh_tcp_long_groups_; }
-SnapshotfullRefreshTcpLongGroups& ServerPayloadSnapshotFullRefreshTcpLongQty::snapshotfull_refresh_tcp_long_groups() { return snapshotfull_refresh_tcp_long_groups_; }
-void ServerPayloadSnapshotFullRefreshTcpLongQty::set_snapshotfull_refresh_tcp_long_groups(const SnapshotfullRefreshTcpLongGroups& value) { snapshotfull_refresh_tcp_long_groups_ = value; }
+const SnapshotFullRefreshLongGroups& ServerPayloadSnapshotFullRefreshTcpLongQty::snapshot_full_refresh_long_groups() const { return snapshot_full_refresh_long_groups_; }
+SnapshotFullRefreshLongGroups& ServerPayloadSnapshotFullRefreshTcpLongQty::snapshot_full_refresh_long_groups() { return snapshot_full_refresh_long_groups_; }
+void ServerPayloadSnapshotFullRefreshTcpLongQty::set_snapshot_full_refresh_long_groups(const SnapshotFullRefreshLongGroups& value) { snapshot_full_refresh_long_groups_ = value; }
 
 ServerTcpMessageCode ServerPayloadSnapshotFullRefreshTcpLongQty::type() const { return message_type; }
 
@@ -62,7 +62,7 @@ std::size_t ServerPayloadSnapshotFullRefreshTcpLongQty::decode(const std::byte* 
     max_price_variation_ = wire::nullable_decimal(wire::read_i64_le(data + offset), static_cast<std::int64_t>(9223372036854775807LL), -9);
     offset += 8;
 
-    offset += snapshotfull_refresh_tcp_long_groups_.decode(data + offset, length - offset);
+    offset += snapshot_full_refresh_long_groups_.decode(data + offset, length - offset);
 
     return offset;
 }
@@ -88,13 +88,13 @@ std::size_t ServerPayloadSnapshotFullRefreshTcpLongQty::encode(std::byte* data, 
     wire::write_i64_le(data + offset, max_price_variation_ ? static_cast<std::int64_t>(max_price_variation_->mantissa()) : static_cast<std::int64_t>(9223372036854775807LL));
     offset += 8;
 
-    offset += snapshotfull_refresh_tcp_long_groups_.encode(data + offset, capacity - offset);
+    offset += snapshot_full_refresh_long_groups_.encode(data + offset, capacity - offset);
 
     return offset;
 }
 
 std::size_t ServerPayloadSnapshotFullRefreshTcpLongQty::encoded_size() const {
-    return 8 + match_event_indicator_.encoded_size() + 4 + 8 + 8 + 8 + snapshotfull_refresh_tcp_long_groups_.encoded_size();
+    return 8 + match_event_indicator_.encoded_size() + 4 + 8 + 8 + 8 + snapshot_full_refresh_long_groups_.encoded_size();
 }
 
 void ServerPayloadSnapshotFullRefreshTcpLongQty::accept(ServerTcpMessageVisitor& visitor) const {
@@ -119,8 +119,8 @@ void ServerPayloadSnapshotFullRefreshTcpLongQty::print(std::ostream& out) const 
     print::optional(out, low_limit_price_);
     out << ", max_price_variation=";
     print::optional(out, max_price_variation_);
-    out << ", snapshotfull_refresh_tcp_long_groups=";
-    snapshotfull_refresh_tcp_long_groups_.print(out);
+    out << ", snapshot_full_refresh_long_groups=";
+    snapshot_full_refresh_long_groups_.print(out);
     out << '}';
 }
 
@@ -136,7 +136,7 @@ bool ServerPayloadSnapshotFullRefreshTcpLongQty::operator==(const ServerPayloadS
         && high_limit_price_ == other.high_limit_price_
         && low_limit_price_ == other.low_limit_price_
         && max_price_variation_ == other.max_price_variation_
-        && snapshotfull_refresh_tcp_long_groups_ == other.snapshotfull_refresh_tcp_long_groups_;
+        && snapshot_full_refresh_long_groups_ == other.snapshot_full_refresh_long_groups_;
 }
 
 bool ServerPayloadSnapshotFullRefreshTcpLongQty::operator!=(const ServerPayloadSnapshotFullRefreshTcpLongQty& other) const {

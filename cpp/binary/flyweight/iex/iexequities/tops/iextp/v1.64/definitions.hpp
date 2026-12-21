@@ -11,7 +11,6 @@
 #include "messages/TradingStatusMessage.hpp"
 #include "messages/OperationalHaltStatusMessage.hpp"
 #include "messages/ShortSalePriceTestStatusMessage.hpp"
-#include "messages/SecurityEventMessage.hpp"
 #include "bitfields/QuoteUpdateFlags.hpp"
 #include "messages/QuoteUpdateMessage.hpp"
 #include "bitfields/SaleConditionFlags.hpp"

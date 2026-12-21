@@ -27,7 +27,6 @@
 #include "types/OperationalHaltStatus.hpp"
 #include "types/ShortSalePriceTestStatus.hpp"
 #include "types/Detail.hpp"
-#include "types/SecurityEvent.hpp"
 #include "types/QuoteUpdateFlags.hpp"
 #include "types/BidSize.hpp"
 #include "types/BidPrice.hpp"

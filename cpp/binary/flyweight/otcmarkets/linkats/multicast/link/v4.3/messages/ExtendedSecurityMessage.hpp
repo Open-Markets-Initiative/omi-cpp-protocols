@@ -1,6 +1,7 @@
 // OtcMarkets.LinkAts.Multicast.Link.v4.3: messages/ExtendedSecurityMessage.hpp
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <ostream>
@@ -41,7 +42,7 @@ class ExtendedSecurityMessage {
 
     std::string_view symbol() const { return view::text(at(4), 10, ' '); }
 
-    std::uint64_t last_update_milli() const { return wire::read_u64_be(at(14)); }
+    std::chrono::milliseconds last_update_milli() const { return std::chrono::milliseconds(static_cast<std::int64_t>(wire::read_u64_be(at(14)))); }
 
     SecurityAction security_action() const { return static_cast<SecurityAction>(wire::read_u8(at(22))); }
 
@@ -73,9 +74,9 @@ class ExtendedSecurityMessage {
 
     Decimal coupon() const { return Decimal(static_cast<std::int64_t>(wire::read_u64_be(at(104))), -6); }
 
-    std::uint64_t maturity_date_milli() const { return wire::read_u64_be(at(112)); }
+    std::chrono::milliseconds maturity_date_milli() const { return std::chrono::milliseconds(static_cast<std::int64_t>(wire::read_u64_be(at(112)))); }
 
-    std::uint64_t callable_date_milli() const { return wire::read_u64_be(at(120)); }
+    std::chrono::milliseconds callable_date_milli() const { return std::chrono::milliseconds(static_cast<std::int64_t>(wire::read_u64_be(at(120)))); }
 
     Decimal adr_ratio() const { return Decimal(static_cast<std::int64_t>(wire::read_u64_be(at(128))), -6); }
 
@@ -100,7 +101,7 @@ class ExtendedSecurityMessage {
         out << ", symbol=";
         print::text(out, symbol());
         out << ", last_update_milli=";
-        out << last_update_milli();
+        out << last_update_milli().count();
         out << ", security_action=";
         out << security_action();
         out << ", otc_issuer_id=";
@@ -132,9 +133,9 @@ class ExtendedSecurityMessage {
         out << ", coupon=";
         out << coupon();
         out << ", maturity_date_milli=";
-        out << maturity_date_milli();
+        out << maturity_date_milli().count();
         out << ", callable_date_milli=";
-        out << callable_date_milli();
+        out << callable_date_milli().count();
         out << ", adr_ratio=";
         out << adr_ratio();
         out << ", adr_level=";

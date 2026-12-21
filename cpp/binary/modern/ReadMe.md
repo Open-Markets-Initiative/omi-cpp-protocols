@@ -22,19 +22,19 @@ The extractor and the tests under `tests/binary/modern/` are written against the
 
 | Parser | Protocol Count | Generated Lines |
 | --- | --- | --- |
-| Modern | 102 | 460,797 |
+| Modern | 102 | 458,223 |
 
 | Organization | Protocol Count | Generated Lines |
 | --- | --- | --- |
 | Asx | 1 | 5,244 |
-| B3 | 10 | 88,247 |
+| B3 | 10 | 87,799 |
 | Bse | 1 | 3,696 |
 | Cboe | 10 | 31,376 |
 | CixAts | 1 | 1,776 |
-| Cme | 4 | 50,117 |
+| Cme | 4 | 48,060 |
 | Databento | 3 | 22,195 |
 | Eurex | 4 | 21,935 |
-| Iex | 10 | 22,507 |
+| Iex | 10 | 22,435 |
 | Jnx | 3 | 7,987 |
 | Jpx | 2 | 5,790 |
 | Lseg | 2 | 6,260 |
@@ -43,7 +43,7 @@ The extractor and the tests under `tests/binary/modern/` are written against the
 | Nasdaq | 13 | 52,935 |
 | Nyse | 23 | 77,596 |
 | OtcMarkets | 1 | 4,298 |
-| Siac | 7 | 36,970 |
+| Siac | 7 | 36,973 |
 | Tmx | 2 | 7,230 |
 
 ## Protocols (102)

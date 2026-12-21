@@ -7,7 +7,7 @@
 
 namespace otcmarkets::linkats::multicast::link::v4_3 {
 
-InsideMessage::InsideMessage(std::uint32_t channel_seq_num, std::uint32_t inside_id, InsideAction inside_action, const QuoteFlags& quote_flags, std::uint32_t security_id, Decimal ask_price, std::uint32_t ask_size, std::uint64_t ask_time_milli, Decimal bid_price, std::uint32_t bid_size, std::uint64_t bid_time_milli, std::uint8_t ask_num_priced_mp, std::uint8_t bid_num_priced_mp)
+InsideMessage::InsideMessage(std::uint32_t channel_seq_num, std::uint32_t inside_id, InsideAction inside_action, const QuoteFlags& quote_flags, std::uint32_t security_id, Decimal ask_price, std::uint32_t ask_size, std::chrono::milliseconds ask_time_milli, Decimal bid_price, std::uint32_t bid_size, std::chrono::milliseconds bid_time_milli, std::uint8_t ask_num_priced_mp, std::uint8_t bid_num_priced_mp)
   : channel_seq_num_(channel_seq_num), inside_id_(inside_id), inside_action_(inside_action), quote_flags_(quote_flags), security_id_(security_id), ask_price_(ask_price), ask_size_(ask_size), ask_time_milli_(ask_time_milli), bid_price_(bid_price), bid_size_(bid_size), bid_time_milli_(bid_time_milli), ask_num_priced_mp_(ask_num_priced_mp), bid_num_priced_mp_(bid_num_priced_mp) {}
 
 std::uint32_t InsideMessage::channel_seq_num() const { return channel_seq_num_; }
@@ -32,8 +32,8 @@ void InsideMessage::set_ask_price(Decimal value) { ask_price_ = value; }
 std::uint32_t InsideMessage::ask_size() const { return ask_size_; }
 void InsideMessage::set_ask_size(std::uint32_t value) { ask_size_ = value; }
 
-std::uint64_t InsideMessage::ask_time_milli() const { return ask_time_milli_; }
-void InsideMessage::set_ask_time_milli(std::uint64_t value) { ask_time_milli_ = value; }
+std::chrono::milliseconds InsideMessage::ask_time_milli() const { return ask_time_milli_; }
+void InsideMessage::set_ask_time_milli(std::chrono::milliseconds value) { ask_time_milli_ = value; }
 
 Decimal InsideMessage::bid_price() const { return bid_price_; }
 void InsideMessage::set_bid_price(Decimal value) { bid_price_ = value; }
@@ -41,8 +41,8 @@ void InsideMessage::set_bid_price(Decimal value) { bid_price_ = value; }
 std::uint32_t InsideMessage::bid_size() const { return bid_size_; }
 void InsideMessage::set_bid_size(std::uint32_t value) { bid_size_ = value; }
 
-std::uint64_t InsideMessage::bid_time_milli() const { return bid_time_milli_; }
-void InsideMessage::set_bid_time_milli(std::uint64_t value) { bid_time_milli_ = value; }
+std::chrono::milliseconds InsideMessage::bid_time_milli() const { return bid_time_milli_; }
+void InsideMessage::set_bid_time_milli(std::chrono::milliseconds value) { bid_time_milli_ = value; }
 
 std::uint8_t InsideMessage::ask_num_priced_mp() const { return ask_num_priced_mp_; }
 void InsideMessage::set_ask_num_priced_mp(std::uint8_t value) { ask_num_priced_mp_ = value; }
@@ -78,7 +78,7 @@ std::size_t InsideMessage::decode(const std::byte* data, std::size_t length) {
     ask_size_ = wire::read_u32_be(data + offset);
     offset += 4;
 
-    ask_time_milli_ = wire::read_u64_be(data + offset);
+    ask_time_milli_ = std::chrono::milliseconds(static_cast<std::int64_t>(wire::read_u64_be(data + offset)));
     offset += 8;
 
     bid_price_ = Decimal(static_cast<std::int64_t>(wire::read_u64_be(data + offset)), -6);
@@ -87,7 +87,7 @@ std::size_t InsideMessage::decode(const std::byte* data, std::size_t length) {
     bid_size_ = wire::read_u32_be(data + offset);
     offset += 4;
 
-    bid_time_milli_ = wire::read_u64_be(data + offset);
+    bid_time_milli_ = std::chrono::milliseconds(static_cast<std::int64_t>(wire::read_u64_be(data + offset)));
     offset += 8;
 
     ask_num_priced_mp_ = wire::read_u8(data + offset);
@@ -123,7 +123,7 @@ std::size_t InsideMessage::encode(std::byte* data, std::size_t capacity) const {
     wire::write_u32_be(data + offset, static_cast<std::uint32_t>(ask_size_));
     offset += 4;
 
-    wire::write_u64_be(data + offset, static_cast<std::uint64_t>(ask_time_milli_));
+    wire::write_u64_be(data + offset, static_cast<std::uint64_t>(ask_time_milli_.count()));
     offset += 8;
 
     wire::write_u64_be(data + offset, static_cast<std::uint64_t>(bid_price_.mantissa()));
@@ -132,7 +132,7 @@ std::size_t InsideMessage::encode(std::byte* data, std::size_t capacity) const {
     wire::write_u32_be(data + offset, static_cast<std::uint32_t>(bid_size_));
     offset += 4;
 
-    wire::write_u64_be(data + offset, static_cast<std::uint64_t>(bid_time_milli_));
+    wire::write_u64_be(data + offset, static_cast<std::uint64_t>(bid_time_milli_.count()));
     offset += 8;
 
     wire::write_u8(data + offset, static_cast<std::uint8_t>(ask_num_priced_mp_));
@@ -173,13 +173,13 @@ void InsideMessage::print(std::ostream& out) const {
     out << ", ask_size=";
     out << ask_size_;
     out << ", ask_time_milli=";
-    out << ask_time_milli_;
+    out << ask_time_milli_.count();
     out << ", bid_price=";
     out << bid_price_;
     out << ", bid_size=";
     out << bid_size_;
     out << ", bid_time_milli=";
-    out << bid_time_milli_;
+    out << bid_time_milli_.count();
     out << ", ask_num_priced_mp=";
     out << static_cast<int>(ask_num_priced_mp_);
     out << ", bid_num_priced_mp=";

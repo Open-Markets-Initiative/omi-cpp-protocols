@@ -79,11 +79,6 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".messagedata.shortsalepriceteststatusmessage.timestamp"] = canonical::number((*message).timestamp());
             values[entry + ".messagedata.shortsalepriceteststatusmessage.symbol"] = canonical::text(std::string((*message).symbol()), ' ', false);
             values[entry + ".messagedata.shortsalepriceteststatusmessage.detail"] = canonical::text(canonical::character((*message).detail()));
-        } else if (const auto* message = dynamic_cast<const protocol::SecurityEventMessage*>(each.message())) {
-            values[entry + ".messagedata"] = "packet.messages.message.messagedata.securityeventmessage";
-            values[entry + ".messagedata.securityeventmessage.securityevent"] = canonical::text(canonical::character((*message).security_event()));
-            values[entry + ".messagedata.securityeventmessage.timestamp"] = canonical::number((*message).timestamp());
-            values[entry + ".messagedata.securityeventmessage.symbol"] = canonical::text(std::string((*message).symbol()), ' ', false);
         } else if (const auto* message = dynamic_cast<const protocol::QuoteUpdateMessage*>(each.message())) {
             values[entry + ".messagedata"] = "packet.messages.message.messagedata.quoteupdatemessage";
             values[entry + ".messagedata.quoteupdatemessage.quoteupdateflags.marketsession"] = canonical::number(static_cast<std::uint64_t>((*message).quote_update_flags().market_session()));

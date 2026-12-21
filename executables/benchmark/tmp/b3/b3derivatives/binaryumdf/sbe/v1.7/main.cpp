@@ -172,9 +172,9 @@ namespace tmp {
 // Parsing
 /////////////////////////////////////////////////////////////////////
 
-// Snapshot Full Refresh Orders Mb O 71 Message No M D Entries Groups: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
+// Md Entries Groups: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
 template <typename Handler>
-std::size_t parse_snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_groups([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
+std::size_t parse_md_entries_groups([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
     std::size_t offset = 0;
     const std::size_t bound = length;
     [[maybe_unused]] const auto& group_size_encoding_ = tmp::read<group_size_encoding>(data + offset, bound - offset, handler); offset += group_size_encoding::size;
@@ -184,7 +184,7 @@ std::size_t parse_snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_gr
             {
                 const std::size_t block = static_cast<std::size_t>(tmp::rule(group_size_encoding_.template get<block_length>()));
                 const std::size_t start = offset;
-                offset += tmp::take<snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group>(data + offset, bound - offset, handler);
+                offset += tmp::take<md_entries_group>(data + offset, bound - offset, handler);
                 if (offset - start < block) { offset = start + block; }
                 tmp::require(offset, bound);
             }
@@ -193,13 +193,13 @@ std::size_t parse_snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_gr
     return offset;
 }
 
-// Snapshot Full Refresh Orders Mb O 71 Message: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
+// Snapshot Full Refresh Orders Mbo Message: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
 template <typename Handler>
-std::size_t parse_snapshot_full_refresh_orders_mb_o_71_message([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
+std::size_t parse_snapshot_full_refresh_orders_mbo_message([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
     std::size_t offset = 0;
     const std::size_t bound = length;
-    [[maybe_unused]] const auto& snapshot_full_refresh_orders_mb_o_71_message_section_1_ = tmp::read<snapshot_full_refresh_orders_mb_o_71_message_section_1>(data + offset, bound - offset, handler); offset += snapshot_full_refresh_orders_mb_o_71_message_section_1::size;
-    offset += parse_snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_groups(data + offset, bound - offset, handler);
+    [[maybe_unused]] const auto& snapshot_full_refresh_orders_mbo_message_section_1_ = tmp::read<snapshot_full_refresh_orders_mbo_message_section_1>(data + offset, bound - offset, handler); offset += snapshot_full_refresh_orders_mbo_message_section_1::size;
+    offset += parse_md_entries_groups(data + offset, bound - offset, handler);
     return offset;
 }
 
@@ -254,13 +254,13 @@ std::size_t parse_headline([[maybe_unused]] const std::byte* data, [[maybe_unuse
     return offset;
 }
 
-// News 5 Message: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
+// News Message: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
 template <typename Handler>
-std::size_t parse_news_5_message([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
+std::size_t parse_news_message([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
     std::size_t offset = 0;
     const std::size_t bound = length;
-    [[maybe_unused]] const auto& news_5_message_section_1_ = tmp::read<news_5_message_section_1>(data + offset, bound - offset, handler); offset += news_5_message_section_1::size;
-    tmp::call(handler, news_5_message_section_1_.template get<match_event_indicator>());
+    [[maybe_unused]] const auto& news_message_section_1_ = tmp::read<news_message_section_1>(data + offset, bound - offset, handler); offset += news_message_section_1::size;
+    tmp::call(handler, news_message_section_1_.template get<match_event_indicator>());
     offset += parse_headline(data + offset, bound - offset, handler);
     offset += parse_text(data + offset, bound - offset, handler);
     offset += parse_url_link(data + offset, bound - offset, handler);
@@ -362,48 +362,6 @@ std::size_t parse_security_definition_message([[maybe_unused]] const std::byte* 
     return offset;
 }
 
-// Deprecated Instr Attribs Groups: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
-template <typename Handler>
-std::size_t parse_deprecated_instr_attribs_groups([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
-    std::size_t offset = 0;
-    const std::size_t bound = length;
-    [[maybe_unused]] const auto& group_size_encoding_ = tmp::read<group_size_encoding>(data + offset, bound - offset, handler); offset += group_size_encoding::size;
-    {
-        std::size_t count = static_cast<std::size_t>(tmp::rule(group_size_encoding_.template get<num_in_group>()));
-        while (count-- > 0) {
-            {
-                const std::size_t block = static_cast<std::size_t>(tmp::rule(group_size_encoding_.template get<block_length>()));
-                const std::size_t start = offset;
-                offset += tmp::take<deprecated_instr_attribs_group>(data + offset, bound - offset, handler);
-                if (offset - start < block) { offset = start + block; }
-                tmp::require(offset, bound);
-            }
-        }
-    }
-    return offset;
-}
-
-// Deprecated Legs Groups: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
-template <typename Handler>
-std::size_t parse_deprecated_legs_groups([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
-    std::size_t offset = 0;
-    const std::size_t bound = length;
-    [[maybe_unused]] const auto& group_size_encoding_ = tmp::read<group_size_encoding>(data + offset, bound - offset, handler); offset += group_size_encoding::size;
-    {
-        std::size_t count = static_cast<std::size_t>(tmp::rule(group_size_encoding_.template get<num_in_group>()));
-        while (count-- > 0) {
-            {
-                const std::size_t block = static_cast<std::size_t>(tmp::rule(group_size_encoding_.template get<block_length>()));
-                const std::size_t start = offset;
-                offset += tmp::take<deprecated_legs_group>(data + offset, bound - offset, handler);
-                if (offset - start < block) { offset = start + block; }
-                tmp::require(offset, bound);
-            }
-        }
-    }
-    return offset;
-}
-
 // Deprecated Underlyings Groups: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
 template <typename Handler>
 std::size_t parse_deprecated_underlyings_groups([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
@@ -434,8 +392,8 @@ std::size_t parse_deprecated_security_definition_message([[maybe_unused]] const 
     tmp::call(handler, deprecated_security_definition_message_section_1_.template get<maturity_month_year>());
     tmp::call(handler, deprecated_security_definition_message_section_1_.template get<contract_settl_month>());
     offset += parse_deprecated_underlyings_groups(data + offset, bound - offset, handler);
-    offset += parse_deprecated_legs_groups(data + offset, bound - offset, handler);
-    offset += parse_deprecated_instr_attribs_groups(data + offset, bound - offset, handler);
+    offset += parse_legs_groups(data + offset, bound - offset, handler);
+    offset += parse_instr_attribs_groups(data + offset, bound - offset, handler);
     offset += parse_security_desc(data + offset, bound - offset, handler);
     return offset;
 }
@@ -479,7 +437,7 @@ std::size_t parse_payload([[maybe_unused]] const std::byte* data, [[maybe_unused
         {
             const std::size_t block = static_cast<std::size_t>(tmp::rule(block_length_));
             const std::size_t start = offset;
-            offset += tmp::take<channel_reset_11_message>(data + offset, bound - offset, handler);
+            offset += tmp::take<channel_reset_message>(data + offset, bound - offset, handler);
             if (offset - start < block) { offset = start + block; }
             tmp::require(offset, bound);
         }
@@ -491,7 +449,7 @@ std::size_t parse_payload([[maybe_unused]] const std::byte* data, [[maybe_unused
         {
             const std::size_t block = static_cast<std::size_t>(tmp::rule(block_length_));
             const std::size_t start = offset;
-            offset += tmp::take<security_status_3_message>(data + offset, bound - offset, handler);
+            offset += tmp::take<security_status_message>(data + offset, bound - offset, handler);
             if (offset - start < block) { offset = start + block; }
             tmp::require(offset, bound);
         }
@@ -503,7 +461,7 @@ std::size_t parse_payload([[maybe_unused]] const std::byte* data, [[maybe_unused
         {
             const std::size_t block = static_cast<std::size_t>(tmp::rule(block_length_));
             const std::size_t start = offset;
-            offset += tmp::take<security_group_phase_10_message>(data + offset, bound - offset, handler);
+            offset += tmp::take<security_group_phase_message>(data + offset, bound - offset, handler);
             if (offset - start < block) { offset = start + block; }
             tmp::require(offset, bound);
         }
@@ -541,8 +499,8 @@ std::size_t parse_payload([[maybe_unused]] const std::byte* data, [[maybe_unused
         {
             const std::size_t block = static_cast<std::size_t>(tmp::rule(block_length_));
             const std::size_t start = offset;
-            offset += parse_news_5_message(data + offset, bound - offset, handler);
-            tmp::call(handler, news_5_message{});
+            offset += parse_news_message(data + offset, bound - offset, handler);
+            tmp::call(handler, news_message{});
             if (offset - start < block) { offset = start + block; }
             tmp::require(offset, bound);
         }
@@ -554,7 +512,7 @@ std::size_t parse_payload([[maybe_unused]] const std::byte* data, [[maybe_unused
         {
             const std::size_t block = static_cast<std::size_t>(tmp::rule(block_length_));
             const std::size_t start = offset;
-            offset += tmp::take<opening_price_15_message>(data + offset, bound - offset, handler);
+            offset += tmp::take<opening_price_message>(data + offset, bound - offset, handler);
             if (offset - start < block) { offset = start + block; }
             tmp::require(offset, bound);
         }
@@ -566,7 +524,7 @@ std::size_t parse_payload([[maybe_unused]] const std::byte* data, [[maybe_unused
         {
             const std::size_t block = static_cast<std::size_t>(tmp::rule(block_length_));
             const std::size_t start = offset;
-            offset += tmp::take<theoretical_opening_price_16_message>(data + offset, bound - offset, handler);
+            offset += tmp::take<theoretical_opening_price_message>(data + offset, bound - offset, handler);
             if (offset - start < block) { offset = start + block; }
             tmp::require(offset, bound);
         }
@@ -578,7 +536,7 @@ std::size_t parse_payload([[maybe_unused]] const std::byte* data, [[maybe_unused
         {
             const std::size_t block = static_cast<std::size_t>(tmp::rule(block_length_));
             const std::size_t start = offset;
-            offset += tmp::take<closing_price_17_message>(data + offset, bound - offset, handler);
+            offset += tmp::take<closing_price_message>(data + offset, bound - offset, handler);
             if (offset - start < block) { offset = start + block; }
             tmp::require(offset, bound);
         }
@@ -590,7 +548,7 @@ std::size_t parse_payload([[maybe_unused]] const std::byte* data, [[maybe_unused
         {
             const std::size_t block = static_cast<std::size_t>(tmp::rule(block_length_));
             const std::size_t start = offset;
-            offset += tmp::take<auction_imbalance_19_message>(data + offset, bound - offset, handler);
+            offset += tmp::take<auction_imbalance_message>(data + offset, bound - offset, handler);
             if (offset - start < block) { offset = start + block; }
             tmp::require(offset, bound);
         }
@@ -602,7 +560,7 @@ std::size_t parse_payload([[maybe_unused]] const std::byte* data, [[maybe_unused
         {
             const std::size_t block = static_cast<std::size_t>(tmp::rule(block_length_));
             const std::size_t start = offset;
-            offset += tmp::take<price_band_20_message>(data + offset, bound - offset, handler);
+            offset += tmp::take<deprecated_price_band_message>(data + offset, bound - offset, handler);
             if (offset - start < block) { offset = start + block; }
             tmp::require(offset, bound);
         }
@@ -614,7 +572,7 @@ std::size_t parse_payload([[maybe_unused]] const std::byte* data, [[maybe_unused
         {
             const std::size_t block = static_cast<std::size_t>(tmp::rule(block_length_));
             const std::size_t start = offset;
-            offset += tmp::take<quantity_band_21_message>(data + offset, bound - offset, handler);
+            offset += tmp::take<quantity_band_message>(data + offset, bound - offset, handler);
             if (offset - start < block) { offset = start + block; }
             tmp::require(offset, bound);
         }
@@ -626,7 +584,7 @@ std::size_t parse_payload([[maybe_unused]] const std::byte* data, [[maybe_unused
         {
             const std::size_t block = static_cast<std::size_t>(tmp::rule(block_length_));
             const std::size_t start = offset;
-            offset += tmp::take<price_band_22_message>(data + offset, bound - offset, handler);
+            offset += tmp::take<price_band_message>(data + offset, bound - offset, handler);
             if (offset - start < block) { offset = start + block; }
             tmp::require(offset, bound);
         }
@@ -638,7 +596,7 @@ std::size_t parse_payload([[maybe_unused]] const std::byte* data, [[maybe_unused
         {
             const std::size_t block = static_cast<std::size_t>(tmp::rule(block_length_));
             const std::size_t start = offset;
-            offset += tmp::take<high_price_24_message>(data + offset, bound - offset, handler);
+            offset += tmp::take<high_price_message>(data + offset, bound - offset, handler);
             if (offset - start < block) { offset = start + block; }
             tmp::require(offset, bound);
         }
@@ -650,7 +608,7 @@ std::size_t parse_payload([[maybe_unused]] const std::byte* data, [[maybe_unused
         {
             const std::size_t block = static_cast<std::size_t>(tmp::rule(block_length_));
             const std::size_t start = offset;
-            offset += tmp::take<low_price_25_message>(data + offset, bound - offset, handler);
+            offset += tmp::take<low_price_message>(data + offset, bound - offset, handler);
             if (offset - start < block) { offset = start + block; }
             tmp::require(offset, bound);
         }
@@ -662,7 +620,7 @@ std::size_t parse_payload([[maybe_unused]] const std::byte* data, [[maybe_unused
         {
             const std::size_t block = static_cast<std::size_t>(tmp::rule(block_length_));
             const std::size_t start = offset;
-            offset += tmp::take<last_trade_price_27_message>(data + offset, bound - offset, handler);
+            offset += tmp::take<last_trade_price_message>(data + offset, bound - offset, handler);
             if (offset - start < block) { offset = start + block; }
             tmp::require(offset, bound);
         }
@@ -674,7 +632,7 @@ std::size_t parse_payload([[maybe_unused]] const std::byte* data, [[maybe_unused
         {
             const std::size_t block = static_cast<std::size_t>(tmp::rule(block_length_));
             const std::size_t start = offset;
-            offset += tmp::take<snapshot_full_refresh_header_30_message>(data + offset, bound - offset, handler);
+            offset += tmp::take<snapshot_full_refresh_header_message>(data + offset, bound - offset, handler);
             if (offset - start < block) { offset = start + block; }
             tmp::require(offset, bound);
         }
@@ -686,7 +644,7 @@ std::size_t parse_payload([[maybe_unused]] const std::byte* data, [[maybe_unused
         {
             const std::size_t block = static_cast<std::size_t>(tmp::rule(block_length_));
             const std::size_t start = offset;
-            offset += tmp::take<order_mb_o_50_message>(data + offset, bound - offset, handler);
+            offset += tmp::take<order_mbo_message>(data + offset, bound - offset, handler);
             if (offset - start < block) { offset = start + block; }
             tmp::require(offset, bound);
         }
@@ -698,7 +656,7 @@ std::size_t parse_payload([[maybe_unused]] const std::byte* data, [[maybe_unused
         {
             const std::size_t block = static_cast<std::size_t>(tmp::rule(block_length_));
             const std::size_t start = offset;
-            offset += tmp::take<delete_order_mb_o_51_message>(data + offset, bound - offset, handler);
+            offset += tmp::take<delete_order_mbo_message>(data + offset, bound - offset, handler);
             if (offset - start < block) { offset = start + block; }
             tmp::require(offset, bound);
         }
@@ -710,7 +668,7 @@ std::size_t parse_payload([[maybe_unused]] const std::byte* data, [[maybe_unused
         {
             const std::size_t block = static_cast<std::size_t>(tmp::rule(block_length_));
             const std::size_t start = offset;
-            offset += tmp::take<mass_delete_orders_mb_o_52_message>(data + offset, bound - offset, handler);
+            offset += tmp::take<mass_delete_orders_mbo_message>(data + offset, bound - offset, handler);
             if (offset - start < block) { offset = start + block; }
             tmp::require(offset, bound);
         }
@@ -722,7 +680,7 @@ std::size_t parse_payload([[maybe_unused]] const std::byte* data, [[maybe_unused
         {
             const std::size_t block = static_cast<std::size_t>(tmp::rule(block_length_));
             const std::size_t start = offset;
-            offset += tmp::take<trade_53_message>(data + offset, bound - offset, handler);
+            offset += tmp::take<trade_message>(data + offset, bound - offset, handler);
             if (offset - start < block) { offset = start + block; }
             tmp::require(offset, bound);
         }
@@ -734,7 +692,7 @@ std::size_t parse_payload([[maybe_unused]] const std::byte* data, [[maybe_unused
         {
             const std::size_t block = static_cast<std::size_t>(tmp::rule(block_length_));
             const std::size_t start = offset;
-            offset += tmp::take<forward_trade_54_message>(data + offset, bound - offset, handler);
+            offset += tmp::take<forward_trade_message>(data + offset, bound - offset, handler);
             if (offset - start < block) { offset = start + block; }
             tmp::require(offset, bound);
         }
@@ -746,7 +704,7 @@ std::size_t parse_payload([[maybe_unused]] const std::byte* data, [[maybe_unused
         {
             const std::size_t block = static_cast<std::size_t>(tmp::rule(block_length_));
             const std::size_t start = offset;
-            offset += tmp::take<execution_summary_55_message>(data + offset, bound - offset, handler);
+            offset += tmp::take<execution_summary_message>(data + offset, bound - offset, handler);
             if (offset - start < block) { offset = start + block; }
             tmp::require(offset, bound);
         }
@@ -758,7 +716,7 @@ std::size_t parse_payload([[maybe_unused]] const std::byte* data, [[maybe_unused
         {
             const std::size_t block = static_cast<std::size_t>(tmp::rule(block_length_));
             const std::size_t start = offset;
-            offset += tmp::take<execution_statistics_56_message>(data + offset, bound - offset, handler);
+            offset += tmp::take<execution_statistics_message>(data + offset, bound - offset, handler);
             if (offset - start < block) { offset = start + block; }
             tmp::require(offset, bound);
         }
@@ -770,7 +728,7 @@ std::size_t parse_payload([[maybe_unused]] const std::byte* data, [[maybe_unused
         {
             const std::size_t block = static_cast<std::size_t>(tmp::rule(block_length_));
             const std::size_t start = offset;
-            offset += tmp::take<trade_bust_57_message>(data + offset, bound - offset, handler);
+            offset += tmp::take<trade_bust_message>(data + offset, bound - offset, handler);
             if (offset - start < block) { offset = start + block; }
             tmp::require(offset, bound);
         }
@@ -782,8 +740,8 @@ std::size_t parse_payload([[maybe_unused]] const std::byte* data, [[maybe_unused
         {
             const std::size_t block = static_cast<std::size_t>(tmp::rule(block_length_));
             const std::size_t start = offset;
-            offset += parse_snapshot_full_refresh_orders_mb_o_71_message(data + offset, bound - offset, handler);
-            tmp::call(handler, snapshot_full_refresh_orders_mb_o_71_message{});
+            offset += parse_snapshot_full_refresh_orders_mbo_message(data + offset, bound - offset, handler);
+            tmp::call(handler, snapshot_full_refresh_orders_mbo_message{});
             if (offset - start < block) { offset = start + block; }
             tmp::require(offset, bound);
         }
@@ -841,12 +799,8 @@ struct Reader {
     std::uint64_t checksum = 0;
     std::size_t index = 0;
     std::size_t deprecated_underlyings_group_index = 0;
-    std::size_t deprecated_legs_group_index = 0;
-    std::size_t deprecated_instr_attribs_group_index = 0;
     std::size_t underlyings_group_index = 0;
-    std::size_t legs_group_index = 0;
-    std::size_t instr_attribs_group_index = 0;
-    std::size_t snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group_index = 0;
+    std::size_t md_entries_group_index = 0;
 
     // a type this test prints no values of
     template <typename T>
@@ -862,12 +816,8 @@ struct Reader {
     void operator()(const protocol::framing_header& header) {
         checksum += index++;
         deprecated_underlyings_group_index = 0;
-        deprecated_legs_group_index = 0;
-        deprecated_instr_attribs_group_index = 0;
         underlyings_group_index = 0;
-        legs_group_index = 0;
-        instr_attribs_group_index = 0;
-        snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group_index = 0;
+        md_entries_group_index = 0;
         if constexpr (requires { header.template get<protocol::message_length>(); }) { checksum += bench::digest(header.template get<protocol::message_length>().value()); }
         if constexpr (requires { header.template get<protocol::encoding_type>(); }) { checksum += bench::digest(header.template get<protocol::encoding_type>().value()); }
     }
@@ -888,7 +838,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::md_entry_timestamp>(); }) { checksum += (static_cast<std::uint64_t>(message.template get<protocol::md_entry_timestamp>().value()) != 0x0ULL ? bench::digest(message.template get<protocol::md_entry_timestamp>().value()) : std::uint64_t{0}); }
     }
 
-    void operator()(const protocol::channel_reset_11_message& message) {
+    void operator()(const protocol::channel_reset_message& message) {
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_trade_msg>()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_volume_msg>()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_quote_msg>()); }
@@ -899,7 +849,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::md_entry_timestamp>(); }) { checksum += (static_cast<std::uint64_t>(message.template get<protocol::md_entry_timestamp>().value()) != 0x0ULL ? bench::digest(message.template get<protocol::md_entry_timestamp>().value()) : std::uint64_t{0}); }
     }
 
-    void operator()(const protocol::security_status_3_message& message) {
+    void operator()(const protocol::security_status_message& message) {
         if constexpr (requires { message.template get<protocol::security_id>(); }) { checksum += bench::digest(message.template get<protocol::security_id>().value()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_trade_msg>()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_volume_msg>()); }
@@ -917,7 +867,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::rpt_seq>(); }) { checksum += (static_cast<std::uint32_t>(message.template get<protocol::rpt_seq>().value()) != 0x0U ? bench::digest(message.template get<protocol::rpt_seq>().value()) : std::uint64_t{0}); }
     }
 
-    void operator()(const protocol::security_group_phase_10_message& message) {
+    void operator()(const protocol::security_group_phase_message& message) {
         if constexpr (requires { message.template get<protocol::security_group>(); }) { checksum += bench::digest(message.template get<protocol::security_group>().value()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_trade_msg>()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_volume_msg>()); }
@@ -940,10 +890,10 @@ struct Reader {
     void operator()(const protocol::security_definition_message&) {
     }
 
-    void operator()(const protocol::news_5_message&) {
+    void operator()(const protocol::news_message&) {
     }
 
-    void operator()(const protocol::opening_price_15_message& message) {
+    void operator()(const protocol::opening_price_message& message) {
         if constexpr (requires { message.template get<protocol::security_id>(); }) { checksum += bench::digest(message.template get<protocol::security_id>().value()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_trade_msg>()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_volume_msg>()); }
@@ -961,7 +911,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::rpt_seq>(); }) { checksum += (static_cast<std::uint32_t>(message.template get<protocol::rpt_seq>().value()) != 0x0U ? bench::digest(message.template get<protocol::rpt_seq>().value()) : std::uint64_t{0}); }
     }
 
-    void operator()(const protocol::theoretical_opening_price_16_message& message) {
+    void operator()(const protocol::theoretical_opening_price_message& message) {
         if constexpr (requires { message.template get<protocol::security_id>(); }) { checksum += bench::digest(message.template get<protocol::security_id>().value()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_trade_msg>()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_volume_msg>()); }
@@ -978,7 +928,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::rpt_seq>(); }) { checksum += (static_cast<std::uint32_t>(message.template get<protocol::rpt_seq>().value()) != 0x0U ? bench::digest(message.template get<protocol::rpt_seq>().value()) : std::uint64_t{0}); }
     }
 
-    void operator()(const protocol::closing_price_17_message& message) {
+    void operator()(const protocol::closing_price_message& message) {
         if constexpr (requires { message.template get<protocol::security_id>(); }) { checksum += bench::digest(message.template get<protocol::security_id>().value()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_trade_msg>()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_volume_msg>()); }
@@ -995,7 +945,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::rpt_seq>(); }) { checksum += (static_cast<std::uint32_t>(message.template get<protocol::rpt_seq>().value()) != 0x0U ? bench::digest(message.template get<protocol::rpt_seq>().value()) : std::uint64_t{0}); }
     }
 
-    void operator()(const protocol::auction_imbalance_19_message& message) {
+    void operator()(const protocol::auction_imbalance_message& message) {
         if constexpr (requires { message.template get<protocol::security_id>(); }) { checksum += bench::digest(message.template get<protocol::security_id>().value()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_trade_msg>()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_volume_msg>()); }
@@ -1012,7 +962,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::rpt_seq>(); }) { checksum += (static_cast<std::uint32_t>(message.template get<protocol::rpt_seq>().value()) != 0x0U ? bench::digest(message.template get<protocol::rpt_seq>().value()) : std::uint64_t{0}); }
     }
 
-    void operator()(const protocol::price_band_20_message& message) {
+    void operator()(const protocol::deprecated_price_band_message& message) {
         if constexpr (requires { message.template get<protocol::security_id>(); }) { checksum += bench::digest(message.template get<protocol::security_id>().value()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_trade_msg>()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_volume_msg>()); }
@@ -1031,7 +981,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::rpt_seq>(); }) { checksum += (static_cast<std::uint32_t>(message.template get<protocol::rpt_seq>().value()) != 0x0U ? bench::digest(message.template get<protocol::rpt_seq>().value()) : std::uint64_t{0}); }
     }
 
-    void operator()(const protocol::quantity_band_21_message& message) {
+    void operator()(const protocol::quantity_band_message& message) {
         if constexpr (requires { message.template get<protocol::security_id>(); }) { checksum += bench::digest(message.template get<protocol::security_id>().value()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_trade_msg>()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_volume_msg>()); }
@@ -1046,7 +996,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::rpt_seq>(); }) { checksum += (static_cast<std::uint32_t>(message.template get<protocol::rpt_seq>().value()) != 0x0U ? bench::digest(message.template get<protocol::rpt_seq>().value()) : std::uint64_t{0}); }
     }
 
-    void operator()(const protocol::price_band_22_message& message) {
+    void operator()(const protocol::price_band_message& message) {
         if constexpr (requires { message.template get<protocol::security_id>(); }) { checksum += bench::digest(message.template get<protocol::security_id>().value()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_trade_msg>()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_volume_msg>()); }
@@ -1065,7 +1015,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::rpt_seq>(); }) { checksum += (static_cast<std::uint32_t>(message.template get<protocol::rpt_seq>().value()) != 0x0U ? bench::digest(message.template get<protocol::rpt_seq>().value()) : std::uint64_t{0}); }
     }
 
-    void operator()(const protocol::high_price_24_message& message) {
+    void operator()(const protocol::high_price_message& message) {
         if constexpr (requires { message.template get<protocol::security_id>(); }) { checksum += bench::digest(message.template get<protocol::security_id>().value()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_trade_msg>()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_volume_msg>()); }
@@ -1081,7 +1031,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::rpt_seq>(); }) { checksum += (static_cast<std::uint32_t>(message.template get<protocol::rpt_seq>().value()) != 0x0U ? bench::digest(message.template get<protocol::rpt_seq>().value()) : std::uint64_t{0}); }
     }
 
-    void operator()(const protocol::low_price_25_message& message) {
+    void operator()(const protocol::low_price_message& message) {
         if constexpr (requires { message.template get<protocol::security_id>(); }) { checksum += bench::digest(message.template get<protocol::security_id>().value()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_trade_msg>()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_volume_msg>()); }
@@ -1097,7 +1047,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::rpt_seq>(); }) { checksum += (static_cast<std::uint32_t>(message.template get<protocol::rpt_seq>().value()) != 0x0U ? bench::digest(message.template get<protocol::rpt_seq>().value()) : std::uint64_t{0}); }
     }
 
-    void operator()(const protocol::last_trade_price_27_message& message) {
+    void operator()(const protocol::last_trade_price_message& message) {
         if constexpr (requires { message.template get<protocol::security_id>(); }) { checksum += bench::digest(message.template get<protocol::security_id>().value()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_trade_msg>()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_volume_msg>()); }
@@ -1127,7 +1077,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::trd_sub_type>(); }) { checksum += (static_cast<std::uint8_t>(message.template get<protocol::trd_sub_type>().value()) != 0x0U ? bench::digest(message.template get<protocol::trd_sub_type>().value()) : std::uint64_t{0}); }
     }
 
-    void operator()(const protocol::snapshot_full_refresh_header_30_message& message) {
+    void operator()(const protocol::snapshot_full_refresh_header_message& message) {
         if constexpr (requires { message.template get<protocol::security_id>(); }) { checksum += bench::digest(message.template get<protocol::security_id>().value()); }
         if constexpr (requires { message.template get<protocol::last_msg_seq_num_processed>(); }) { checksum += bench::digest(message.template get<protocol::last_msg_seq_num_processed>().value()); }
         if constexpr (requires { message.template get<protocol::tot_num_reports>(); }) { checksum += bench::digest(message.template get<protocol::tot_num_reports>().value()); }
@@ -1137,7 +1087,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::last_rpt_seq>(); }) { checksum += (static_cast<std::uint32_t>(message.template get<protocol::last_rpt_seq>().value()) != 0x0U ? bench::digest(message.template get<protocol::last_rpt_seq>().value()) : std::uint64_t{0}); }
     }
 
-    void operator()(const protocol::order_mb_o_50_message& message) {
+    void operator()(const protocol::order_mbo_message& message) {
         if constexpr (requires { message.template get<protocol::security_id>(); }) { checksum += bench::digest(message.template get<protocol::security_id>().value()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_trade_msg>()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_volume_msg>()); }
@@ -1158,7 +1108,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::md_entry_timestamp>(); }) { checksum += (static_cast<std::uint64_t>(message.template get<protocol::md_entry_timestamp>().value()) != 0x0ULL ? bench::digest(message.template get<protocol::md_entry_timestamp>().value()) : std::uint64_t{0}); }
     }
 
-    void operator()(const protocol::delete_order_mb_o_51_message& message) {
+    void operator()(const protocol::delete_order_mbo_message& message) {
         if constexpr (requires { message.template get<protocol::security_id>(); }) { checksum += bench::digest(message.template get<protocol::security_id>().value()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_trade_msg>()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_volume_msg>()); }
@@ -1175,7 +1125,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::rpt_seq>(); }) { checksum += (static_cast<std::uint32_t>(message.template get<protocol::rpt_seq>().value()) != 0x0U ? bench::digest(message.template get<protocol::rpt_seq>().value()) : std::uint64_t{0}); }
     }
 
-    void operator()(const protocol::mass_delete_orders_mb_o_52_message& message) {
+    void operator()(const protocol::mass_delete_orders_mbo_message& message) {
         if constexpr (requires { message.template get<protocol::security_id>(); }) { checksum += bench::digest(message.template get<protocol::security_id>().value()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_trade_msg>()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_volume_msg>()); }
@@ -1191,7 +1141,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::rpt_seq>(); }) { checksum += (static_cast<std::uint32_t>(message.template get<protocol::rpt_seq>().value()) != 0x0U ? bench::digest(message.template get<protocol::rpt_seq>().value()) : std::uint64_t{0}); }
     }
 
-    void operator()(const protocol::trade_53_message& message) {
+    void operator()(const protocol::trade_message& message) {
         if constexpr (requires { message.template get<protocol::security_id>(); }) { checksum += bench::digest(message.template get<protocol::security_id>().value()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_trade_msg>()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_volume_msg>()); }
@@ -1219,7 +1169,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::rpt_seq>(); }) { checksum += (static_cast<std::uint32_t>(message.template get<protocol::rpt_seq>().value()) != 0x0U ? bench::digest(message.template get<protocol::rpt_seq>().value()) : std::uint64_t{0}); }
     }
 
-    void operator()(const protocol::forward_trade_54_message& message) {
+    void operator()(const protocol::forward_trade_message& message) {
         if constexpr (requires { message.template get<protocol::security_id>(); }) { checksum += bench::digest(message.template get<protocol::security_id>().value()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_trade_msg>()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_volume_msg>()); }
@@ -1249,7 +1199,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::trd_sub_type>(); }) { checksum += (static_cast<std::uint8_t>(message.template get<protocol::trd_sub_type>().value()) != 0x0U ? bench::digest(message.template get<protocol::trd_sub_type>().value()) : std::uint64_t{0}); }
     }
 
-    void operator()(const protocol::execution_summary_55_message& message) {
+    void operator()(const protocol::execution_summary_message& message) {
         if constexpr (requires { message.template get<protocol::security_id>(); }) { checksum += bench::digest(message.template get<protocol::security_id>().value()); }
         if constexpr (requires { message.template get<protocol::aggressor_side>(); }) { checksum += bench::digest(message.template get<protocol::aggressor_side>().value()); }
         if constexpr (requires { message.template get<protocol::last_px>(); }) { checksum += bench::digest(message.template get<protocol::last_px>().value()); }
@@ -1261,7 +1211,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::md_entry_timestamp>(); }) { checksum += (static_cast<std::uint64_t>(message.template get<protocol::md_entry_timestamp>().value()) != 0x0ULL ? bench::digest(message.template get<protocol::md_entry_timestamp>().value()) : std::uint64_t{0}); }
     }
 
-    void operator()(const protocol::execution_statistics_56_message& message) {
+    void operator()(const protocol::execution_statistics_message& message) {
         if constexpr (requires { message.template get<protocol::security_id>(); }) { checksum += bench::digest(message.template get<protocol::security_id>().value()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_trade_msg>()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_volume_msg>()); }
@@ -1280,7 +1230,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::rpt_seq>(); }) { checksum += (static_cast<std::uint32_t>(message.template get<protocol::rpt_seq>().value()) != 0x0U ? bench::digest(message.template get<protocol::rpt_seq>().value()) : std::uint64_t{0}); }
     }
 
-    void operator()(const protocol::trade_bust_57_message& message) {
+    void operator()(const protocol::trade_bust_message& message) {
         if constexpr (requires { message.template get<protocol::security_id>(); }) { checksum += bench::digest(message.template get<protocol::security_id>().value()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_trade_msg>()); }
         if constexpr (requires { message.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(message.template get<protocol::match_event_indicator>().template get<protocol::last_volume_msg>()); }
@@ -1298,7 +1248,7 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::rpt_seq>(); }) { checksum += (static_cast<std::uint32_t>(message.template get<protocol::rpt_seq>().value()) != 0x0U ? bench::digest(message.template get<protocol::rpt_seq>().value()) : std::uint64_t{0}); }
     }
 
-    void operator()(const protocol::snapshot_full_refresh_orders_mb_o_71_message&) {
+    void operator()(const protocol::snapshot_full_refresh_orders_mbo_message&) {
     }
 
     void operator()(const protocol::deprecated_security_definition_message_section_1& section) {
@@ -1369,21 +1319,6 @@ struct Reader {
         if constexpr (requires { read.template get<protocol::underlying_symbol>(); }) { checksum += bench::digest(read.template get<protocol::underlying_symbol>().value()); }
     }
 
-    void operator()(const protocol::deprecated_legs_group& read) {
-        checksum += deprecated_legs_group_index++;
-        if constexpr (requires { read.template get<protocol::leg_security_id>(); }) { checksum += bench::digest(read.template get<protocol::leg_security_id>().value()); }
-        if constexpr (requires { read.template get<protocol::leg_ratio_qty>(); }) { checksum += (static_cast<std::uint64_t>(read.template get<protocol::leg_ratio_qty>().value()) != 0x08000000000000000ULL ? bench::digest(read.template get<protocol::leg_ratio_qty>().value()) : std::uint64_t{0}); }
-        if constexpr (requires { read.template get<protocol::leg_security_type>(); }) { checksum += bench::digest(read.template get<protocol::leg_security_type>().value()); }
-        if constexpr (requires { read.template get<protocol::leg_side>(); }) { checksum += bench::digest(read.template get<protocol::leg_side>().value()); }
-        if constexpr (requires { read.template get<protocol::leg_symbol>(); }) { checksum += bench::digest(read.template get<protocol::leg_symbol>().value()); }
-    }
-
-    void operator()(const protocol::deprecated_instr_attribs_group& read) {
-        checksum += deprecated_instr_attribs_group_index++;
-        if constexpr (requires { read.template get<protocol::instr_attrib_type>(); }) { checksum += bench::digest(read.template get<protocol::instr_attrib_type>().value()); }
-        if constexpr (requires { read.template get<protocol::instr_attrib_value>(); }) { checksum += bench::digest(read.template get<protocol::instr_attrib_value>().value()); }
-    }
-
     void operator()(const protocol::security_definition_message_section_1& section) {
         if constexpr (requires { section.template get<protocol::security_id>(); }) { checksum += bench::digest(section.template get<protocol::security_id>().value()); }
         if constexpr (requires { section.template get<protocol::security_exchange>(); }) { checksum += bench::digest(section.template get<protocol::security_exchange>().value()); }
@@ -1450,22 +1385,7 @@ struct Reader {
         if constexpr (requires { read.template get<protocol::underlying_symbol>(); }) { checksum += bench::digest(read.template get<protocol::underlying_symbol>().value()); }
     }
 
-    void operator()(const protocol::legs_group& read) {
-        checksum += legs_group_index++;
-        if constexpr (requires { read.template get<protocol::leg_security_id>(); }) { checksum += bench::digest(read.template get<protocol::leg_security_id>().value()); }
-        if constexpr (requires { read.template get<protocol::leg_ratio_qty>(); }) { checksum += (static_cast<std::uint64_t>(read.template get<protocol::leg_ratio_qty>().value()) != 0x08000000000000000ULL ? bench::digest(read.template get<protocol::leg_ratio_qty>().value()) : std::uint64_t{0}); }
-        if constexpr (requires { read.template get<protocol::leg_security_type>(); }) { checksum += bench::digest(read.template get<protocol::leg_security_type>().value()); }
-        if constexpr (requires { read.template get<protocol::leg_side>(); }) { checksum += bench::digest(read.template get<protocol::leg_side>().value()); }
-        if constexpr (requires { read.template get<protocol::leg_symbol>(); }) { checksum += bench::digest(read.template get<protocol::leg_symbol>().value()); }
-    }
-
-    void operator()(const protocol::instr_attribs_group& read) {
-        checksum += instr_attribs_group_index++;
-        if constexpr (requires { read.template get<protocol::instr_attrib_type>(); }) { checksum += bench::digest(read.template get<protocol::instr_attrib_type>().value()); }
-        if constexpr (requires { read.template get<protocol::instr_attrib_value>(); }) { checksum += bench::digest(read.template get<protocol::instr_attrib_value>().value()); }
-    }
-
-    void operator()(const protocol::news_5_message_section_1& section) {
+    void operator()(const protocol::news_message_section_1& section) {
         if constexpr (requires { section.template get<protocol::security_id_optional>(); }) { checksum += (static_cast<std::uint64_t>(section.template get<protocol::security_id_optional>().value()) != 0x0ULL ? bench::digest(section.template get<protocol::security_id_optional>().value()) : std::uint64_t{0}); }
         if constexpr (requires { section.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(section.template get<protocol::match_event_indicator>().template get<protocol::last_trade_msg>()); }
         if constexpr (requires { section.template get<protocol::match_event_indicator>(); }) { checksum += bench::digest(section.template get<protocol::match_event_indicator>().template get<protocol::last_volume_msg>()); }
@@ -1495,12 +1415,12 @@ struct Reader {
         if constexpr (requires { section.template get<protocol::url_link_length>(); }) { checksum += bench::digest(section.template get<protocol::url_link_length>().value()); }
     }
 
-    void operator()(const protocol::snapshot_full_refresh_orders_mb_o_71_message_section_1& section) {
+    void operator()(const protocol::snapshot_full_refresh_orders_mbo_message_section_1& section) {
         if constexpr (requires { section.template get<protocol::security_id>(); }) { checksum += bench::digest(section.template get<protocol::security_id>().value()); }
     }
 
-    void operator()(const protocol::snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group& read) {
-        checksum += snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group_index++;
+    void operator()(const protocol::md_entries_group& read) {
+        checksum += md_entries_group_index++;
         if constexpr (requires { read.template get<protocol::md_corporate_offset_price_optional>(); }) { checksum += (static_cast<std::uint64_t>(read.template get<protocol::md_corporate_offset_price_optional>().value()) != 0x08000000000000000ULL ? bench::digest(read.template get<protocol::md_corporate_offset_price_optional>().value()) : std::uint64_t{0}); }
         if constexpr (requires { read.template get<protocol::md_entry_size>(); }) { checksum += bench::digest(read.template get<protocol::md_entry_size>().value()); }
         if constexpr (requires { read.template get<protocol::md_entry_position_no>(); }) { checksum += bench::digest(read.template get<protocol::md_entry_position_no>().value()); }

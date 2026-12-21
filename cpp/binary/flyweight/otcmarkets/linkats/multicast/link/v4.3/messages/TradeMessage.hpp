@@ -1,6 +1,7 @@
 // OtcMarkets.LinkAts.Multicast.Link.v4.3: messages/TradeMessage.hpp
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <ostream>
@@ -49,7 +50,7 @@ class TradeMessage {
 
     std::uint32_t trade_size() const { return wire::read_u32_be(at(31)); }
 
-    std::uint64_t trade_time_milli() const { return wire::read_u64_be(at(35)); }
+    std::chrono::milliseconds trade_time_milli() const { return std::chrono::milliseconds(static_cast<std::int64_t>(wire::read_u64_be(at(35)))); }
 
     void print(std::ostream& out) const {
         out << "TradeMessage{";
@@ -72,7 +73,7 @@ class TradeMessage {
         out << ", trade_size=";
         out << trade_size();
         out << ", trade_time_milli=";
-        out << trade_time_milli();
+        out << trade_time_milli().count();
         out << '}';
     }
 

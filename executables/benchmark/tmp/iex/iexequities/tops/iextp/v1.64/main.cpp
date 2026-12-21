@@ -205,12 +205,6 @@ std::size_t parse_message_data([[maybe_unused]] const std::byte* data, [[maybe_u
         [[maybe_unused]] const auto& short_sale_price_test_status_message_ = tmp::read<short_sale_price_test_status_message>(data + offset, bound - offset, handler); offset += short_sale_price_test_status_message::size;
         return offset;
     }
-    if (static_cast<bool>(tmp::rule(message_type_) == 'E')) {
-        std::size_t offset = 0;
-        [[maybe_unused]] const std::size_t bound = length;
-        [[maybe_unused]] const auto& security_event_message_ = tmp::read<security_event_message>(data + offset, bound - offset, handler); offset += security_event_message::size;
-        return offset;
-    }
     if (static_cast<bool>(tmp::rule(message_type_) == 'Q')) {
         std::size_t offset = 0;
         [[maybe_unused]] const std::size_t bound = length;
@@ -362,12 +356,6 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::timestamp>(); }) { checksum += bench::digest(message.template get<protocol::timestamp>().value()); }
         if constexpr (requires { message.template get<protocol::symbol>(); }) { checksum += bench::digest(message.template get<protocol::symbol>().value()); }
         if constexpr (requires { message.template get<protocol::detail>(); }) { checksum += bench::digest(message.template get<protocol::detail>().value()); }
-    }
-
-    void operator()(const protocol::security_event_message& message) {
-        if constexpr (requires { message.template get<protocol::security_event>(); }) { checksum += bench::digest(message.template get<protocol::security_event>().value()); }
-        if constexpr (requires { message.template get<protocol::timestamp>(); }) { checksum += bench::digest(message.template get<protocol::timestamp>().value()); }
-        if constexpr (requires { message.template get<protocol::symbol>(); }) { checksum += bench::digest(message.template get<protocol::symbol>().value()); }
     }
 
     void operator()(const protocol::quote_update_message& message) {

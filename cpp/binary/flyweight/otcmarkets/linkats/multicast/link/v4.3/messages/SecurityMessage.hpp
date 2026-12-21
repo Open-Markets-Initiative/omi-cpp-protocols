@@ -1,6 +1,7 @@
 // OtcMarkets.LinkAts.Multicast.Link.v4.3: messages/SecurityMessage.hpp
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <ostream>
@@ -39,7 +40,7 @@ class SecurityMessage {
 
     std::string_view symbol() const { return view::text(at(4), 10, ' '); }
 
-    std::uint64_t last_update_milli() const { return wire::read_u64_be(at(14)); }
+    std::chrono::milliseconds last_update_milli() const { return std::chrono::milliseconds(static_cast<std::int64_t>(wire::read_u64_be(at(14)))); }
 
     SecurityAction security_action() const { return static_cast<SecurityAction>(wire::read_u8(at(22))); }
 
@@ -62,7 +63,7 @@ class SecurityMessage {
         out << ", symbol=";
         print::text(out, symbol());
         out << ", last_update_milli=";
-        out << last_update_milli();
+        out << last_update_milli().count();
         out << ", security_action=";
         out << security_action();
         out << ", asset_class=";

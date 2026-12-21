@@ -1,6 +1,7 @@
 // OtcMarkets.LinkAts.Multicast.Link.v4.3: messages/SecurityMessage.hpp
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -30,7 +31,7 @@ class SecurityMessage : public Message {
     static constexpr std::size_t wire_size = 32;
 
     SecurityMessage() = default;
-    SecurityMessage(std::uint32_t channel_seq_num, const std::string& symbol, std::uint64_t last_update_milli, SecurityAction security_action, AssetClass asset_class, std::uint32_t security_id, const SecurityFlags& security_flags, Tier tier, ReportingStatus reporting_status, SecurityStatus security_status);
+    SecurityMessage(std::uint32_t channel_seq_num, const std::string& symbol, std::chrono::milliseconds last_update_milli, SecurityAction security_action, AssetClass asset_class, std::uint32_t security_id, const SecurityFlags& security_flags, Tier tier, ReportingStatus reporting_status, SecurityStatus security_status);
 
     // Channel Seq Num: Monotonically increasing message sequence number at the channel level.
     std::uint32_t channel_seq_num() const;
@@ -44,8 +45,8 @@ class SecurityMessage : public Message {
     void set_symbol(const std::string& value);
 
     // Last Update Milli: Milliseconds from UTC epoch.
-    std::uint64_t last_update_milli() const;
-    void set_last_update_milli(std::uint64_t value);
+    std::chrono::milliseconds last_update_milli() const;
+    void set_last_update_milli(std::chrono::milliseconds value);
 
     // Security Action: Security action indicator.
     SecurityAction security_action() const;
@@ -93,7 +94,7 @@ class SecurityMessage : public Message {
   private:
     std::uint32_t channel_seq_num_{};
     std::string symbol_{};
-    std::uint64_t last_update_milli_{};
+    std::chrono::milliseconds last_update_milli_{};
     SecurityAction security_action_{};
     AssetClass asset_class_{};
     std::uint32_t security_id_{};

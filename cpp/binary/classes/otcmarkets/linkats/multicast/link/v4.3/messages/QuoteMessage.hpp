@@ -1,6 +1,7 @@
 // OtcMarkets.LinkAts.Multicast.Link.v4.3: messages/QuoteMessage.hpp
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -27,7 +28,7 @@ class QuoteMessage : public Message {
     static constexpr std::size_t wire_size = 63;
 
     QuoteMessage() = default;
-    QuoteMessage(std::uint32_t channel_seq_num, std::uint32_t quote_id, std::uint8_t quote_action, const QuoteFlags& quote_flags, std::uint32_t security_id, const std::string& mpid, Decimal ask_price, std::uint32_t ask_size, std::int8_t ask_qap, std::uint64_t ask_time_milli, Decimal bid_price, std::uint32_t bid_size, std::int8_t bid_qap, std::uint64_t bid_time_milli, std::uint16_t quote_reference_id, const ExtendedQuoteFlags& extended_quote_flags);
+    QuoteMessage(std::uint32_t channel_seq_num, std::uint32_t quote_id, std::uint8_t quote_action, const QuoteFlags& quote_flags, std::uint32_t security_id, const std::string& mpid, Decimal ask_price, std::uint32_t ask_size, std::int8_t ask_qap, std::chrono::milliseconds ask_time_milli, Decimal bid_price, std::uint32_t bid_size, std::int8_t bid_qap, std::chrono::milliseconds bid_time_milli, std::uint16_t quote_reference_id, const ExtendedQuoteFlags& extended_quote_flags);
 
     // Channel Seq Num: Monotonically increasing message sequence number at the channel level.
     std::uint32_t channel_seq_num() const;
@@ -70,8 +71,8 @@ class QuoteMessage : public Message {
     void set_ask_qap(std::int8_t value);
 
     // Ask Time Milli: Ask timestamp in milliseconds from UTC epoch.
-    std::uint64_t ask_time_milli() const;
-    void set_ask_time_milli(std::uint64_t value);
+    std::chrono::milliseconds ask_time_milli() const;
+    void set_ask_time_milli(std::chrono::milliseconds value);
 
     // Bid Price: Bid price, with 6 decimal places assumed.
     Decimal bid_price() const;
@@ -88,8 +89,8 @@ class QuoteMessage : public Message {
     void set_bid_qap(std::int8_t value);
 
     // Bid Time Milli: Bid timestamp in milliseconds from UTC epoch.
-    std::uint64_t bid_time_milli() const;
-    void set_bid_time_milli(std::uint64_t value);
+    std::chrono::milliseconds bid_time_milli() const;
+    void set_bid_time_milli(std::chrono::milliseconds value);
 
     // Quote Reference Id: Numeric value (0–64,999) assigned by the quote owner (FIX Tag 9670),
     // used for correlation purposes.
@@ -125,11 +126,11 @@ class QuoteMessage : public Message {
     Decimal ask_price_{ 0, -6 };
     std::uint32_t ask_size_{};
     std::int8_t ask_qap_{};
-    std::uint64_t ask_time_milli_{};
+    std::chrono::milliseconds ask_time_milli_{};
     Decimal bid_price_{ 0, -6 };
     std::uint32_t bid_size_{};
     std::int8_t bid_qap_{};
-    std::uint64_t bid_time_milli_{};
+    std::chrono::milliseconds bid_time_milli_{};
     std::uint16_t quote_reference_id_{};
     ExtendedQuoteFlags extended_quote_flags_{};
 };

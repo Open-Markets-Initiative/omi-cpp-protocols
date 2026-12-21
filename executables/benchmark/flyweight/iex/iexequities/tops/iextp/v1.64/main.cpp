@@ -89,13 +89,6 @@ struct Reader {
         checksum += bench::digest(message.detail());
     }
 
-    void on(const protocol::SecurityEventMessage& message) {
-        checksum += index++;
-        checksum += bench::digest(message.security_event());
-        checksum += bench::digest(message.timestamp());
-        checksum += bench::digest(message.symbol());
-    }
-
     void on(const protocol::QuoteUpdateMessage& message) {
         checksum += index++;
         checksum += bench::digest(message.quote_update_flags().market_session());

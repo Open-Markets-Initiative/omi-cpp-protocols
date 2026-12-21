@@ -1,6 +1,7 @@
 // OtcMarkets.LinkAts.Multicast.Link.v4.3: messages/EndOfSpinMessage.hpp
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -23,7 +24,7 @@ class EndOfSpinMessage : public Message {
     static constexpr std::size_t wire_size = 21;
 
     EndOfSpinMessage() = default;
-    EndOfSpinMessage(std::uint32_t channel_seq_num, SpinType spin_type, std::uint32_t spin_msg_ct, std::uint64_t spin_end_time_milli, std::uint32_t spin_last_seq_num);
+    EndOfSpinMessage(std::uint32_t channel_seq_num, SpinType spin_type, std::uint32_t spin_msg_ct, std::chrono::milliseconds spin_end_time_milli, std::uint32_t spin_last_seq_num);
 
     // Channel Seq Num: Monotonically increasing message sequence number at the channel level.
     std::uint32_t channel_seq_num() const;
@@ -38,8 +39,8 @@ class EndOfSpinMessage : public Message {
     void set_spin_msg_ct(std::uint32_t value);
 
     // Spin End Time Milli: Milliseconds since UTC epoch.
-    std::uint64_t spin_end_time_milli() const;
-    void set_spin_end_time_milli(std::uint64_t value);
+    std::chrono::milliseconds spin_end_time_milli() const;
+    void set_spin_end_time_milli(std::chrono::milliseconds value);
 
     // Spin Last Seq Num: Last sequence number applied to this spin.
     std::uint32_t spin_last_seq_num() const;
@@ -63,7 +64,7 @@ class EndOfSpinMessage : public Message {
     std::uint32_t channel_seq_num_{};
     SpinType spin_type_{};
     std::uint32_t spin_msg_ct_{};
-    std::uint64_t spin_end_time_milli_{};
+    std::chrono::milliseconds spin_end_time_milli_{};
     std::uint32_t spin_last_seq_num_{};
 };
 

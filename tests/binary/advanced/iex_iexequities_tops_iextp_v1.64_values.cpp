@@ -98,16 +98,6 @@ struct Reader {
         values[entry + ".messagedata.shortsalepriceteststatusmessage.detail"] = canonical::text(canonical::character(message.fields.detail.get().value()));
     }
 
-    void on_message(const protocol::security_event_message& message, std::uint64_t, const protocol::iextp_header&) {
-        const std::string entry = "packet.messages.message[" + std::to_string(index++) + "]";
-        values[entry + ".messageheader.messagelength"] = canonical::number(message.header.message_length.get().value());
-        values[entry + ".messageheader.messagetype"] = canonical::text(canonical::character(message.header.message_type.get().value()));
-        values[entry + ".messagedata"] = "packet.messages.message.messagedata.securityeventmessage";
-        values[entry + ".messagedata.securityeventmessage.securityevent"] = canonical::text(canonical::character(message.fields.security_event.get().value()));
-        values[entry + ".messagedata.securityeventmessage.timestamp"] = canonical::number(message.fields.timestamp.get().value());
-        values[entry + ".messagedata.securityeventmessage.symbol"] = canonical::text(std::string(message.fields.symbol.get().value()), ' ', false);
-    }
-
     void on_message(const protocol::quote_update_message& message, std::uint64_t, const protocol::iextp_header&) {
         const std::string entry = "packet.messages.message[" + std::to_string(index++) + "]";
         values[entry + ".messageheader.messagelength"] = canonical::number(message.header.message_length.get().value());

@@ -75,10 +75,6 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest((*message).timestamp());
             checksum += bench::digest((*message).symbol());
             checksum += bench::digest((*message).detail());
-        } else if (const auto* message = dynamic_cast<const protocol::SecurityEventMessage*>(each.message())) {
-            checksum += bench::digest((*message).security_event());
-            checksum += bench::digest((*message).timestamp());
-            checksum += bench::digest((*message).symbol());
         } else if (const auto* message = dynamic_cast<const protocol::QuoteUpdateMessage*>(each.message())) {
             checksum += bench::digest((*message).quote_update_flags().market_session());
             checksum += bench::digest((*message).quote_update_flags().symbol_availability());

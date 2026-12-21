@@ -34,9 +34,6 @@ void dispatch(Handler& handler, const std::byte* buffer, std::size_t length, std
         case message_type::enum_type::short_sale_price_test_status_message:
             handler.on_message(*short_sale_price_test_status_message::parse(buffer), packet_receive_time, transport);
             break;
-        case message_type::enum_type::security_event_message:
-            handler.on_message(*security_event_message::parse(buffer), packet_receive_time, transport);
-            break;
         case message_type::enum_type::quote_update_message:
             handler.on_message(*quote_update_message::parse(buffer), packet_receive_time, transport);
             break;

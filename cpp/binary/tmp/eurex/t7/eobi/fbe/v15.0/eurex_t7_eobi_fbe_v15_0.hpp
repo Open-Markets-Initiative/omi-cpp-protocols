@@ -2188,8 +2188,8 @@ struct trading_session_sub_id {
 struct trading_style {
     enum class type : std::uint8_t {
         regular = 1,
-        trftac = 2,
-        trftam = 3,
+        trf_tac = 2,
+        trf_tam = 3,
         moc = 4,
     };
 

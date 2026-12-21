@@ -81,9 +81,9 @@ std::unique_ptr<protocol::Message> build_SequenceMessage() {
     return message;
 }
 
-// SecurityStatus3Message built with each field it sets
-std::unique_ptr<protocol::Message> build_SecurityStatus3Message() {
-    auto message = std::make_unique<protocol::SecurityStatus3Message>();
+// SecurityStatusMessage built with each field it sets
+std::unique_ptr<protocol::Message> build_SecurityStatusMessage() {
+    auto message = std::make_unique<protocol::SecurityStatusMessage>();
     message->set_security_id(static_cast<std::uint64_t>(1));
     message->set_match_event_indicator([] { protocol::MatchEventIndicator value; value.set_last_trade_msg(true); value.set_last_volume_msg(true); value.set_last_quote_msg(true); value.set_last_stats_msg(true); value.set_last_implied_msg(true); value.set_recovery_msg(true); value.set_end_of_event(true); return value; }());
     message->set_trading_session_id(protocol::TradingSessionId::NonRegularTradingSession);
@@ -96,9 +96,9 @@ std::unique_ptr<protocol::Message> build_SecurityStatus3Message() {
     return message;
 }
 
-// SecurityGroupPhase10Message built with each field it sets
-std::unique_ptr<protocol::Message> build_SecurityGroupPhase10Message() {
-    auto message = std::make_unique<protocol::SecurityGroupPhase10Message>();
+// SecurityGroupPhaseMessage built with each field it sets
+std::unique_ptr<protocol::Message> build_SecurityGroupPhaseMessage() {
+    auto message = std::make_unique<protocol::SecurityGroupPhaseMessage>();
     message->set_security_group(std::string("BCD"));
     message->set_match_event_indicator([] { protocol::MatchEventIndicator value; value.set_last_trade_msg(true); value.set_last_volume_msg(true); value.set_last_quote_msg(true); value.set_last_stats_msg(true); value.set_last_implied_msg(true); value.set_recovery_msg(true); value.set_end_of_event(true); return value; }());
     message->set_trading_session_id(protocol::TradingSessionId::RegularTradingSession);
@@ -165,15 +165,15 @@ std::unique_ptr<protocol::Message> build_DeprecatedSecurityDefinitionMessage() {
     message->set_multi_leg_price_method(protocol::MultiLegPriceMethod::YieldDifference);
     message->set_min_cross_qty(static_cast<std::int64_t>(51));
     message->set_deprecated_underlyings_groups([] { protocol::DeprecatedUnderlyingsGroups value; return value; }());
-    message->set_deprecated_legs_groups([] { protocol::DeprecatedLegsGroups value; return value; }());
-    message->set_deprecated_instr_attribs_groups([] { protocol::DeprecatedInstrAttribsGroups value; return value; }());
+    message->set_legs_groups([] { protocol::LegsGroups value; return value; }());
+    message->set_instr_attribs_groups([] { protocol::InstrAttribsGroups value; return value; }());
     message->set_security_desc([] { protocol::SecurityDesc value; value.set_security_desc_data(std::string("DEF")); return value; }());
     return message;
 }
 
-// News5Message built with each field it sets
-std::unique_ptr<protocol::Message> build_News5Message() {
-    auto message = std::make_unique<protocol::News5Message>();
+// NewsMessage built with each field it sets
+std::unique_ptr<protocol::Message> build_NewsMessage() {
+    auto message = std::make_unique<protocol::NewsMessage>();
     message->set_security_id_optional(static_cast<std::uint64_t>(1));
     message->set_match_event_indicator([] { protocol::MatchEventIndicator value; value.set_last_trade_msg(true); value.set_last_volume_msg(true); value.set_last_quote_msg(true); value.set_last_stats_msg(true); value.set_last_implied_msg(true); value.set_recovery_msg(true); value.set_end_of_event(true); return value; }());
     message->set_news_source(protocol::NewsSource::MarketSurveillance);
@@ -198,17 +198,17 @@ std::unique_ptr<protocol::Message> build_EmptyBookMessage() {
     return message;
 }
 
-// ChannelReset11Message built with each field it sets
-std::unique_ptr<protocol::Message> build_ChannelReset11Message() {
-    auto message = std::make_unique<protocol::ChannelReset11Message>();
+// ChannelResetMessage built with each field it sets
+std::unique_ptr<protocol::Message> build_ChannelResetMessage() {
+    auto message = std::make_unique<protocol::ChannelResetMessage>();
     message->set_match_event_indicator([] { protocol::MatchEventIndicator value; value.set_last_trade_msg(true); value.set_last_volume_msg(true); value.set_last_quote_msg(true); value.set_last_stats_msg(true); value.set_last_implied_msg(true); value.set_recovery_msg(true); value.set_end_of_event(true); return value; }());
     message->set_md_entry_timestamp(std::chrono::nanoseconds{3});
     return message;
 }
 
-// OpeningPrice15Message built with each field it sets
-std::unique_ptr<protocol::Message> build_OpeningPrice15Message() {
-    auto message = std::make_unique<protocol::OpeningPrice15Message>();
+// OpeningPriceMessage built with each field it sets
+std::unique_ptr<protocol::Message> build_OpeningPriceMessage() {
+    auto message = std::make_unique<protocol::OpeningPriceMessage>();
     message->set_security_id(static_cast<std::uint64_t>(1));
     message->set_match_event_indicator([] { protocol::MatchEventIndicator value; value.set_last_trade_msg(true); value.set_last_volume_msg(true); value.set_last_quote_msg(true); value.set_last_stats_msg(true); value.set_last_implied_msg(true); value.set_recovery_msg(true); value.set_end_of_event(true); return value; }());
     message->set_md_update_action(protocol::MdUpdateAction::DeleteThru);
@@ -221,9 +221,9 @@ std::unique_ptr<protocol::Message> build_OpeningPrice15Message() {
     return message;
 }
 
-// TheoreticalOpeningPrice16Message built with each field it sets
-std::unique_ptr<protocol::Message> build_TheoreticalOpeningPrice16Message() {
-    auto message = std::make_unique<protocol::TheoreticalOpeningPrice16Message>();
+// TheoreticalOpeningPriceMessage built with each field it sets
+std::unique_ptr<protocol::Message> build_TheoreticalOpeningPriceMessage() {
+    auto message = std::make_unique<protocol::TheoreticalOpeningPriceMessage>();
     message->set_security_id(static_cast<std::uint64_t>(1));
     message->set_match_event_indicator([] { protocol::MatchEventIndicator value; value.set_last_trade_msg(true); value.set_last_volume_msg(true); value.set_last_quote_msg(true); value.set_last_stats_msg(true); value.set_last_implied_msg(true); value.set_recovery_msg(true); value.set_end_of_event(true); return value; }());
     message->set_md_update_action(protocol::MdUpdateAction::DeleteThru);
@@ -235,9 +235,9 @@ std::unique_ptr<protocol::Message> build_TheoreticalOpeningPrice16Message() {
     return message;
 }
 
-// ClosingPrice17Message built with each field it sets
-std::unique_ptr<protocol::Message> build_ClosingPrice17Message() {
-    auto message = std::make_unique<protocol::ClosingPrice17Message>();
+// ClosingPriceMessage built with each field it sets
+std::unique_ptr<protocol::Message> build_ClosingPriceMessage() {
+    auto message = std::make_unique<protocol::ClosingPriceMessage>();
     message->set_security_id(static_cast<std::uint64_t>(1));
     message->set_match_event_indicator([] { protocol::MatchEventIndicator value; value.set_last_trade_msg(true); value.set_last_volume_msg(true); value.set_last_quote_msg(true); value.set_last_stats_msg(true); value.set_last_implied_msg(true); value.set_recovery_msg(true); value.set_end_of_event(true); return value; }());
     message->set_open_close_settl_flag(protocol::OpenCloseSettlFlag::EntryFromPreviousBusinessDay);
@@ -249,9 +249,9 @@ std::unique_ptr<protocol::Message> build_ClosingPrice17Message() {
     return message;
 }
 
-// AuctionImbalance19Message built with each field it sets
-std::unique_ptr<protocol::Message> build_AuctionImbalance19Message() {
-    auto message = std::make_unique<protocol::AuctionImbalance19Message>();
+// AuctionImbalanceMessage built with each field it sets
+std::unique_ptr<protocol::Message> build_AuctionImbalanceMessage() {
+    auto message = std::make_unique<protocol::AuctionImbalanceMessage>();
     message->set_security_id(static_cast<std::uint64_t>(1));
     message->set_match_event_indicator([] { protocol::MatchEventIndicator value; value.set_last_trade_msg(true); value.set_last_volume_msg(true); value.set_last_quote_msg(true); value.set_last_stats_msg(true); value.set_last_implied_msg(true); value.set_recovery_msg(true); value.set_end_of_event(true); return value; }());
     message->set_md_update_action(protocol::MdUpdateAction::DeleteThru);
@@ -262,9 +262,9 @@ std::unique_ptr<protocol::Message> build_AuctionImbalance19Message() {
     return message;
 }
 
-// PriceBand20Message built with each field it sets
-std::unique_ptr<protocol::Message> build_PriceBand20Message() {
-    auto message = std::make_unique<protocol::PriceBand20Message>();
+// DeprecatedPriceBandMessage built with each field it sets
+std::unique_ptr<protocol::Message> build_DeprecatedPriceBandMessage() {
+    auto message = std::make_unique<protocol::DeprecatedPriceBandMessage>();
     message->set_security_id(static_cast<std::uint64_t>(1));
     message->set_match_event_indicator([] { protocol::MatchEventIndicator value; value.set_last_trade_msg(true); value.set_last_volume_msg(true); value.set_last_quote_msg(true); value.set_last_stats_msg(true); value.set_last_implied_msg(true); value.set_recovery_msg(true); value.set_end_of_event(true); return value; }());
     message->set_price_band_type(protocol::PriceBandType::StaticLimits);
@@ -278,9 +278,9 @@ std::unique_ptr<protocol::Message> build_PriceBand20Message() {
     return message;
 }
 
-// QuantityBand21Message built with each field it sets
-std::unique_ptr<protocol::Message> build_QuantityBand21Message() {
-    auto message = std::make_unique<protocol::QuantityBand21Message>();
+// QuantityBandMessage built with each field it sets
+std::unique_ptr<protocol::Message> build_QuantityBandMessage() {
+    auto message = std::make_unique<protocol::QuantityBandMessage>();
     message->set_security_id(static_cast<std::uint64_t>(1));
     message->set_match_event_indicator([] { protocol::MatchEventIndicator value; value.set_last_trade_msg(true); value.set_last_volume_msg(true); value.set_last_quote_msg(true); value.set_last_stats_msg(true); value.set_last_implied_msg(true); value.set_recovery_msg(true); value.set_end_of_event(true); return value; }());
     message->set_avg_daily_traded_qty(static_cast<std::int64_t>(4));
@@ -290,9 +290,9 @@ std::unique_ptr<protocol::Message> build_QuantityBand21Message() {
     return message;
 }
 
-// HighPrice24Message built with each field it sets
-std::unique_ptr<protocol::Message> build_HighPrice24Message() {
-    auto message = std::make_unique<protocol::HighPrice24Message>();
+// HighPriceMessage built with each field it sets
+std::unique_ptr<protocol::Message> build_HighPriceMessage() {
+    auto message = std::make_unique<protocol::HighPriceMessage>();
     message->set_security_id(static_cast<std::uint64_t>(1));
     message->set_match_event_indicator([] { protocol::MatchEventIndicator value; value.set_last_trade_msg(true); value.set_last_volume_msg(true); value.set_last_quote_msg(true); value.set_last_stats_msg(true); value.set_last_implied_msg(true); value.set_recovery_msg(true); value.set_end_of_event(true); return value; }());
     message->set_md_update_action(protocol::MdUpdateAction::DeleteThru);
@@ -303,9 +303,9 @@ std::unique_ptr<protocol::Message> build_HighPrice24Message() {
     return message;
 }
 
-// LowPrice25Message built with each field it sets
-std::unique_ptr<protocol::Message> build_LowPrice25Message() {
-    auto message = std::make_unique<protocol::LowPrice25Message>();
+// LowPriceMessage built with each field it sets
+std::unique_ptr<protocol::Message> build_LowPriceMessage() {
+    auto message = std::make_unique<protocol::LowPriceMessage>();
     message->set_security_id(static_cast<std::uint64_t>(1));
     message->set_match_event_indicator([] { protocol::MatchEventIndicator value; value.set_last_trade_msg(true); value.set_last_volume_msg(true); value.set_last_quote_msg(true); value.set_last_stats_msg(true); value.set_last_implied_msg(true); value.set_recovery_msg(true); value.set_end_of_event(true); return value; }());
     message->set_md_update_action(protocol::MdUpdateAction::DeleteThru);
@@ -316,9 +316,9 @@ std::unique_ptr<protocol::Message> build_LowPrice25Message() {
     return message;
 }
 
-// LastTradePrice27Message built with each field it sets
-std::unique_ptr<protocol::Message> build_LastTradePrice27Message() {
-    auto message = std::make_unique<protocol::LastTradePrice27Message>();
+// LastTradePriceMessage built with each field it sets
+std::unique_ptr<protocol::Message> build_LastTradePriceMessage() {
+    auto message = std::make_unique<protocol::LastTradePriceMessage>();
     message->set_security_id(static_cast<std::uint64_t>(1));
     message->set_match_event_indicator([] { protocol::MatchEventIndicator value; value.set_last_trade_msg(true); value.set_last_volume_msg(true); value.set_last_quote_msg(true); value.set_last_stats_msg(true); value.set_last_implied_msg(true); value.set_recovery_msg(true); value.set_end_of_event(true); return value; }());
     message->set_trading_session_id(protocol::TradingSessionId::NonRegularTradingSession);
@@ -337,9 +337,9 @@ std::unique_ptr<protocol::Message> build_LastTradePrice27Message() {
     return message;
 }
 
-// SnapshotFullRefreshHeader30Message built with each field it sets
-std::unique_ptr<protocol::Message> build_SnapshotFullRefreshHeader30Message() {
-    auto message = std::make_unique<protocol::SnapshotFullRefreshHeader30Message>();
+// SnapshotFullRefreshHeaderMessage built with each field it sets
+std::unique_ptr<protocol::Message> build_SnapshotFullRefreshHeaderMessage() {
+    auto message = std::make_unique<protocol::SnapshotFullRefreshHeaderMessage>();
     message->set_security_id(static_cast<std::uint64_t>(1));
     message->set_last_msg_seq_num_processed(static_cast<std::uint32_t>(2));
     message->set_tot_num_reports(static_cast<std::uint32_t>(3));
@@ -350,9 +350,9 @@ std::unique_ptr<protocol::Message> build_SnapshotFullRefreshHeader30Message() {
     return message;
 }
 
-// OrderMbO50Message built with each field it sets
-std::unique_ptr<protocol::Message> build_OrderMbO50Message() {
-    auto message = std::make_unique<protocol::OrderMbO50Message>();
+// OrderMboMessage built with each field it sets
+std::unique_ptr<protocol::Message> build_OrderMboMessage() {
+    auto message = std::make_unique<protocol::OrderMboMessage>();
     message->set_security_id(static_cast<std::uint64_t>(1));
     message->set_match_event_indicator([] { protocol::MatchEventIndicator value; value.set_last_trade_msg(true); value.set_last_volume_msg(true); value.set_last_quote_msg(true); value.set_last_stats_msg(true); value.set_last_implied_msg(true); value.set_recovery_msg(true); value.set_end_of_event(true); return value; }());
     message->set_md_update_action(protocol::MdUpdateAction::DeleteThru);
@@ -368,9 +368,9 @@ std::unique_ptr<protocol::Message> build_OrderMbO50Message() {
     return message;
 }
 
-// DeleteOrderMbO51Message built with each field it sets
-std::unique_ptr<protocol::Message> build_DeleteOrderMbO51Message() {
-    auto message = std::make_unique<protocol::DeleteOrderMbO51Message>();
+// DeleteOrderMboMessage built with each field it sets
+std::unique_ptr<protocol::Message> build_DeleteOrderMboMessage() {
+    auto message = std::make_unique<protocol::DeleteOrderMboMessage>();
     message->set_security_id(static_cast<std::uint64_t>(1));
     message->set_match_event_indicator([] { protocol::MatchEventIndicator value; value.set_last_trade_msg(true); value.set_last_volume_msg(true); value.set_last_quote_msg(true); value.set_last_stats_msg(true); value.set_last_implied_msg(true); value.set_recovery_msg(true); value.set_end_of_event(true); return value; }());
     message->set_md_entry_type(protocol::MdEntryType::OpeningPrice);
@@ -382,9 +382,9 @@ std::unique_ptr<protocol::Message> build_DeleteOrderMbO51Message() {
     return message;
 }
 
-// MassDeleteOrdersMbO52Message built with each field it sets
-std::unique_ptr<protocol::Message> build_MassDeleteOrdersMbO52Message() {
-    auto message = std::make_unique<protocol::MassDeleteOrdersMbO52Message>();
+// MassDeleteOrdersMboMessage built with each field it sets
+std::unique_ptr<protocol::Message> build_MassDeleteOrdersMboMessage() {
+    auto message = std::make_unique<protocol::MassDeleteOrdersMboMessage>();
     message->set_security_id(static_cast<std::uint64_t>(1));
     message->set_match_event_indicator([] { protocol::MatchEventIndicator value; value.set_last_trade_msg(true); value.set_last_volume_msg(true); value.set_last_quote_msg(true); value.set_last_stats_msg(true); value.set_last_implied_msg(true); value.set_recovery_msg(true); value.set_end_of_event(true); return value; }());
     message->set_md_update_action(protocol::MdUpdateAction::DeleteThru);
@@ -395,9 +395,9 @@ std::unique_ptr<protocol::Message> build_MassDeleteOrdersMbO52Message() {
     return message;
 }
 
-// Trade53Message built with each field it sets
-std::unique_ptr<protocol::Message> build_Trade53Message() {
-    auto message = std::make_unique<protocol::Trade53Message>();
+// TradeMessage built with each field it sets
+std::unique_ptr<protocol::Message> build_TradeMessage() {
+    auto message = std::make_unique<protocol::TradeMessage>();
     message->set_security_id(static_cast<std::uint64_t>(1));
     message->set_match_event_indicator([] { protocol::MatchEventIndicator value; value.set_last_trade_msg(true); value.set_last_volume_msg(true); value.set_last_quote_msg(true); value.set_last_stats_msg(true); value.set_last_implied_msg(true); value.set_recovery_msg(true); value.set_end_of_event(true); return value; }());
     message->set_trading_session_id(protocol::TradingSessionId::NonRegularTradingSession);
@@ -414,9 +414,9 @@ std::unique_ptr<protocol::Message> build_Trade53Message() {
     return message;
 }
 
-// ForwardTrade54Message built with each field it sets
-std::unique_ptr<protocol::Message> build_ForwardTrade54Message() {
-    auto message = std::make_unique<protocol::ForwardTrade54Message>();
+// ForwardTradeMessage built with each field it sets
+std::unique_ptr<protocol::Message> build_ForwardTradeMessage() {
+    auto message = std::make_unique<protocol::ForwardTradeMessage>();
     message->set_security_id(static_cast<std::uint64_t>(1));
     message->set_match_event_indicator([] { protocol::MatchEventIndicator value; value.set_last_trade_msg(true); value.set_last_volume_msg(true); value.set_last_quote_msg(true); value.set_last_stats_msg(true); value.set_last_implied_msg(true); value.set_recovery_msg(true); value.set_end_of_event(true); return value; }());
     message->set_trading_session_id(protocol::TradingSessionId::NonRegularTradingSession);
@@ -435,9 +435,9 @@ std::unique_ptr<protocol::Message> build_ForwardTrade54Message() {
     return message;
 }
 
-// ExecutionSummary55Message built with each field it sets
-std::unique_ptr<protocol::Message> build_ExecutionSummary55Message() {
-    auto message = std::make_unique<protocol::ExecutionSummary55Message>();
+// ExecutionSummaryMessage built with each field it sets
+std::unique_ptr<protocol::Message> build_ExecutionSummaryMessage() {
+    auto message = std::make_unique<protocol::ExecutionSummaryMessage>();
     message->set_security_id(static_cast<std::uint64_t>(1));
     message->set_aggressor_side(protocol::AggressorSide::NoAggressor);
     message->set_last_px(protocol::Decimal(5, -4));
@@ -450,9 +450,9 @@ std::unique_ptr<protocol::Message> build_ExecutionSummary55Message() {
     return message;
 }
 
-// ExecutionStatistics56Message built with each field it sets
-std::unique_ptr<protocol::Message> build_ExecutionStatistics56Message() {
-    auto message = std::make_unique<protocol::ExecutionStatistics56Message>();
+// ExecutionStatisticsMessage built with each field it sets
+std::unique_ptr<protocol::Message> build_ExecutionStatisticsMessage() {
+    auto message = std::make_unique<protocol::ExecutionStatisticsMessage>();
     message->set_security_id(static_cast<std::uint64_t>(1));
     message->set_match_event_indicator([] { protocol::MatchEventIndicator value; value.set_last_trade_msg(true); value.set_last_volume_msg(true); value.set_last_quote_msg(true); value.set_last_stats_msg(true); value.set_last_implied_msg(true); value.set_recovery_msg(true); value.set_end_of_event(true); return value; }());
     message->set_trading_session_id(protocol::TradingSessionId::NonRegularTradingSession);
@@ -466,9 +466,9 @@ std::unique_ptr<protocol::Message> build_ExecutionStatistics56Message() {
     return message;
 }
 
-// TradeBust57Message built with each field it sets
-std::unique_ptr<protocol::Message> build_TradeBust57Message() {
-    auto message = std::make_unique<protocol::TradeBust57Message>();
+// TradeBustMessage built with each field it sets
+std::unique_ptr<protocol::Message> build_TradeBustMessage() {
+    auto message = std::make_unique<protocol::TradeBustMessage>();
     message->set_security_id(static_cast<std::uint64_t>(1));
     message->set_match_event_indicator([] { protocol::MatchEventIndicator value; value.set_last_trade_msg(true); value.set_last_volume_msg(true); value.set_last_quote_msg(true); value.set_last_stats_msg(true); value.set_last_implied_msg(true); value.set_recovery_msg(true); value.set_end_of_event(true); return value; }());
     message->set_trading_session_id(protocol::TradingSessionId::NonRegularTradingSession);
@@ -481,11 +481,11 @@ std::unique_ptr<protocol::Message> build_TradeBust57Message() {
     return message;
 }
 
-// SnapshotFullRefreshOrdersMbO71Message built with each field it sets
-std::unique_ptr<protocol::Message> build_SnapshotFullRefreshOrdersMbO71Message() {
-    auto message = std::make_unique<protocol::SnapshotFullRefreshOrdersMbO71Message>();
+// SnapshotFullRefreshOrdersMboMessage built with each field it sets
+std::unique_ptr<protocol::Message> build_SnapshotFullRefreshOrdersMboMessage() {
+    auto message = std::make_unique<protocol::SnapshotFullRefreshOrdersMboMessage>();
     message->set_security_id(static_cast<std::uint64_t>(1));
-    message->set_snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_groups([] { protocol::SnapshotFullRefreshOrdersMbO71MessageNoMDEntriesGroups value; return value; }());
+    message->set_md_entries_groups([] { protocol::MdEntriesGroups value; return value; }());
     return message;
 }
 
@@ -506,143 +506,143 @@ int check_SequenceMessage(const protocol::Message* read) {
     return failures;
 }
 
-// SecurityStatus3Message read back: each field it set must read as it was written
-int check_SecurityStatus3Message(const protocol::Message* read) {
-    const auto* message = dynamic_cast<const protocol::SecurityStatus3Message*>(read);
+// SecurityStatusMessage read back: each field it set must read as it was written
+int check_SecurityStatusMessage(const protocol::Message* read) {
+    const auto* message = dynamic_cast<const protocol::SecurityStatusMessage*>(read);
 
     if (message == nullptr) {
-        std::printf("FAIL SecurityStatus3Message: read back as another message\n");
+        std::printf("FAIL SecurityStatusMessage: read back as another message\n");
         return 1;
     }
 
     int failures = 0;
     if (!(message->security_id() == static_cast<std::uint64_t>(1))) {
-        std::printf("FAIL SecurityStatus3Message: security_id does not read as it was written\n");
+        std::printf("FAIL SecurityStatusMessage: security_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_trade_msg() == true)) {
-        std::printf("FAIL SecurityStatus3Message: match_event_indicator.last_trade_msg does not read as it was written\n");
+        std::printf("FAIL SecurityStatusMessage: match_event_indicator.last_trade_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_volume_msg() == true)) {
-        std::printf("FAIL SecurityStatus3Message: match_event_indicator.last_volume_msg does not read as it was written\n");
+        std::printf("FAIL SecurityStatusMessage: match_event_indicator.last_volume_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_quote_msg() == true)) {
-        std::printf("FAIL SecurityStatus3Message: match_event_indicator.last_quote_msg does not read as it was written\n");
+        std::printf("FAIL SecurityStatusMessage: match_event_indicator.last_quote_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_stats_msg() == true)) {
-        std::printf("FAIL SecurityStatus3Message: match_event_indicator.last_stats_msg does not read as it was written\n");
+        std::printf("FAIL SecurityStatusMessage: match_event_indicator.last_stats_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_implied_msg() == true)) {
-        std::printf("FAIL SecurityStatus3Message: match_event_indicator.last_implied_msg does not read as it was written\n");
+        std::printf("FAIL SecurityStatusMessage: match_event_indicator.last_implied_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().recovery_msg() == true)) {
-        std::printf("FAIL SecurityStatus3Message: match_event_indicator.recovery_msg does not read as it was written\n");
+        std::printf("FAIL SecurityStatusMessage: match_event_indicator.recovery_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().end_of_event() == true)) {
-        std::printf("FAIL SecurityStatus3Message: match_event_indicator.end_of_event does not read as it was written\n");
+        std::printf("FAIL SecurityStatusMessage: match_event_indicator.end_of_event does not read as it was written\n");
         ++failures;
     }
     if (!(message->trading_session_id() == protocol::TradingSessionId::NonRegularTradingSession)) {
-        std::printf("FAIL SecurityStatus3Message: trading_session_id does not read as it was written\n");
+        std::printf("FAIL SecurityStatusMessage: trading_session_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->security_trading_status() == protocol::SecurityTradingStatus::UnknownOrInvalid)) {
-        std::printf("FAIL SecurityStatus3Message: security_trading_status does not read as it was written\n");
+        std::printf("FAIL SecurityStatusMessage: security_trading_status does not read as it was written\n");
         ++failures;
     }
     if (!(message->security_trading_event() == protocol::SecurityTradingEvent::SecurityRejoinsSecurityGroupStatus)) {
-        std::printf("FAIL SecurityStatus3Message: security_trading_event does not read as it was written\n");
+        std::printf("FAIL SecurityStatusMessage: security_trading_event does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_date() == static_cast<std::uint16_t>(6))) {
-        std::printf("FAIL SecurityStatus3Message: trade_date does not read as it was written\n");
+        std::printf("FAIL SecurityStatusMessage: trade_date does not read as it was written\n");
         ++failures;
     }
     if (!(message->trad_ses_open_time() == std::chrono::nanoseconds{8})) {
-        std::printf("FAIL SecurityStatus3Message: trad_ses_open_time does not read as it was written\n");
+        std::printf("FAIL SecurityStatusMessage: trad_ses_open_time does not read as it was written\n");
         ++failures;
     }
     if (!(message->transact_time() == std::chrono::nanoseconds{9})) {
-        std::printf("FAIL SecurityStatus3Message: transact_time does not read as it was written\n");
+        std::printf("FAIL SecurityStatusMessage: transact_time does not read as it was written\n");
         ++failures;
     }
     if (!(message->rpt_seq() == static_cast<std::uint32_t>(10))) {
-        std::printf("FAIL SecurityStatus3Message: rpt_seq does not read as it was written\n");
+        std::printf("FAIL SecurityStatusMessage: rpt_seq does not read as it was written\n");
         ++failures;
     }
     return failures;
 }
 
-// SecurityGroupPhase10Message read back: each field it set must read as it was written
-int check_SecurityGroupPhase10Message(const protocol::Message* read) {
-    const auto* message = dynamic_cast<const protocol::SecurityGroupPhase10Message*>(read);
+// SecurityGroupPhaseMessage read back: each field it set must read as it was written
+int check_SecurityGroupPhaseMessage(const protocol::Message* read) {
+    const auto* message = dynamic_cast<const protocol::SecurityGroupPhaseMessage*>(read);
 
     if (message == nullptr) {
-        std::printf("FAIL SecurityGroupPhase10Message: read back as another message\n");
+        std::printf("FAIL SecurityGroupPhaseMessage: read back as another message\n");
         return 1;
     }
 
     int failures = 0;
     if (!(message->security_group() == std::string("BCD"))) {
-        std::printf("FAIL SecurityGroupPhase10Message: security_group does not read as it was written\n");
+        std::printf("FAIL SecurityGroupPhaseMessage: security_group does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_trade_msg() == true)) {
-        std::printf("FAIL SecurityGroupPhase10Message: match_event_indicator.last_trade_msg does not read as it was written\n");
+        std::printf("FAIL SecurityGroupPhaseMessage: match_event_indicator.last_trade_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_volume_msg() == true)) {
-        std::printf("FAIL SecurityGroupPhase10Message: match_event_indicator.last_volume_msg does not read as it was written\n");
+        std::printf("FAIL SecurityGroupPhaseMessage: match_event_indicator.last_volume_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_quote_msg() == true)) {
-        std::printf("FAIL SecurityGroupPhase10Message: match_event_indicator.last_quote_msg does not read as it was written\n");
+        std::printf("FAIL SecurityGroupPhaseMessage: match_event_indicator.last_quote_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_stats_msg() == true)) {
-        std::printf("FAIL SecurityGroupPhase10Message: match_event_indicator.last_stats_msg does not read as it was written\n");
+        std::printf("FAIL SecurityGroupPhaseMessage: match_event_indicator.last_stats_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_implied_msg() == true)) {
-        std::printf("FAIL SecurityGroupPhase10Message: match_event_indicator.last_implied_msg does not read as it was written\n");
+        std::printf("FAIL SecurityGroupPhaseMessage: match_event_indicator.last_implied_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().recovery_msg() == true)) {
-        std::printf("FAIL SecurityGroupPhase10Message: match_event_indicator.recovery_msg does not read as it was written\n");
+        std::printf("FAIL SecurityGroupPhaseMessage: match_event_indicator.recovery_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().end_of_event() == true)) {
-        std::printf("FAIL SecurityGroupPhase10Message: match_event_indicator.end_of_event does not read as it was written\n");
+        std::printf("FAIL SecurityGroupPhaseMessage: match_event_indicator.end_of_event does not read as it was written\n");
         ++failures;
     }
     if (!(message->trading_session_id() == protocol::TradingSessionId::RegularTradingSession)) {
-        std::printf("FAIL SecurityGroupPhase10Message: trading_session_id does not read as it was written\n");
+        std::printf("FAIL SecurityGroupPhaseMessage: trading_session_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->trading_session_sub_id() == protocol::TradingSessionSubId::Reserved)) {
-        std::printf("FAIL SecurityGroupPhase10Message: trading_session_sub_id does not read as it was written\n");
+        std::printf("FAIL SecurityGroupPhaseMessage: trading_session_sub_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->security_trading_event() == protocol::SecurityTradingEvent::TradingSessionChange)) {
-        std::printf("FAIL SecurityGroupPhase10Message: security_trading_event does not read as it was written\n");
+        std::printf("FAIL SecurityGroupPhaseMessage: security_trading_event does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_date() == static_cast<std::uint16_t>(7))) {
-        std::printf("FAIL SecurityGroupPhase10Message: trade_date does not read as it was written\n");
+        std::printf("FAIL SecurityGroupPhaseMessage: trade_date does not read as it was written\n");
         ++failures;
     }
     if (!(message->trad_ses_open_time() == std::chrono::nanoseconds{9})) {
-        std::printf("FAIL SecurityGroupPhase10Message: trad_ses_open_time does not read as it was written\n");
+        std::printf("FAIL SecurityGroupPhaseMessage: trad_ses_open_time does not read as it was written\n");
         ++failures;
     }
     if (!(message->transact_time() == std::chrono::nanoseconds{10})) {
-        std::printf("FAIL SecurityGroupPhase10Message: transact_time does not read as it was written\n");
+        std::printf("FAIL SecurityGroupPhaseMessage: transact_time does not read as it was written\n");
         ++failures;
     }
     return failures;
@@ -893,86 +893,86 @@ int check_DeprecatedSecurityDefinitionMessage(const protocol::Message* read) {
     return failures;
 }
 
-// News5Message read back: each field it set must read as it was written
-int check_News5Message(const protocol::Message* read) {
-    const auto* message = dynamic_cast<const protocol::News5Message*>(read);
+// NewsMessage read back: each field it set must read as it was written
+int check_NewsMessage(const protocol::Message* read) {
+    const auto* message = dynamic_cast<const protocol::NewsMessage*>(read);
 
     if (message == nullptr) {
-        std::printf("FAIL News5Message: read back as another message\n");
+        std::printf("FAIL NewsMessage: read back as another message\n");
         return 1;
     }
 
     int failures = 0;
     if (!(message->security_id_optional() == static_cast<std::uint64_t>(1))) {
-        std::printf("FAIL News5Message: security_id_optional does not read as it was written\n");
+        std::printf("FAIL NewsMessage: security_id_optional does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_trade_msg() == true)) {
-        std::printf("FAIL News5Message: match_event_indicator.last_trade_msg does not read as it was written\n");
+        std::printf("FAIL NewsMessage: match_event_indicator.last_trade_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_volume_msg() == true)) {
-        std::printf("FAIL News5Message: match_event_indicator.last_volume_msg does not read as it was written\n");
+        std::printf("FAIL NewsMessage: match_event_indicator.last_volume_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_quote_msg() == true)) {
-        std::printf("FAIL News5Message: match_event_indicator.last_quote_msg does not read as it was written\n");
+        std::printf("FAIL NewsMessage: match_event_indicator.last_quote_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_stats_msg() == true)) {
-        std::printf("FAIL News5Message: match_event_indicator.last_stats_msg does not read as it was written\n");
+        std::printf("FAIL NewsMessage: match_event_indicator.last_stats_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_implied_msg() == true)) {
-        std::printf("FAIL News5Message: match_event_indicator.last_implied_msg does not read as it was written\n");
+        std::printf("FAIL NewsMessage: match_event_indicator.last_implied_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().recovery_msg() == true)) {
-        std::printf("FAIL News5Message: match_event_indicator.recovery_msg does not read as it was written\n");
+        std::printf("FAIL NewsMessage: match_event_indicator.recovery_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().end_of_event() == true)) {
-        std::printf("FAIL News5Message: match_event_indicator.end_of_event does not read as it was written\n");
+        std::printf("FAIL NewsMessage: match_event_indicator.end_of_event does not read as it was written\n");
         ++failures;
     }
     if (!(message->news_source() == protocol::NewsSource::MarketSurveillance)) {
-        std::printf("FAIL News5Message: news_source does not read as it was written\n");
+        std::printf("FAIL NewsMessage: news_source does not read as it was written\n");
         ++failures;
     }
     if (!(message->language_code() == std::string("EF"))) {
-        std::printf("FAIL News5Message: language_code does not read as it was written\n");
+        std::printf("FAIL NewsMessage: language_code does not read as it was written\n");
         ++failures;
     }
     if (!(message->part_count() == static_cast<std::uint16_t>(5))) {
-        std::printf("FAIL News5Message: part_count does not read as it was written\n");
+        std::printf("FAIL NewsMessage: part_count does not read as it was written\n");
         ++failures;
     }
     if (!(message->part_number() == static_cast<std::uint16_t>(6))) {
-        std::printf("FAIL News5Message: part_number does not read as it was written\n");
+        std::printf("FAIL NewsMessage: part_number does not read as it was written\n");
         ++failures;
     }
     if (!(message->news_id() == static_cast<std::uint64_t>(7))) {
-        std::printf("FAIL News5Message: news_id does not read as it was written\n");
+        std::printf("FAIL NewsMessage: news_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->orig_time() == std::chrono::nanoseconds{8})) {
-        std::printf("FAIL News5Message: orig_time does not read as it was written\n");
+        std::printf("FAIL NewsMessage: orig_time does not read as it was written\n");
         ++failures;
     }
     if (!(message->total_text_length() == static_cast<std::uint32_t>(9))) {
-        std::printf("FAIL News5Message: total_text_length does not read as it was written\n");
+        std::printf("FAIL NewsMessage: total_text_length does not read as it was written\n");
         ++failures;
     }
     if (!(message->headline().headline_data() == std::string("KLM"))) {
-        std::printf("FAIL News5Message: headline.headline_data does not read as it was written\n");
+        std::printf("FAIL NewsMessage: headline.headline_data does not read as it was written\n");
         ++failures;
     }
     if (!(message->text().text_data() == std::string("LMN"))) {
-        std::printf("FAIL News5Message: text.text_data does not read as it was written\n");
+        std::printf("FAIL NewsMessage: text.text_data does not read as it was written\n");
         ++failures;
     }
     if (!(message->url_link().url_link_data() == std::string("MNO"))) {
-        std::printf("FAIL News5Message: url_link.url_link_data does not read as it was written\n");
+        std::printf("FAIL NewsMessage: url_link.url_link_data does not read as it was written\n");
         ++failures;
     }
     return failures;
@@ -1027,1425 +1027,1425 @@ int check_EmptyBookMessage(const protocol::Message* read) {
     return failures;
 }
 
-// ChannelReset11Message read back: each field it set must read as it was written
-int check_ChannelReset11Message(const protocol::Message* read) {
-    const auto* message = dynamic_cast<const protocol::ChannelReset11Message*>(read);
+// ChannelResetMessage read back: each field it set must read as it was written
+int check_ChannelResetMessage(const protocol::Message* read) {
+    const auto* message = dynamic_cast<const protocol::ChannelResetMessage*>(read);
 
     if (message == nullptr) {
-        std::printf("FAIL ChannelReset11Message: read back as another message\n");
+        std::printf("FAIL ChannelResetMessage: read back as another message\n");
         return 1;
     }
 
     int failures = 0;
     if (!(message->match_event_indicator().last_trade_msg() == true)) {
-        std::printf("FAIL ChannelReset11Message: match_event_indicator.last_trade_msg does not read as it was written\n");
+        std::printf("FAIL ChannelResetMessage: match_event_indicator.last_trade_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_volume_msg() == true)) {
-        std::printf("FAIL ChannelReset11Message: match_event_indicator.last_volume_msg does not read as it was written\n");
+        std::printf("FAIL ChannelResetMessage: match_event_indicator.last_volume_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_quote_msg() == true)) {
-        std::printf("FAIL ChannelReset11Message: match_event_indicator.last_quote_msg does not read as it was written\n");
+        std::printf("FAIL ChannelResetMessage: match_event_indicator.last_quote_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_stats_msg() == true)) {
-        std::printf("FAIL ChannelReset11Message: match_event_indicator.last_stats_msg does not read as it was written\n");
+        std::printf("FAIL ChannelResetMessage: match_event_indicator.last_stats_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_implied_msg() == true)) {
-        std::printf("FAIL ChannelReset11Message: match_event_indicator.last_implied_msg does not read as it was written\n");
+        std::printf("FAIL ChannelResetMessage: match_event_indicator.last_implied_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().recovery_msg() == true)) {
-        std::printf("FAIL ChannelReset11Message: match_event_indicator.recovery_msg does not read as it was written\n");
+        std::printf("FAIL ChannelResetMessage: match_event_indicator.recovery_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().end_of_event() == true)) {
-        std::printf("FAIL ChannelReset11Message: match_event_indicator.end_of_event does not read as it was written\n");
+        std::printf("FAIL ChannelResetMessage: match_event_indicator.end_of_event does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_timestamp() == std::chrono::nanoseconds{3})) {
-        std::printf("FAIL ChannelReset11Message: md_entry_timestamp does not read as it was written\n");
+        std::printf("FAIL ChannelResetMessage: md_entry_timestamp does not read as it was written\n");
         ++failures;
     }
     return failures;
 }
 
-// OpeningPrice15Message read back: each field it set must read as it was written
-int check_OpeningPrice15Message(const protocol::Message* read) {
-    const auto* message = dynamic_cast<const protocol::OpeningPrice15Message*>(read);
+// OpeningPriceMessage read back: each field it set must read as it was written
+int check_OpeningPriceMessage(const protocol::Message* read) {
+    const auto* message = dynamic_cast<const protocol::OpeningPriceMessage*>(read);
 
     if (message == nullptr) {
-        std::printf("FAIL OpeningPrice15Message: read back as another message\n");
+        std::printf("FAIL OpeningPriceMessage: read back as another message\n");
         return 1;
     }
 
     int failures = 0;
     if (!(message->security_id() == static_cast<std::uint64_t>(1))) {
-        std::printf("FAIL OpeningPrice15Message: security_id does not read as it was written\n");
+        std::printf("FAIL OpeningPriceMessage: security_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_trade_msg() == true)) {
-        std::printf("FAIL OpeningPrice15Message: match_event_indicator.last_trade_msg does not read as it was written\n");
+        std::printf("FAIL OpeningPriceMessage: match_event_indicator.last_trade_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_volume_msg() == true)) {
-        std::printf("FAIL OpeningPrice15Message: match_event_indicator.last_volume_msg does not read as it was written\n");
+        std::printf("FAIL OpeningPriceMessage: match_event_indicator.last_volume_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_quote_msg() == true)) {
-        std::printf("FAIL OpeningPrice15Message: match_event_indicator.last_quote_msg does not read as it was written\n");
+        std::printf("FAIL OpeningPriceMessage: match_event_indicator.last_quote_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_stats_msg() == true)) {
-        std::printf("FAIL OpeningPrice15Message: match_event_indicator.last_stats_msg does not read as it was written\n");
+        std::printf("FAIL OpeningPriceMessage: match_event_indicator.last_stats_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_implied_msg() == true)) {
-        std::printf("FAIL OpeningPrice15Message: match_event_indicator.last_implied_msg does not read as it was written\n");
+        std::printf("FAIL OpeningPriceMessage: match_event_indicator.last_implied_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().recovery_msg() == true)) {
-        std::printf("FAIL OpeningPrice15Message: match_event_indicator.recovery_msg does not read as it was written\n");
+        std::printf("FAIL OpeningPriceMessage: match_event_indicator.recovery_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().end_of_event() == true)) {
-        std::printf("FAIL OpeningPrice15Message: match_event_indicator.end_of_event does not read as it was written\n");
+        std::printf("FAIL OpeningPriceMessage: match_event_indicator.end_of_event does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_update_action() == protocol::MdUpdateAction::DeleteThru)) {
-        std::printf("FAIL OpeningPrice15Message: md_update_action does not read as it was written\n");
+        std::printf("FAIL OpeningPriceMessage: md_update_action does not read as it was written\n");
         ++failures;
     }
     if (!(message->open_close_settl_flag() == protocol::OpenCloseSettlFlag::TheoreticalPrice)) {
-        std::printf("FAIL OpeningPrice15Message: open_close_settl_flag does not read as it was written\n");
+        std::printf("FAIL OpeningPriceMessage: open_close_settl_flag does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_future_price() == protocol::Decimal(6, -4))) {
-        std::printf("FAIL OpeningPrice15Message: md_future_price does not read as it was written\n");
+        std::printf("FAIL OpeningPriceMessage: md_future_price does not read as it was written\n");
         ++failures;
     }
     if (!(message->net_chg_prev_day() == protocol::Decimal(7, -8))) {
-        std::printf("FAIL OpeningPrice15Message: net_chg_prev_day does not read as it was written\n");
+        std::printf("FAIL OpeningPriceMessage: net_chg_prev_day does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_date() == static_cast<std::uint16_t>(8))) {
-        std::printf("FAIL OpeningPrice15Message: trade_date does not read as it was written\n");
+        std::printf("FAIL OpeningPriceMessage: trade_date does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_timestamp() == std::chrono::nanoseconds{9})) {
-        std::printf("FAIL OpeningPrice15Message: md_entry_timestamp does not read as it was written\n");
+        std::printf("FAIL OpeningPriceMessage: md_entry_timestamp does not read as it was written\n");
         ++failures;
     }
     if (!(message->rpt_seq() == static_cast<std::uint32_t>(10))) {
-        std::printf("FAIL OpeningPrice15Message: rpt_seq does not read as it was written\n");
+        std::printf("FAIL OpeningPriceMessage: rpt_seq does not read as it was written\n");
         ++failures;
     }
     return failures;
 }
 
-// TheoreticalOpeningPrice16Message read back: each field it set must read as it was written
-int check_TheoreticalOpeningPrice16Message(const protocol::Message* read) {
-    const auto* message = dynamic_cast<const protocol::TheoreticalOpeningPrice16Message*>(read);
+// TheoreticalOpeningPriceMessage read back: each field it set must read as it was written
+int check_TheoreticalOpeningPriceMessage(const protocol::Message* read) {
+    const auto* message = dynamic_cast<const protocol::TheoreticalOpeningPriceMessage*>(read);
 
     if (message == nullptr) {
-        std::printf("FAIL TheoreticalOpeningPrice16Message: read back as another message\n");
+        std::printf("FAIL TheoreticalOpeningPriceMessage: read back as another message\n");
         return 1;
     }
 
     int failures = 0;
     if (!(message->security_id() == static_cast<std::uint64_t>(1))) {
-        std::printf("FAIL TheoreticalOpeningPrice16Message: security_id does not read as it was written\n");
+        std::printf("FAIL TheoreticalOpeningPriceMessage: security_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_trade_msg() == true)) {
-        std::printf("FAIL TheoreticalOpeningPrice16Message: match_event_indicator.last_trade_msg does not read as it was written\n");
+        std::printf("FAIL TheoreticalOpeningPriceMessage: match_event_indicator.last_trade_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_volume_msg() == true)) {
-        std::printf("FAIL TheoreticalOpeningPrice16Message: match_event_indicator.last_volume_msg does not read as it was written\n");
+        std::printf("FAIL TheoreticalOpeningPriceMessage: match_event_indicator.last_volume_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_quote_msg() == true)) {
-        std::printf("FAIL TheoreticalOpeningPrice16Message: match_event_indicator.last_quote_msg does not read as it was written\n");
+        std::printf("FAIL TheoreticalOpeningPriceMessage: match_event_indicator.last_quote_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_stats_msg() == true)) {
-        std::printf("FAIL TheoreticalOpeningPrice16Message: match_event_indicator.last_stats_msg does not read as it was written\n");
+        std::printf("FAIL TheoreticalOpeningPriceMessage: match_event_indicator.last_stats_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_implied_msg() == true)) {
-        std::printf("FAIL TheoreticalOpeningPrice16Message: match_event_indicator.last_implied_msg does not read as it was written\n");
+        std::printf("FAIL TheoreticalOpeningPriceMessage: match_event_indicator.last_implied_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().recovery_msg() == true)) {
-        std::printf("FAIL TheoreticalOpeningPrice16Message: match_event_indicator.recovery_msg does not read as it was written\n");
+        std::printf("FAIL TheoreticalOpeningPriceMessage: match_event_indicator.recovery_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().end_of_event() == true)) {
-        std::printf("FAIL TheoreticalOpeningPrice16Message: match_event_indicator.end_of_event does not read as it was written\n");
+        std::printf("FAIL TheoreticalOpeningPriceMessage: match_event_indicator.end_of_event does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_update_action() == protocol::MdUpdateAction::DeleteThru)) {
-        std::printf("FAIL TheoreticalOpeningPrice16Message: md_update_action does not read as it was written\n");
+        std::printf("FAIL TheoreticalOpeningPriceMessage: md_update_action does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_date() == static_cast<std::uint16_t>(4))) {
-        std::printf("FAIL TheoreticalOpeningPrice16Message: trade_date does not read as it was written\n");
+        std::printf("FAIL TheoreticalOpeningPriceMessage: trade_date does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_corporate_offset_price_optional() == protocol::Decimal(5, -4))) {
-        std::printf("FAIL TheoreticalOpeningPrice16Message: md_corporate_offset_price_optional does not read as it was written\n");
+        std::printf("FAIL TheoreticalOpeningPriceMessage: md_corporate_offset_price_optional does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_size_optional() == static_cast<std::int64_t>(6))) {
-        std::printf("FAIL TheoreticalOpeningPrice16Message: md_entry_size_optional does not read as it was written\n");
+        std::printf("FAIL TheoreticalOpeningPriceMessage: md_entry_size_optional does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_timestamp() == std::chrono::nanoseconds{7})) {
-        std::printf("FAIL TheoreticalOpeningPrice16Message: md_entry_timestamp does not read as it was written\n");
+        std::printf("FAIL TheoreticalOpeningPriceMessage: md_entry_timestamp does not read as it was written\n");
         ++failures;
     }
     if (!(message->rpt_seq() == static_cast<std::uint32_t>(8))) {
-        std::printf("FAIL TheoreticalOpeningPrice16Message: rpt_seq does not read as it was written\n");
+        std::printf("FAIL TheoreticalOpeningPriceMessage: rpt_seq does not read as it was written\n");
         ++failures;
     }
     return failures;
 }
 
-// ClosingPrice17Message read back: each field it set must read as it was written
-int check_ClosingPrice17Message(const protocol::Message* read) {
-    const auto* message = dynamic_cast<const protocol::ClosingPrice17Message*>(read);
+// ClosingPriceMessage read back: each field it set must read as it was written
+int check_ClosingPriceMessage(const protocol::Message* read) {
+    const auto* message = dynamic_cast<const protocol::ClosingPriceMessage*>(read);
 
     if (message == nullptr) {
-        std::printf("FAIL ClosingPrice17Message: read back as another message\n");
+        std::printf("FAIL ClosingPriceMessage: read back as another message\n");
         return 1;
     }
 
     int failures = 0;
     if (!(message->security_id() == static_cast<std::uint64_t>(1))) {
-        std::printf("FAIL ClosingPrice17Message: security_id does not read as it was written\n");
+        std::printf("FAIL ClosingPriceMessage: security_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_trade_msg() == true)) {
-        std::printf("FAIL ClosingPrice17Message: match_event_indicator.last_trade_msg does not read as it was written\n");
+        std::printf("FAIL ClosingPriceMessage: match_event_indicator.last_trade_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_volume_msg() == true)) {
-        std::printf("FAIL ClosingPrice17Message: match_event_indicator.last_volume_msg does not read as it was written\n");
+        std::printf("FAIL ClosingPriceMessage: match_event_indicator.last_volume_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_quote_msg() == true)) {
-        std::printf("FAIL ClosingPrice17Message: match_event_indicator.last_quote_msg does not read as it was written\n");
+        std::printf("FAIL ClosingPriceMessage: match_event_indicator.last_quote_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_stats_msg() == true)) {
-        std::printf("FAIL ClosingPrice17Message: match_event_indicator.last_stats_msg does not read as it was written\n");
+        std::printf("FAIL ClosingPriceMessage: match_event_indicator.last_stats_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_implied_msg() == true)) {
-        std::printf("FAIL ClosingPrice17Message: match_event_indicator.last_implied_msg does not read as it was written\n");
+        std::printf("FAIL ClosingPriceMessage: match_event_indicator.last_implied_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().recovery_msg() == true)) {
-        std::printf("FAIL ClosingPrice17Message: match_event_indicator.recovery_msg does not read as it was written\n");
+        std::printf("FAIL ClosingPriceMessage: match_event_indicator.recovery_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().end_of_event() == true)) {
-        std::printf("FAIL ClosingPrice17Message: match_event_indicator.end_of_event does not read as it was written\n");
+        std::printf("FAIL ClosingPriceMessage: match_event_indicator.end_of_event does not read as it was written\n");
         ++failures;
     }
     if (!(message->open_close_settl_flag() == protocol::OpenCloseSettlFlag::EntryFromPreviousBusinessDay)) {
-        std::printf("FAIL ClosingPrice17Message: open_close_settl_flag does not read as it was written\n");
+        std::printf("FAIL ClosingPriceMessage: open_close_settl_flag does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_corporate_price() == protocol::Decimal(5, -8))) {
-        std::printf("FAIL ClosingPrice17Message: md_corporate_price does not read as it was written\n");
+        std::printf("FAIL ClosingPriceMessage: md_corporate_price does not read as it was written\n");
         ++failures;
     }
     if (!(message->last_trade_date() == static_cast<std::uint16_t>(6))) {
-        std::printf("FAIL ClosingPrice17Message: last_trade_date does not read as it was written\n");
+        std::printf("FAIL ClosingPriceMessage: last_trade_date does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_date() == static_cast<std::uint16_t>(7))) {
-        std::printf("FAIL ClosingPrice17Message: trade_date does not read as it was written\n");
+        std::printf("FAIL ClosingPriceMessage: trade_date does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_timestamp() == std::chrono::nanoseconds{8})) {
-        std::printf("FAIL ClosingPrice17Message: md_entry_timestamp does not read as it was written\n");
+        std::printf("FAIL ClosingPriceMessage: md_entry_timestamp does not read as it was written\n");
         ++failures;
     }
     if (!(message->rpt_seq() == static_cast<std::uint32_t>(9))) {
-        std::printf("FAIL ClosingPrice17Message: rpt_seq does not read as it was written\n");
+        std::printf("FAIL ClosingPriceMessage: rpt_seq does not read as it was written\n");
         ++failures;
     }
     return failures;
 }
 
-// AuctionImbalance19Message read back: each field it set must read as it was written
-int check_AuctionImbalance19Message(const protocol::Message* read) {
-    const auto* message = dynamic_cast<const protocol::AuctionImbalance19Message*>(read);
+// AuctionImbalanceMessage read back: each field it set must read as it was written
+int check_AuctionImbalanceMessage(const protocol::Message* read) {
+    const auto* message = dynamic_cast<const protocol::AuctionImbalanceMessage*>(read);
 
     if (message == nullptr) {
-        std::printf("FAIL AuctionImbalance19Message: read back as another message\n");
+        std::printf("FAIL AuctionImbalanceMessage: read back as another message\n");
         return 1;
     }
 
     int failures = 0;
     if (!(message->security_id() == static_cast<std::uint64_t>(1))) {
-        std::printf("FAIL AuctionImbalance19Message: security_id does not read as it was written\n");
+        std::printf("FAIL AuctionImbalanceMessage: security_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_trade_msg() == true)) {
-        std::printf("FAIL AuctionImbalance19Message: match_event_indicator.last_trade_msg does not read as it was written\n");
+        std::printf("FAIL AuctionImbalanceMessage: match_event_indicator.last_trade_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_volume_msg() == true)) {
-        std::printf("FAIL AuctionImbalance19Message: match_event_indicator.last_volume_msg does not read as it was written\n");
+        std::printf("FAIL AuctionImbalanceMessage: match_event_indicator.last_volume_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_quote_msg() == true)) {
-        std::printf("FAIL AuctionImbalance19Message: match_event_indicator.last_quote_msg does not read as it was written\n");
+        std::printf("FAIL AuctionImbalanceMessage: match_event_indicator.last_quote_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_stats_msg() == true)) {
-        std::printf("FAIL AuctionImbalance19Message: match_event_indicator.last_stats_msg does not read as it was written\n");
+        std::printf("FAIL AuctionImbalanceMessage: match_event_indicator.last_stats_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_implied_msg() == true)) {
-        std::printf("FAIL AuctionImbalance19Message: match_event_indicator.last_implied_msg does not read as it was written\n");
+        std::printf("FAIL AuctionImbalanceMessage: match_event_indicator.last_implied_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().recovery_msg() == true)) {
-        std::printf("FAIL AuctionImbalance19Message: match_event_indicator.recovery_msg does not read as it was written\n");
+        std::printf("FAIL AuctionImbalanceMessage: match_event_indicator.recovery_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().end_of_event() == true)) {
-        std::printf("FAIL AuctionImbalance19Message: match_event_indicator.end_of_event does not read as it was written\n");
+        std::printf("FAIL AuctionImbalanceMessage: match_event_indicator.end_of_event does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_update_action() == protocol::MdUpdateAction::DeleteThru)) {
-        std::printf("FAIL AuctionImbalance19Message: md_update_action does not read as it was written\n");
+        std::printf("FAIL AuctionImbalanceMessage: md_update_action does not read as it was written\n");
         ++failures;
     }
     if (!(message->imbalance_condition().imbalance_more_buyers() == true)) {
-        std::printf("FAIL AuctionImbalance19Message: imbalance_condition.imbalance_more_buyers does not read as it was written\n");
+        std::printf("FAIL AuctionImbalanceMessage: imbalance_condition.imbalance_more_buyers does not read as it was written\n");
         ++failures;
     }
     if (!(message->imbalance_condition().imbalance_more_sellers() == true)) {
-        std::printf("FAIL AuctionImbalance19Message: imbalance_condition.imbalance_more_sellers does not read as it was written\n");
+        std::printf("FAIL AuctionImbalanceMessage: imbalance_condition.imbalance_more_sellers does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_size_optional() == static_cast<std::int64_t>(5))) {
-        std::printf("FAIL AuctionImbalance19Message: md_entry_size_optional does not read as it was written\n");
+        std::printf("FAIL AuctionImbalanceMessage: md_entry_size_optional does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_timestamp() == std::chrono::nanoseconds{6})) {
-        std::printf("FAIL AuctionImbalance19Message: md_entry_timestamp does not read as it was written\n");
+        std::printf("FAIL AuctionImbalanceMessage: md_entry_timestamp does not read as it was written\n");
         ++failures;
     }
     if (!(message->rpt_seq() == static_cast<std::uint32_t>(7))) {
-        std::printf("FAIL AuctionImbalance19Message: rpt_seq does not read as it was written\n");
+        std::printf("FAIL AuctionImbalanceMessage: rpt_seq does not read as it was written\n");
         ++failures;
     }
     return failures;
 }
 
-// PriceBand20Message read back: each field it set must read as it was written
-int check_PriceBand20Message(const protocol::Message* read) {
-    const auto* message = dynamic_cast<const protocol::PriceBand20Message*>(read);
+// DeprecatedPriceBandMessage read back: each field it set must read as it was written
+int check_DeprecatedPriceBandMessage(const protocol::Message* read) {
+    const auto* message = dynamic_cast<const protocol::DeprecatedPriceBandMessage*>(read);
 
     if (message == nullptr) {
-        std::printf("FAIL PriceBand20Message: read back as another message\n");
+        std::printf("FAIL DeprecatedPriceBandMessage: read back as another message\n");
         return 1;
     }
 
     int failures = 0;
     if (!(message->security_id() == static_cast<std::uint64_t>(1))) {
-        std::printf("FAIL PriceBand20Message: security_id does not read as it was written\n");
+        std::printf("FAIL DeprecatedPriceBandMessage: security_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_trade_msg() == true)) {
-        std::printf("FAIL PriceBand20Message: match_event_indicator.last_trade_msg does not read as it was written\n");
+        std::printf("FAIL DeprecatedPriceBandMessage: match_event_indicator.last_trade_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_volume_msg() == true)) {
-        std::printf("FAIL PriceBand20Message: match_event_indicator.last_volume_msg does not read as it was written\n");
+        std::printf("FAIL DeprecatedPriceBandMessage: match_event_indicator.last_volume_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_quote_msg() == true)) {
-        std::printf("FAIL PriceBand20Message: match_event_indicator.last_quote_msg does not read as it was written\n");
+        std::printf("FAIL DeprecatedPriceBandMessage: match_event_indicator.last_quote_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_stats_msg() == true)) {
-        std::printf("FAIL PriceBand20Message: match_event_indicator.last_stats_msg does not read as it was written\n");
+        std::printf("FAIL DeprecatedPriceBandMessage: match_event_indicator.last_stats_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_implied_msg() == true)) {
-        std::printf("FAIL PriceBand20Message: match_event_indicator.last_implied_msg does not read as it was written\n");
+        std::printf("FAIL DeprecatedPriceBandMessage: match_event_indicator.last_implied_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().recovery_msg() == true)) {
-        std::printf("FAIL PriceBand20Message: match_event_indicator.recovery_msg does not read as it was written\n");
+        std::printf("FAIL DeprecatedPriceBandMessage: match_event_indicator.recovery_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().end_of_event() == true)) {
-        std::printf("FAIL PriceBand20Message: match_event_indicator.end_of_event does not read as it was written\n");
+        std::printf("FAIL DeprecatedPriceBandMessage: match_event_indicator.end_of_event does not read as it was written\n");
         ++failures;
     }
     if (!(message->price_band_type() == protocol::PriceBandType::StaticLimits)) {
-        std::printf("FAIL PriceBand20Message: price_band_type does not read as it was written\n");
+        std::printf("FAIL DeprecatedPriceBandMessage: price_band_type does not read as it was written\n");
         ++failures;
     }
     if (!(message->price_limit_type() == protocol::PriceLimitType::Ticks)) {
-        std::printf("FAIL PriceBand20Message: price_limit_type does not read as it was written\n");
+        std::printf("FAIL DeprecatedPriceBandMessage: price_limit_type does not read as it was written\n");
         ++failures;
     }
     if (!(message->price_band_midpoint_price_type() == protocol::PriceBandMidpointPriceType::TheoreticalPrice)) {
-        std::printf("FAIL PriceBand20Message: price_band_midpoint_price_type does not read as it was written\n");
+        std::printf("FAIL DeprecatedPriceBandMessage: price_band_midpoint_price_type does not read as it was written\n");
         ++failures;
     }
     if (!(message->low_limit_price() == protocol::Decimal(6, -4))) {
-        std::printf("FAIL PriceBand20Message: low_limit_price does not read as it was written\n");
+        std::printf("FAIL DeprecatedPriceBandMessage: low_limit_price does not read as it was written\n");
         ++failures;
     }
     if (!(message->high_limit_price() == protocol::Decimal(7, -4))) {
-        std::printf("FAIL PriceBand20Message: high_limit_price does not read as it was written\n");
+        std::printf("FAIL DeprecatedPriceBandMessage: high_limit_price does not read as it was written\n");
         ++failures;
     }
     if (!(message->trading_reference_price() == protocol::Decimal(8, -4))) {
-        std::printf("FAIL PriceBand20Message: trading_reference_price does not read as it was written\n");
+        std::printf("FAIL DeprecatedPriceBandMessage: trading_reference_price does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_timestamp() == std::chrono::nanoseconds{9})) {
-        std::printf("FAIL PriceBand20Message: md_entry_timestamp does not read as it was written\n");
+        std::printf("FAIL DeprecatedPriceBandMessage: md_entry_timestamp does not read as it was written\n");
         ++failures;
     }
     if (!(message->rpt_seq() == static_cast<std::uint32_t>(10))) {
-        std::printf("FAIL PriceBand20Message: rpt_seq does not read as it was written\n");
+        std::printf("FAIL DeprecatedPriceBandMessage: rpt_seq does not read as it was written\n");
         ++failures;
     }
     return failures;
 }
 
-// QuantityBand21Message read back: each field it set must read as it was written
-int check_QuantityBand21Message(const protocol::Message* read) {
-    const auto* message = dynamic_cast<const protocol::QuantityBand21Message*>(read);
+// QuantityBandMessage read back: each field it set must read as it was written
+int check_QuantityBandMessage(const protocol::Message* read) {
+    const auto* message = dynamic_cast<const protocol::QuantityBandMessage*>(read);
 
     if (message == nullptr) {
-        std::printf("FAIL QuantityBand21Message: read back as another message\n");
+        std::printf("FAIL QuantityBandMessage: read back as another message\n");
         return 1;
     }
 
     int failures = 0;
     if (!(message->security_id() == static_cast<std::uint64_t>(1))) {
-        std::printf("FAIL QuantityBand21Message: security_id does not read as it was written\n");
+        std::printf("FAIL QuantityBandMessage: security_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_trade_msg() == true)) {
-        std::printf("FAIL QuantityBand21Message: match_event_indicator.last_trade_msg does not read as it was written\n");
+        std::printf("FAIL QuantityBandMessage: match_event_indicator.last_trade_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_volume_msg() == true)) {
-        std::printf("FAIL QuantityBand21Message: match_event_indicator.last_volume_msg does not read as it was written\n");
+        std::printf("FAIL QuantityBandMessage: match_event_indicator.last_volume_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_quote_msg() == true)) {
-        std::printf("FAIL QuantityBand21Message: match_event_indicator.last_quote_msg does not read as it was written\n");
+        std::printf("FAIL QuantityBandMessage: match_event_indicator.last_quote_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_stats_msg() == true)) {
-        std::printf("FAIL QuantityBand21Message: match_event_indicator.last_stats_msg does not read as it was written\n");
+        std::printf("FAIL QuantityBandMessage: match_event_indicator.last_stats_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_implied_msg() == true)) {
-        std::printf("FAIL QuantityBand21Message: match_event_indicator.last_implied_msg does not read as it was written\n");
+        std::printf("FAIL QuantityBandMessage: match_event_indicator.last_implied_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().recovery_msg() == true)) {
-        std::printf("FAIL QuantityBand21Message: match_event_indicator.recovery_msg does not read as it was written\n");
+        std::printf("FAIL QuantityBandMessage: match_event_indicator.recovery_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().end_of_event() == true)) {
-        std::printf("FAIL QuantityBand21Message: match_event_indicator.end_of_event does not read as it was written\n");
+        std::printf("FAIL QuantityBandMessage: match_event_indicator.end_of_event does not read as it was written\n");
         ++failures;
     }
     if (!(message->avg_daily_traded_qty() == static_cast<std::int64_t>(4))) {
-        std::printf("FAIL QuantityBand21Message: avg_daily_traded_qty does not read as it was written\n");
+        std::printf("FAIL QuantityBandMessage: avg_daily_traded_qty does not read as it was written\n");
         ++failures;
     }
     if (!(message->max_trade_vol() == static_cast<std::int64_t>(5))) {
-        std::printf("FAIL QuantityBand21Message: max_trade_vol does not read as it was written\n");
+        std::printf("FAIL QuantityBandMessage: max_trade_vol does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_timestamp() == std::chrono::nanoseconds{6})) {
-        std::printf("FAIL QuantityBand21Message: md_entry_timestamp does not read as it was written\n");
+        std::printf("FAIL QuantityBandMessage: md_entry_timestamp does not read as it was written\n");
         ++failures;
     }
     if (!(message->rpt_seq() == static_cast<std::uint32_t>(7))) {
-        std::printf("FAIL QuantityBand21Message: rpt_seq does not read as it was written\n");
+        std::printf("FAIL QuantityBandMessage: rpt_seq does not read as it was written\n");
         ++failures;
     }
     return failures;
 }
 
-// HighPrice24Message read back: each field it set must read as it was written
-int check_HighPrice24Message(const protocol::Message* read) {
-    const auto* message = dynamic_cast<const protocol::HighPrice24Message*>(read);
+// HighPriceMessage read back: each field it set must read as it was written
+int check_HighPriceMessage(const protocol::Message* read) {
+    const auto* message = dynamic_cast<const protocol::HighPriceMessage*>(read);
 
     if (message == nullptr) {
-        std::printf("FAIL HighPrice24Message: read back as another message\n");
+        std::printf("FAIL HighPriceMessage: read back as another message\n");
         return 1;
     }
 
     int failures = 0;
     if (!(message->security_id() == static_cast<std::uint64_t>(1))) {
-        std::printf("FAIL HighPrice24Message: security_id does not read as it was written\n");
+        std::printf("FAIL HighPriceMessage: security_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_trade_msg() == true)) {
-        std::printf("FAIL HighPrice24Message: match_event_indicator.last_trade_msg does not read as it was written\n");
+        std::printf("FAIL HighPriceMessage: match_event_indicator.last_trade_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_volume_msg() == true)) {
-        std::printf("FAIL HighPrice24Message: match_event_indicator.last_volume_msg does not read as it was written\n");
+        std::printf("FAIL HighPriceMessage: match_event_indicator.last_volume_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_quote_msg() == true)) {
-        std::printf("FAIL HighPrice24Message: match_event_indicator.last_quote_msg does not read as it was written\n");
+        std::printf("FAIL HighPriceMessage: match_event_indicator.last_quote_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_stats_msg() == true)) {
-        std::printf("FAIL HighPrice24Message: match_event_indicator.last_stats_msg does not read as it was written\n");
+        std::printf("FAIL HighPriceMessage: match_event_indicator.last_stats_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_implied_msg() == true)) {
-        std::printf("FAIL HighPrice24Message: match_event_indicator.last_implied_msg does not read as it was written\n");
+        std::printf("FAIL HighPriceMessage: match_event_indicator.last_implied_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().recovery_msg() == true)) {
-        std::printf("FAIL HighPrice24Message: match_event_indicator.recovery_msg does not read as it was written\n");
+        std::printf("FAIL HighPriceMessage: match_event_indicator.recovery_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().end_of_event() == true)) {
-        std::printf("FAIL HighPrice24Message: match_event_indicator.end_of_event does not read as it was written\n");
+        std::printf("FAIL HighPriceMessage: match_event_indicator.end_of_event does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_update_action() == protocol::MdUpdateAction::DeleteThru)) {
-        std::printf("FAIL HighPrice24Message: md_update_action does not read as it was written\n");
+        std::printf("FAIL HighPriceMessage: md_update_action does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_date() == static_cast<std::uint16_t>(4))) {
-        std::printf("FAIL HighPrice24Message: trade_date does not read as it was written\n");
+        std::printf("FAIL HighPriceMessage: trade_date does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_future_price() == protocol::Decimal(5, -4))) {
-        std::printf("FAIL HighPrice24Message: md_future_price does not read as it was written\n");
+        std::printf("FAIL HighPriceMessage: md_future_price does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_timestamp() == std::chrono::nanoseconds{6})) {
-        std::printf("FAIL HighPrice24Message: md_entry_timestamp does not read as it was written\n");
+        std::printf("FAIL HighPriceMessage: md_entry_timestamp does not read as it was written\n");
         ++failures;
     }
     if (!(message->rpt_seq() == static_cast<std::uint32_t>(7))) {
-        std::printf("FAIL HighPrice24Message: rpt_seq does not read as it was written\n");
+        std::printf("FAIL HighPriceMessage: rpt_seq does not read as it was written\n");
         ++failures;
     }
     return failures;
 }
 
-// LowPrice25Message read back: each field it set must read as it was written
-int check_LowPrice25Message(const protocol::Message* read) {
-    const auto* message = dynamic_cast<const protocol::LowPrice25Message*>(read);
+// LowPriceMessage read back: each field it set must read as it was written
+int check_LowPriceMessage(const protocol::Message* read) {
+    const auto* message = dynamic_cast<const protocol::LowPriceMessage*>(read);
 
     if (message == nullptr) {
-        std::printf("FAIL LowPrice25Message: read back as another message\n");
+        std::printf("FAIL LowPriceMessage: read back as another message\n");
         return 1;
     }
 
     int failures = 0;
     if (!(message->security_id() == static_cast<std::uint64_t>(1))) {
-        std::printf("FAIL LowPrice25Message: security_id does not read as it was written\n");
+        std::printf("FAIL LowPriceMessage: security_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_trade_msg() == true)) {
-        std::printf("FAIL LowPrice25Message: match_event_indicator.last_trade_msg does not read as it was written\n");
+        std::printf("FAIL LowPriceMessage: match_event_indicator.last_trade_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_volume_msg() == true)) {
-        std::printf("FAIL LowPrice25Message: match_event_indicator.last_volume_msg does not read as it was written\n");
+        std::printf("FAIL LowPriceMessage: match_event_indicator.last_volume_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_quote_msg() == true)) {
-        std::printf("FAIL LowPrice25Message: match_event_indicator.last_quote_msg does not read as it was written\n");
+        std::printf("FAIL LowPriceMessage: match_event_indicator.last_quote_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_stats_msg() == true)) {
-        std::printf("FAIL LowPrice25Message: match_event_indicator.last_stats_msg does not read as it was written\n");
+        std::printf("FAIL LowPriceMessage: match_event_indicator.last_stats_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_implied_msg() == true)) {
-        std::printf("FAIL LowPrice25Message: match_event_indicator.last_implied_msg does not read as it was written\n");
+        std::printf("FAIL LowPriceMessage: match_event_indicator.last_implied_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().recovery_msg() == true)) {
-        std::printf("FAIL LowPrice25Message: match_event_indicator.recovery_msg does not read as it was written\n");
+        std::printf("FAIL LowPriceMessage: match_event_indicator.recovery_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().end_of_event() == true)) {
-        std::printf("FAIL LowPrice25Message: match_event_indicator.end_of_event does not read as it was written\n");
+        std::printf("FAIL LowPriceMessage: match_event_indicator.end_of_event does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_update_action() == protocol::MdUpdateAction::DeleteThru)) {
-        std::printf("FAIL LowPrice25Message: md_update_action does not read as it was written\n");
+        std::printf("FAIL LowPriceMessage: md_update_action does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_date() == static_cast<std::uint16_t>(4))) {
-        std::printf("FAIL LowPrice25Message: trade_date does not read as it was written\n");
+        std::printf("FAIL LowPriceMessage: trade_date does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_future_price() == protocol::Decimal(5, -4))) {
-        std::printf("FAIL LowPrice25Message: md_future_price does not read as it was written\n");
+        std::printf("FAIL LowPriceMessage: md_future_price does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_timestamp() == std::chrono::nanoseconds{6})) {
-        std::printf("FAIL LowPrice25Message: md_entry_timestamp does not read as it was written\n");
+        std::printf("FAIL LowPriceMessage: md_entry_timestamp does not read as it was written\n");
         ++failures;
     }
     if (!(message->rpt_seq() == static_cast<std::uint32_t>(7))) {
-        std::printf("FAIL LowPrice25Message: rpt_seq does not read as it was written\n");
+        std::printf("FAIL LowPriceMessage: rpt_seq does not read as it was written\n");
         ++failures;
     }
     return failures;
 }
 
-// LastTradePrice27Message read back: each field it set must read as it was written
-int check_LastTradePrice27Message(const protocol::Message* read) {
-    const auto* message = dynamic_cast<const protocol::LastTradePrice27Message*>(read);
+// LastTradePriceMessage read back: each field it set must read as it was written
+int check_LastTradePriceMessage(const protocol::Message* read) {
+    const auto* message = dynamic_cast<const protocol::LastTradePriceMessage*>(read);
 
     if (message == nullptr) {
-        std::printf("FAIL LastTradePrice27Message: read back as another message\n");
+        std::printf("FAIL LastTradePriceMessage: read back as another message\n");
         return 1;
     }
 
     int failures = 0;
     if (!(message->security_id() == static_cast<std::uint64_t>(1))) {
-        std::printf("FAIL LastTradePrice27Message: security_id does not read as it was written\n");
+        std::printf("FAIL LastTradePriceMessage: security_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_trade_msg() == true)) {
-        std::printf("FAIL LastTradePrice27Message: match_event_indicator.last_trade_msg does not read as it was written\n");
+        std::printf("FAIL LastTradePriceMessage: match_event_indicator.last_trade_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_volume_msg() == true)) {
-        std::printf("FAIL LastTradePrice27Message: match_event_indicator.last_volume_msg does not read as it was written\n");
+        std::printf("FAIL LastTradePriceMessage: match_event_indicator.last_volume_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_quote_msg() == true)) {
-        std::printf("FAIL LastTradePrice27Message: match_event_indicator.last_quote_msg does not read as it was written\n");
+        std::printf("FAIL LastTradePriceMessage: match_event_indicator.last_quote_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_stats_msg() == true)) {
-        std::printf("FAIL LastTradePrice27Message: match_event_indicator.last_stats_msg does not read as it was written\n");
+        std::printf("FAIL LastTradePriceMessage: match_event_indicator.last_stats_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_implied_msg() == true)) {
-        std::printf("FAIL LastTradePrice27Message: match_event_indicator.last_implied_msg does not read as it was written\n");
+        std::printf("FAIL LastTradePriceMessage: match_event_indicator.last_implied_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().recovery_msg() == true)) {
-        std::printf("FAIL LastTradePrice27Message: match_event_indicator.recovery_msg does not read as it was written\n");
+        std::printf("FAIL LastTradePriceMessage: match_event_indicator.recovery_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().end_of_event() == true)) {
-        std::printf("FAIL LastTradePrice27Message: match_event_indicator.end_of_event does not read as it was written\n");
+        std::printf("FAIL LastTradePriceMessage: match_event_indicator.end_of_event does not read as it was written\n");
         ++failures;
     }
     if (!(message->trading_session_id() == protocol::TradingSessionId::NonRegularTradingSession)) {
-        std::printf("FAIL LastTradePrice27Message: trading_session_id does not read as it was written\n");
+        std::printf("FAIL LastTradePriceMessage: trading_session_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_condition().opening_price() == true)) {
-        std::printf("FAIL LastTradePrice27Message: trade_condition.opening_price does not read as it was written\n");
+        std::printf("FAIL LastTradePriceMessage: trade_condition.opening_price does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_condition().crossed() == true)) {
-        std::printf("FAIL LastTradePrice27Message: trade_condition.crossed does not read as it was written\n");
+        std::printf("FAIL LastTradePriceMessage: trade_condition.crossed does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_condition().last_trade_at_the_same_price() == true)) {
-        std::printf("FAIL LastTradePrice27Message: trade_condition.last_trade_at_the_same_price does not read as it was written\n");
+        std::printf("FAIL LastTradePriceMessage: trade_condition.last_trade_at_the_same_price does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_condition().out_of_sequence() == true)) {
-        std::printf("FAIL LastTradePrice27Message: trade_condition.out_of_sequence does not read as it was written\n");
+        std::printf("FAIL LastTradePriceMessage: trade_condition.out_of_sequence does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_condition().trade_on_behalf() == true)) {
-        std::printf("FAIL LastTradePrice27Message: trade_condition.trade_on_behalf does not read as it was written\n");
+        std::printf("FAIL LastTradePriceMessage: trade_condition.trade_on_behalf does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_condition().regular_trade() == true)) {
-        std::printf("FAIL LastTradePrice27Message: trade_condition.regular_trade does not read as it was written\n");
+        std::printf("FAIL LastTradePriceMessage: trade_condition.regular_trade does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_condition().block_trade() == true)) {
-        std::printf("FAIL LastTradePrice27Message: trade_condition.block_trade does not read as it was written\n");
+        std::printf("FAIL LastTradePriceMessage: trade_condition.block_trade does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_future_price() == protocol::Decimal(5, -4))) {
-        std::printf("FAIL LastTradePrice27Message: md_future_price does not read as it was written\n");
+        std::printf("FAIL LastTradePriceMessage: md_future_price does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_size() == static_cast<std::int64_t>(6))) {
-        std::printf("FAIL LastTradePrice27Message: md_entry_size does not read as it was written\n");
+        std::printf("FAIL LastTradePriceMessage: md_entry_size does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_id() == static_cast<std::uint32_t>(7))) {
-        std::printf("FAIL LastTradePrice27Message: trade_id does not read as it was written\n");
+        std::printf("FAIL LastTradePriceMessage: trade_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_buyer() == static_cast<std::uint32_t>(8))) {
-        std::printf("FAIL LastTradePrice27Message: md_entry_buyer does not read as it was written\n");
+        std::printf("FAIL LastTradePriceMessage: md_entry_buyer does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_seller() == static_cast<std::uint32_t>(9))) {
-        std::printf("FAIL LastTradePrice27Message: md_entry_seller does not read as it was written\n");
+        std::printf("FAIL LastTradePriceMessage: md_entry_seller does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_date() == static_cast<std::uint16_t>(10))) {
-        std::printf("FAIL LastTradePrice27Message: trade_date does not read as it was written\n");
+        std::printf("FAIL LastTradePriceMessage: trade_date does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_timestamp() == std::chrono::nanoseconds{11})) {
-        std::printf("FAIL LastTradePrice27Message: md_entry_timestamp does not read as it was written\n");
+        std::printf("FAIL LastTradePriceMessage: md_entry_timestamp does not read as it was written\n");
         ++failures;
     }
     if (!(message->rpt_seq() == static_cast<std::uint32_t>(12))) {
-        std::printf("FAIL LastTradePrice27Message: rpt_seq does not read as it was written\n");
+        std::printf("FAIL LastTradePriceMessage: rpt_seq does not read as it was written\n");
         ++failures;
     }
     if (!(message->seller_days() == static_cast<std::uint16_t>(13))) {
-        std::printf("FAIL LastTradePrice27Message: seller_days does not read as it was written\n");
+        std::printf("FAIL LastTradePriceMessage: seller_days does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_interest_rate() == protocol::Decimal(14, -4))) {
-        std::printf("FAIL LastTradePrice27Message: md_entry_interest_rate does not read as it was written\n");
+        std::printf("FAIL LastTradePriceMessage: md_entry_interest_rate does not read as it was written\n");
         ++failures;
     }
     if (!(message->trd_sub_type() == protocol::TrdSubType::TaaTrade)) {
-        std::printf("FAIL LastTradePrice27Message: trd_sub_type does not read as it was written\n");
+        std::printf("FAIL LastTradePriceMessage: trd_sub_type does not read as it was written\n");
         ++failures;
     }
     return failures;
 }
 
-// SnapshotFullRefreshHeader30Message read back: each field it set must read as it was written
-int check_SnapshotFullRefreshHeader30Message(const protocol::Message* read) {
-    const auto* message = dynamic_cast<const protocol::SnapshotFullRefreshHeader30Message*>(read);
+// SnapshotFullRefreshHeaderMessage read back: each field it set must read as it was written
+int check_SnapshotFullRefreshHeaderMessage(const protocol::Message* read) {
+    const auto* message = dynamic_cast<const protocol::SnapshotFullRefreshHeaderMessage*>(read);
 
     if (message == nullptr) {
-        std::printf("FAIL SnapshotFullRefreshHeader30Message: read back as another message\n");
+        std::printf("FAIL SnapshotFullRefreshHeaderMessage: read back as another message\n");
         return 1;
     }
 
     int failures = 0;
     if (!(message->security_id() == static_cast<std::uint64_t>(1))) {
-        std::printf("FAIL SnapshotFullRefreshHeader30Message: security_id does not read as it was written\n");
+        std::printf("FAIL SnapshotFullRefreshHeaderMessage: security_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->last_msg_seq_num_processed() == static_cast<std::uint32_t>(2))) {
-        std::printf("FAIL SnapshotFullRefreshHeader30Message: last_msg_seq_num_processed does not read as it was written\n");
+        std::printf("FAIL SnapshotFullRefreshHeaderMessage: last_msg_seq_num_processed does not read as it was written\n");
         ++failures;
     }
     if (!(message->tot_num_reports() == static_cast<std::uint32_t>(3))) {
-        std::printf("FAIL SnapshotFullRefreshHeader30Message: tot_num_reports does not read as it was written\n");
+        std::printf("FAIL SnapshotFullRefreshHeaderMessage: tot_num_reports does not read as it was written\n");
         ++failures;
     }
     if (!(message->tot_num_bids() == static_cast<std::uint32_t>(4))) {
-        std::printf("FAIL SnapshotFullRefreshHeader30Message: tot_num_bids does not read as it was written\n");
+        std::printf("FAIL SnapshotFullRefreshHeaderMessage: tot_num_bids does not read as it was written\n");
         ++failures;
     }
     if (!(message->tot_num_offers() == static_cast<std::uint32_t>(5))) {
-        std::printf("FAIL SnapshotFullRefreshHeader30Message: tot_num_offers does not read as it was written\n");
+        std::printf("FAIL SnapshotFullRefreshHeaderMessage: tot_num_offers does not read as it was written\n");
         ++failures;
     }
     if (!(message->tot_num_stats() == static_cast<std::uint16_t>(6))) {
-        std::printf("FAIL SnapshotFullRefreshHeader30Message: tot_num_stats does not read as it was written\n");
+        std::printf("FAIL SnapshotFullRefreshHeaderMessage: tot_num_stats does not read as it was written\n");
         ++failures;
     }
     if (!(message->last_rpt_seq() == static_cast<std::uint32_t>(8))) {
-        std::printf("FAIL SnapshotFullRefreshHeader30Message: last_rpt_seq does not read as it was written\n");
+        std::printf("FAIL SnapshotFullRefreshHeaderMessage: last_rpt_seq does not read as it was written\n");
         ++failures;
     }
     return failures;
 }
 
-// OrderMbO50Message read back: each field it set must read as it was written
-int check_OrderMbO50Message(const protocol::Message* read) {
-    const auto* message = dynamic_cast<const protocol::OrderMbO50Message*>(read);
+// OrderMboMessage read back: each field it set must read as it was written
+int check_OrderMboMessage(const protocol::Message* read) {
+    const auto* message = dynamic_cast<const protocol::OrderMboMessage*>(read);
 
     if (message == nullptr) {
-        std::printf("FAIL OrderMbO50Message: read back as another message\n");
+        std::printf("FAIL OrderMboMessage: read back as another message\n");
         return 1;
     }
 
     int failures = 0;
     if (!(message->security_id() == static_cast<std::uint64_t>(1))) {
-        std::printf("FAIL OrderMbO50Message: security_id does not read as it was written\n");
+        std::printf("FAIL OrderMboMessage: security_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_trade_msg() == true)) {
-        std::printf("FAIL OrderMbO50Message: match_event_indicator.last_trade_msg does not read as it was written\n");
+        std::printf("FAIL OrderMboMessage: match_event_indicator.last_trade_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_volume_msg() == true)) {
-        std::printf("FAIL OrderMbO50Message: match_event_indicator.last_volume_msg does not read as it was written\n");
+        std::printf("FAIL OrderMboMessage: match_event_indicator.last_volume_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_quote_msg() == true)) {
-        std::printf("FAIL OrderMbO50Message: match_event_indicator.last_quote_msg does not read as it was written\n");
+        std::printf("FAIL OrderMboMessage: match_event_indicator.last_quote_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_stats_msg() == true)) {
-        std::printf("FAIL OrderMbO50Message: match_event_indicator.last_stats_msg does not read as it was written\n");
+        std::printf("FAIL OrderMboMessage: match_event_indicator.last_stats_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_implied_msg() == true)) {
-        std::printf("FAIL OrderMbO50Message: match_event_indicator.last_implied_msg does not read as it was written\n");
+        std::printf("FAIL OrderMboMessage: match_event_indicator.last_implied_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().recovery_msg() == true)) {
-        std::printf("FAIL OrderMbO50Message: match_event_indicator.recovery_msg does not read as it was written\n");
+        std::printf("FAIL OrderMboMessage: match_event_indicator.recovery_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().end_of_event() == true)) {
-        std::printf("FAIL OrderMbO50Message: match_event_indicator.end_of_event does not read as it was written\n");
+        std::printf("FAIL OrderMboMessage: match_event_indicator.end_of_event does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_update_action() == protocol::MdUpdateAction::DeleteThru)) {
-        std::printf("FAIL OrderMbO50Message: md_update_action does not read as it was written\n");
+        std::printf("FAIL OrderMboMessage: md_update_action does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_type() == protocol::MdEntryType::OpeningPrice)) {
-        std::printf("FAIL OrderMbO50Message: md_entry_type does not read as it was written\n");
+        std::printf("FAIL OrderMboMessage: md_entry_type does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_corporate_offset_price_optional() == protocol::Decimal(6, -4))) {
-        std::printf("FAIL OrderMbO50Message: md_corporate_offset_price_optional does not read as it was written\n");
+        std::printf("FAIL OrderMboMessage: md_corporate_offset_price_optional does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_size() == static_cast<std::int64_t>(7))) {
-        std::printf("FAIL OrderMbO50Message: md_entry_size does not read as it was written\n");
+        std::printf("FAIL OrderMboMessage: md_entry_size does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_position_no() == static_cast<std::uint32_t>(8))) {
-        std::printf("FAIL OrderMbO50Message: md_entry_position_no does not read as it was written\n");
+        std::printf("FAIL OrderMboMessage: md_entry_position_no does not read as it was written\n");
         ++failures;
     }
     if (!(message->entering_firm() == static_cast<std::uint32_t>(9))) {
-        std::printf("FAIL OrderMbO50Message: entering_firm does not read as it was written\n");
+        std::printf("FAIL OrderMboMessage: entering_firm does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_insert_timestamp() == std::chrono::nanoseconds{10})) {
-        std::printf("FAIL OrderMbO50Message: md_insert_timestamp does not read as it was written\n");
+        std::printf("FAIL OrderMboMessage: md_insert_timestamp does not read as it was written\n");
         ++failures;
     }
     if (!(message->secondary_order_id() == static_cast<std::uint64_t>(11))) {
-        std::printf("FAIL OrderMbO50Message: secondary_order_id does not read as it was written\n");
+        std::printf("FAIL OrderMboMessage: secondary_order_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->rpt_seq() == static_cast<std::uint32_t>(12))) {
-        std::printf("FAIL OrderMbO50Message: rpt_seq does not read as it was written\n");
+        std::printf("FAIL OrderMboMessage: rpt_seq does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_timestamp() == std::chrono::nanoseconds{13})) {
-        std::printf("FAIL OrderMbO50Message: md_entry_timestamp does not read as it was written\n");
+        std::printf("FAIL OrderMboMessage: md_entry_timestamp does not read as it was written\n");
         ++failures;
     }
     return failures;
 }
 
-// DeleteOrderMbO51Message read back: each field it set must read as it was written
-int check_DeleteOrderMbO51Message(const protocol::Message* read) {
-    const auto* message = dynamic_cast<const protocol::DeleteOrderMbO51Message*>(read);
+// DeleteOrderMboMessage read back: each field it set must read as it was written
+int check_DeleteOrderMboMessage(const protocol::Message* read) {
+    const auto* message = dynamic_cast<const protocol::DeleteOrderMboMessage*>(read);
 
     if (message == nullptr) {
-        std::printf("FAIL DeleteOrderMbO51Message: read back as another message\n");
+        std::printf("FAIL DeleteOrderMboMessage: read back as another message\n");
         return 1;
     }
 
     int failures = 0;
     if (!(message->security_id() == static_cast<std::uint64_t>(1))) {
-        std::printf("FAIL DeleteOrderMbO51Message: security_id does not read as it was written\n");
+        std::printf("FAIL DeleteOrderMboMessage: security_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_trade_msg() == true)) {
-        std::printf("FAIL DeleteOrderMbO51Message: match_event_indicator.last_trade_msg does not read as it was written\n");
+        std::printf("FAIL DeleteOrderMboMessage: match_event_indicator.last_trade_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_volume_msg() == true)) {
-        std::printf("FAIL DeleteOrderMbO51Message: match_event_indicator.last_volume_msg does not read as it was written\n");
+        std::printf("FAIL DeleteOrderMboMessage: match_event_indicator.last_volume_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_quote_msg() == true)) {
-        std::printf("FAIL DeleteOrderMbO51Message: match_event_indicator.last_quote_msg does not read as it was written\n");
+        std::printf("FAIL DeleteOrderMboMessage: match_event_indicator.last_quote_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_stats_msg() == true)) {
-        std::printf("FAIL DeleteOrderMbO51Message: match_event_indicator.last_stats_msg does not read as it was written\n");
+        std::printf("FAIL DeleteOrderMboMessage: match_event_indicator.last_stats_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_implied_msg() == true)) {
-        std::printf("FAIL DeleteOrderMbO51Message: match_event_indicator.last_implied_msg does not read as it was written\n");
+        std::printf("FAIL DeleteOrderMboMessage: match_event_indicator.last_implied_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().recovery_msg() == true)) {
-        std::printf("FAIL DeleteOrderMbO51Message: match_event_indicator.recovery_msg does not read as it was written\n");
+        std::printf("FAIL DeleteOrderMboMessage: match_event_indicator.recovery_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().end_of_event() == true)) {
-        std::printf("FAIL DeleteOrderMbO51Message: match_event_indicator.end_of_event does not read as it was written\n");
+        std::printf("FAIL DeleteOrderMboMessage: match_event_indicator.end_of_event does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_type() == protocol::MdEntryType::OpeningPrice)) {
-        std::printf("FAIL DeleteOrderMbO51Message: md_entry_type does not read as it was written\n");
+        std::printf("FAIL DeleteOrderMboMessage: md_entry_type does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_position_no() == static_cast<std::uint32_t>(6))) {
-        std::printf("FAIL DeleteOrderMbO51Message: md_entry_position_no does not read as it was written\n");
+        std::printf("FAIL DeleteOrderMboMessage: md_entry_position_no does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_size_optional() == static_cast<std::int64_t>(7))) {
-        std::printf("FAIL DeleteOrderMbO51Message: md_entry_size_optional does not read as it was written\n");
+        std::printf("FAIL DeleteOrderMboMessage: md_entry_size_optional does not read as it was written\n");
         ++failures;
     }
     if (!(message->secondary_order_id() == static_cast<std::uint64_t>(8))) {
-        std::printf("FAIL DeleteOrderMbO51Message: secondary_order_id does not read as it was written\n");
+        std::printf("FAIL DeleteOrderMboMessage: secondary_order_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_timestamp() == std::chrono::nanoseconds{9})) {
-        std::printf("FAIL DeleteOrderMbO51Message: md_entry_timestamp does not read as it was written\n");
+        std::printf("FAIL DeleteOrderMboMessage: md_entry_timestamp does not read as it was written\n");
         ++failures;
     }
     if (!(message->rpt_seq() == static_cast<std::uint32_t>(10))) {
-        std::printf("FAIL DeleteOrderMbO51Message: rpt_seq does not read as it was written\n");
+        std::printf("FAIL DeleteOrderMboMessage: rpt_seq does not read as it was written\n");
         ++failures;
     }
     return failures;
 }
 
-// MassDeleteOrdersMbO52Message read back: each field it set must read as it was written
-int check_MassDeleteOrdersMbO52Message(const protocol::Message* read) {
-    const auto* message = dynamic_cast<const protocol::MassDeleteOrdersMbO52Message*>(read);
+// MassDeleteOrdersMboMessage read back: each field it set must read as it was written
+int check_MassDeleteOrdersMboMessage(const protocol::Message* read) {
+    const auto* message = dynamic_cast<const protocol::MassDeleteOrdersMboMessage*>(read);
 
     if (message == nullptr) {
-        std::printf("FAIL MassDeleteOrdersMbO52Message: read back as another message\n");
+        std::printf("FAIL MassDeleteOrdersMboMessage: read back as another message\n");
         return 1;
     }
 
     int failures = 0;
     if (!(message->security_id() == static_cast<std::uint64_t>(1))) {
-        std::printf("FAIL MassDeleteOrdersMbO52Message: security_id does not read as it was written\n");
+        std::printf("FAIL MassDeleteOrdersMboMessage: security_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_trade_msg() == true)) {
-        std::printf("FAIL MassDeleteOrdersMbO52Message: match_event_indicator.last_trade_msg does not read as it was written\n");
+        std::printf("FAIL MassDeleteOrdersMboMessage: match_event_indicator.last_trade_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_volume_msg() == true)) {
-        std::printf("FAIL MassDeleteOrdersMbO52Message: match_event_indicator.last_volume_msg does not read as it was written\n");
+        std::printf("FAIL MassDeleteOrdersMboMessage: match_event_indicator.last_volume_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_quote_msg() == true)) {
-        std::printf("FAIL MassDeleteOrdersMbO52Message: match_event_indicator.last_quote_msg does not read as it was written\n");
+        std::printf("FAIL MassDeleteOrdersMboMessage: match_event_indicator.last_quote_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_stats_msg() == true)) {
-        std::printf("FAIL MassDeleteOrdersMbO52Message: match_event_indicator.last_stats_msg does not read as it was written\n");
+        std::printf("FAIL MassDeleteOrdersMboMessage: match_event_indicator.last_stats_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_implied_msg() == true)) {
-        std::printf("FAIL MassDeleteOrdersMbO52Message: match_event_indicator.last_implied_msg does not read as it was written\n");
+        std::printf("FAIL MassDeleteOrdersMboMessage: match_event_indicator.last_implied_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().recovery_msg() == true)) {
-        std::printf("FAIL MassDeleteOrdersMbO52Message: match_event_indicator.recovery_msg does not read as it was written\n");
+        std::printf("FAIL MassDeleteOrdersMboMessage: match_event_indicator.recovery_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().end_of_event() == true)) {
-        std::printf("FAIL MassDeleteOrdersMbO52Message: match_event_indicator.end_of_event does not read as it was written\n");
+        std::printf("FAIL MassDeleteOrdersMboMessage: match_event_indicator.end_of_event does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_update_action() == protocol::MdUpdateAction::DeleteThru)) {
-        std::printf("FAIL MassDeleteOrdersMbO52Message: md_update_action does not read as it was written\n");
+        std::printf("FAIL MassDeleteOrdersMboMessage: md_update_action does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_type() == protocol::MdEntryType::OpeningPrice)) {
-        std::printf("FAIL MassDeleteOrdersMbO52Message: md_entry_type does not read as it was written\n");
+        std::printf("FAIL MassDeleteOrdersMboMessage: md_entry_type does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_position_no() == static_cast<std::uint32_t>(6))) {
-        std::printf("FAIL MassDeleteOrdersMbO52Message: md_entry_position_no does not read as it was written\n");
+        std::printf("FAIL MassDeleteOrdersMboMessage: md_entry_position_no does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_timestamp() == std::chrono::nanoseconds{7})) {
-        std::printf("FAIL MassDeleteOrdersMbO52Message: md_entry_timestamp does not read as it was written\n");
+        std::printf("FAIL MassDeleteOrdersMboMessage: md_entry_timestamp does not read as it was written\n");
         ++failures;
     }
     if (!(message->rpt_seq() == static_cast<std::uint32_t>(8))) {
-        std::printf("FAIL MassDeleteOrdersMbO52Message: rpt_seq does not read as it was written\n");
+        std::printf("FAIL MassDeleteOrdersMboMessage: rpt_seq does not read as it was written\n");
         ++failures;
     }
     return failures;
 }
 
-// Trade53Message read back: each field it set must read as it was written
-int check_Trade53Message(const protocol::Message* read) {
-    const auto* message = dynamic_cast<const protocol::Trade53Message*>(read);
+// TradeMessage read back: each field it set must read as it was written
+int check_TradeMessage(const protocol::Message* read) {
+    const auto* message = dynamic_cast<const protocol::TradeMessage*>(read);
 
     if (message == nullptr) {
-        std::printf("FAIL Trade53Message: read back as another message\n");
+        std::printf("FAIL TradeMessage: read back as another message\n");
         return 1;
     }
 
     int failures = 0;
     if (!(message->security_id() == static_cast<std::uint64_t>(1))) {
-        std::printf("FAIL Trade53Message: security_id does not read as it was written\n");
+        std::printf("FAIL TradeMessage: security_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_trade_msg() == true)) {
-        std::printf("FAIL Trade53Message: match_event_indicator.last_trade_msg does not read as it was written\n");
+        std::printf("FAIL TradeMessage: match_event_indicator.last_trade_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_volume_msg() == true)) {
-        std::printf("FAIL Trade53Message: match_event_indicator.last_volume_msg does not read as it was written\n");
+        std::printf("FAIL TradeMessage: match_event_indicator.last_volume_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_quote_msg() == true)) {
-        std::printf("FAIL Trade53Message: match_event_indicator.last_quote_msg does not read as it was written\n");
+        std::printf("FAIL TradeMessage: match_event_indicator.last_quote_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_stats_msg() == true)) {
-        std::printf("FAIL Trade53Message: match_event_indicator.last_stats_msg does not read as it was written\n");
+        std::printf("FAIL TradeMessage: match_event_indicator.last_stats_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_implied_msg() == true)) {
-        std::printf("FAIL Trade53Message: match_event_indicator.last_implied_msg does not read as it was written\n");
+        std::printf("FAIL TradeMessage: match_event_indicator.last_implied_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().recovery_msg() == true)) {
-        std::printf("FAIL Trade53Message: match_event_indicator.recovery_msg does not read as it was written\n");
+        std::printf("FAIL TradeMessage: match_event_indicator.recovery_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().end_of_event() == true)) {
-        std::printf("FAIL Trade53Message: match_event_indicator.end_of_event does not read as it was written\n");
+        std::printf("FAIL TradeMessage: match_event_indicator.end_of_event does not read as it was written\n");
         ++failures;
     }
     if (!(message->trading_session_id() == protocol::TradingSessionId::NonRegularTradingSession)) {
-        std::printf("FAIL Trade53Message: trading_session_id does not read as it was written\n");
+        std::printf("FAIL TradeMessage: trading_session_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_condition().opening_price() == true)) {
-        std::printf("FAIL Trade53Message: trade_condition.opening_price does not read as it was written\n");
+        std::printf("FAIL TradeMessage: trade_condition.opening_price does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_condition().crossed() == true)) {
-        std::printf("FAIL Trade53Message: trade_condition.crossed does not read as it was written\n");
+        std::printf("FAIL TradeMessage: trade_condition.crossed does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_condition().last_trade_at_the_same_price() == true)) {
-        std::printf("FAIL Trade53Message: trade_condition.last_trade_at_the_same_price does not read as it was written\n");
+        std::printf("FAIL TradeMessage: trade_condition.last_trade_at_the_same_price does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_condition().out_of_sequence() == true)) {
-        std::printf("FAIL Trade53Message: trade_condition.out_of_sequence does not read as it was written\n");
+        std::printf("FAIL TradeMessage: trade_condition.out_of_sequence does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_condition().trade_on_behalf() == true)) {
-        std::printf("FAIL Trade53Message: trade_condition.trade_on_behalf does not read as it was written\n");
+        std::printf("FAIL TradeMessage: trade_condition.trade_on_behalf does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_condition().regular_trade() == true)) {
-        std::printf("FAIL Trade53Message: trade_condition.regular_trade does not read as it was written\n");
+        std::printf("FAIL TradeMessage: trade_condition.regular_trade does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_condition().block_trade() == true)) {
-        std::printf("FAIL Trade53Message: trade_condition.block_trade does not read as it was written\n");
+        std::printf("FAIL TradeMessage: trade_condition.block_trade does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_future_price() == protocol::Decimal(5, -4))) {
-        std::printf("FAIL Trade53Message: md_future_price does not read as it was written\n");
+        std::printf("FAIL TradeMessage: md_future_price does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_size() == static_cast<std::int64_t>(6))) {
-        std::printf("FAIL Trade53Message: md_entry_size does not read as it was written\n");
+        std::printf("FAIL TradeMessage: md_entry_size does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_id() == static_cast<std::uint32_t>(7))) {
-        std::printf("FAIL Trade53Message: trade_id does not read as it was written\n");
+        std::printf("FAIL TradeMessage: trade_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_buyer() == static_cast<std::uint32_t>(8))) {
-        std::printf("FAIL Trade53Message: md_entry_buyer does not read as it was written\n");
+        std::printf("FAIL TradeMessage: md_entry_buyer does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_seller() == static_cast<std::uint32_t>(9))) {
-        std::printf("FAIL Trade53Message: md_entry_seller does not read as it was written\n");
+        std::printf("FAIL TradeMessage: md_entry_seller does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_date() == static_cast<std::uint16_t>(10))) {
-        std::printf("FAIL Trade53Message: trade_date does not read as it was written\n");
+        std::printf("FAIL TradeMessage: trade_date does not read as it was written\n");
         ++failures;
     }
     if (!(message->trd_sub_type() == protocol::TrdSubType::BlockBookTrade)) {
-        std::printf("FAIL Trade53Message: trd_sub_type does not read as it was written\n");
+        std::printf("FAIL TradeMessage: trd_sub_type does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_timestamp() == std::chrono::nanoseconds{13})) {
-        std::printf("FAIL Trade53Message: md_entry_timestamp does not read as it was written\n");
+        std::printf("FAIL TradeMessage: md_entry_timestamp does not read as it was written\n");
         ++failures;
     }
     if (!(message->rpt_seq() == static_cast<std::uint32_t>(14))) {
-        std::printf("FAIL Trade53Message: rpt_seq does not read as it was written\n");
+        std::printf("FAIL TradeMessage: rpt_seq does not read as it was written\n");
         ++failures;
     }
     return failures;
 }
 
-// ForwardTrade54Message read back: each field it set must read as it was written
-int check_ForwardTrade54Message(const protocol::Message* read) {
-    const auto* message = dynamic_cast<const protocol::ForwardTrade54Message*>(read);
+// ForwardTradeMessage read back: each field it set must read as it was written
+int check_ForwardTradeMessage(const protocol::Message* read) {
+    const auto* message = dynamic_cast<const protocol::ForwardTradeMessage*>(read);
 
     if (message == nullptr) {
-        std::printf("FAIL ForwardTrade54Message: read back as another message\n");
+        std::printf("FAIL ForwardTradeMessage: read back as another message\n");
         return 1;
     }
 
     int failures = 0;
     if (!(message->security_id() == static_cast<std::uint64_t>(1))) {
-        std::printf("FAIL ForwardTrade54Message: security_id does not read as it was written\n");
+        std::printf("FAIL ForwardTradeMessage: security_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_trade_msg() == true)) {
-        std::printf("FAIL ForwardTrade54Message: match_event_indicator.last_trade_msg does not read as it was written\n");
+        std::printf("FAIL ForwardTradeMessage: match_event_indicator.last_trade_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_volume_msg() == true)) {
-        std::printf("FAIL ForwardTrade54Message: match_event_indicator.last_volume_msg does not read as it was written\n");
+        std::printf("FAIL ForwardTradeMessage: match_event_indicator.last_volume_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_quote_msg() == true)) {
-        std::printf("FAIL ForwardTrade54Message: match_event_indicator.last_quote_msg does not read as it was written\n");
+        std::printf("FAIL ForwardTradeMessage: match_event_indicator.last_quote_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_stats_msg() == true)) {
-        std::printf("FAIL ForwardTrade54Message: match_event_indicator.last_stats_msg does not read as it was written\n");
+        std::printf("FAIL ForwardTradeMessage: match_event_indicator.last_stats_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_implied_msg() == true)) {
-        std::printf("FAIL ForwardTrade54Message: match_event_indicator.last_implied_msg does not read as it was written\n");
+        std::printf("FAIL ForwardTradeMessage: match_event_indicator.last_implied_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().recovery_msg() == true)) {
-        std::printf("FAIL ForwardTrade54Message: match_event_indicator.recovery_msg does not read as it was written\n");
+        std::printf("FAIL ForwardTradeMessage: match_event_indicator.recovery_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().end_of_event() == true)) {
-        std::printf("FAIL ForwardTrade54Message: match_event_indicator.end_of_event does not read as it was written\n");
+        std::printf("FAIL ForwardTradeMessage: match_event_indicator.end_of_event does not read as it was written\n");
         ++failures;
     }
     if (!(message->trading_session_id() == protocol::TradingSessionId::NonRegularTradingSession)) {
-        std::printf("FAIL ForwardTrade54Message: trading_session_id does not read as it was written\n");
+        std::printf("FAIL ForwardTradeMessage: trading_session_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_condition().opening_price() == true)) {
-        std::printf("FAIL ForwardTrade54Message: trade_condition.opening_price does not read as it was written\n");
+        std::printf("FAIL ForwardTradeMessage: trade_condition.opening_price does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_condition().crossed() == true)) {
-        std::printf("FAIL ForwardTrade54Message: trade_condition.crossed does not read as it was written\n");
+        std::printf("FAIL ForwardTradeMessage: trade_condition.crossed does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_condition().last_trade_at_the_same_price() == true)) {
-        std::printf("FAIL ForwardTrade54Message: trade_condition.last_trade_at_the_same_price does not read as it was written\n");
+        std::printf("FAIL ForwardTradeMessage: trade_condition.last_trade_at_the_same_price does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_condition().out_of_sequence() == true)) {
-        std::printf("FAIL ForwardTrade54Message: trade_condition.out_of_sequence does not read as it was written\n");
+        std::printf("FAIL ForwardTradeMessage: trade_condition.out_of_sequence does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_condition().trade_on_behalf() == true)) {
-        std::printf("FAIL ForwardTrade54Message: trade_condition.trade_on_behalf does not read as it was written\n");
+        std::printf("FAIL ForwardTradeMessage: trade_condition.trade_on_behalf does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_condition().regular_trade() == true)) {
-        std::printf("FAIL ForwardTrade54Message: trade_condition.regular_trade does not read as it was written\n");
+        std::printf("FAIL ForwardTradeMessage: trade_condition.regular_trade does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_condition().block_trade() == true)) {
-        std::printf("FAIL ForwardTrade54Message: trade_condition.block_trade does not read as it was written\n");
+        std::printf("FAIL ForwardTradeMessage: trade_condition.block_trade does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_future_price() == protocol::Decimal(5, -4))) {
-        std::printf("FAIL ForwardTrade54Message: md_future_price does not read as it was written\n");
+        std::printf("FAIL ForwardTradeMessage: md_future_price does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_size() == static_cast<std::int64_t>(6))) {
-        std::printf("FAIL ForwardTrade54Message: md_entry_size does not read as it was written\n");
+        std::printf("FAIL ForwardTradeMessage: md_entry_size does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_id() == static_cast<std::uint32_t>(7))) {
-        std::printf("FAIL ForwardTrade54Message: trade_id does not read as it was written\n");
+        std::printf("FAIL ForwardTradeMessage: trade_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_buyer() == static_cast<std::uint32_t>(8))) {
-        std::printf("FAIL ForwardTrade54Message: md_entry_buyer does not read as it was written\n");
+        std::printf("FAIL ForwardTradeMessage: md_entry_buyer does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_seller() == static_cast<std::uint32_t>(9))) {
-        std::printf("FAIL ForwardTrade54Message: md_entry_seller does not read as it was written\n");
+        std::printf("FAIL ForwardTradeMessage: md_entry_seller does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_date() == static_cast<std::uint16_t>(10))) {
-        std::printf("FAIL ForwardTrade54Message: trade_date does not read as it was written\n");
+        std::printf("FAIL ForwardTradeMessage: trade_date does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_timestamp() == std::chrono::nanoseconds{11})) {
-        std::printf("FAIL ForwardTrade54Message: md_entry_timestamp does not read as it was written\n");
+        std::printf("FAIL ForwardTradeMessage: md_entry_timestamp does not read as it was written\n");
         ++failures;
     }
     if (!(message->rpt_seq() == static_cast<std::uint32_t>(12))) {
-        std::printf("FAIL ForwardTrade54Message: rpt_seq does not read as it was written\n");
+        std::printf("FAIL ForwardTradeMessage: rpt_seq does not read as it was written\n");
         ++failures;
     }
     if (!(message->seller_days() == static_cast<std::uint16_t>(13))) {
-        std::printf("FAIL ForwardTrade54Message: seller_days does not read as it was written\n");
+        std::printf("FAIL ForwardTradeMessage: seller_days does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_interest_rate() == protocol::Decimal(14, -4))) {
-        std::printf("FAIL ForwardTrade54Message: md_entry_interest_rate does not read as it was written\n");
+        std::printf("FAIL ForwardTradeMessage: md_entry_interest_rate does not read as it was written\n");
         ++failures;
     }
     if (!(message->trd_sub_type() == protocol::TrdSubType::TaaTrade)) {
-        std::printf("FAIL ForwardTrade54Message: trd_sub_type does not read as it was written\n");
+        std::printf("FAIL ForwardTradeMessage: trd_sub_type does not read as it was written\n");
         ++failures;
     }
     return failures;
 }
 
-// ExecutionSummary55Message read back: each field it set must read as it was written
-int check_ExecutionSummary55Message(const protocol::Message* read) {
-    const auto* message = dynamic_cast<const protocol::ExecutionSummary55Message*>(read);
+// ExecutionSummaryMessage read back: each field it set must read as it was written
+int check_ExecutionSummaryMessage(const protocol::Message* read) {
+    const auto* message = dynamic_cast<const protocol::ExecutionSummaryMessage*>(read);
 
     if (message == nullptr) {
-        std::printf("FAIL ExecutionSummary55Message: read back as another message\n");
+        std::printf("FAIL ExecutionSummaryMessage: read back as another message\n");
         return 1;
     }
 
     int failures = 0;
     if (!(message->security_id() == static_cast<std::uint64_t>(1))) {
-        std::printf("FAIL ExecutionSummary55Message: security_id does not read as it was written\n");
+        std::printf("FAIL ExecutionSummaryMessage: security_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->aggressor_side() == protocol::AggressorSide::NoAggressor)) {
-        std::printf("FAIL ExecutionSummary55Message: aggressor_side does not read as it was written\n");
+        std::printf("FAIL ExecutionSummaryMessage: aggressor_side does not read as it was written\n");
         ++failures;
     }
     if (!(message->last_px() == protocol::Decimal(5, -4))) {
-        std::printf("FAIL ExecutionSummary55Message: last_px does not read as it was written\n");
+        std::printf("FAIL ExecutionSummaryMessage: last_px does not read as it was written\n");
         ++failures;
     }
     if (!(message->fill_qty() == static_cast<std::int64_t>(6))) {
-        std::printf("FAIL ExecutionSummary55Message: fill_qty does not read as it was written\n");
+        std::printf("FAIL ExecutionSummaryMessage: fill_qty does not read as it was written\n");
         ++failures;
     }
     if (!(message->traded_hidden_qty() == static_cast<std::int64_t>(7))) {
-        std::printf("FAIL ExecutionSummary55Message: traded_hidden_qty does not read as it was written\n");
+        std::printf("FAIL ExecutionSummaryMessage: traded_hidden_qty does not read as it was written\n");
         ++failures;
     }
     if (!(message->cxl_qty() == static_cast<std::int64_t>(8))) {
-        std::printf("FAIL ExecutionSummary55Message: cxl_qty does not read as it was written\n");
+        std::printf("FAIL ExecutionSummaryMessage: cxl_qty does not read as it was written\n");
         ++failures;
     }
     if (!(message->aggressor_time() == std::chrono::nanoseconds{9})) {
-        std::printf("FAIL ExecutionSummary55Message: aggressor_time does not read as it was written\n");
+        std::printf("FAIL ExecutionSummaryMessage: aggressor_time does not read as it was written\n");
         ++failures;
     }
     if (!(message->rpt_seq() == static_cast<std::uint32_t>(10))) {
-        std::printf("FAIL ExecutionSummary55Message: rpt_seq does not read as it was written\n");
+        std::printf("FAIL ExecutionSummaryMessage: rpt_seq does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_timestamp() == std::chrono::nanoseconds{11})) {
-        std::printf("FAIL ExecutionSummary55Message: md_entry_timestamp does not read as it was written\n");
+        std::printf("FAIL ExecutionSummaryMessage: md_entry_timestamp does not read as it was written\n");
         ++failures;
     }
     return failures;
 }
 
-// ExecutionStatistics56Message read back: each field it set must read as it was written
-int check_ExecutionStatistics56Message(const protocol::Message* read) {
-    const auto* message = dynamic_cast<const protocol::ExecutionStatistics56Message*>(read);
+// ExecutionStatisticsMessage read back: each field it set must read as it was written
+int check_ExecutionStatisticsMessage(const protocol::Message* read) {
+    const auto* message = dynamic_cast<const protocol::ExecutionStatisticsMessage*>(read);
 
     if (message == nullptr) {
-        std::printf("FAIL ExecutionStatistics56Message: read back as another message\n");
+        std::printf("FAIL ExecutionStatisticsMessage: read back as another message\n");
         return 1;
     }
 
     int failures = 0;
     if (!(message->security_id() == static_cast<std::uint64_t>(1))) {
-        std::printf("FAIL ExecutionStatistics56Message: security_id does not read as it was written\n");
+        std::printf("FAIL ExecutionStatisticsMessage: security_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_trade_msg() == true)) {
-        std::printf("FAIL ExecutionStatistics56Message: match_event_indicator.last_trade_msg does not read as it was written\n");
+        std::printf("FAIL ExecutionStatisticsMessage: match_event_indicator.last_trade_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_volume_msg() == true)) {
-        std::printf("FAIL ExecutionStatistics56Message: match_event_indicator.last_volume_msg does not read as it was written\n");
+        std::printf("FAIL ExecutionStatisticsMessage: match_event_indicator.last_volume_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_quote_msg() == true)) {
-        std::printf("FAIL ExecutionStatistics56Message: match_event_indicator.last_quote_msg does not read as it was written\n");
+        std::printf("FAIL ExecutionStatisticsMessage: match_event_indicator.last_quote_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_stats_msg() == true)) {
-        std::printf("FAIL ExecutionStatistics56Message: match_event_indicator.last_stats_msg does not read as it was written\n");
+        std::printf("FAIL ExecutionStatisticsMessage: match_event_indicator.last_stats_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_implied_msg() == true)) {
-        std::printf("FAIL ExecutionStatistics56Message: match_event_indicator.last_implied_msg does not read as it was written\n");
+        std::printf("FAIL ExecutionStatisticsMessage: match_event_indicator.last_implied_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().recovery_msg() == true)) {
-        std::printf("FAIL ExecutionStatistics56Message: match_event_indicator.recovery_msg does not read as it was written\n");
+        std::printf("FAIL ExecutionStatisticsMessage: match_event_indicator.recovery_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().end_of_event() == true)) {
-        std::printf("FAIL ExecutionStatistics56Message: match_event_indicator.end_of_event does not read as it was written\n");
+        std::printf("FAIL ExecutionStatisticsMessage: match_event_indicator.end_of_event does not read as it was written\n");
         ++failures;
     }
     if (!(message->trading_session_id() == protocol::TradingSessionId::NonRegularTradingSession)) {
-        std::printf("FAIL ExecutionStatistics56Message: trading_session_id does not read as it was written\n");
+        std::printf("FAIL ExecutionStatisticsMessage: trading_session_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_date() == static_cast<std::uint16_t>(4))) {
-        std::printf("FAIL ExecutionStatistics56Message: trade_date does not read as it was written\n");
+        std::printf("FAIL ExecutionStatisticsMessage: trade_date does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_volume() == static_cast<std::int64_t>(5))) {
-        std::printf("FAIL ExecutionStatistics56Message: trade_volume does not read as it was written\n");
+        std::printf("FAIL ExecutionStatisticsMessage: trade_volume does not read as it was written\n");
         ++failures;
     }
     if (!(message->vwap_px() == protocol::Decimal(6, -4))) {
-        std::printf("FAIL ExecutionStatistics56Message: vwap_px does not read as it was written\n");
+        std::printf("FAIL ExecutionStatisticsMessage: vwap_px does not read as it was written\n");
         ++failures;
     }
     if (!(message->net_chg_prev_day() == protocol::Decimal(7, -8))) {
-        std::printf("FAIL ExecutionStatistics56Message: net_chg_prev_day does not read as it was written\n");
+        std::printf("FAIL ExecutionStatisticsMessage: net_chg_prev_day does not read as it was written\n");
         ++failures;
     }
     if (!(message->number_of_trades() == static_cast<std::uint32_t>(8))) {
-        std::printf("FAIL ExecutionStatistics56Message: number_of_trades does not read as it was written\n");
+        std::printf("FAIL ExecutionStatisticsMessage: number_of_trades does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_timestamp() == std::chrono::nanoseconds{9})) {
-        std::printf("FAIL ExecutionStatistics56Message: md_entry_timestamp does not read as it was written\n");
+        std::printf("FAIL ExecutionStatisticsMessage: md_entry_timestamp does not read as it was written\n");
         ++failures;
     }
     if (!(message->rpt_seq() == static_cast<std::uint32_t>(10))) {
-        std::printf("FAIL ExecutionStatistics56Message: rpt_seq does not read as it was written\n");
+        std::printf("FAIL ExecutionStatisticsMessage: rpt_seq does not read as it was written\n");
         ++failures;
     }
     return failures;
 }
 
-// TradeBust57Message read back: each field it set must read as it was written
-int check_TradeBust57Message(const protocol::Message* read) {
-    const auto* message = dynamic_cast<const protocol::TradeBust57Message*>(read);
+// TradeBustMessage read back: each field it set must read as it was written
+int check_TradeBustMessage(const protocol::Message* read) {
+    const auto* message = dynamic_cast<const protocol::TradeBustMessage*>(read);
 
     if (message == nullptr) {
-        std::printf("FAIL TradeBust57Message: read back as another message\n");
+        std::printf("FAIL TradeBustMessage: read back as another message\n");
         return 1;
     }
 
     int failures = 0;
     if (!(message->security_id() == static_cast<std::uint64_t>(1))) {
-        std::printf("FAIL TradeBust57Message: security_id does not read as it was written\n");
+        std::printf("FAIL TradeBustMessage: security_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_trade_msg() == true)) {
-        std::printf("FAIL TradeBust57Message: match_event_indicator.last_trade_msg does not read as it was written\n");
+        std::printf("FAIL TradeBustMessage: match_event_indicator.last_trade_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_volume_msg() == true)) {
-        std::printf("FAIL TradeBust57Message: match_event_indicator.last_volume_msg does not read as it was written\n");
+        std::printf("FAIL TradeBustMessage: match_event_indicator.last_volume_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_quote_msg() == true)) {
-        std::printf("FAIL TradeBust57Message: match_event_indicator.last_quote_msg does not read as it was written\n");
+        std::printf("FAIL TradeBustMessage: match_event_indicator.last_quote_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_stats_msg() == true)) {
-        std::printf("FAIL TradeBust57Message: match_event_indicator.last_stats_msg does not read as it was written\n");
+        std::printf("FAIL TradeBustMessage: match_event_indicator.last_stats_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().last_implied_msg() == true)) {
-        std::printf("FAIL TradeBust57Message: match_event_indicator.last_implied_msg does not read as it was written\n");
+        std::printf("FAIL TradeBustMessage: match_event_indicator.last_implied_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().recovery_msg() == true)) {
-        std::printf("FAIL TradeBust57Message: match_event_indicator.recovery_msg does not read as it was written\n");
+        std::printf("FAIL TradeBustMessage: match_event_indicator.recovery_msg does not read as it was written\n");
         ++failures;
     }
     if (!(message->match_event_indicator().end_of_event() == true)) {
-        std::printf("FAIL TradeBust57Message: match_event_indicator.end_of_event does not read as it was written\n");
+        std::printf("FAIL TradeBustMessage: match_event_indicator.end_of_event does not read as it was written\n");
         ++failures;
     }
     if (!(message->trading_session_id() == protocol::TradingSessionId::NonRegularTradingSession)) {
-        std::printf("FAIL TradeBust57Message: trading_session_id does not read as it was written\n");
+        std::printf("FAIL TradeBustMessage: trading_session_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_future_price() == protocol::Decimal(5, -4))) {
-        std::printf("FAIL TradeBust57Message: md_future_price does not read as it was written\n");
+        std::printf("FAIL TradeBustMessage: md_future_price does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_size() == static_cast<std::int64_t>(6))) {
-        std::printf("FAIL TradeBust57Message: md_entry_size does not read as it was written\n");
+        std::printf("FAIL TradeBustMessage: md_entry_size does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_id() == static_cast<std::uint32_t>(7))) {
-        std::printf("FAIL TradeBust57Message: trade_id does not read as it was written\n");
+        std::printf("FAIL TradeBustMessage: trade_id does not read as it was written\n");
         ++failures;
     }
     if (!(message->trade_date() == static_cast<std::uint16_t>(8))) {
-        std::printf("FAIL TradeBust57Message: trade_date does not read as it was written\n");
+        std::printf("FAIL TradeBustMessage: trade_date does not read as it was written\n");
         ++failures;
     }
     if (!(message->md_entry_timestamp() == std::chrono::nanoseconds{10})) {
-        std::printf("FAIL TradeBust57Message: md_entry_timestamp does not read as it was written\n");
+        std::printf("FAIL TradeBustMessage: md_entry_timestamp does not read as it was written\n");
         ++failures;
     }
     if (!(message->rpt_seq() == static_cast<std::uint32_t>(11))) {
-        std::printf("FAIL TradeBust57Message: rpt_seq does not read as it was written\n");
+        std::printf("FAIL TradeBustMessage: rpt_seq does not read as it was written\n");
         ++failures;
     }
     return failures;
 }
 
-// SnapshotFullRefreshOrdersMbO71Message read back: each field it set must read as it was written
-int check_SnapshotFullRefreshOrdersMbO71Message(const protocol::Message* read) {
-    const auto* message = dynamic_cast<const protocol::SnapshotFullRefreshOrdersMbO71Message*>(read);
+// SnapshotFullRefreshOrdersMboMessage read back: each field it set must read as it was written
+int check_SnapshotFullRefreshOrdersMboMessage(const protocol::Message* read) {
+    const auto* message = dynamic_cast<const protocol::SnapshotFullRefreshOrdersMboMessage*>(read);
 
     if (message == nullptr) {
-        std::printf("FAIL SnapshotFullRefreshOrdersMbO71Message: read back as another message\n");
+        std::printf("FAIL SnapshotFullRefreshOrdersMboMessage: read back as another message\n");
         return 1;
     }
 
     int failures = 0;
     if (!(message->security_id() == static_cast<std::uint64_t>(1))) {
-        std::printf("FAIL SnapshotFullRefreshOrdersMbO71Message: security_id does not read as it was written\n");
+        std::printf("FAIL SnapshotFullRefreshOrdersMboMessage: security_id does not read as it was written\n");
         ++failures;
     }
     return failures;
@@ -2460,31 +2460,31 @@ struct Case {
 
 const Case cases[] = {
     { "SequenceMessage", build_SequenceMessage, check_SequenceMessage },
-    { "SecurityStatus3Message", build_SecurityStatus3Message, check_SecurityStatus3Message },
-    { "SecurityGroupPhase10Message", build_SecurityGroupPhase10Message, check_SecurityGroupPhase10Message },
+    { "SecurityStatusMessage", build_SecurityStatusMessage, check_SecurityStatusMessage },
+    { "SecurityGroupPhaseMessage", build_SecurityGroupPhaseMessage, check_SecurityGroupPhaseMessage },
     { "DeprecatedSecurityDefinitionMessage", build_DeprecatedSecurityDefinitionMessage, check_DeprecatedSecurityDefinitionMessage },
-    { "News5Message", build_News5Message, check_News5Message },
+    { "NewsMessage", build_NewsMessage, check_NewsMessage },
     { "EmptyBookMessage", build_EmptyBookMessage, check_EmptyBookMessage },
-    { "ChannelReset11Message", build_ChannelReset11Message, check_ChannelReset11Message },
-    { "OpeningPrice15Message", build_OpeningPrice15Message, check_OpeningPrice15Message },
-    { "TheoreticalOpeningPrice16Message", build_TheoreticalOpeningPrice16Message, check_TheoreticalOpeningPrice16Message },
-    { "ClosingPrice17Message", build_ClosingPrice17Message, check_ClosingPrice17Message },
-    { "AuctionImbalance19Message", build_AuctionImbalance19Message, check_AuctionImbalance19Message },
-    { "PriceBand20Message", build_PriceBand20Message, check_PriceBand20Message },
-    { "QuantityBand21Message", build_QuantityBand21Message, check_QuantityBand21Message },
-    { "HighPrice24Message", build_HighPrice24Message, check_HighPrice24Message },
-    { "LowPrice25Message", build_LowPrice25Message, check_LowPrice25Message },
-    { "LastTradePrice27Message", build_LastTradePrice27Message, check_LastTradePrice27Message },
-    { "SnapshotFullRefreshHeader30Message", build_SnapshotFullRefreshHeader30Message, check_SnapshotFullRefreshHeader30Message },
-    { "OrderMbO50Message", build_OrderMbO50Message, check_OrderMbO50Message },
-    { "DeleteOrderMbO51Message", build_DeleteOrderMbO51Message, check_DeleteOrderMbO51Message },
-    { "MassDeleteOrdersMbO52Message", build_MassDeleteOrdersMbO52Message, check_MassDeleteOrdersMbO52Message },
-    { "Trade53Message", build_Trade53Message, check_Trade53Message },
-    { "ForwardTrade54Message", build_ForwardTrade54Message, check_ForwardTrade54Message },
-    { "ExecutionSummary55Message", build_ExecutionSummary55Message, check_ExecutionSummary55Message },
-    { "ExecutionStatistics56Message", build_ExecutionStatistics56Message, check_ExecutionStatistics56Message },
-    { "TradeBust57Message", build_TradeBust57Message, check_TradeBust57Message },
-    { "SnapshotFullRefreshOrdersMbO71Message", build_SnapshotFullRefreshOrdersMbO71Message, check_SnapshotFullRefreshOrdersMbO71Message },
+    { "ChannelResetMessage", build_ChannelResetMessage, check_ChannelResetMessage },
+    { "OpeningPriceMessage", build_OpeningPriceMessage, check_OpeningPriceMessage },
+    { "TheoreticalOpeningPriceMessage", build_TheoreticalOpeningPriceMessage, check_TheoreticalOpeningPriceMessage },
+    { "ClosingPriceMessage", build_ClosingPriceMessage, check_ClosingPriceMessage },
+    { "AuctionImbalanceMessage", build_AuctionImbalanceMessage, check_AuctionImbalanceMessage },
+    { "DeprecatedPriceBandMessage", build_DeprecatedPriceBandMessage, check_DeprecatedPriceBandMessage },
+    { "QuantityBandMessage", build_QuantityBandMessage, check_QuantityBandMessage },
+    { "HighPriceMessage", build_HighPriceMessage, check_HighPriceMessage },
+    { "LowPriceMessage", build_LowPriceMessage, check_LowPriceMessage },
+    { "LastTradePriceMessage", build_LastTradePriceMessage, check_LastTradePriceMessage },
+    { "SnapshotFullRefreshHeaderMessage", build_SnapshotFullRefreshHeaderMessage, check_SnapshotFullRefreshHeaderMessage },
+    { "OrderMboMessage", build_OrderMboMessage, check_OrderMboMessage },
+    { "DeleteOrderMboMessage", build_DeleteOrderMboMessage, check_DeleteOrderMboMessage },
+    { "MassDeleteOrdersMboMessage", build_MassDeleteOrdersMboMessage, check_MassDeleteOrdersMboMessage },
+    { "TradeMessage", build_TradeMessage, check_TradeMessage },
+    { "ForwardTradeMessage", build_ForwardTradeMessage, check_ForwardTradeMessage },
+    { "ExecutionSummaryMessage", build_ExecutionSummaryMessage, check_ExecutionSummaryMessage },
+    { "ExecutionStatisticsMessage", build_ExecutionStatisticsMessage, check_ExecutionStatisticsMessage },
+    { "TradeBustMessage", build_TradeBustMessage, check_TradeBustMessage },
+    { "SnapshotFullRefreshOrdersMboMessage", build_SnapshotFullRefreshOrdersMboMessage, check_SnapshotFullRefreshOrdersMboMessage },
 };
 
 // Each message written into a datagram of its own, encoded by the packet holding it

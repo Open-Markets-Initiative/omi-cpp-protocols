@@ -1,8 +1,10 @@
 // Siac.Cts.Output.Cta.v2.10: structs/FractionalConsolidatedData.hpp
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
+#include <optional>
 #include <ostream>
 #include <span>
 
@@ -30,7 +32,7 @@ class FractionalConsolidatedData {
     static constexpr std::size_t fixed_size = 38;
     std::size_t encoded_size() const { return 38; }
 
-    std::uint32_t previous_close_price_date() const { return wire::read_u32_be(at(0)); }
+    std::optional<std::chrono::seconds> previous_close_price_date() const { return wire::nullable_duration<std::chrono::seconds>(wire::read_u32_be(at(0)), static_cast<std::uint32_t>(0ULL)); }
 
     LastParticipantId last_participant_id() const { return static_cast<LastParticipantId>(wire::read_char(at(4))); }
 
@@ -47,7 +49,7 @@ class FractionalConsolidatedData {
     void print(std::ostream& out) const {
         out << "FractionalConsolidatedData{";
         out << "previous_close_price_date=";
-        out << previous_close_price_date();
+        print::optional_duration(out, previous_close_price_date());
         out << ", last_participant_id=";
         out << last_participant_id();
         out << ", last_price=";

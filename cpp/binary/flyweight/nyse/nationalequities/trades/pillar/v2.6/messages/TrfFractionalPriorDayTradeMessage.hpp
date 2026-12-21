@@ -56,7 +56,7 @@ class TrfFractionalPriorDayTradeMessage {
 
     TradeCond4 trade_cond_4() const { return static_cast<TradeCond4>(wire::read_char(at(35))); }
 
-    std::uint32_t prior_day_time() const { return wire::read_u32_le(at(36)); }
+    std::chrono::seconds prior_day_time() const { return std::chrono::seconds(static_cast<std::int64_t>(wire::read_u32_le(at(36)))); }
 
     std::uint32_t prior_day_time_ns() const { return wire::read_u32_le(at(40)); }
 
@@ -85,7 +85,7 @@ class TrfFractionalPriorDayTradeMessage {
         out << ", trade_cond_4=";
         out << trade_cond_4();
         out << ", prior_day_time=";
-        out << prior_day_time();
+        out << prior_day_time().count();
         out << ", prior_day_time_ns=";
         out << prior_day_time_ns();
         out << '}';

@@ -4452,9 +4452,9 @@ struct subscriber_heartbeat {
     static constexpr bool is_message = true;
 };
 
-// Security Status Request Related Symbol Group: Number of instruments requested. When NoSecurityGroups > 0 specified in the request, the NoRelatedSym should be equal 0
-struct security_status_request_related_symbol_group {
-    static constexpr std::string_view name = "Security Status Request Related Symbol Group";
+// Related Symbol Group: Number of instruments requested. When NoSecurityGroups > 0 specified in the request, the NoRelatedSym should be equal 0
+struct related_symbol_group {
+    static constexpr std::string_view name = "Related Symbol Group";
     static constexpr std::size_t size = 4;
     static constexpr bool is_message = false;
 
@@ -4470,20 +4470,20 @@ struct security_status_request_related_symbol_group {
     MDP3FIELD(security_id);
 };
 
-static_assert(sizeof(security_status_request_related_symbol_group) == security_status_request_related_symbol_group::size, "security_status_request_related_symbol_group lies over its bytes exactly");
+static_assert(sizeof(related_symbol_group) == related_symbol_group::size, "related_symbol_group lies over its bytes exactly");
 
-// Security Status Request Related Symbol Groups: NoRelatedSym Block
-struct security_status_request_related_symbol_groups {
-    static constexpr std::string_view name = "Security Status Request Related Symbol Groups";
+// Related Symbol Groups: NoRelatedSym Block
+struct related_symbol_groups {
+    static constexpr std::string_view name = "Related Symbol Groups";
     static constexpr bool is_message = false;
 
     // its repeating groups, whose entries the parse hands over one at a time
-    MDP3SEQUENCE(security_status_request_related_symbol_group);
+    MDP3SEQUENCE(related_symbol_group);
 };
 
-// Security Status Request Security Group: Number of SecurityGroups specified in subscription request. Should be equal 0, when subscription is requested for all groups on the segment or individual Security IDs are listed in the criteria for subscription
-struct security_status_request_security_group {
-    static constexpr std::string_view name = "Security Status Request Security Group";
+// Requested Security Group: Number of SecurityGroups specified in subscription request. Should be equal 0, when subscription is requested for all groups on the segment or individual Security IDs are listed in the criteria for subscription
+struct requested_security_group {
+    static constexpr std::string_view name = "Requested Security Group";
     static constexpr std::size_t size = 6;
     static constexpr bool is_message = false;
 
@@ -4499,15 +4499,15 @@ struct security_status_request_security_group {
     MDP3FIELD(security_group);
 };
 
-static_assert(sizeof(security_status_request_security_group) == security_status_request_security_group::size, "security_status_request_security_group lies over its bytes exactly");
+static_assert(sizeof(requested_security_group) == requested_security_group::size, "requested_security_group lies over its bytes exactly");
 
-// Security Status Request Security Groups: NoSecurityGroups Block
-struct security_status_request_security_groups {
-    static constexpr std::string_view name = "Security Status Request Security Groups";
+// Requested Security Groups: NoSecurityGroups Block
+struct requested_security_groups {
+    static constexpr std::string_view name = "Requested Security Groups";
     static constexpr bool is_message = false;
 
     // its repeating groups, whose entries the parse hands over one at a time
-    MDP3SEQUENCE(security_status_request_security_group);
+    MDP3SEQUENCE(requested_security_group);
 };
 
 // Security Status Request Section 1
@@ -4540,64 +4540,6 @@ struct security_status_request {
     static constexpr bool is_message = true;
 };
 
-// Security List Request Related Symbol Group: Number of instruments requested. When NoSecurityGroups > 0 specified in the request, the NoRelatedSym should be equal 0
-struct security_list_request_related_symbol_group {
-    static constexpr std::string_view name = "Security List Request Related Symbol Group";
-    static constexpr std::size_t size = 4;
-    static constexpr bool is_message = false;
-
-    // the types of its members, in wire order
-    using fields = tmp::list<
-        security_id>;
-
-    // the member of the type asked for
-    template <typename Field>
-    constexpr const Field& get() const noexcept { return ref(static_cast<const Field*>(nullptr)); }
-
-  protected:
-    MDP3FIELD(security_id);
-};
-
-static_assert(sizeof(security_list_request_related_symbol_group) == security_list_request_related_symbol_group::size, "security_list_request_related_symbol_group lies over its bytes exactly");
-
-// Security List Request Related Symbol Groups: NoRelatedSym Block
-struct security_list_request_related_symbol_groups {
-    static constexpr std::string_view name = "Security List Request Related Symbol Groups";
-    static constexpr bool is_message = false;
-
-    // its repeating groups, whose entries the parse hands over one at a time
-    MDP3SEQUENCE(security_list_request_related_symbol_group);
-};
-
-// Security List Request Security Group: Number of SecurityGroups specified in subscription request. Should be equal 0, when subscription is requested for all groups on the segment or individual Security IDs are listed in the criteria for subscription
-struct security_list_request_security_group {
-    static constexpr std::string_view name = "Security List Request Security Group";
-    static constexpr std::size_t size = 6;
-    static constexpr bool is_message = false;
-
-    // the types of its members, in wire order
-    using fields = tmp::list<
-        security_group>;
-
-    // the member of the type asked for
-    template <typename Field>
-    constexpr const Field& get() const noexcept { return ref(static_cast<const Field*>(nullptr)); }
-
-  protected:
-    MDP3FIELD(security_group);
-};
-
-static_assert(sizeof(security_list_request_security_group) == security_list_request_security_group::size, "security_list_request_security_group lies over its bytes exactly");
-
-// Security List Request Security Groups: NoSecurityGroups Block
-struct security_list_request_security_groups {
-    static constexpr std::string_view name = "Security List Request Security Groups";
-    static constexpr bool is_message = false;
-
-    // its repeating groups, whose entries the parse hands over one at a time
-    MDP3SEQUENCE(security_list_request_security_group);
-};
-
 // Security List Request Section 1
 struct security_list_request_section_1 {
     static constexpr std::string_view name = "Security List Request Section 1";
@@ -4626,64 +4568,6 @@ static_assert(sizeof(security_list_request_section_1) == security_list_request_s
 struct security_list_request {
     static constexpr std::string_view name = "Security List Request";
     static constexpr bool is_message = true;
-};
-
-// Market Data Request Related Symbol Group: Number of instruments requested. When NoSecurityGroups > 0 specified in the request, the NoRelatedSym should be equal 0
-struct market_data_request_related_symbol_group {
-    static constexpr std::string_view name = "Market Data Request Related Symbol Group";
-    static constexpr std::size_t size = 4;
-    static constexpr bool is_message = false;
-
-    // the types of its members, in wire order
-    using fields = tmp::list<
-        security_id>;
-
-    // the member of the type asked for
-    template <typename Field>
-    constexpr const Field& get() const noexcept { return ref(static_cast<const Field*>(nullptr)); }
-
-  protected:
-    MDP3FIELD(security_id);
-};
-
-static_assert(sizeof(market_data_request_related_symbol_group) == market_data_request_related_symbol_group::size, "market_data_request_related_symbol_group lies over its bytes exactly");
-
-// Market Data Request Related Symbol Groups: NoRelatedSym Block
-struct market_data_request_related_symbol_groups {
-    static constexpr std::string_view name = "Market Data Request Related Symbol Groups";
-    static constexpr bool is_message = false;
-
-    // its repeating groups, whose entries the parse hands over one at a time
-    MDP3SEQUENCE(market_data_request_related_symbol_group);
-};
-
-// Market Data Request Security Group: Number of SecurityGroups specified in subscription request. Should be equal 0, when subscription is requested for all groups on the segment or individual Security IDs are listed in the criteria for subscription
-struct market_data_request_security_group {
-    static constexpr std::string_view name = "Market Data Request Security Group";
-    static constexpr std::size_t size = 6;
-    static constexpr bool is_message = false;
-
-    // the types of its members, in wire order
-    using fields = tmp::list<
-        security_group>;
-
-    // the member of the type asked for
-    template <typename Field>
-    constexpr const Field& get() const noexcept { return ref(static_cast<const Field*>(nullptr)); }
-
-  protected:
-    MDP3FIELD(security_group);
-};
-
-static_assert(sizeof(market_data_request_security_group) == market_data_request_security_group::size, "market_data_request_security_group lies over its bytes exactly");
-
-// Market Data Request Security Groups: NoSecurityGroups Block
-struct market_data_request_security_groups {
-    static constexpr std::string_view name = "Market Data Request Security Groups";
-    static constexpr bool is_message = false;
-
-    // its repeating groups, whose entries the parse hands over one at a time
-    MDP3SEQUENCE(market_data_request_security_group);
 };
 
 // Market Data Request Section 1

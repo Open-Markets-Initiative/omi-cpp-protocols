@@ -16,8 +16,8 @@ struct trading_style {
 
     enum class enum_type : std::uint8_t {
         regular = 1,
-        trftac = 2,
-        trftam = 3,
+        trf_tac = 2,
+        trf_tam = 3,
         moc = 4,
         no_value = 0xFF
     };
@@ -26,15 +26,15 @@ struct trading_style {
         {"Moc", enum_type::moc},
         {"No Value", enum_type::no_value},
         {"Regular", enum_type::regular},
-        {"Trftac", enum_type::trftac},
-        {"Trftam", enum_type::trftam}
+        {"Trf Tac", enum_type::trf_tac},
+        {"Trf Tam", enum_type::trf_tam}
     }};
 
     static constexpr std::string_view to_string(enum_type value) {
         switch (value) {
             case enum_type::regular: return "Regular";
-            case enum_type::trftac: return "Trftac";
-            case enum_type::trftam: return "Trftam";
+            case enum_type::trf_tac: return "Trf Tac";
+            case enum_type::trf_tam: return "Trf Tam";
             case enum_type::moc: return "Moc";
             case enum_type::no_value: return "No Value";
             default: return "unknown";

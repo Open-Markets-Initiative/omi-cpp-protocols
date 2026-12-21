@@ -1,6 +1,7 @@
 // OtcMarkets.LinkAts.Multicast.Link.v4.3: messages/TradeMessage.hpp
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -26,7 +27,7 @@ class TradeMessage : public Message {
     static constexpr std::size_t wire_size = 43;
 
     TradeMessage() = default;
-    TradeMessage(std::uint32_t channel_seq_num, std::uint32_t trade_id, TradeAction trade_action, std::uint8_t trade_flags, std::uint32_t security_id, const TradeStatus& trade_status, const std::string& deprecated, Decimal trade_price, std::uint32_t trade_size, std::uint64_t trade_time_milli);
+    TradeMessage(std::uint32_t channel_seq_num, std::uint32_t trade_id, TradeAction trade_action, std::uint8_t trade_flags, std::uint32_t security_id, const TradeStatus& trade_status, const std::string& deprecated, Decimal trade_price, std::uint32_t trade_size, std::chrono::milliseconds trade_time_milli);
 
     // Channel Seq Num: Monotonically increasing message sequence number at the channel level.
     std::uint32_t channel_seq_num() const;
@@ -67,8 +68,8 @@ class TradeMessage : public Message {
     void set_trade_size(std::uint32_t value);
 
     // Trade Time Milli: Trade timestamp in milliseconds from UTC epoch.
-    std::uint64_t trade_time_milli() const;
-    void set_trade_time_milli(std::uint64_t value);
+    std::chrono::milliseconds trade_time_milli() const;
+    void set_trade_time_milli(std::chrono::milliseconds value);
 
     // Message
     MessageCode type() const override;
@@ -94,7 +95,7 @@ class TradeMessage : public Message {
     std::string deprecated_{};
     Decimal trade_price_{ 0, -6 };
     std::uint32_t trade_size_{};
-    std::uint64_t trade_time_milli_{};
+    std::chrono::milliseconds trade_time_milli_{};
 };
 
 } // namespace otcmarkets::linkats::multicast::link::v4_3

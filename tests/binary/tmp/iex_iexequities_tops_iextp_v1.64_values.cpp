@@ -204,12 +204,6 @@ std::size_t parse_message_data([[maybe_unused]] const std::byte* data, [[maybe_u
         [[maybe_unused]] const auto& short_sale_price_test_status_message_ = tmp::read<short_sale_price_test_status_message>(data + offset, bound - offset, handler); offset += short_sale_price_test_status_message::size;
         return offset;
     }
-    if (static_cast<bool>(tmp::rule(message_type_) == 'E')) {
-        std::size_t offset = 0;
-        [[maybe_unused]] const std::size_t bound = length;
-        [[maybe_unused]] const auto& security_event_message_ = tmp::read<security_event_message>(data + offset, bound - offset, handler); offset += security_event_message::size;
-        return offset;
-    }
     if (static_cast<bool>(tmp::rule(message_type_) == 'Q')) {
         std::size_t offset = 0;
         [[maybe_unused]] const std::size_t bound = length;
@@ -367,13 +361,6 @@ struct Reader {
         if constexpr (requires { message.template get<protocol::timestamp>(); }) { values[entry + ".messagedata.shortsalepriceteststatusmessage.timestamp"] = canonical::number(message.template get<protocol::timestamp>().value()); }
         if constexpr (requires { message.template get<protocol::symbol>(); }) { values[entry + ".messagedata.shortsalepriceteststatusmessage.symbol"] = canonical::text(std::string(message.template get<protocol::symbol>().value()), ' ', false); }
         if constexpr (requires { message.template get<protocol::detail>(); }) { values[entry + ".messagedata.shortsalepriceteststatusmessage.detail"] = canonical::text(canonical::character(message.template get<protocol::detail>().value())); }
-    }
-
-    void operator()(const protocol::security_event_message& message) {
-        values[entry + ".messagedata"] = "packet.messages.message.messagedata.securityeventmessage";
-        if constexpr (requires { message.template get<protocol::security_event>(); }) { values[entry + ".messagedata.securityeventmessage.securityevent"] = canonical::text(canonical::character(message.template get<protocol::security_event>().value())); }
-        if constexpr (requires { message.template get<protocol::timestamp>(); }) { values[entry + ".messagedata.securityeventmessage.timestamp"] = canonical::number(message.template get<protocol::timestamp>().value()); }
-        if constexpr (requires { message.template get<protocol::symbol>(); }) { values[entry + ".messagedata.securityeventmessage.symbol"] = canonical::text(std::string(message.template get<protocol::symbol>().value()), ' ', false); }
     }
 
     void operator()(const protocol::quote_update_message& message) {

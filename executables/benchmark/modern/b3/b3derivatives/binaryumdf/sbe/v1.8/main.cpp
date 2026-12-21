@@ -56,7 +56,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->match_event_indicator.EndOfEvent());
             checksum += (static_cast<std::uint64_t>(message->md_entry_timestamp.get()) != 0x0ULL ? bench::digest(message->md_entry_timestamp.get()) : std::uint64_t{0});
         } else if (iterator.template_id == 11) {
-            [[maybe_unused]] const auto* message = protocol::ChannelReset11Message::parse(iterator.message);
+            [[maybe_unused]] const auto* message = protocol::ChannelResetMessage::parse(iterator.message);
             checksum += bench::digest(message->match_event_indicator.LastTradeMsg());
             checksum += bench::digest(message->match_event_indicator.LastVolumeMsg());
             checksum += bench::digest(message->match_event_indicator.LastQuoteMsg());
@@ -66,7 +66,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->match_event_indicator.EndOfEvent());
             checksum += (static_cast<std::uint64_t>(message->md_entry_timestamp.get()) != 0x0ULL ? bench::digest(message->md_entry_timestamp.get()) : std::uint64_t{0});
         } else if (iterator.template_id == 3) {
-            [[maybe_unused]] const auto* message = protocol::SecurityStatus3Message::parse(iterator.message);
+            [[maybe_unused]] const auto* message = protocol::SecurityStatusMessage::parse(iterator.message);
             checksum += bench::digest(message->security_id.get());
             checksum += bench::digest(message->match_event_indicator.LastTradeMsg());
             checksum += bench::digest(message->match_event_indicator.LastVolumeMsg());
@@ -83,7 +83,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += (static_cast<std::uint64_t>(message->transact_time.get()) != 0x0ULL ? bench::digest(message->transact_time.get()) : std::uint64_t{0});
             checksum += (static_cast<std::uint32_t>(message->rpt_seq.get()) != 0x0U ? bench::digest(message->rpt_seq.get()) : std::uint64_t{0});
         } else if (iterator.template_id == 10) {
-            [[maybe_unused]] const auto* message = protocol::SecurityGroupPhase10Message::parse(iterator.message);
+            [[maybe_unused]] const auto* message = protocol::SecurityGroupPhaseMessage::parse(iterator.message);
             checksum += bench::digest(message->security_group.get());
             checksum += bench::digest(message->match_event_indicator.LastTradeMsg());
             checksum += bench::digest(message->match_event_indicator.LastVolumeMsg());
@@ -217,7 +217,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += (static_cast<std::uint8_t>(message->multi_leg_price_method.get()) != 0x0FFU ? bench::digest(message->multi_leg_price_method.get()) : std::uint64_t{0});
             checksum += (static_cast<std::uint64_t>(message->min_cross_qty.get()) != 0x08000000000000000ULL ? bench::digest(message->min_cross_qty.get()) : std::uint64_t{0});
         } else if (iterator.template_id == 5) {
-            [[maybe_unused]] const auto* message = protocol::News5Message::parse(iterator.message);
+            [[maybe_unused]] const auto* message = protocol::NewsMessage::parse(iterator.message);
             checksum += (static_cast<std::uint64_t>(message->security_id_optional.get()) != 0x0ULL ? bench::digest(message->security_id_optional.get()) : std::uint64_t{0});
             checksum += bench::digest(message->match_event_indicator.LastTradeMsg());
             checksum += bench::digest(message->match_event_indicator.LastVolumeMsg());
@@ -234,7 +234,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += (static_cast<std::uint64_t>(message->orig_time.get()) != 0x0ULL ? bench::digest(message->orig_time.get()) : std::uint64_t{0});
             checksum += bench::digest(message->total_text_length.get());
         } else if (iterator.template_id == 15) {
-            [[maybe_unused]] const auto* message = protocol::OpeningPrice15Message::parse(iterator.message);
+            [[maybe_unused]] const auto* message = protocol::OpeningPriceMessage::parse(iterator.message);
             checksum += bench::digest(message->security_id.get());
             checksum += bench::digest(message->match_event_indicator.LastTradeMsg());
             checksum += bench::digest(message->match_event_indicator.LastVolumeMsg());
@@ -251,7 +251,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += (static_cast<std::uint64_t>(message->md_entry_timestamp.get()) != 0x0ULL ? bench::digest(message->md_entry_timestamp.get()) : std::uint64_t{0});
             checksum += (static_cast<std::uint32_t>(message->rpt_seq.get()) != 0x0U ? bench::digest(message->rpt_seq.get()) : std::uint64_t{0});
         } else if (iterator.template_id == 16) {
-            [[maybe_unused]] const auto* message = protocol::TheoreticalOpeningPrice16Message::parse(iterator.message);
+            [[maybe_unused]] const auto* message = protocol::TheoreticalOpeningPriceMessage::parse(iterator.message);
             checksum += bench::digest(message->security_id.get());
             checksum += bench::digest(message->match_event_indicator.LastTradeMsg());
             checksum += bench::digest(message->match_event_indicator.LastVolumeMsg());
@@ -267,7 +267,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += (static_cast<std::uint64_t>(message->md_entry_timestamp.get()) != 0x0ULL ? bench::digest(message->md_entry_timestamp.get()) : std::uint64_t{0});
             checksum += (static_cast<std::uint32_t>(message->rpt_seq.get()) != 0x0U ? bench::digest(message->rpt_seq.get()) : std::uint64_t{0});
         } else if (iterator.template_id == 17) {
-            [[maybe_unused]] const auto* message = protocol::ClosingPrice17Message::parse(iterator.message);
+            [[maybe_unused]] const auto* message = protocol::ClosingPriceMessage::parse(iterator.message);
             checksum += bench::digest(message->security_id.get());
             checksum += bench::digest(message->match_event_indicator.LastTradeMsg());
             checksum += bench::digest(message->match_event_indicator.LastVolumeMsg());
@@ -283,7 +283,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += (static_cast<std::uint64_t>(message->md_entry_timestamp.get()) != 0x0ULL ? bench::digest(message->md_entry_timestamp.get()) : std::uint64_t{0});
             checksum += (static_cast<std::uint32_t>(message->rpt_seq.get()) != 0x0U ? bench::digest(message->rpt_seq.get()) : std::uint64_t{0});
         } else if (iterator.template_id == 19) {
-            [[maybe_unused]] const auto* message = protocol::AuctionImbalance19Message::parse(iterator.message);
+            [[maybe_unused]] const auto* message = protocol::AuctionImbalanceMessage::parse(iterator.message);
             checksum += bench::digest(message->security_id.get());
             checksum += bench::digest(message->match_event_indicator.LastTradeMsg());
             checksum += bench::digest(message->match_event_indicator.LastVolumeMsg());
@@ -299,7 +299,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += (static_cast<std::uint64_t>(message->md_entry_timestamp.get()) != 0x0ULL ? bench::digest(message->md_entry_timestamp.get()) : std::uint64_t{0});
             checksum += (static_cast<std::uint32_t>(message->rpt_seq.get()) != 0x0U ? bench::digest(message->rpt_seq.get()) : std::uint64_t{0});
         } else if (iterator.template_id == 20) {
-            [[maybe_unused]] const auto* message = protocol::PriceBand20Message::parse(iterator.message);
+            [[maybe_unused]] const auto* message = protocol::DeprecatedPriceBandMessage::parse(iterator.message);
             checksum += bench::digest(message->security_id.get());
             checksum += bench::digest(message->match_event_indicator.LastTradeMsg());
             checksum += bench::digest(message->match_event_indicator.LastVolumeMsg());
@@ -317,7 +317,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += (static_cast<std::uint64_t>(message->md_entry_timestamp.get()) != 0x0ULL ? bench::digest(message->md_entry_timestamp.get()) : std::uint64_t{0});
             checksum += (static_cast<std::uint32_t>(message->rpt_seq.get()) != 0x0U ? bench::digest(message->rpt_seq.get()) : std::uint64_t{0});
         } else if (iterator.template_id == 21) {
-            [[maybe_unused]] const auto* message = protocol::QuantityBand21Message::parse(iterator.message);
+            [[maybe_unused]] const auto* message = protocol::QuantityBandMessage::parse(iterator.message);
             checksum += bench::digest(message->security_id.get());
             checksum += bench::digest(message->match_event_indicator.LastTradeMsg());
             checksum += bench::digest(message->match_event_indicator.LastVolumeMsg());
@@ -331,7 +331,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += (static_cast<std::uint64_t>(message->md_entry_timestamp.get()) != 0x0ULL ? bench::digest(message->md_entry_timestamp.get()) : std::uint64_t{0});
             checksum += (static_cast<std::uint32_t>(message->rpt_seq.get()) != 0x0U ? bench::digest(message->rpt_seq.get()) : std::uint64_t{0});
         } else if (iterator.template_id == 22) {
-            [[maybe_unused]] const auto* message = protocol::PriceBand22Message::parse(iterator.message);
+            [[maybe_unused]] const auto* message = protocol::PriceBandMessage::parse(iterator.message);
             checksum += bench::digest(message->security_id.get());
             checksum += bench::digest(message->match_event_indicator.LastTradeMsg());
             checksum += bench::digest(message->match_event_indicator.LastVolumeMsg());
@@ -349,7 +349,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += (static_cast<std::uint64_t>(message->md_entry_timestamp.get()) != 0x0ULL ? bench::digest(message->md_entry_timestamp.get()) : std::uint64_t{0});
             checksum += (static_cast<std::uint32_t>(message->rpt_seq.get()) != 0x0U ? bench::digest(message->rpt_seq.get()) : std::uint64_t{0});
         } else if (iterator.template_id == 24) {
-            [[maybe_unused]] const auto* message = protocol::HighPrice24Message::parse(iterator.message);
+            [[maybe_unused]] const auto* message = protocol::HighPriceMessage::parse(iterator.message);
             checksum += bench::digest(message->security_id.get());
             checksum += bench::digest(message->match_event_indicator.LastTradeMsg());
             checksum += bench::digest(message->match_event_indicator.LastVolumeMsg());
@@ -364,7 +364,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += (static_cast<std::uint64_t>(message->md_entry_timestamp.get()) != 0x0ULL ? bench::digest(message->md_entry_timestamp.get()) : std::uint64_t{0});
             checksum += (static_cast<std::uint32_t>(message->rpt_seq.get()) != 0x0U ? bench::digest(message->rpt_seq.get()) : std::uint64_t{0});
         } else if (iterator.template_id == 25) {
-            [[maybe_unused]] const auto* message = protocol::LowPrice25Message::parse(iterator.message);
+            [[maybe_unused]] const auto* message = protocol::LowPriceMessage::parse(iterator.message);
             checksum += bench::digest(message->security_id.get());
             checksum += bench::digest(message->match_event_indicator.LastTradeMsg());
             checksum += bench::digest(message->match_event_indicator.LastVolumeMsg());
@@ -379,7 +379,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += (static_cast<std::uint64_t>(message->md_entry_timestamp.get()) != 0x0ULL ? bench::digest(message->md_entry_timestamp.get()) : std::uint64_t{0});
             checksum += (static_cast<std::uint32_t>(message->rpt_seq.get()) != 0x0U ? bench::digest(message->rpt_seq.get()) : std::uint64_t{0});
         } else if (iterator.template_id == 27) {
-            [[maybe_unused]] const auto* message = protocol::LastTradePrice27Message::parse(iterator.message);
+            [[maybe_unused]] const auto* message = protocol::LastTradePriceMessage::parse(iterator.message);
             checksum += bench::digest(message->security_id.get());
             checksum += bench::digest(message->match_event_indicator.LastTradeMsg());
             checksum += bench::digest(message->match_event_indicator.LastVolumeMsg());
@@ -408,7 +408,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += (static_cast<std::uint64_t>(message->md_entry_interest_rate.integer()) != 0x0ULL ? bench::digest(message->md_entry_interest_rate.integer()) : std::uint64_t{0});
             checksum += (static_cast<std::uint8_t>(message->trd_sub_type.get()) != 0x0U ? bench::digest(message->trd_sub_type.get()) : std::uint64_t{0});
         } else if (iterator.template_id == 28) {
-            [[maybe_unused]] const auto* message = protocol::SettlementPrice28Message::parse(iterator.message);
+            [[maybe_unused]] const auto* message = protocol::SettlementPriceMessage::parse(iterator.message);
             checksum += bench::digest(message->security_id.get());
             checksum += bench::digest(message->match_event_indicator.LastTradeMsg());
             checksum += bench::digest(message->match_event_indicator.LastVolumeMsg());
@@ -425,7 +425,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->settl_price_type.get());
             checksum += (static_cast<std::uint32_t>(message->rpt_seq.get()) != 0x0U ? bench::digest(message->rpt_seq.get()) : std::uint64_t{0});
         } else if (iterator.template_id == 29) {
-            [[maybe_unused]] const auto* message = protocol::OpenInterest29Message::parse(iterator.message);
+            [[maybe_unused]] const auto* message = protocol::OpenInterestMessage::parse(iterator.message);
             checksum += bench::digest(message->security_id.get());
             checksum += bench::digest(message->match_event_indicator.LastTradeMsg());
             checksum += bench::digest(message->match_event_indicator.LastVolumeMsg());
@@ -439,7 +439,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += (static_cast<std::uint64_t>(message->md_entry_timestamp.get()) != 0x0ULL ? bench::digest(message->md_entry_timestamp.get()) : std::uint64_t{0});
             checksum += (static_cast<std::uint32_t>(message->rpt_seq.get()) != 0x0U ? bench::digest(message->rpt_seq.get()) : std::uint64_t{0});
         } else if (iterator.template_id == 30) {
-            [[maybe_unused]] const auto* message = protocol::SnapshotFullRefreshHeader30Message::parse(iterator.message);
+            [[maybe_unused]] const auto* message = protocol::SnapshotFullRefreshHeaderMessage::parse(iterator.message);
             checksum += bench::digest(message->security_id.get());
             checksum += bench::digest(message->last_msg_seq_num_processed.get());
             checksum += bench::digest(message->tot_num_reports.get());
@@ -448,7 +448,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->tot_num_stats.get());
             checksum += (static_cast<std::uint32_t>(message->last_rpt_seq.get()) != 0x0U ? bench::digest(message->last_rpt_seq.get()) : std::uint64_t{0});
         } else if (iterator.template_id == 50) {
-            [[maybe_unused]] const auto* message = protocol::OrderMbO50Message::parse(iterator.message);
+            [[maybe_unused]] const auto* message = protocol::OrderMboMessage::parse(iterator.message);
             checksum += bench::digest(message->security_id.get());
             checksum += bench::digest(message->match_event_indicator.LastTradeMsg());
             checksum += bench::digest(message->match_event_indicator.LastVolumeMsg());
@@ -468,7 +468,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += (static_cast<std::uint32_t>(message->rpt_seq.get()) != 0x0U ? bench::digest(message->rpt_seq.get()) : std::uint64_t{0});
             checksum += (static_cast<std::uint64_t>(message->md_entry_timestamp.get()) != 0x0ULL ? bench::digest(message->md_entry_timestamp.get()) : std::uint64_t{0});
         } else if (iterator.template_id == 51) {
-            [[maybe_unused]] const auto* message = protocol::DeleteOrderMbO51Message::parse(iterator.message);
+            [[maybe_unused]] const auto* message = protocol::DeleteOrderMboMessage::parse(iterator.message);
             checksum += bench::digest(message->security_id.get());
             checksum += bench::digest(message->match_event_indicator.LastTradeMsg());
             checksum += bench::digest(message->match_event_indicator.LastVolumeMsg());
@@ -484,7 +484,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += (static_cast<std::uint64_t>(message->md_entry_timestamp.get()) != 0x0ULL ? bench::digest(message->md_entry_timestamp.get()) : std::uint64_t{0});
             checksum += (static_cast<std::uint32_t>(message->rpt_seq.get()) != 0x0U ? bench::digest(message->rpt_seq.get()) : std::uint64_t{0});
         } else if (iterator.template_id == 52) {
-            [[maybe_unused]] const auto* message = protocol::MassDeleteOrdersMbO52Message::parse(iterator.message);
+            [[maybe_unused]] const auto* message = protocol::MassDeleteOrdersMboMessage::parse(iterator.message);
             checksum += bench::digest(message->security_id.get());
             checksum += bench::digest(message->match_event_indicator.LastTradeMsg());
             checksum += bench::digest(message->match_event_indicator.LastVolumeMsg());
@@ -499,7 +499,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += (static_cast<std::uint64_t>(message->md_entry_timestamp.get()) != 0x0ULL ? bench::digest(message->md_entry_timestamp.get()) : std::uint64_t{0});
             checksum += (static_cast<std::uint32_t>(message->rpt_seq.get()) != 0x0U ? bench::digest(message->rpt_seq.get()) : std::uint64_t{0});
         } else if (iterator.template_id == 53) {
-            [[maybe_unused]] const auto* message = protocol::Trade53Message::parse(iterator.message);
+            [[maybe_unused]] const auto* message = protocol::TradeMessage::parse(iterator.message);
             checksum += bench::digest(message->security_id.get());
             checksum += bench::digest(message->match_event_indicator.LastTradeMsg());
             checksum += bench::digest(message->match_event_indicator.LastVolumeMsg());
@@ -526,7 +526,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += (static_cast<std::uint64_t>(message->md_entry_timestamp.get()) != 0x0ULL ? bench::digest(message->md_entry_timestamp.get()) : std::uint64_t{0});
             checksum += (static_cast<std::uint32_t>(message->rpt_seq.get()) != 0x0U ? bench::digest(message->rpt_seq.get()) : std::uint64_t{0});
         } else if (iterator.template_id == 54) {
-            [[maybe_unused]] const auto* message = protocol::ForwardTrade54Message::parse(iterator.message);
+            [[maybe_unused]] const auto* message = protocol::ForwardTradeMessage::parse(iterator.message);
             checksum += bench::digest(message->security_id.get());
             checksum += bench::digest(message->match_event_indicator.LastTradeMsg());
             checksum += bench::digest(message->match_event_indicator.LastVolumeMsg());
@@ -555,7 +555,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += (static_cast<std::uint64_t>(message->md_entry_interest_rate.integer()) != 0x0ULL ? bench::digest(message->md_entry_interest_rate.integer()) : std::uint64_t{0});
             checksum += (static_cast<std::uint8_t>(message->trd_sub_type.get()) != 0x0U ? bench::digest(message->trd_sub_type.get()) : std::uint64_t{0});
         } else if (iterator.template_id == 55) {
-            [[maybe_unused]] const auto* message = protocol::ExecutionSummary55Message::parse(iterator.message);
+            [[maybe_unused]] const auto* message = protocol::ExecutionSummaryMessage::parse(iterator.message);
             checksum += bench::digest(message->security_id.get());
             checksum += bench::digest(message->aggressor_side.get());
             checksum += bench::digest(message->last_px.integer());
@@ -566,7 +566,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += (static_cast<std::uint32_t>(message->rpt_seq.get()) != 0x0U ? bench::digest(message->rpt_seq.get()) : std::uint64_t{0});
             checksum += (static_cast<std::uint64_t>(message->md_entry_timestamp.get()) != 0x0ULL ? bench::digest(message->md_entry_timestamp.get()) : std::uint64_t{0});
         } else if (iterator.template_id == 56) {
-            [[maybe_unused]] const auto* message = protocol::ExecutionStatistics56Message::parse(iterator.message);
+            [[maybe_unused]] const auto* message = protocol::ExecutionStatisticsMessage::parse(iterator.message);
             checksum += bench::digest(message->security_id.get());
             checksum += bench::digest(message->match_event_indicator.LastTradeMsg());
             checksum += bench::digest(message->match_event_indicator.LastVolumeMsg());
@@ -584,7 +584,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += (static_cast<std::uint64_t>(message->md_entry_timestamp.get()) != 0x0ULL ? bench::digest(message->md_entry_timestamp.get()) : std::uint64_t{0});
             checksum += (static_cast<std::uint32_t>(message->rpt_seq.get()) != 0x0U ? bench::digest(message->rpt_seq.get()) : std::uint64_t{0});
         } else if (iterator.template_id == 57) {
-            [[maybe_unused]] const auto* message = protocol::TradeBust57Message::parse(iterator.message);
+            [[maybe_unused]] const auto* message = protocol::TradeBustMessage::parse(iterator.message);
             checksum += bench::digest(message->security_id.get());
             checksum += bench::digest(message->match_event_indicator.LastTradeMsg());
             checksum += bench::digest(message->match_event_indicator.LastVolumeMsg());
@@ -601,7 +601,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += (static_cast<std::uint64_t>(message->md_entry_timestamp.get()) != 0x0ULL ? bench::digest(message->md_entry_timestamp.get()) : std::uint64_t{0});
             checksum += (static_cast<std::uint32_t>(message->rpt_seq.get()) != 0x0U ? bench::digest(message->rpt_seq.get()) : std::uint64_t{0});
         } else if (iterator.template_id == 71) {
-            [[maybe_unused]] const auto* message = protocol::SnapshotFullRefreshOrdersMbO71Message::parse(iterator.message);
+            [[maybe_unused]] const auto* message = protocol::SnapshotFullRefreshOrdersMboMessage::parse(iterator.message);
             checksum += bench::digest(message->security_id.get());
         }
     }

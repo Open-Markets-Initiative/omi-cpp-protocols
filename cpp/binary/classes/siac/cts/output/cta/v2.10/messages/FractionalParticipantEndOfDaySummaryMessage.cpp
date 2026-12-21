@@ -7,7 +7,7 @@
 
 namespace siac::cts::output::cta::v2_10 {
 
-FractionalParticipantEndOfDaySummaryMessage::FractionalParticipantEndOfDaySummaryMessage(ParticipantId participant_id, const Timestamp1& timestamp_1, std::uint8_t message_id, std::uint32_t transaction_id, std::int64_t participant_reference_number, const std::string& security_symbol, InstrumentType instrument_type, InitiatingParticipantId initiating_participant_id, std::uint32_t previous_close_price_date, Decimal last_price, Decimal high_price, Decimal low_price, Decimal open_price, Decimal fractional_total_volume, Tick tick)
+FractionalParticipantEndOfDaySummaryMessage::FractionalParticipantEndOfDaySummaryMessage(ParticipantId participant_id, const Timestamp1& timestamp_1, std::uint8_t message_id, std::uint32_t transaction_id, std::int64_t participant_reference_number, const std::string& security_symbol, InstrumentType instrument_type, InitiatingParticipantId initiating_participant_id, std::optional<std::chrono::seconds> previous_close_price_date, Decimal last_price, Decimal high_price, Decimal low_price, Decimal open_price, Decimal fractional_total_volume, Tick tick)
   : participant_id_(participant_id), timestamp_1_(timestamp_1), message_id_(message_id), transaction_id_(transaction_id), participant_reference_number_(participant_reference_number), security_symbol_(security_symbol), instrument_type_(instrument_type), initiating_participant_id_(initiating_participant_id), previous_close_price_date_(previous_close_price_date), last_price_(last_price), high_price_(high_price), low_price_(low_price), open_price_(open_price), fractional_total_volume_(fractional_total_volume), tick_(tick) {}
 
 ParticipantId FractionalParticipantEndOfDaySummaryMessage::participant_id() const { return participant_id_; }
@@ -36,8 +36,8 @@ void FractionalParticipantEndOfDaySummaryMessage::set_instrument_type(Instrument
 InitiatingParticipantId FractionalParticipantEndOfDaySummaryMessage::initiating_participant_id() const { return initiating_participant_id_; }
 void FractionalParticipantEndOfDaySummaryMessage::set_initiating_participant_id(InitiatingParticipantId value) { initiating_participant_id_ = value; }
 
-std::uint32_t FractionalParticipantEndOfDaySummaryMessage::previous_close_price_date() const { return previous_close_price_date_; }
-void FractionalParticipantEndOfDaySummaryMessage::set_previous_close_price_date(std::uint32_t value) { previous_close_price_date_ = value; }
+std::optional<std::chrono::seconds> FractionalParticipantEndOfDaySummaryMessage::previous_close_price_date() const { return previous_close_price_date_; }
+void FractionalParticipantEndOfDaySummaryMessage::set_previous_close_price_date(std::optional<std::chrono::seconds> value) { previous_close_price_date_ = value; }
 
 Decimal FractionalParticipantEndOfDaySummaryMessage::last_price() const { return last_price_; }
 void FractionalParticipantEndOfDaySummaryMessage::set_last_price(Decimal value) { last_price_ = value; }
@@ -88,7 +88,7 @@ std::size_t FractionalParticipantEndOfDaySummaryMessage::decode(const std::byte*
     initiating_participant_id_ = static_cast<InitiatingParticipantId>(wire::read_char(data + offset));
     offset += 1;
 
-    previous_close_price_date_ = wire::read_u32_be(data + offset);
+    previous_close_price_date_ = wire::nullable_duration<std::chrono::seconds>(wire::read_u32_be(data + offset), static_cast<std::uint32_t>(0ULL));
     offset += 4;
 
     last_price_ = Decimal(static_cast<std::int64_t>(wire::read_u64_be(data + offset)), -6);
@@ -139,7 +139,7 @@ std::size_t FractionalParticipantEndOfDaySummaryMessage::encode(std::byte* data,
     wire::write_char(data + offset, static_cast<char>(initiating_participant_id_));
     offset += 1;
 
-    wire::write_u32_be(data + offset, static_cast<std::uint32_t>(previous_close_price_date_));
+    wire::write_u32_be(data + offset, previous_close_price_date_ ? static_cast<std::uint32_t>(previous_close_price_date_->count()) : static_cast<std::uint32_t>(0ULL));
     offset += 4;
 
     wire::write_u64_be(data + offset, static_cast<std::uint64_t>(last_price_.mantissa()));
@@ -194,7 +194,7 @@ void FractionalParticipantEndOfDaySummaryMessage::print(std::ostream& out) const
     out << ", initiating_participant_id=";
     out << initiating_participant_id_;
     out << ", previous_close_price_date=";
-    out << previous_close_price_date_;
+    print::optional_duration(out, previous_close_price_date_);
     out << ", last_price=";
     out << last_price_;
     out << ", high_price=";

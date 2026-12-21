@@ -73,11 +73,6 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest(message->timestamp.get());
             checksum += bench::digest(message->symbol.get());
             checksum += bench::digest(message->detail.get());
-        } else if (iterator.message_type == protocol::SecurityEventMessage::message_type) {
-            [[maybe_unused]] const auto* message = protocol::SecurityEventMessage::parse(iterator.message);
-            checksum += bench::digest(message->security_event.get());
-            checksum += bench::digest(message->timestamp.get());
-            checksum += bench::digest(message->symbol.get());
         } else if (iterator.message_type == protocol::QuoteUpdateMessage::message_type) {
             [[maybe_unused]] const auto* message = protocol::QuoteUpdateMessage::parse(iterator.message);
             checksum += bench::digest(message->quote_update_flags.MarketSession());

@@ -1038,6 +1038,7 @@ struct previous_close_price_date {
     using type = std::uint32_t;
     static constexpr std::size_t size = 4;
     static constexpr std::endian order = std::endian::big;
+    static constexpr type no_value = static_cast<type>(0ULL);
 
     constexpr type value() const noexcept { return tmp::ordered<order>(value_); }
     constexpr operator type() const noexcept { return value(); }

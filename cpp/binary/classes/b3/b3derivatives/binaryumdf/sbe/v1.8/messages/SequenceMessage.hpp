@@ -17,7 +17,7 @@ class Visitor;
 class SequenceMessage : public Message {
   public:
     // The code that selects this message
-    static constexpr MessageCode message_type = TemplateId::Sequence2Message;
+    static constexpr MessageCode message_type = TemplateId::SequenceMessage;
     // Bytes of this message on the wire
     static constexpr std::size_t wire_size = 4;
 

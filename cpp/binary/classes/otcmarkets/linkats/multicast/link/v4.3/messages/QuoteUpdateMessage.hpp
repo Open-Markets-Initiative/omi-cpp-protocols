@@ -1,6 +1,7 @@
 // OtcMarkets.LinkAts.Multicast.Link.v4.3: messages/QuoteUpdateMessage.hpp
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -26,7 +27,7 @@ class QuoteUpdateMessage : public Message {
     static constexpr std::size_t wire_size = 33;
 
     QuoteUpdateMessage() = default;
-    QuoteUpdateMessage(std::uint32_t channel_seq_num, std::uint32_t quote_id, const QuoteFlags& quote_flags, Decimal price, std::uint32_t size, std::int8_t qap, std::uint64_t quote_time_milli, std::uint16_t quote_reference_id, const ExtendedQuoteFlags& extended_quote_flags);
+    QuoteUpdateMessage(std::uint32_t channel_seq_num, std::uint32_t quote_id, const QuoteFlags& quote_flags, Decimal price, std::uint32_t size, std::int8_t qap, std::chrono::milliseconds quote_time_milli, std::uint16_t quote_reference_id, const ExtendedQuoteFlags& extended_quote_flags);
 
     // Channel Seq Num: Monotonically increasing message sequence number at the channel level.
     std::uint32_t channel_seq_num() const;
@@ -56,8 +57,8 @@ class QuoteUpdateMessage : public Message {
     void set_qap(std::int8_t value);
 
     // Quote Time Milli: Quote timestamp in milliseconds from UTC epoch.
-    std::uint64_t quote_time_milli() const;
-    void set_quote_time_milli(std::uint64_t value);
+    std::chrono::milliseconds quote_time_milli() const;
+    void set_quote_time_milli(std::chrono::milliseconds value);
 
     // Quote Reference Id: Numeric value (0–64,999) assigned by the quote owner (FIX Tag 9670),
     // used for correlation purposes.
@@ -90,7 +91,7 @@ class QuoteUpdateMessage : public Message {
     Decimal price_{ 0, -6 };
     std::uint32_t size_{};
     std::int8_t qap_{};
-    std::uint64_t quote_time_milli_{};
+    std::chrono::milliseconds quote_time_milli_{};
     std::uint16_t quote_reference_id_{};
     ExtendedQuoteFlags extended_quote_flags_{};
 };

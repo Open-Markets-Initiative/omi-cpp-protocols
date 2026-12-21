@@ -61,62 +61,62 @@ struct Reader {
         values[entry + ".payload.emptybookmessage.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
     }
 
-    void on_message(const protocol::channel_reset_11_message& message, std::uint64_t, const protocol::packet_header&) {
+    void on_message(const protocol::channel_reset_message& message, std::uint64_t, const protocol::packet_header&) {
         const std::string entry = "packet.message[" + std::to_string(index++) + "]";
         values[entry + ".framingheader.messagelength"] = canonical::number(message.header.message_length.get().value());
         values[entry + ".framingheader.encodingtype"] = canonical::number(message.header.encoding_type.get().value());
-        values[entry + ".payload"] = "packet.message.payload.channelreset11message";
-        values[entry + ".payload.channelreset11message.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
-        values[entry + ".payload.channelreset11message.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
-        values[entry + ".payload.channelreset11message.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
-        values[entry + ".payload.channelreset11message.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
-        values[entry + ".payload.channelreset11message.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
-        values[entry + ".payload.channelreset11message.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
-        values[entry + ".payload.channelreset11message.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
-        values[entry + ".payload.channelreset11message.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
+        values[entry + ".payload"] = "packet.message.payload.channelresetmessage";
+        values[entry + ".payload.channelresetmessage.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
+        values[entry + ".payload.channelresetmessage.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
+        values[entry + ".payload.channelresetmessage.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
+        values[entry + ".payload.channelresetmessage.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
+        values[entry + ".payload.channelresetmessage.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
+        values[entry + ".payload.channelresetmessage.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
+        values[entry + ".payload.channelresetmessage.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
+        values[entry + ".payload.channelresetmessage.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
     }
 
-    void on_message(const protocol::security_status_3_message& message, std::uint64_t, const protocol::packet_header&) {
+    void on_message(const protocol::security_status_message& message, std::uint64_t, const protocol::packet_header&) {
         const std::string entry = "packet.message[" + std::to_string(index++) + "]";
         values[entry + ".framingheader.messagelength"] = canonical::number(message.header.message_length.get().value());
         values[entry + ".framingheader.encodingtype"] = canonical::number(message.header.encoding_type.get().value());
-        values[entry + ".payload"] = "packet.message.payload.securitystatus3message";
-        values[entry + ".payload.securitystatus3message.securityid"] = canonical::number(message.fields.security_id.get().value());
-        values[entry + ".payload.securitystatus3message.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
-        values[entry + ".payload.securitystatus3message.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
-        values[entry + ".payload.securitystatus3message.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
-        values[entry + ".payload.securitystatus3message.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
-        values[entry + ".payload.securitystatus3message.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
-        values[entry + ".payload.securitystatus3message.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
-        values[entry + ".payload.securitystatus3message.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
-        values[entry + ".payload.securitystatus3message.tradingsessionid"] = canonical::number(message.fields.trading_session_id.get().value());
-        values[entry + ".payload.securitystatus3message.securitytradingstatus"] = canonical::number(message.fields.security_trading_status.get().value());
-        values[entry + ".payload.securitystatus3message.securitytradingevent"] = (message.fields.security_trading_event.get().has_value() ? canonical::number(message.fields.security_trading_event.get().value()) : canonical::absent());
-        values[entry + ".payload.securitystatus3message.tradedate"] = canonical::number(message.fields.trade_date.get().value());
-        values[entry + ".payload.securitystatus3message.tradsesopentime"] = (message.fields.trad_ses_open_time.get().has_value() ? canonical::number(message.fields.trad_ses_open_time.get().value()) : canonical::absent());
-        values[entry + ".payload.securitystatus3message.transacttime"] = (message.fields.transact_time.get().has_value() ? canonical::number(message.fields.transact_time.get().value()) : canonical::absent());
-        values[entry + ".payload.securitystatus3message.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
+        values[entry + ".payload"] = "packet.message.payload.securitystatusmessage";
+        values[entry + ".payload.securitystatusmessage.securityid"] = canonical::number(message.fields.security_id.get().value());
+        values[entry + ".payload.securitystatusmessage.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
+        values[entry + ".payload.securitystatusmessage.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
+        values[entry + ".payload.securitystatusmessage.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
+        values[entry + ".payload.securitystatusmessage.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
+        values[entry + ".payload.securitystatusmessage.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
+        values[entry + ".payload.securitystatusmessage.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
+        values[entry + ".payload.securitystatusmessage.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
+        values[entry + ".payload.securitystatusmessage.tradingsessionid"] = canonical::number(message.fields.trading_session_id.get().value());
+        values[entry + ".payload.securitystatusmessage.securitytradingstatus"] = canonical::number(message.fields.security_trading_status.get().value());
+        values[entry + ".payload.securitystatusmessage.securitytradingevent"] = (message.fields.security_trading_event.get().has_value() ? canonical::number(message.fields.security_trading_event.get().value()) : canonical::absent());
+        values[entry + ".payload.securitystatusmessage.tradedate"] = canonical::number(message.fields.trade_date.get().value());
+        values[entry + ".payload.securitystatusmessage.tradsesopentime"] = (message.fields.trad_ses_open_time.get().has_value() ? canonical::number(message.fields.trad_ses_open_time.get().value()) : canonical::absent());
+        values[entry + ".payload.securitystatusmessage.transacttime"] = (message.fields.transact_time.get().has_value() ? canonical::number(message.fields.transact_time.get().value()) : canonical::absent());
+        values[entry + ".payload.securitystatusmessage.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
     }
 
-    void on_message(const protocol::security_group_phase_10_message& message, std::uint64_t, const protocol::packet_header&) {
+    void on_message(const protocol::security_group_phase_message& message, std::uint64_t, const protocol::packet_header&) {
         const std::string entry = "packet.message[" + std::to_string(index++) + "]";
         values[entry + ".framingheader.messagelength"] = canonical::number(message.header.message_length.get().value());
         values[entry + ".framingheader.encodingtype"] = canonical::number(message.header.encoding_type.get().value());
-        values[entry + ".payload"] = "packet.message.payload.securitygroupphase10message";
-        values[entry + ".payload.securitygroupphase10message.securitygroup"] = canonical::text(std::string(message.fields.security_group.get().value()), '\0', false);
-        values[entry + ".payload.securitygroupphase10message.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
-        values[entry + ".payload.securitygroupphase10message.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
-        values[entry + ".payload.securitygroupphase10message.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
-        values[entry + ".payload.securitygroupphase10message.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
-        values[entry + ".payload.securitygroupphase10message.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
-        values[entry + ".payload.securitygroupphase10message.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
-        values[entry + ".payload.securitygroupphase10message.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
-        values[entry + ".payload.securitygroupphase10message.tradingsessionid"] = canonical::number(message.fields.trading_session_id.get().value());
-        values[entry + ".payload.securitygroupphase10message.tradingsessionsubid"] = canonical::number(message.fields.trading_session_sub_id.get().value());
-        values[entry + ".payload.securitygroupphase10message.securitytradingevent"] = (message.fields.security_trading_event.get().has_value() ? canonical::number(message.fields.security_trading_event.get().value()) : canonical::absent());
-        values[entry + ".payload.securitygroupphase10message.tradedate"] = canonical::number(message.fields.trade_date.get().value());
-        values[entry + ".payload.securitygroupphase10message.tradsesopentime"] = (message.fields.trad_ses_open_time.get().has_value() ? canonical::number(message.fields.trad_ses_open_time.get().value()) : canonical::absent());
-        values[entry + ".payload.securitygroupphase10message.transacttime"] = (message.fields.transact_time.get().has_value() ? canonical::number(message.fields.transact_time.get().value()) : canonical::absent());
+        values[entry + ".payload"] = "packet.message.payload.securitygroupphasemessage";
+        values[entry + ".payload.securitygroupphasemessage.securitygroup"] = canonical::text(std::string(message.fields.security_group.get().value()), '\0', false);
+        values[entry + ".payload.securitygroupphasemessage.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
+        values[entry + ".payload.securitygroupphasemessage.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
+        values[entry + ".payload.securitygroupphasemessage.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
+        values[entry + ".payload.securitygroupphasemessage.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
+        values[entry + ".payload.securitygroupphasemessage.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
+        values[entry + ".payload.securitygroupphasemessage.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
+        values[entry + ".payload.securitygroupphasemessage.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
+        values[entry + ".payload.securitygroupphasemessage.tradingsessionid"] = canonical::number(message.fields.trading_session_id.get().value());
+        values[entry + ".payload.securitygroupphasemessage.tradingsessionsubid"] = canonical::number(message.fields.trading_session_sub_id.get().value());
+        values[entry + ".payload.securitygroupphasemessage.securitytradingevent"] = (message.fields.security_trading_event.get().has_value() ? canonical::number(message.fields.security_trading_event.get().value()) : canonical::absent());
+        values[entry + ".payload.securitygroupphasemessage.tradedate"] = canonical::number(message.fields.trade_date.get().value());
+        values[entry + ".payload.securitygroupphasemessage.tradsesopentime"] = (message.fields.trad_ses_open_time.get().has_value() ? canonical::number(message.fields.trad_ses_open_time.get().value()) : canonical::absent());
+        values[entry + ".payload.securitygroupphasemessage.transacttime"] = (message.fields.transact_time.get().has_value() ? canonical::number(message.fields.transact_time.get().value()) : canonical::absent());
     }
 
     void on_message(const protocol::deprecated_security_definition_message& message, std::uint64_t, const protocol::packet_header&) {
@@ -247,506 +247,506 @@ struct Reader {
         values[entry + ".payload.securitydefinitionmessage.mincrossqty"] = (message.fields.min_cross_qty.get().has_value() ? canonical::number(message.fields.min_cross_qty.get().value()) : canonical::absent());
     }
 
-    void on_message(const protocol::news_5_message& message, std::uint64_t, const protocol::packet_header&) {
+    void on_message(const protocol::news_message& message, std::uint64_t, const protocol::packet_header&) {
         const std::string entry = "packet.message[" + std::to_string(index++) + "]";
         values[entry + ".framingheader.messagelength"] = canonical::number(message.header.message_length.get().value());
         values[entry + ".framingheader.encodingtype"] = canonical::number(message.header.encoding_type.get().value());
-        values[entry + ".payload"] = "packet.message.payload.news5message";
-        values[entry + ".payload.news5message.securityidoptional"] = (message.fields.security_id_optional.get().has_value() ? canonical::number(message.fields.security_id_optional.get().value()) : canonical::absent());
-        values[entry + ".payload.news5message.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
-        values[entry + ".payload.news5message.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
-        values[entry + ".payload.news5message.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
-        values[entry + ".payload.news5message.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
-        values[entry + ".payload.news5message.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
-        values[entry + ".payload.news5message.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
-        values[entry + ".payload.news5message.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
-        values[entry + ".payload.news5message.newssource"] = canonical::number(message.fields.news_source.get().value());
-        values[entry + ".payload.news5message.languagecode"] = canonical::opened(std::string(message.fields.language_code.get().value()), '\0', true, canonical::text(std::string(message.fields.language_code.get().value()), '\0', false));
-        values[entry + ".payload.news5message.partcount"] = canonical::number(message.fields.part_count.get().value());
-        values[entry + ".payload.news5message.partnumber"] = canonical::number(message.fields.part_number.get().value());
-        values[entry + ".payload.news5message.newsid"] = (message.fields.news_id.get().has_value() ? canonical::number(message.fields.news_id.get().value()) : canonical::absent());
-        values[entry + ".payload.news5message.origtime"] = (message.fields.orig_time.get().has_value() ? canonical::number(message.fields.orig_time.get().value()) : canonical::absent());
-        values[entry + ".payload.news5message.totaltextlength"] = canonical::number(message.fields.total_text_length.get().value());
+        values[entry + ".payload"] = "packet.message.payload.newsmessage";
+        values[entry + ".payload.newsmessage.securityidoptional"] = (message.fields.security_id_optional.get().has_value() ? canonical::number(message.fields.security_id_optional.get().value()) : canonical::absent());
+        values[entry + ".payload.newsmessage.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
+        values[entry + ".payload.newsmessage.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
+        values[entry + ".payload.newsmessage.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
+        values[entry + ".payload.newsmessage.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
+        values[entry + ".payload.newsmessage.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
+        values[entry + ".payload.newsmessage.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
+        values[entry + ".payload.newsmessage.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
+        values[entry + ".payload.newsmessage.newssource"] = canonical::number(message.fields.news_source.get().value());
+        values[entry + ".payload.newsmessage.languagecode"] = canonical::opened(std::string(message.fields.language_code.get().value()), '\0', true, canonical::text(std::string(message.fields.language_code.get().value()), '\0', false));
+        values[entry + ".payload.newsmessage.partcount"] = canonical::number(message.fields.part_count.get().value());
+        values[entry + ".payload.newsmessage.partnumber"] = canonical::number(message.fields.part_number.get().value());
+        values[entry + ".payload.newsmessage.newsid"] = (message.fields.news_id.get().has_value() ? canonical::number(message.fields.news_id.get().value()) : canonical::absent());
+        values[entry + ".payload.newsmessage.origtime"] = (message.fields.orig_time.get().has_value() ? canonical::number(message.fields.orig_time.get().value()) : canonical::absent());
+        values[entry + ".payload.newsmessage.totaltextlength"] = canonical::number(message.fields.total_text_length.get().value());
     }
 
-    void on_message(const protocol::opening_price_15_message& message, std::uint64_t, const protocol::packet_header&) {
+    void on_message(const protocol::opening_price_message& message, std::uint64_t, const protocol::packet_header&) {
         const std::string entry = "packet.message[" + std::to_string(index++) + "]";
         values[entry + ".framingheader.messagelength"] = canonical::number(message.header.message_length.get().value());
         values[entry + ".framingheader.encodingtype"] = canonical::number(message.header.encoding_type.get().value());
-        values[entry + ".payload"] = "packet.message.payload.openingprice15message";
-        values[entry + ".payload.openingprice15message.securityid"] = canonical::number(message.fields.security_id.get().value());
-        values[entry + ".payload.openingprice15message.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
-        values[entry + ".payload.openingprice15message.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
-        values[entry + ".payload.openingprice15message.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
-        values[entry + ".payload.openingprice15message.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
-        values[entry + ".payload.openingprice15message.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
-        values[entry + ".payload.openingprice15message.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
-        values[entry + ".payload.openingprice15message.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
-        values[entry + ".payload.openingprice15message.mdupdateaction"] = canonical::number(message.fields.md_update_action.get().value());
-        values[entry + ".payload.openingprice15message.openclosesettlflag"] = canonical::number(message.fields.open_close_settl_flag.get().value());
-        values[entry + ".payload.openingprice15message.mdfutureprice"] = canonical::scaled(message.fields.md_future_price.get().value(), -4);
-        values[entry + ".payload.openingprice15message.netchgprevday"] = (message.fields.net_chg_prev_day.get().has_value() ? canonical::scaled(message.fields.net_chg_prev_day.get().value(), -8) : canonical::absent());
-        values[entry + ".payload.openingprice15message.tradedate"] = canonical::number(message.fields.trade_date.get().value());
-        values[entry + ".payload.openingprice15message.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
-        values[entry + ".payload.openingprice15message.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
+        values[entry + ".payload"] = "packet.message.payload.openingpricemessage";
+        values[entry + ".payload.openingpricemessage.securityid"] = canonical::number(message.fields.security_id.get().value());
+        values[entry + ".payload.openingpricemessage.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
+        values[entry + ".payload.openingpricemessage.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
+        values[entry + ".payload.openingpricemessage.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
+        values[entry + ".payload.openingpricemessage.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
+        values[entry + ".payload.openingpricemessage.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
+        values[entry + ".payload.openingpricemessage.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
+        values[entry + ".payload.openingpricemessage.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
+        values[entry + ".payload.openingpricemessage.mdupdateaction"] = canonical::number(message.fields.md_update_action.get().value());
+        values[entry + ".payload.openingpricemessage.openclosesettlflag"] = canonical::number(message.fields.open_close_settl_flag.get().value());
+        values[entry + ".payload.openingpricemessage.mdfutureprice"] = canonical::scaled(message.fields.md_future_price.get().value(), -4);
+        values[entry + ".payload.openingpricemessage.netchgprevday"] = (message.fields.net_chg_prev_day.get().has_value() ? canonical::scaled(message.fields.net_chg_prev_day.get().value(), -8) : canonical::absent());
+        values[entry + ".payload.openingpricemessage.tradedate"] = canonical::number(message.fields.trade_date.get().value());
+        values[entry + ".payload.openingpricemessage.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
+        values[entry + ".payload.openingpricemessage.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
     }
 
-    void on_message(const protocol::theoretical_opening_price_16_message& message, std::uint64_t, const protocol::packet_header&) {
+    void on_message(const protocol::theoretical_opening_price_message& message, std::uint64_t, const protocol::packet_header&) {
         const std::string entry = "packet.message[" + std::to_string(index++) + "]";
         values[entry + ".framingheader.messagelength"] = canonical::number(message.header.message_length.get().value());
         values[entry + ".framingheader.encodingtype"] = canonical::number(message.header.encoding_type.get().value());
-        values[entry + ".payload"] = "packet.message.payload.theoreticalopeningprice16message";
-        values[entry + ".payload.theoreticalopeningprice16message.securityid"] = canonical::number(message.fields.security_id.get().value());
-        values[entry + ".payload.theoreticalopeningprice16message.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
-        values[entry + ".payload.theoreticalopeningprice16message.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
-        values[entry + ".payload.theoreticalopeningprice16message.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
-        values[entry + ".payload.theoreticalopeningprice16message.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
-        values[entry + ".payload.theoreticalopeningprice16message.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
-        values[entry + ".payload.theoreticalopeningprice16message.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
-        values[entry + ".payload.theoreticalopeningprice16message.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
-        values[entry + ".payload.theoreticalopeningprice16message.mdupdateaction"] = canonical::number(message.fields.md_update_action.get().value());
-        values[entry + ".payload.theoreticalopeningprice16message.tradedate"] = canonical::number(message.fields.trade_date.get().value());
-        values[entry + ".payload.theoreticalopeningprice16message.mdcorporateoffsetpriceoptional"] = (message.fields.md_corporate_offset_price_optional.get().has_value() ? canonical::scaled(message.fields.md_corporate_offset_price_optional.get().value(), -4) : canonical::absent());
-        values[entry + ".payload.theoreticalopeningprice16message.mdentrysizeoptional"] = (message.fields.md_entry_size_optional.get().has_value() ? canonical::number(message.fields.md_entry_size_optional.get().value()) : canonical::absent());
-        values[entry + ".payload.theoreticalopeningprice16message.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
-        values[entry + ".payload.theoreticalopeningprice16message.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
+        values[entry + ".payload"] = "packet.message.payload.theoreticalopeningpricemessage";
+        values[entry + ".payload.theoreticalopeningpricemessage.securityid"] = canonical::number(message.fields.security_id.get().value());
+        values[entry + ".payload.theoreticalopeningpricemessage.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
+        values[entry + ".payload.theoreticalopeningpricemessage.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
+        values[entry + ".payload.theoreticalopeningpricemessage.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
+        values[entry + ".payload.theoreticalopeningpricemessage.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
+        values[entry + ".payload.theoreticalopeningpricemessage.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
+        values[entry + ".payload.theoreticalopeningpricemessage.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
+        values[entry + ".payload.theoreticalopeningpricemessage.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
+        values[entry + ".payload.theoreticalopeningpricemessage.mdupdateaction"] = canonical::number(message.fields.md_update_action.get().value());
+        values[entry + ".payload.theoreticalopeningpricemessage.tradedate"] = canonical::number(message.fields.trade_date.get().value());
+        values[entry + ".payload.theoreticalopeningpricemessage.mdcorporateoffsetpriceoptional"] = (message.fields.md_corporate_offset_price_optional.get().has_value() ? canonical::scaled(message.fields.md_corporate_offset_price_optional.get().value(), -4) : canonical::absent());
+        values[entry + ".payload.theoreticalopeningpricemessage.mdentrysizeoptional"] = (message.fields.md_entry_size_optional.get().has_value() ? canonical::number(message.fields.md_entry_size_optional.get().value()) : canonical::absent());
+        values[entry + ".payload.theoreticalopeningpricemessage.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
+        values[entry + ".payload.theoreticalopeningpricemessage.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
     }
 
-    void on_message(const protocol::closing_price_17_message& message, std::uint64_t, const protocol::packet_header&) {
+    void on_message(const protocol::closing_price_message& message, std::uint64_t, const protocol::packet_header&) {
         const std::string entry = "packet.message[" + std::to_string(index++) + "]";
         values[entry + ".framingheader.messagelength"] = canonical::number(message.header.message_length.get().value());
         values[entry + ".framingheader.encodingtype"] = canonical::number(message.header.encoding_type.get().value());
-        values[entry + ".payload"] = "packet.message.payload.closingprice17message";
-        values[entry + ".payload.closingprice17message.securityid"] = canonical::number(message.fields.security_id.get().value());
-        values[entry + ".payload.closingprice17message.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
-        values[entry + ".payload.closingprice17message.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
-        values[entry + ".payload.closingprice17message.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
-        values[entry + ".payload.closingprice17message.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
-        values[entry + ".payload.closingprice17message.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
-        values[entry + ".payload.closingprice17message.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
-        values[entry + ".payload.closingprice17message.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
-        values[entry + ".payload.closingprice17message.openclosesettlflag"] = canonical::number(message.fields.open_close_settl_flag.get().value());
-        values[entry + ".payload.closingprice17message.mdcorporateprice"] = canonical::scaled(message.fields.md_corporate_price.get().value(), -8);
-        values[entry + ".payload.closingprice17message.lasttradedate"] = (message.fields.last_trade_date.get().has_value() ? canonical::number(message.fields.last_trade_date.get().value()) : canonical::absent());
-        values[entry + ".payload.closingprice17message.tradedate"] = canonical::number(message.fields.trade_date.get().value());
-        values[entry + ".payload.closingprice17message.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
-        values[entry + ".payload.closingprice17message.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
+        values[entry + ".payload"] = "packet.message.payload.closingpricemessage";
+        values[entry + ".payload.closingpricemessage.securityid"] = canonical::number(message.fields.security_id.get().value());
+        values[entry + ".payload.closingpricemessage.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
+        values[entry + ".payload.closingpricemessage.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
+        values[entry + ".payload.closingpricemessage.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
+        values[entry + ".payload.closingpricemessage.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
+        values[entry + ".payload.closingpricemessage.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
+        values[entry + ".payload.closingpricemessage.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
+        values[entry + ".payload.closingpricemessage.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
+        values[entry + ".payload.closingpricemessage.openclosesettlflag"] = canonical::number(message.fields.open_close_settl_flag.get().value());
+        values[entry + ".payload.closingpricemessage.mdcorporateprice"] = canonical::scaled(message.fields.md_corporate_price.get().value(), -8);
+        values[entry + ".payload.closingpricemessage.lasttradedate"] = (message.fields.last_trade_date.get().has_value() ? canonical::number(message.fields.last_trade_date.get().value()) : canonical::absent());
+        values[entry + ".payload.closingpricemessage.tradedate"] = canonical::number(message.fields.trade_date.get().value());
+        values[entry + ".payload.closingpricemessage.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
+        values[entry + ".payload.closingpricemessage.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
     }
 
-    void on_message(const protocol::auction_imbalance_19_message& message, std::uint64_t, const protocol::packet_header&) {
+    void on_message(const protocol::auction_imbalance_message& message, std::uint64_t, const protocol::packet_header&) {
         const std::string entry = "packet.message[" + std::to_string(index++) + "]";
         values[entry + ".framingheader.messagelength"] = canonical::number(message.header.message_length.get().value());
         values[entry + ".framingheader.encodingtype"] = canonical::number(message.header.encoding_type.get().value());
-        values[entry + ".payload"] = "packet.message.payload.auctionimbalance19message";
-        values[entry + ".payload.auctionimbalance19message.securityid"] = canonical::number(message.fields.security_id.get().value());
-        values[entry + ".payload.auctionimbalance19message.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
-        values[entry + ".payload.auctionimbalance19message.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
-        values[entry + ".payload.auctionimbalance19message.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
-        values[entry + ".payload.auctionimbalance19message.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
-        values[entry + ".payload.auctionimbalance19message.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
-        values[entry + ".payload.auctionimbalance19message.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
-        values[entry + ".payload.auctionimbalance19message.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
-        values[entry + ".payload.auctionimbalance19message.mdupdateaction"] = canonical::number(message.fields.md_update_action.get().value());
-        values[entry + ".payload.auctionimbalance19message.imbalancecondition.imbalancemorebuyers"] = canonical::number(static_cast<std::uint64_t>(message.fields.imbalance_condition.has_imbalance_more_buyers()));
-        values[entry + ".payload.auctionimbalance19message.imbalancecondition.imbalancemoresellers"] = canonical::number(static_cast<std::uint64_t>(message.fields.imbalance_condition.has_imbalance_more_sellers()));
-        values[entry + ".payload.auctionimbalance19message.mdentrysizeoptional"] = (message.fields.md_entry_size_optional.get().has_value() ? canonical::number(message.fields.md_entry_size_optional.get().value()) : canonical::absent());
-        values[entry + ".payload.auctionimbalance19message.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
-        values[entry + ".payload.auctionimbalance19message.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
+        values[entry + ".payload"] = "packet.message.payload.auctionimbalancemessage";
+        values[entry + ".payload.auctionimbalancemessage.securityid"] = canonical::number(message.fields.security_id.get().value());
+        values[entry + ".payload.auctionimbalancemessage.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
+        values[entry + ".payload.auctionimbalancemessage.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
+        values[entry + ".payload.auctionimbalancemessage.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
+        values[entry + ".payload.auctionimbalancemessage.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
+        values[entry + ".payload.auctionimbalancemessage.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
+        values[entry + ".payload.auctionimbalancemessage.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
+        values[entry + ".payload.auctionimbalancemessage.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
+        values[entry + ".payload.auctionimbalancemessage.mdupdateaction"] = canonical::number(message.fields.md_update_action.get().value());
+        values[entry + ".payload.auctionimbalancemessage.imbalancecondition.imbalancemorebuyers"] = canonical::number(static_cast<std::uint64_t>(message.fields.imbalance_condition.has_imbalance_more_buyers()));
+        values[entry + ".payload.auctionimbalancemessage.imbalancecondition.imbalancemoresellers"] = canonical::number(static_cast<std::uint64_t>(message.fields.imbalance_condition.has_imbalance_more_sellers()));
+        values[entry + ".payload.auctionimbalancemessage.mdentrysizeoptional"] = (message.fields.md_entry_size_optional.get().has_value() ? canonical::number(message.fields.md_entry_size_optional.get().value()) : canonical::absent());
+        values[entry + ".payload.auctionimbalancemessage.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
+        values[entry + ".payload.auctionimbalancemessage.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
     }
 
-    void on_message(const protocol::price_band_20_message& message, std::uint64_t, const protocol::packet_header&) {
+    void on_message(const protocol::deprecated_price_band_message& message, std::uint64_t, const protocol::packet_header&) {
         const std::string entry = "packet.message[" + std::to_string(index++) + "]";
         values[entry + ".framingheader.messagelength"] = canonical::number(message.header.message_length.get().value());
         values[entry + ".framingheader.encodingtype"] = canonical::number(message.header.encoding_type.get().value());
-        values[entry + ".payload"] = "packet.message.payload.priceband20message";
-        values[entry + ".payload.priceband20message.securityid"] = canonical::number(message.fields.security_id.get().value());
-        values[entry + ".payload.priceband20message.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
-        values[entry + ".payload.priceband20message.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
-        values[entry + ".payload.priceband20message.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
-        values[entry + ".payload.priceband20message.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
-        values[entry + ".payload.priceband20message.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
-        values[entry + ".payload.priceband20message.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
-        values[entry + ".payload.priceband20message.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
-        values[entry + ".payload.priceband20message.pricebandtype"] = (message.fields.price_band_type.get().has_value() ? canonical::number(message.fields.price_band_type.get().value()) : canonical::absent());
-        values[entry + ".payload.priceband20message.pricelimittype"] = (message.fields.price_limit_type.get().has_value() ? canonical::number(message.fields.price_limit_type.get().value()) : canonical::absent());
-        values[entry + ".payload.priceband20message.pricebandmidpointpricetype"] = (message.fields.price_band_midpoint_price_type.get().has_value() ? canonical::number(message.fields.price_band_midpoint_price_type.get().value()) : canonical::absent());
-        values[entry + ".payload.priceband20message.lowlimitprice"] = (message.fields.low_limit_price.get().has_value() ? canonical::scaled(message.fields.low_limit_price.get().value(), -4) : canonical::absent());
-        values[entry + ".payload.priceband20message.highlimitprice"] = (message.fields.high_limit_price.get().has_value() ? canonical::scaled(message.fields.high_limit_price.get().value(), -4) : canonical::absent());
-        values[entry + ".payload.priceband20message.tradingreferencepricelegacy"] = (message.fields.trading_reference_price_legacy.get().has_value() ? canonical::scaled(message.fields.trading_reference_price_legacy.get().value(), -4) : canonical::absent());
-        values[entry + ".payload.priceband20message.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
-        values[entry + ".payload.priceband20message.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
+        values[entry + ".payload"] = "packet.message.payload.deprecatedpricebandmessage";
+        values[entry + ".payload.deprecatedpricebandmessage.securityid"] = canonical::number(message.fields.security_id.get().value());
+        values[entry + ".payload.deprecatedpricebandmessage.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
+        values[entry + ".payload.deprecatedpricebandmessage.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
+        values[entry + ".payload.deprecatedpricebandmessage.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
+        values[entry + ".payload.deprecatedpricebandmessage.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
+        values[entry + ".payload.deprecatedpricebandmessage.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
+        values[entry + ".payload.deprecatedpricebandmessage.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
+        values[entry + ".payload.deprecatedpricebandmessage.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
+        values[entry + ".payload.deprecatedpricebandmessage.pricebandtype"] = (message.fields.price_band_type.get().has_value() ? canonical::number(message.fields.price_band_type.get().value()) : canonical::absent());
+        values[entry + ".payload.deprecatedpricebandmessage.pricelimittype"] = (message.fields.price_limit_type.get().has_value() ? canonical::number(message.fields.price_limit_type.get().value()) : canonical::absent());
+        values[entry + ".payload.deprecatedpricebandmessage.pricebandmidpointpricetype"] = (message.fields.price_band_midpoint_price_type.get().has_value() ? canonical::number(message.fields.price_band_midpoint_price_type.get().value()) : canonical::absent());
+        values[entry + ".payload.deprecatedpricebandmessage.lowlimitprice"] = (message.fields.low_limit_price.get().has_value() ? canonical::scaled(message.fields.low_limit_price.get().value(), -4) : canonical::absent());
+        values[entry + ".payload.deprecatedpricebandmessage.highlimitprice"] = (message.fields.high_limit_price.get().has_value() ? canonical::scaled(message.fields.high_limit_price.get().value(), -4) : canonical::absent());
+        values[entry + ".payload.deprecatedpricebandmessage.tradingreferencepricelegacy"] = (message.fields.trading_reference_price_legacy.get().has_value() ? canonical::scaled(message.fields.trading_reference_price_legacy.get().value(), -4) : canonical::absent());
+        values[entry + ".payload.deprecatedpricebandmessage.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
+        values[entry + ".payload.deprecatedpricebandmessage.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
     }
 
-    void on_message(const protocol::quantity_band_21_message& message, std::uint64_t, const protocol::packet_header&) {
+    void on_message(const protocol::quantity_band_message& message, std::uint64_t, const protocol::packet_header&) {
         const std::string entry = "packet.message[" + std::to_string(index++) + "]";
         values[entry + ".framingheader.messagelength"] = canonical::number(message.header.message_length.get().value());
         values[entry + ".framingheader.encodingtype"] = canonical::number(message.header.encoding_type.get().value());
-        values[entry + ".payload"] = "packet.message.payload.quantityband21message";
-        values[entry + ".payload.quantityband21message.securityid"] = canonical::number(message.fields.security_id.get().value());
-        values[entry + ".payload.quantityband21message.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
-        values[entry + ".payload.quantityband21message.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
-        values[entry + ".payload.quantityband21message.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
-        values[entry + ".payload.quantityband21message.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
-        values[entry + ".payload.quantityband21message.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
-        values[entry + ".payload.quantityband21message.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
-        values[entry + ".payload.quantityband21message.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
-        values[entry + ".payload.quantityband21message.avgdailytradedqty"] = (message.fields.avg_daily_traded_qty.get().has_value() ? canonical::number(message.fields.avg_daily_traded_qty.get().value()) : canonical::absent());
-        values[entry + ".payload.quantityband21message.maxtradevol"] = (message.fields.max_trade_vol.get().has_value() ? canonical::number(message.fields.max_trade_vol.get().value()) : canonical::absent());
-        values[entry + ".payload.quantityband21message.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
-        values[entry + ".payload.quantityband21message.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
+        values[entry + ".payload"] = "packet.message.payload.quantitybandmessage";
+        values[entry + ".payload.quantitybandmessage.securityid"] = canonical::number(message.fields.security_id.get().value());
+        values[entry + ".payload.quantitybandmessage.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
+        values[entry + ".payload.quantitybandmessage.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
+        values[entry + ".payload.quantitybandmessage.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
+        values[entry + ".payload.quantitybandmessage.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
+        values[entry + ".payload.quantitybandmessage.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
+        values[entry + ".payload.quantitybandmessage.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
+        values[entry + ".payload.quantitybandmessage.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
+        values[entry + ".payload.quantitybandmessage.avgdailytradedqty"] = (message.fields.avg_daily_traded_qty.get().has_value() ? canonical::number(message.fields.avg_daily_traded_qty.get().value()) : canonical::absent());
+        values[entry + ".payload.quantitybandmessage.maxtradevol"] = (message.fields.max_trade_vol.get().has_value() ? canonical::number(message.fields.max_trade_vol.get().value()) : canonical::absent());
+        values[entry + ".payload.quantitybandmessage.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
+        values[entry + ".payload.quantitybandmessage.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
     }
 
-    void on_message(const protocol::price_band_22_message& message, std::uint64_t, const protocol::packet_header&) {
+    void on_message(const protocol::price_band_message& message, std::uint64_t, const protocol::packet_header&) {
         const std::string entry = "packet.message[" + std::to_string(index++) + "]";
         values[entry + ".framingheader.messagelength"] = canonical::number(message.header.message_length.get().value());
         values[entry + ".framingheader.encodingtype"] = canonical::number(message.header.encoding_type.get().value());
-        values[entry + ".payload"] = "packet.message.payload.priceband22message";
-        values[entry + ".payload.priceband22message.securityid"] = canonical::number(message.fields.security_id.get().value());
-        values[entry + ".payload.priceband22message.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
-        values[entry + ".payload.priceband22message.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
-        values[entry + ".payload.priceband22message.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
-        values[entry + ".payload.priceband22message.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
-        values[entry + ".payload.priceband22message.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
-        values[entry + ".payload.priceband22message.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
-        values[entry + ".payload.priceband22message.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
-        values[entry + ".payload.priceband22message.pricebandtype"] = (message.fields.price_band_type.get().has_value() ? canonical::number(message.fields.price_band_type.get().value()) : canonical::absent());
-        values[entry + ".payload.priceband22message.pricelimittype"] = (message.fields.price_limit_type.get().has_value() ? canonical::number(message.fields.price_limit_type.get().value()) : canonical::absent());
-        values[entry + ".payload.priceband22message.pricebandmidpointpricetype"] = (message.fields.price_band_midpoint_price_type.get().has_value() ? canonical::number(message.fields.price_band_midpoint_price_type.get().value()) : canonical::absent());
-        values[entry + ".payload.priceband22message.lowlimitprice"] = (message.fields.low_limit_price.get().has_value() ? canonical::scaled(message.fields.low_limit_price.get().value(), -4) : canonical::absent());
-        values[entry + ".payload.priceband22message.highlimitprice"] = (message.fields.high_limit_price.get().has_value() ? canonical::scaled(message.fields.high_limit_price.get().value(), -4) : canonical::absent());
-        values[entry + ".payload.priceband22message.tradingreferencepriceoptional"] = (message.fields.trading_reference_price_optional.get().has_value() ? canonical::scaled(message.fields.trading_reference_price_optional.get().value(), -8) : canonical::absent());
-        values[entry + ".payload.priceband22message.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
-        values[entry + ".payload.priceband22message.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
+        values[entry + ".payload"] = "packet.message.payload.pricebandmessage";
+        values[entry + ".payload.pricebandmessage.securityid"] = canonical::number(message.fields.security_id.get().value());
+        values[entry + ".payload.pricebandmessage.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
+        values[entry + ".payload.pricebandmessage.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
+        values[entry + ".payload.pricebandmessage.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
+        values[entry + ".payload.pricebandmessage.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
+        values[entry + ".payload.pricebandmessage.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
+        values[entry + ".payload.pricebandmessage.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
+        values[entry + ".payload.pricebandmessage.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
+        values[entry + ".payload.pricebandmessage.pricebandtype"] = (message.fields.price_band_type.get().has_value() ? canonical::number(message.fields.price_band_type.get().value()) : canonical::absent());
+        values[entry + ".payload.pricebandmessage.pricelimittype"] = (message.fields.price_limit_type.get().has_value() ? canonical::number(message.fields.price_limit_type.get().value()) : canonical::absent());
+        values[entry + ".payload.pricebandmessage.pricebandmidpointpricetype"] = (message.fields.price_band_midpoint_price_type.get().has_value() ? canonical::number(message.fields.price_band_midpoint_price_type.get().value()) : canonical::absent());
+        values[entry + ".payload.pricebandmessage.lowlimitprice"] = (message.fields.low_limit_price.get().has_value() ? canonical::scaled(message.fields.low_limit_price.get().value(), -4) : canonical::absent());
+        values[entry + ".payload.pricebandmessage.highlimitprice"] = (message.fields.high_limit_price.get().has_value() ? canonical::scaled(message.fields.high_limit_price.get().value(), -4) : canonical::absent());
+        values[entry + ".payload.pricebandmessage.tradingreferencepriceoptional"] = (message.fields.trading_reference_price_optional.get().has_value() ? canonical::scaled(message.fields.trading_reference_price_optional.get().value(), -8) : canonical::absent());
+        values[entry + ".payload.pricebandmessage.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
+        values[entry + ".payload.pricebandmessage.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
     }
 
-    void on_message(const protocol::high_price_24_message& message, std::uint64_t, const protocol::packet_header&) {
+    void on_message(const protocol::high_price_message& message, std::uint64_t, const protocol::packet_header&) {
         const std::string entry = "packet.message[" + std::to_string(index++) + "]";
         values[entry + ".framingheader.messagelength"] = canonical::number(message.header.message_length.get().value());
         values[entry + ".framingheader.encodingtype"] = canonical::number(message.header.encoding_type.get().value());
-        values[entry + ".payload"] = "packet.message.payload.highprice24message";
-        values[entry + ".payload.highprice24message.securityid"] = canonical::number(message.fields.security_id.get().value());
-        values[entry + ".payload.highprice24message.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
-        values[entry + ".payload.highprice24message.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
-        values[entry + ".payload.highprice24message.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
-        values[entry + ".payload.highprice24message.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
-        values[entry + ".payload.highprice24message.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
-        values[entry + ".payload.highprice24message.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
-        values[entry + ".payload.highprice24message.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
-        values[entry + ".payload.highprice24message.mdupdateaction"] = canonical::number(message.fields.md_update_action.get().value());
-        values[entry + ".payload.highprice24message.tradedate"] = canonical::number(message.fields.trade_date.get().value());
-        values[entry + ".payload.highprice24message.mdfutureprice"] = canonical::scaled(message.fields.md_future_price.get().value(), -4);
-        values[entry + ".payload.highprice24message.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
-        values[entry + ".payload.highprice24message.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
+        values[entry + ".payload"] = "packet.message.payload.highpricemessage";
+        values[entry + ".payload.highpricemessage.securityid"] = canonical::number(message.fields.security_id.get().value());
+        values[entry + ".payload.highpricemessage.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
+        values[entry + ".payload.highpricemessage.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
+        values[entry + ".payload.highpricemessage.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
+        values[entry + ".payload.highpricemessage.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
+        values[entry + ".payload.highpricemessage.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
+        values[entry + ".payload.highpricemessage.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
+        values[entry + ".payload.highpricemessage.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
+        values[entry + ".payload.highpricemessage.mdupdateaction"] = canonical::number(message.fields.md_update_action.get().value());
+        values[entry + ".payload.highpricemessage.tradedate"] = canonical::number(message.fields.trade_date.get().value());
+        values[entry + ".payload.highpricemessage.mdfutureprice"] = canonical::scaled(message.fields.md_future_price.get().value(), -4);
+        values[entry + ".payload.highpricemessage.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
+        values[entry + ".payload.highpricemessage.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
     }
 
-    void on_message(const protocol::low_price_25_message& message, std::uint64_t, const protocol::packet_header&) {
+    void on_message(const protocol::low_price_message& message, std::uint64_t, const protocol::packet_header&) {
         const std::string entry = "packet.message[" + std::to_string(index++) + "]";
         values[entry + ".framingheader.messagelength"] = canonical::number(message.header.message_length.get().value());
         values[entry + ".framingheader.encodingtype"] = canonical::number(message.header.encoding_type.get().value());
-        values[entry + ".payload"] = "packet.message.payload.lowprice25message";
-        values[entry + ".payload.lowprice25message.securityid"] = canonical::number(message.fields.security_id.get().value());
-        values[entry + ".payload.lowprice25message.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
-        values[entry + ".payload.lowprice25message.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
-        values[entry + ".payload.lowprice25message.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
-        values[entry + ".payload.lowprice25message.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
-        values[entry + ".payload.lowprice25message.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
-        values[entry + ".payload.lowprice25message.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
-        values[entry + ".payload.lowprice25message.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
-        values[entry + ".payload.lowprice25message.mdupdateaction"] = canonical::number(message.fields.md_update_action.get().value());
-        values[entry + ".payload.lowprice25message.tradedate"] = canonical::number(message.fields.trade_date.get().value());
-        values[entry + ".payload.lowprice25message.mdfutureprice"] = canonical::scaled(message.fields.md_future_price.get().value(), -4);
-        values[entry + ".payload.lowprice25message.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
-        values[entry + ".payload.lowprice25message.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
+        values[entry + ".payload"] = "packet.message.payload.lowpricemessage";
+        values[entry + ".payload.lowpricemessage.securityid"] = canonical::number(message.fields.security_id.get().value());
+        values[entry + ".payload.lowpricemessage.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
+        values[entry + ".payload.lowpricemessage.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
+        values[entry + ".payload.lowpricemessage.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
+        values[entry + ".payload.lowpricemessage.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
+        values[entry + ".payload.lowpricemessage.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
+        values[entry + ".payload.lowpricemessage.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
+        values[entry + ".payload.lowpricemessage.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
+        values[entry + ".payload.lowpricemessage.mdupdateaction"] = canonical::number(message.fields.md_update_action.get().value());
+        values[entry + ".payload.lowpricemessage.tradedate"] = canonical::number(message.fields.trade_date.get().value());
+        values[entry + ".payload.lowpricemessage.mdfutureprice"] = canonical::scaled(message.fields.md_future_price.get().value(), -4);
+        values[entry + ".payload.lowpricemessage.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
+        values[entry + ".payload.lowpricemessage.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
     }
 
-    void on_message(const protocol::last_trade_price_27_message& message, std::uint64_t, const protocol::packet_header&) {
+    void on_message(const protocol::last_trade_price_message& message, std::uint64_t, const protocol::packet_header&) {
         const std::string entry = "packet.message[" + std::to_string(index++) + "]";
         values[entry + ".framingheader.messagelength"] = canonical::number(message.header.message_length.get().value());
         values[entry + ".framingheader.encodingtype"] = canonical::number(message.header.encoding_type.get().value());
-        values[entry + ".payload"] = "packet.message.payload.lasttradeprice27message";
-        values[entry + ".payload.lasttradeprice27message.securityid"] = canonical::number(message.fields.security_id.get().value());
-        values[entry + ".payload.lasttradeprice27message.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
-        values[entry + ".payload.lasttradeprice27message.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
-        values[entry + ".payload.lasttradeprice27message.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
-        values[entry + ".payload.lasttradeprice27message.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
-        values[entry + ".payload.lasttradeprice27message.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
-        values[entry + ".payload.lasttradeprice27message.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
-        values[entry + ".payload.lasttradeprice27message.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
-        values[entry + ".payload.lasttradeprice27message.tradingsessionid"] = canonical::number(message.fields.trading_session_id.get().value());
-        values[entry + ".payload.lasttradeprice27message.tradecondition.openingprice"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_opening_price()));
-        values[entry + ".payload.lasttradeprice27message.tradecondition.crossed"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_crossed()));
-        values[entry + ".payload.lasttradeprice27message.tradecondition.lasttradeatthesameprice"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_last_trade_at_the_same_price()));
-        values[entry + ".payload.lasttradeprice27message.tradecondition.outofsequence"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_out_of_sequence()));
-        values[entry + ".payload.lasttradeprice27message.tradecondition.tradeonbehalf"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_trade_on_behalf()));
-        values[entry + ".payload.lasttradeprice27message.tradecondition.regulartrade"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_regular_trade()));
-        values[entry + ".payload.lasttradeprice27message.tradecondition.blocktrade"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_block_trade()));
-        values[entry + ".payload.lasttradeprice27message.mdfutureprice"] = canonical::scaled(message.fields.md_future_price.get().value(), -4);
-        values[entry + ".payload.lasttradeprice27message.mdentrysize"] = canonical::number(message.fields.md_entry_size.get().value());
-        values[entry + ".payload.lasttradeprice27message.tradeid"] = canonical::number(message.fields.trade_id.get().value());
-        values[entry + ".payload.lasttradeprice27message.mdentrybuyer"] = (message.fields.md_entry_buyer.get().has_value() ? canonical::number(message.fields.md_entry_buyer.get().value()) : canonical::absent());
-        values[entry + ".payload.lasttradeprice27message.mdentryseller"] = (message.fields.md_entry_seller.get().has_value() ? canonical::number(message.fields.md_entry_seller.get().value()) : canonical::absent());
-        values[entry + ".payload.lasttradeprice27message.tradedate"] = canonical::number(message.fields.trade_date.get().value());
-        values[entry + ".payload.lasttradeprice27message.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
-        values[entry + ".payload.lasttradeprice27message.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
-        values[entry + ".payload.lasttradeprice27message.sellerdays"] = (message.fields.seller_days.get().has_value() ? canonical::number(message.fields.seller_days.get().value()) : canonical::absent());
-        values[entry + ".payload.lasttradeprice27message.mdentryinterestrate"] = (message.fields.md_entry_interest_rate.get().has_value() ? canonical::scaled(message.fields.md_entry_interest_rate.get().value(), -4) : canonical::absent());
-        values[entry + ".payload.lasttradeprice27message.trdsubtype"] = (message.fields.trd_sub_type.get().has_value() ? canonical::number(message.fields.trd_sub_type.get().value()) : canonical::absent());
+        values[entry + ".payload"] = "packet.message.payload.lasttradepricemessage";
+        values[entry + ".payload.lasttradepricemessage.securityid"] = canonical::number(message.fields.security_id.get().value());
+        values[entry + ".payload.lasttradepricemessage.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
+        values[entry + ".payload.lasttradepricemessage.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
+        values[entry + ".payload.lasttradepricemessage.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
+        values[entry + ".payload.lasttradepricemessage.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
+        values[entry + ".payload.lasttradepricemessage.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
+        values[entry + ".payload.lasttradepricemessage.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
+        values[entry + ".payload.lasttradepricemessage.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
+        values[entry + ".payload.lasttradepricemessage.tradingsessionid"] = canonical::number(message.fields.trading_session_id.get().value());
+        values[entry + ".payload.lasttradepricemessage.tradecondition.openingprice"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_opening_price()));
+        values[entry + ".payload.lasttradepricemessage.tradecondition.crossed"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_crossed()));
+        values[entry + ".payload.lasttradepricemessage.tradecondition.lasttradeatthesameprice"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_last_trade_at_the_same_price()));
+        values[entry + ".payload.lasttradepricemessage.tradecondition.outofsequence"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_out_of_sequence()));
+        values[entry + ".payload.lasttradepricemessage.tradecondition.tradeonbehalf"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_trade_on_behalf()));
+        values[entry + ".payload.lasttradepricemessage.tradecondition.regulartrade"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_regular_trade()));
+        values[entry + ".payload.lasttradepricemessage.tradecondition.blocktrade"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_block_trade()));
+        values[entry + ".payload.lasttradepricemessage.mdfutureprice"] = canonical::scaled(message.fields.md_future_price.get().value(), -4);
+        values[entry + ".payload.lasttradepricemessage.mdentrysize"] = canonical::number(message.fields.md_entry_size.get().value());
+        values[entry + ".payload.lasttradepricemessage.tradeid"] = canonical::number(message.fields.trade_id.get().value());
+        values[entry + ".payload.lasttradepricemessage.mdentrybuyer"] = (message.fields.md_entry_buyer.get().has_value() ? canonical::number(message.fields.md_entry_buyer.get().value()) : canonical::absent());
+        values[entry + ".payload.lasttradepricemessage.mdentryseller"] = (message.fields.md_entry_seller.get().has_value() ? canonical::number(message.fields.md_entry_seller.get().value()) : canonical::absent());
+        values[entry + ".payload.lasttradepricemessage.tradedate"] = canonical::number(message.fields.trade_date.get().value());
+        values[entry + ".payload.lasttradepricemessage.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
+        values[entry + ".payload.lasttradepricemessage.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
+        values[entry + ".payload.lasttradepricemessage.sellerdays"] = (message.fields.seller_days.get().has_value() ? canonical::number(message.fields.seller_days.get().value()) : canonical::absent());
+        values[entry + ".payload.lasttradepricemessage.mdentryinterestrate"] = (message.fields.md_entry_interest_rate.get().has_value() ? canonical::scaled(message.fields.md_entry_interest_rate.get().value(), -4) : canonical::absent());
+        values[entry + ".payload.lasttradepricemessage.trdsubtype"] = (message.fields.trd_sub_type.get().has_value() ? canonical::number(message.fields.trd_sub_type.get().value()) : canonical::absent());
     }
 
-    void on_message(const protocol::settlement_price_28_message& message, std::uint64_t, const protocol::packet_header&) {
+    void on_message(const protocol::settlement_price_message& message, std::uint64_t, const protocol::packet_header&) {
         const std::string entry = "packet.message[" + std::to_string(index++) + "]";
         values[entry + ".framingheader.messagelength"] = canonical::number(message.header.message_length.get().value());
         values[entry + ".framingheader.encodingtype"] = canonical::number(message.header.encoding_type.get().value());
-        values[entry + ".payload"] = "packet.message.payload.settlementprice28message";
-        values[entry + ".payload.settlementprice28message.securityid"] = canonical::number(message.fields.security_id.get().value());
-        values[entry + ".payload.settlementprice28message.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
-        values[entry + ".payload.settlementprice28message.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
-        values[entry + ".payload.settlementprice28message.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
-        values[entry + ".payload.settlementprice28message.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
-        values[entry + ".payload.settlementprice28message.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
-        values[entry + ".payload.settlementprice28message.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
-        values[entry + ".payload.settlementprice28message.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
-        values[entry + ".payload.settlementprice28message.tradedate"] = canonical::number(message.fields.trade_date.get().value());
-        values[entry + ".payload.settlementprice28message.mdfutureprice"] = canonical::scaled(message.fields.md_future_price.get().value(), -4);
-        values[entry + ".payload.settlementprice28message.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
-        values[entry + ".payload.settlementprice28message.openclosesettlflag"] = canonical::number(message.fields.open_close_settl_flag.get().value());
-        values[entry + ".payload.settlementprice28message.pricetype"] = canonical::number(message.fields.price_type.get().value());
-        values[entry + ".payload.settlementprice28message.settlpricetype"] = canonical::number(message.fields.settl_price_type.get().value());
-        values[entry + ".payload.settlementprice28message.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
+        values[entry + ".payload"] = "packet.message.payload.settlementpricemessage";
+        values[entry + ".payload.settlementpricemessage.securityid"] = canonical::number(message.fields.security_id.get().value());
+        values[entry + ".payload.settlementpricemessage.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
+        values[entry + ".payload.settlementpricemessage.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
+        values[entry + ".payload.settlementpricemessage.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
+        values[entry + ".payload.settlementpricemessage.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
+        values[entry + ".payload.settlementpricemessage.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
+        values[entry + ".payload.settlementpricemessage.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
+        values[entry + ".payload.settlementpricemessage.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
+        values[entry + ".payload.settlementpricemessage.tradedate"] = canonical::number(message.fields.trade_date.get().value());
+        values[entry + ".payload.settlementpricemessage.mdfutureprice"] = canonical::scaled(message.fields.md_future_price.get().value(), -4);
+        values[entry + ".payload.settlementpricemessage.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
+        values[entry + ".payload.settlementpricemessage.openclosesettlflag"] = canonical::number(message.fields.open_close_settl_flag.get().value());
+        values[entry + ".payload.settlementpricemessage.pricetype"] = canonical::number(message.fields.price_type.get().value());
+        values[entry + ".payload.settlementpricemessage.settlpricetype"] = canonical::number(message.fields.settl_price_type.get().value());
+        values[entry + ".payload.settlementpricemessage.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
     }
 
-    void on_message(const protocol::open_interest_29_message& message, std::uint64_t, const protocol::packet_header&) {
+    void on_message(const protocol::open_interest_message& message, std::uint64_t, const protocol::packet_header&) {
         const std::string entry = "packet.message[" + std::to_string(index++) + "]";
         values[entry + ".framingheader.messagelength"] = canonical::number(message.header.message_length.get().value());
         values[entry + ".framingheader.encodingtype"] = canonical::number(message.header.encoding_type.get().value());
-        values[entry + ".payload"] = "packet.message.payload.openinterest29message";
-        values[entry + ".payload.openinterest29message.securityid"] = canonical::number(message.fields.security_id.get().value());
-        values[entry + ".payload.openinterest29message.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
-        values[entry + ".payload.openinterest29message.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
-        values[entry + ".payload.openinterest29message.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
-        values[entry + ".payload.openinterest29message.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
-        values[entry + ".payload.openinterest29message.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
-        values[entry + ".payload.openinterest29message.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
-        values[entry + ".payload.openinterest29message.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
-        values[entry + ".payload.openinterest29message.tradedate"] = canonical::number(message.fields.trade_date.get().value());
-        values[entry + ".payload.openinterest29message.mdentrysize"] = canonical::number(message.fields.md_entry_size.get().value());
-        values[entry + ".payload.openinterest29message.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
-        values[entry + ".payload.openinterest29message.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
+        values[entry + ".payload"] = "packet.message.payload.openinterestmessage";
+        values[entry + ".payload.openinterestmessage.securityid"] = canonical::number(message.fields.security_id.get().value());
+        values[entry + ".payload.openinterestmessage.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
+        values[entry + ".payload.openinterestmessage.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
+        values[entry + ".payload.openinterestmessage.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
+        values[entry + ".payload.openinterestmessage.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
+        values[entry + ".payload.openinterestmessage.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
+        values[entry + ".payload.openinterestmessage.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
+        values[entry + ".payload.openinterestmessage.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
+        values[entry + ".payload.openinterestmessage.tradedate"] = canonical::number(message.fields.trade_date.get().value());
+        values[entry + ".payload.openinterestmessage.mdentrysize"] = canonical::number(message.fields.md_entry_size.get().value());
+        values[entry + ".payload.openinterestmessage.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
+        values[entry + ".payload.openinterestmessage.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
     }
 
-    void on_message(const protocol::snapshot_full_refresh_header_30_message& message, std::uint64_t, const protocol::packet_header&) {
+    void on_message(const protocol::snapshot_full_refresh_header_message& message, std::uint64_t, const protocol::packet_header&) {
         const std::string entry = "packet.message[" + std::to_string(index++) + "]";
         values[entry + ".framingheader.messagelength"] = canonical::number(message.header.message_length.get().value());
         values[entry + ".framingheader.encodingtype"] = canonical::number(message.header.encoding_type.get().value());
-        values[entry + ".payload"] = "packet.message.payload.snapshotfullrefreshheader30message";
-        values[entry + ".payload.snapshotfullrefreshheader30message.securityid"] = canonical::number(message.fields.security_id.get().value());
-        values[entry + ".payload.snapshotfullrefreshheader30message.lastmsgseqnumprocessed"] = canonical::number(message.fields.last_msg_seq_num_processed.get().value());
-        values[entry + ".payload.snapshotfullrefreshheader30message.totnumreports"] = canonical::number(message.fields.tot_num_reports.get().value());
-        values[entry + ".payload.snapshotfullrefreshheader30message.totnumbids"] = canonical::number(message.fields.tot_num_bids.get().value());
-        values[entry + ".payload.snapshotfullrefreshheader30message.totnumoffers"] = canonical::number(message.fields.tot_num_offers.get().value());
-        values[entry + ".payload.snapshotfullrefreshheader30message.totnumstats"] = canonical::number(message.fields.tot_num_stats.get().value());
-        values[entry + ".payload.snapshotfullrefreshheader30message.lastrptseq"] = (message.fields.last_rpt_seq.get().has_value() ? canonical::number(message.fields.last_rpt_seq.get().value()) : canonical::absent());
+        values[entry + ".payload"] = "packet.message.payload.snapshotfullrefreshheadermessage";
+        values[entry + ".payload.snapshotfullrefreshheadermessage.securityid"] = canonical::number(message.fields.security_id.get().value());
+        values[entry + ".payload.snapshotfullrefreshheadermessage.lastmsgseqnumprocessed"] = canonical::number(message.fields.last_msg_seq_num_processed.get().value());
+        values[entry + ".payload.snapshotfullrefreshheadermessage.totnumreports"] = canonical::number(message.fields.tot_num_reports.get().value());
+        values[entry + ".payload.snapshotfullrefreshheadermessage.totnumbids"] = canonical::number(message.fields.tot_num_bids.get().value());
+        values[entry + ".payload.snapshotfullrefreshheadermessage.totnumoffers"] = canonical::number(message.fields.tot_num_offers.get().value());
+        values[entry + ".payload.snapshotfullrefreshheadermessage.totnumstats"] = canonical::number(message.fields.tot_num_stats.get().value());
+        values[entry + ".payload.snapshotfullrefreshheadermessage.lastrptseq"] = (message.fields.last_rpt_seq.get().has_value() ? canonical::number(message.fields.last_rpt_seq.get().value()) : canonical::absent());
     }
 
-    void on_message(const protocol::order_mb_o_50_message& message, std::uint64_t, const protocol::packet_header&) {
+    void on_message(const protocol::order_mbo_message& message, std::uint64_t, const protocol::packet_header&) {
         const std::string entry = "packet.message[" + std::to_string(index++) + "]";
         values[entry + ".framingheader.messagelength"] = canonical::number(message.header.message_length.get().value());
         values[entry + ".framingheader.encodingtype"] = canonical::number(message.header.encoding_type.get().value());
-        values[entry + ".payload"] = "packet.message.payload.ordermbo50message";
-        values[entry + ".payload.ordermbo50message.securityid"] = canonical::number(message.fields.security_id.get().value());
-        values[entry + ".payload.ordermbo50message.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
-        values[entry + ".payload.ordermbo50message.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
-        values[entry + ".payload.ordermbo50message.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
-        values[entry + ".payload.ordermbo50message.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
-        values[entry + ".payload.ordermbo50message.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
-        values[entry + ".payload.ordermbo50message.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
-        values[entry + ".payload.ordermbo50message.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
-        values[entry + ".payload.ordermbo50message.mdupdateaction"] = canonical::number(message.fields.md_update_action.get().value());
-        values[entry + ".payload.ordermbo50message.mdentrytype"] = canonical::text(canonical::character(message.fields.md_entry_type.get().value()));
-        values[entry + ".payload.ordermbo50message.mdcorporateoffsetpriceoptional"] = (message.fields.md_corporate_offset_price_optional.get().has_value() ? canonical::scaled(message.fields.md_corporate_offset_price_optional.get().value(), -4) : canonical::absent());
-        values[entry + ".payload.ordermbo50message.mdentrysize"] = canonical::number(message.fields.md_entry_size.get().value());
-        values[entry + ".payload.ordermbo50message.mdentrypositionno"] = canonical::number(message.fields.md_entry_position_no.get().value());
-        values[entry + ".payload.ordermbo50message.enteringfirm"] = (message.fields.entering_firm.get().has_value() ? canonical::number(message.fields.entering_firm.get().value()) : canonical::absent());
-        values[entry + ".payload.ordermbo50message.mdinserttimestamp"] = (message.fields.md_insert_timestamp.get().has_value() ? canonical::number(message.fields.md_insert_timestamp.get().value()) : canonical::absent());
-        values[entry + ".payload.ordermbo50message.secondaryorderid"] = canonical::number(message.fields.secondary_order_id.get().value());
-        values[entry + ".payload.ordermbo50message.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
-        values[entry + ".payload.ordermbo50message.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
+        values[entry + ".payload"] = "packet.message.payload.ordermbomessage";
+        values[entry + ".payload.ordermbomessage.securityid"] = canonical::number(message.fields.security_id.get().value());
+        values[entry + ".payload.ordermbomessage.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
+        values[entry + ".payload.ordermbomessage.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
+        values[entry + ".payload.ordermbomessage.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
+        values[entry + ".payload.ordermbomessage.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
+        values[entry + ".payload.ordermbomessage.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
+        values[entry + ".payload.ordermbomessage.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
+        values[entry + ".payload.ordermbomessage.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
+        values[entry + ".payload.ordermbomessage.mdupdateaction"] = canonical::number(message.fields.md_update_action.get().value());
+        values[entry + ".payload.ordermbomessage.mdentrytype"] = canonical::text(canonical::character(message.fields.md_entry_type.get().value()));
+        values[entry + ".payload.ordermbomessage.mdcorporateoffsetpriceoptional"] = (message.fields.md_corporate_offset_price_optional.get().has_value() ? canonical::scaled(message.fields.md_corporate_offset_price_optional.get().value(), -4) : canonical::absent());
+        values[entry + ".payload.ordermbomessage.mdentrysize"] = canonical::number(message.fields.md_entry_size.get().value());
+        values[entry + ".payload.ordermbomessage.mdentrypositionno"] = canonical::number(message.fields.md_entry_position_no.get().value());
+        values[entry + ".payload.ordermbomessage.enteringfirm"] = (message.fields.entering_firm.get().has_value() ? canonical::number(message.fields.entering_firm.get().value()) : canonical::absent());
+        values[entry + ".payload.ordermbomessage.mdinserttimestamp"] = (message.fields.md_insert_timestamp.get().has_value() ? canonical::number(message.fields.md_insert_timestamp.get().value()) : canonical::absent());
+        values[entry + ".payload.ordermbomessage.secondaryorderid"] = canonical::number(message.fields.secondary_order_id.get().value());
+        values[entry + ".payload.ordermbomessage.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
+        values[entry + ".payload.ordermbomessage.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
     }
 
-    void on_message(const protocol::delete_order_mb_o_51_message& message, std::uint64_t, const protocol::packet_header&) {
+    void on_message(const protocol::delete_order_mbo_message& message, std::uint64_t, const protocol::packet_header&) {
         const std::string entry = "packet.message[" + std::to_string(index++) + "]";
         values[entry + ".framingheader.messagelength"] = canonical::number(message.header.message_length.get().value());
         values[entry + ".framingheader.encodingtype"] = canonical::number(message.header.encoding_type.get().value());
-        values[entry + ".payload"] = "packet.message.payload.deleteordermbo51message";
-        values[entry + ".payload.deleteordermbo51message.securityid"] = canonical::number(message.fields.security_id.get().value());
-        values[entry + ".payload.deleteordermbo51message.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
-        values[entry + ".payload.deleteordermbo51message.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
-        values[entry + ".payload.deleteordermbo51message.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
-        values[entry + ".payload.deleteordermbo51message.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
-        values[entry + ".payload.deleteordermbo51message.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
-        values[entry + ".payload.deleteordermbo51message.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
-        values[entry + ".payload.deleteordermbo51message.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
-        values[entry + ".payload.deleteordermbo51message.mdentrytype"] = canonical::text(canonical::character(message.fields.md_entry_type.get().value()));
-        values[entry + ".payload.deleteordermbo51message.mdentrypositionno"] = canonical::number(message.fields.md_entry_position_no.get().value());
-        values[entry + ".payload.deleteordermbo51message.mdentrysizeoptional"] = (message.fields.md_entry_size_optional.get().has_value() ? canonical::number(message.fields.md_entry_size_optional.get().value()) : canonical::absent());
-        values[entry + ".payload.deleteordermbo51message.secondaryorderid"] = canonical::number(message.fields.secondary_order_id.get().value());
-        values[entry + ".payload.deleteordermbo51message.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
-        values[entry + ".payload.deleteordermbo51message.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
+        values[entry + ".payload"] = "packet.message.payload.deleteordermbomessage";
+        values[entry + ".payload.deleteordermbomessage.securityid"] = canonical::number(message.fields.security_id.get().value());
+        values[entry + ".payload.deleteordermbomessage.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
+        values[entry + ".payload.deleteordermbomessage.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
+        values[entry + ".payload.deleteordermbomessage.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
+        values[entry + ".payload.deleteordermbomessage.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
+        values[entry + ".payload.deleteordermbomessage.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
+        values[entry + ".payload.deleteordermbomessage.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
+        values[entry + ".payload.deleteordermbomessage.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
+        values[entry + ".payload.deleteordermbomessage.mdentrytype"] = canonical::text(canonical::character(message.fields.md_entry_type.get().value()));
+        values[entry + ".payload.deleteordermbomessage.mdentrypositionno"] = canonical::number(message.fields.md_entry_position_no.get().value());
+        values[entry + ".payload.deleteordermbomessage.mdentrysizeoptional"] = (message.fields.md_entry_size_optional.get().has_value() ? canonical::number(message.fields.md_entry_size_optional.get().value()) : canonical::absent());
+        values[entry + ".payload.deleteordermbomessage.secondaryorderid"] = canonical::number(message.fields.secondary_order_id.get().value());
+        values[entry + ".payload.deleteordermbomessage.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
+        values[entry + ".payload.deleteordermbomessage.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
     }
 
-    void on_message(const protocol::mass_delete_orders_mb_o_52_message& message, std::uint64_t, const protocol::packet_header&) {
+    void on_message(const protocol::mass_delete_orders_mbo_message& message, std::uint64_t, const protocol::packet_header&) {
         const std::string entry = "packet.message[" + std::to_string(index++) + "]";
         values[entry + ".framingheader.messagelength"] = canonical::number(message.header.message_length.get().value());
         values[entry + ".framingheader.encodingtype"] = canonical::number(message.header.encoding_type.get().value());
-        values[entry + ".payload"] = "packet.message.payload.massdeleteordersmbo52message";
-        values[entry + ".payload.massdeleteordersmbo52message.securityid"] = canonical::number(message.fields.security_id.get().value());
-        values[entry + ".payload.massdeleteordersmbo52message.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
-        values[entry + ".payload.massdeleteordersmbo52message.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
-        values[entry + ".payload.massdeleteordersmbo52message.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
-        values[entry + ".payload.massdeleteordersmbo52message.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
-        values[entry + ".payload.massdeleteordersmbo52message.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
-        values[entry + ".payload.massdeleteordersmbo52message.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
-        values[entry + ".payload.massdeleteordersmbo52message.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
-        values[entry + ".payload.massdeleteordersmbo52message.mdupdateaction"] = canonical::number(message.fields.md_update_action.get().value());
-        values[entry + ".payload.massdeleteordersmbo52message.mdentrytype"] = canonical::text(canonical::character(message.fields.md_entry_type.get().value()));
-        values[entry + ".payload.massdeleteordersmbo52message.mdentrypositionno"] = canonical::number(message.fields.md_entry_position_no.get().value());
-        values[entry + ".payload.massdeleteordersmbo52message.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
-        values[entry + ".payload.massdeleteordersmbo52message.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
+        values[entry + ".payload"] = "packet.message.payload.massdeleteordersmbomessage";
+        values[entry + ".payload.massdeleteordersmbomessage.securityid"] = canonical::number(message.fields.security_id.get().value());
+        values[entry + ".payload.massdeleteordersmbomessage.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
+        values[entry + ".payload.massdeleteordersmbomessage.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
+        values[entry + ".payload.massdeleteordersmbomessage.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
+        values[entry + ".payload.massdeleteordersmbomessage.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
+        values[entry + ".payload.massdeleteordersmbomessage.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
+        values[entry + ".payload.massdeleteordersmbomessage.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
+        values[entry + ".payload.massdeleteordersmbomessage.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
+        values[entry + ".payload.massdeleteordersmbomessage.mdupdateaction"] = canonical::number(message.fields.md_update_action.get().value());
+        values[entry + ".payload.massdeleteordersmbomessage.mdentrytype"] = canonical::text(canonical::character(message.fields.md_entry_type.get().value()));
+        values[entry + ".payload.massdeleteordersmbomessage.mdentrypositionno"] = canonical::number(message.fields.md_entry_position_no.get().value());
+        values[entry + ".payload.massdeleteordersmbomessage.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
+        values[entry + ".payload.massdeleteordersmbomessage.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
     }
 
-    void on_message(const protocol::trade_53_message& message, std::uint64_t, const protocol::packet_header&) {
+    void on_message(const protocol::trade_message& message, std::uint64_t, const protocol::packet_header&) {
         const std::string entry = "packet.message[" + std::to_string(index++) + "]";
         values[entry + ".framingheader.messagelength"] = canonical::number(message.header.message_length.get().value());
         values[entry + ".framingheader.encodingtype"] = canonical::number(message.header.encoding_type.get().value());
-        values[entry + ".payload"] = "packet.message.payload.trade53message";
-        values[entry + ".payload.trade53message.securityid"] = canonical::number(message.fields.security_id.get().value());
-        values[entry + ".payload.trade53message.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
-        values[entry + ".payload.trade53message.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
-        values[entry + ".payload.trade53message.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
-        values[entry + ".payload.trade53message.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
-        values[entry + ".payload.trade53message.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
-        values[entry + ".payload.trade53message.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
-        values[entry + ".payload.trade53message.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
-        values[entry + ".payload.trade53message.tradingsessionid"] = canonical::number(message.fields.trading_session_id.get().value());
-        values[entry + ".payload.trade53message.tradecondition.openingprice"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_opening_price()));
-        values[entry + ".payload.trade53message.tradecondition.crossed"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_crossed()));
-        values[entry + ".payload.trade53message.tradecondition.lasttradeatthesameprice"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_last_trade_at_the_same_price()));
-        values[entry + ".payload.trade53message.tradecondition.outofsequence"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_out_of_sequence()));
-        values[entry + ".payload.trade53message.tradecondition.tradeonbehalf"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_trade_on_behalf()));
-        values[entry + ".payload.trade53message.tradecondition.regulartrade"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_regular_trade()));
-        values[entry + ".payload.trade53message.tradecondition.blocktrade"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_block_trade()));
-        values[entry + ".payload.trade53message.mdfutureprice"] = canonical::scaled(message.fields.md_future_price.get().value(), -4);
-        values[entry + ".payload.trade53message.mdentrysize"] = canonical::number(message.fields.md_entry_size.get().value());
-        values[entry + ".payload.trade53message.tradeid"] = canonical::number(message.fields.trade_id.get().value());
-        values[entry + ".payload.trade53message.mdentrybuyer"] = (message.fields.md_entry_buyer.get().has_value() ? canonical::number(message.fields.md_entry_buyer.get().value()) : canonical::absent());
-        values[entry + ".payload.trade53message.mdentryseller"] = (message.fields.md_entry_seller.get().has_value() ? canonical::number(message.fields.md_entry_seller.get().value()) : canonical::absent());
-        values[entry + ".payload.trade53message.tradedate"] = canonical::number(message.fields.trade_date.get().value());
-        values[entry + ".payload.trade53message.trdsubtype"] = (message.fields.trd_sub_type.get().has_value() ? canonical::number(message.fields.trd_sub_type.get().value()) : canonical::absent());
-        values[entry + ".payload.trade53message.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
-        values[entry + ".payload.trade53message.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
+        values[entry + ".payload"] = "packet.message.payload.trademessage";
+        values[entry + ".payload.trademessage.securityid"] = canonical::number(message.fields.security_id.get().value());
+        values[entry + ".payload.trademessage.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
+        values[entry + ".payload.trademessage.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
+        values[entry + ".payload.trademessage.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
+        values[entry + ".payload.trademessage.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
+        values[entry + ".payload.trademessage.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
+        values[entry + ".payload.trademessage.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
+        values[entry + ".payload.trademessage.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
+        values[entry + ".payload.trademessage.tradingsessionid"] = canonical::number(message.fields.trading_session_id.get().value());
+        values[entry + ".payload.trademessage.tradecondition.openingprice"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_opening_price()));
+        values[entry + ".payload.trademessage.tradecondition.crossed"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_crossed()));
+        values[entry + ".payload.trademessage.tradecondition.lasttradeatthesameprice"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_last_trade_at_the_same_price()));
+        values[entry + ".payload.trademessage.tradecondition.outofsequence"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_out_of_sequence()));
+        values[entry + ".payload.trademessage.tradecondition.tradeonbehalf"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_trade_on_behalf()));
+        values[entry + ".payload.trademessage.tradecondition.regulartrade"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_regular_trade()));
+        values[entry + ".payload.trademessage.tradecondition.blocktrade"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_block_trade()));
+        values[entry + ".payload.trademessage.mdfutureprice"] = canonical::scaled(message.fields.md_future_price.get().value(), -4);
+        values[entry + ".payload.trademessage.mdentrysize"] = canonical::number(message.fields.md_entry_size.get().value());
+        values[entry + ".payload.trademessage.tradeid"] = canonical::number(message.fields.trade_id.get().value());
+        values[entry + ".payload.trademessage.mdentrybuyer"] = (message.fields.md_entry_buyer.get().has_value() ? canonical::number(message.fields.md_entry_buyer.get().value()) : canonical::absent());
+        values[entry + ".payload.trademessage.mdentryseller"] = (message.fields.md_entry_seller.get().has_value() ? canonical::number(message.fields.md_entry_seller.get().value()) : canonical::absent());
+        values[entry + ".payload.trademessage.tradedate"] = canonical::number(message.fields.trade_date.get().value());
+        values[entry + ".payload.trademessage.trdsubtype"] = (message.fields.trd_sub_type.get().has_value() ? canonical::number(message.fields.trd_sub_type.get().value()) : canonical::absent());
+        values[entry + ".payload.trademessage.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
+        values[entry + ".payload.trademessage.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
     }
 
-    void on_message(const protocol::forward_trade_54_message& message, std::uint64_t, const protocol::packet_header&) {
+    void on_message(const protocol::forward_trade_message& message, std::uint64_t, const protocol::packet_header&) {
         const std::string entry = "packet.message[" + std::to_string(index++) + "]";
         values[entry + ".framingheader.messagelength"] = canonical::number(message.header.message_length.get().value());
         values[entry + ".framingheader.encodingtype"] = canonical::number(message.header.encoding_type.get().value());
-        values[entry + ".payload"] = "packet.message.payload.forwardtrade54message";
-        values[entry + ".payload.forwardtrade54message.securityid"] = canonical::number(message.fields.security_id.get().value());
-        values[entry + ".payload.forwardtrade54message.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
-        values[entry + ".payload.forwardtrade54message.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
-        values[entry + ".payload.forwardtrade54message.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
-        values[entry + ".payload.forwardtrade54message.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
-        values[entry + ".payload.forwardtrade54message.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
-        values[entry + ".payload.forwardtrade54message.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
-        values[entry + ".payload.forwardtrade54message.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
-        values[entry + ".payload.forwardtrade54message.tradingsessionid"] = canonical::number(message.fields.trading_session_id.get().value());
-        values[entry + ".payload.forwardtrade54message.tradecondition.openingprice"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_opening_price()));
-        values[entry + ".payload.forwardtrade54message.tradecondition.crossed"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_crossed()));
-        values[entry + ".payload.forwardtrade54message.tradecondition.lasttradeatthesameprice"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_last_trade_at_the_same_price()));
-        values[entry + ".payload.forwardtrade54message.tradecondition.outofsequence"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_out_of_sequence()));
-        values[entry + ".payload.forwardtrade54message.tradecondition.tradeonbehalf"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_trade_on_behalf()));
-        values[entry + ".payload.forwardtrade54message.tradecondition.regulartrade"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_regular_trade()));
-        values[entry + ".payload.forwardtrade54message.tradecondition.blocktrade"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_block_trade()));
-        values[entry + ".payload.forwardtrade54message.mdfutureprice"] = canonical::scaled(message.fields.md_future_price.get().value(), -4);
-        values[entry + ".payload.forwardtrade54message.mdentrysize"] = canonical::number(message.fields.md_entry_size.get().value());
-        values[entry + ".payload.forwardtrade54message.tradeid"] = canonical::number(message.fields.trade_id.get().value());
-        values[entry + ".payload.forwardtrade54message.mdentrybuyer"] = (message.fields.md_entry_buyer.get().has_value() ? canonical::number(message.fields.md_entry_buyer.get().value()) : canonical::absent());
-        values[entry + ".payload.forwardtrade54message.mdentryseller"] = (message.fields.md_entry_seller.get().has_value() ? canonical::number(message.fields.md_entry_seller.get().value()) : canonical::absent());
-        values[entry + ".payload.forwardtrade54message.tradedate"] = canonical::number(message.fields.trade_date.get().value());
-        values[entry + ".payload.forwardtrade54message.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
-        values[entry + ".payload.forwardtrade54message.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
-        values[entry + ".payload.forwardtrade54message.sellerdays"] = (message.fields.seller_days.get().has_value() ? canonical::number(message.fields.seller_days.get().value()) : canonical::absent());
-        values[entry + ".payload.forwardtrade54message.mdentryinterestrate"] = (message.fields.md_entry_interest_rate.get().has_value() ? canonical::scaled(message.fields.md_entry_interest_rate.get().value(), -4) : canonical::absent());
-        values[entry + ".payload.forwardtrade54message.trdsubtype"] = (message.fields.trd_sub_type.get().has_value() ? canonical::number(message.fields.trd_sub_type.get().value()) : canonical::absent());
+        values[entry + ".payload"] = "packet.message.payload.forwardtrademessage";
+        values[entry + ".payload.forwardtrademessage.securityid"] = canonical::number(message.fields.security_id.get().value());
+        values[entry + ".payload.forwardtrademessage.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
+        values[entry + ".payload.forwardtrademessage.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
+        values[entry + ".payload.forwardtrademessage.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
+        values[entry + ".payload.forwardtrademessage.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
+        values[entry + ".payload.forwardtrademessage.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
+        values[entry + ".payload.forwardtrademessage.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
+        values[entry + ".payload.forwardtrademessage.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
+        values[entry + ".payload.forwardtrademessage.tradingsessionid"] = canonical::number(message.fields.trading_session_id.get().value());
+        values[entry + ".payload.forwardtrademessage.tradecondition.openingprice"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_opening_price()));
+        values[entry + ".payload.forwardtrademessage.tradecondition.crossed"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_crossed()));
+        values[entry + ".payload.forwardtrademessage.tradecondition.lasttradeatthesameprice"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_last_trade_at_the_same_price()));
+        values[entry + ".payload.forwardtrademessage.tradecondition.outofsequence"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_out_of_sequence()));
+        values[entry + ".payload.forwardtrademessage.tradecondition.tradeonbehalf"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_trade_on_behalf()));
+        values[entry + ".payload.forwardtrademessage.tradecondition.regulartrade"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_regular_trade()));
+        values[entry + ".payload.forwardtrademessage.tradecondition.blocktrade"] = canonical::number(static_cast<std::uint64_t>(message.fields.trade_condition.has_block_trade()));
+        values[entry + ".payload.forwardtrademessage.mdfutureprice"] = canonical::scaled(message.fields.md_future_price.get().value(), -4);
+        values[entry + ".payload.forwardtrademessage.mdentrysize"] = canonical::number(message.fields.md_entry_size.get().value());
+        values[entry + ".payload.forwardtrademessage.tradeid"] = canonical::number(message.fields.trade_id.get().value());
+        values[entry + ".payload.forwardtrademessage.mdentrybuyer"] = (message.fields.md_entry_buyer.get().has_value() ? canonical::number(message.fields.md_entry_buyer.get().value()) : canonical::absent());
+        values[entry + ".payload.forwardtrademessage.mdentryseller"] = (message.fields.md_entry_seller.get().has_value() ? canonical::number(message.fields.md_entry_seller.get().value()) : canonical::absent());
+        values[entry + ".payload.forwardtrademessage.tradedate"] = canonical::number(message.fields.trade_date.get().value());
+        values[entry + ".payload.forwardtrademessage.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
+        values[entry + ".payload.forwardtrademessage.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
+        values[entry + ".payload.forwardtrademessage.sellerdays"] = (message.fields.seller_days.get().has_value() ? canonical::number(message.fields.seller_days.get().value()) : canonical::absent());
+        values[entry + ".payload.forwardtrademessage.mdentryinterestrate"] = (message.fields.md_entry_interest_rate.get().has_value() ? canonical::scaled(message.fields.md_entry_interest_rate.get().value(), -4) : canonical::absent());
+        values[entry + ".payload.forwardtrademessage.trdsubtype"] = (message.fields.trd_sub_type.get().has_value() ? canonical::number(message.fields.trd_sub_type.get().value()) : canonical::absent());
     }
 
-    void on_message(const protocol::execution_summary_55_message& message, std::uint64_t, const protocol::packet_header&) {
+    void on_message(const protocol::execution_summary_message& message, std::uint64_t, const protocol::packet_header&) {
         const std::string entry = "packet.message[" + std::to_string(index++) + "]";
         values[entry + ".framingheader.messagelength"] = canonical::number(message.header.message_length.get().value());
         values[entry + ".framingheader.encodingtype"] = canonical::number(message.header.encoding_type.get().value());
-        values[entry + ".payload"] = "packet.message.payload.executionsummary55message";
-        values[entry + ".payload.executionsummary55message.securityid"] = canonical::number(message.fields.security_id.get().value());
-        values[entry + ".payload.executionsummary55message.aggressorside"] = canonical::number(message.fields.aggressor_side.get().value());
-        values[entry + ".payload.executionsummary55message.lastpx"] = canonical::scaled(message.fields.last_px.get().value(), -4);
-        values[entry + ".payload.executionsummary55message.fillqty"] = canonical::number(message.fields.fill_qty.get().value());
-        values[entry + ".payload.executionsummary55message.tradedhiddenqty"] = (message.fields.traded_hidden_qty.get().has_value() ? canonical::number(message.fields.traded_hidden_qty.get().value()) : canonical::absent());
-        values[entry + ".payload.executionsummary55message.cxlqty"] = (message.fields.cxl_qty.get().has_value() ? canonical::number(message.fields.cxl_qty.get().value()) : canonical::absent());
-        values[entry + ".payload.executionsummary55message.aggressortime"] = (message.fields.aggressor_time.get().has_value() ? canonical::number(message.fields.aggressor_time.get().value()) : canonical::absent());
-        values[entry + ".payload.executionsummary55message.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
-        values[entry + ".payload.executionsummary55message.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
+        values[entry + ".payload"] = "packet.message.payload.executionsummarymessage";
+        values[entry + ".payload.executionsummarymessage.securityid"] = canonical::number(message.fields.security_id.get().value());
+        values[entry + ".payload.executionsummarymessage.aggressorside"] = canonical::number(message.fields.aggressor_side.get().value());
+        values[entry + ".payload.executionsummarymessage.lastpx"] = canonical::scaled(message.fields.last_px.get().value(), -4);
+        values[entry + ".payload.executionsummarymessage.fillqty"] = canonical::number(message.fields.fill_qty.get().value());
+        values[entry + ".payload.executionsummarymessage.tradedhiddenqty"] = (message.fields.traded_hidden_qty.get().has_value() ? canonical::number(message.fields.traded_hidden_qty.get().value()) : canonical::absent());
+        values[entry + ".payload.executionsummarymessage.cxlqty"] = (message.fields.cxl_qty.get().has_value() ? canonical::number(message.fields.cxl_qty.get().value()) : canonical::absent());
+        values[entry + ".payload.executionsummarymessage.aggressortime"] = (message.fields.aggressor_time.get().has_value() ? canonical::number(message.fields.aggressor_time.get().value()) : canonical::absent());
+        values[entry + ".payload.executionsummarymessage.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
+        values[entry + ".payload.executionsummarymessage.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
     }
 
-    void on_message(const protocol::execution_statistics_56_message& message, std::uint64_t, const protocol::packet_header&) {
+    void on_message(const protocol::execution_statistics_message& message, std::uint64_t, const protocol::packet_header&) {
         const std::string entry = "packet.message[" + std::to_string(index++) + "]";
         values[entry + ".framingheader.messagelength"] = canonical::number(message.header.message_length.get().value());
         values[entry + ".framingheader.encodingtype"] = canonical::number(message.header.encoding_type.get().value());
-        values[entry + ".payload"] = "packet.message.payload.executionstatistics56message";
-        values[entry + ".payload.executionstatistics56message.securityid"] = canonical::number(message.fields.security_id.get().value());
-        values[entry + ".payload.executionstatistics56message.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
-        values[entry + ".payload.executionstatistics56message.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
-        values[entry + ".payload.executionstatistics56message.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
-        values[entry + ".payload.executionstatistics56message.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
-        values[entry + ".payload.executionstatistics56message.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
-        values[entry + ".payload.executionstatistics56message.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
-        values[entry + ".payload.executionstatistics56message.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
-        values[entry + ".payload.executionstatistics56message.tradingsessionid"] = canonical::number(message.fields.trading_session_id.get().value());
-        values[entry + ".payload.executionstatistics56message.tradedate"] = canonical::number(message.fields.trade_date.get().value());
-        values[entry + ".payload.executionstatistics56message.tradevolume"] = canonical::number(message.fields.trade_volume.get().value());
-        values[entry + ".payload.executionstatistics56message.vwappx"] = (message.fields.vwap_px.get().has_value() ? canonical::scaled(message.fields.vwap_px.get().value(), -4) : canonical::absent());
-        values[entry + ".payload.executionstatistics56message.netchgprevday"] = (message.fields.net_chg_prev_day.get().has_value() ? canonical::scaled(message.fields.net_chg_prev_day.get().value(), -8) : canonical::absent());
-        values[entry + ".payload.executionstatistics56message.numberoftrades"] = canonical::number(message.fields.number_of_trades.get().value());
-        values[entry + ".payload.executionstatistics56message.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
-        values[entry + ".payload.executionstatistics56message.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
+        values[entry + ".payload"] = "packet.message.payload.executionstatisticsmessage";
+        values[entry + ".payload.executionstatisticsmessage.securityid"] = canonical::number(message.fields.security_id.get().value());
+        values[entry + ".payload.executionstatisticsmessage.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
+        values[entry + ".payload.executionstatisticsmessage.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
+        values[entry + ".payload.executionstatisticsmessage.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
+        values[entry + ".payload.executionstatisticsmessage.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
+        values[entry + ".payload.executionstatisticsmessage.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
+        values[entry + ".payload.executionstatisticsmessage.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
+        values[entry + ".payload.executionstatisticsmessage.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
+        values[entry + ".payload.executionstatisticsmessage.tradingsessionid"] = canonical::number(message.fields.trading_session_id.get().value());
+        values[entry + ".payload.executionstatisticsmessage.tradedate"] = canonical::number(message.fields.trade_date.get().value());
+        values[entry + ".payload.executionstatisticsmessage.tradevolume"] = canonical::number(message.fields.trade_volume.get().value());
+        values[entry + ".payload.executionstatisticsmessage.vwappx"] = (message.fields.vwap_px.get().has_value() ? canonical::scaled(message.fields.vwap_px.get().value(), -4) : canonical::absent());
+        values[entry + ".payload.executionstatisticsmessage.netchgprevday"] = (message.fields.net_chg_prev_day.get().has_value() ? canonical::scaled(message.fields.net_chg_prev_day.get().value(), -8) : canonical::absent());
+        values[entry + ".payload.executionstatisticsmessage.numberoftrades"] = canonical::number(message.fields.number_of_trades.get().value());
+        values[entry + ".payload.executionstatisticsmessage.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
+        values[entry + ".payload.executionstatisticsmessage.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
     }
 
-    void on_message(const protocol::trade_bust_57_message& message, std::uint64_t, const protocol::packet_header&) {
+    void on_message(const protocol::trade_bust_message& message, std::uint64_t, const protocol::packet_header&) {
         const std::string entry = "packet.message[" + std::to_string(index++) + "]";
         values[entry + ".framingheader.messagelength"] = canonical::number(message.header.message_length.get().value());
         values[entry + ".framingheader.encodingtype"] = canonical::number(message.header.encoding_type.get().value());
-        values[entry + ".payload"] = "packet.message.payload.tradebust57message";
-        values[entry + ".payload.tradebust57message.securityid"] = canonical::number(message.fields.security_id.get().value());
-        values[entry + ".payload.tradebust57message.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
-        values[entry + ".payload.tradebust57message.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
-        values[entry + ".payload.tradebust57message.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
-        values[entry + ".payload.tradebust57message.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
-        values[entry + ".payload.tradebust57message.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
-        values[entry + ".payload.tradebust57message.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
-        values[entry + ".payload.tradebust57message.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
-        values[entry + ".payload.tradebust57message.tradingsessionid"] = canonical::number(message.fields.trading_session_id.get().value());
-        values[entry + ".payload.tradebust57message.mdfutureprice"] = canonical::scaled(message.fields.md_future_price.get().value(), -4);
-        values[entry + ".payload.tradebust57message.mdentrysize"] = canonical::number(message.fields.md_entry_size.get().value());
-        values[entry + ".payload.tradebust57message.tradeid"] = canonical::number(message.fields.trade_id.get().value());
-        values[entry + ".payload.tradebust57message.tradedate"] = canonical::number(message.fields.trade_date.get().value());
-        values[entry + ".payload.tradebust57message.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
-        values[entry + ".payload.tradebust57message.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
+        values[entry + ".payload"] = "packet.message.payload.tradebustmessage";
+        values[entry + ".payload.tradebustmessage.securityid"] = canonical::number(message.fields.security_id.get().value());
+        values[entry + ".payload.tradebustmessage.matcheventindicator.lasttrademsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_trade_msg()));
+        values[entry + ".payload.tradebustmessage.matcheventindicator.lastvolumemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_volume_msg()));
+        values[entry + ".payload.tradebustmessage.matcheventindicator.lastquotemsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_quote_msg()));
+        values[entry + ".payload.tradebustmessage.matcheventindicator.laststatsmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_stats_msg()));
+        values[entry + ".payload.tradebustmessage.matcheventindicator.lastimpliedmsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_last_implied_msg()));
+        values[entry + ".payload.tradebustmessage.matcheventindicator.recoverymsg"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_recovery_msg()));
+        values[entry + ".payload.tradebustmessage.matcheventindicator.endofevent"] = canonical::number(static_cast<std::uint64_t>(message.fields.match_event_indicator.has_end_of_event()));
+        values[entry + ".payload.tradebustmessage.tradingsessionid"] = canonical::number(message.fields.trading_session_id.get().value());
+        values[entry + ".payload.tradebustmessage.mdfutureprice"] = canonical::scaled(message.fields.md_future_price.get().value(), -4);
+        values[entry + ".payload.tradebustmessage.mdentrysize"] = canonical::number(message.fields.md_entry_size.get().value());
+        values[entry + ".payload.tradebustmessage.tradeid"] = canonical::number(message.fields.trade_id.get().value());
+        values[entry + ".payload.tradebustmessage.tradedate"] = canonical::number(message.fields.trade_date.get().value());
+        values[entry + ".payload.tradebustmessage.mdentrytimestamp"] = (message.fields.md_entry_timestamp.get().has_value() ? canonical::number(message.fields.md_entry_timestamp.get().value()) : canonical::absent());
+        values[entry + ".payload.tradebustmessage.rptseq"] = (message.fields.rpt_seq.get().has_value() ? canonical::number(message.fields.rpt_seq.get().value()) : canonical::absent());
     }
 
-    void on_message(const protocol::snapshot_full_refresh_orders_mb_o_71_message& message, std::uint64_t, const protocol::packet_header&) {
+    void on_message(const protocol::snapshot_full_refresh_orders_mbo_message& message, std::uint64_t, const protocol::packet_header&) {
         const std::string entry = "packet.message[" + std::to_string(index++) + "]";
         values[entry + ".framingheader.messagelength"] = canonical::number(message.header.message_length.get().value());
         values[entry + ".framingheader.encodingtype"] = canonical::number(message.header.encoding_type.get().value());
-        values[entry + ".payload"] = "packet.message.payload.snapshotfullrefreshordersmbo71message";
-        values[entry + ".payload.snapshotfullrefreshordersmbo71message.securityid"] = canonical::number(message.fields.security_id.get().value());
+        values[entry + ".payload"] = "packet.message.payload.snapshotfullrefreshordersmbomessage";
+        values[entry + ".payload.snapshotfullrefreshordersmbomessage.securityid"] = canonical::number(message.fields.security_id.get().value());
     }
 };
 

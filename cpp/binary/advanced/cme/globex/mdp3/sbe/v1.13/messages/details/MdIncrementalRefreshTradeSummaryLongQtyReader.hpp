@@ -110,39 +110,39 @@ public:
     const std::byte* end_position() const { return pos_; }
 };
 
-class md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_groups_entry_reader {
+class md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_groups_entry_reader {
     const std::byte* pos_;
     const std::byte* end_;
     uint16_t block_length_;
 
 public:
-    md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_groups_entry_reader(const std::byte* pos, const std::byte* end, uint16_t block_length)
+    md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_groups_entry_reader(const std::byte* pos, const std::byte* end, uint16_t block_length)
         : pos_(pos), end_(end), block_length_(block_length) {
     }
 
-    const md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_groups_entry& entry() const {
-        return *reinterpret_cast<const md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_groups_entry*>(pos_);
+    const md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_groups_entry& entry() const {
+        return *reinterpret_cast<const md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_groups_entry*>(pos_);
     }
 
     std::uint64_t order_id() const {
-        auto* entry = reinterpret_cast<const md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_groups_entry*>(pos_);
+        auto* entry = reinterpret_cast<const md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_groups_entry*>(pos_);
         return entry->order_id.get().value();
     }
 
     std::int32_t last_qty() const {
-        auto* entry = reinterpret_cast<const md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_groups_entry*>(pos_);
+        auto* entry = reinterpret_cast<const md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_groups_entry*>(pos_);
         return entry->last_qty.get().value();
     }
 
     std::array<std::uint8_t, 4> padding_4() const {
-        auto* entry = reinterpret_cast<const md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_groups_entry*>(pos_);
+        auto* entry = reinterpret_cast<const md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_groups_entry*>(pos_);
         return entry->padding_4.get().value();
     }
 
     const std::byte* end_position() const { return pos_ + block_length_; }
 };
 
-class md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_groups_reader {
+class md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_groups_reader {
     const std::byte* pos_;
     const std::byte* end_;
     uint16_t block_length_;
@@ -150,7 +150,7 @@ class md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_su
     uint16_t index_;
 
 public:
-    md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_groups_reader(const std::byte* data, const std::byte* end)
+    md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_groups_reader(const std::byte* data, const std::byte* end)
         : end_(end) {
         if (data + sizeof(sbe_mdp3::group_size_8_byte) > end_)
             throw std::runtime_error("buffer overrun reading group header");
@@ -165,9 +165,9 @@ public:
 
     bool has_next() const { return index_ < count_; }
 
-    md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_groups_entry_reader next() {
+    md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_groups_entry_reader next() {
         if (!has_next()) throw std::runtime_error("no more entries in group");
-        md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_groups_entry_reader entry(pos_, end_, block_length_);
+        md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_groups_entry_reader entry(pos_, end_, block_length_);
         pos_ = entry.end_position();
         ++index_;
         return entry;
@@ -185,7 +185,7 @@ inline md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_s
     return { msg.tail_begin(), msg.tail_end() };
 }
 
-inline md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_groups_reader read_incremental_refresh_trade_summary_long_order_id(const std::byte* pos, const md_incremental_refresh_trade_summary_long_qty& msg) {
+inline md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_groups_reader read_incremental_refresh_trade_summary_order_id(const std::byte* pos, const md_incremental_refresh_trade_summary_long_qty& msg) {
     return { pos, msg.tail_end() };
 }
 

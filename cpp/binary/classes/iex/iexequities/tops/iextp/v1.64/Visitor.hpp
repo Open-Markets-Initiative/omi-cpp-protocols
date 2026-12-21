@@ -8,7 +8,6 @@ class SecurityDirectoryMessage;
 class TradingStatusMessage;
 class OperationalHaltStatusMessage;
 class ShortSalePriceTestStatusMessage;
-class SecurityEventMessage;
 class QuoteUpdateMessage;
 class TradeReportMessage;
 class OfficialPriceMessage;
@@ -27,7 +26,6 @@ class Visitor {
     virtual void visit(const TradingStatusMessage&) {}
     virtual void visit(const OperationalHaltStatusMessage&) {}
     virtual void visit(const ShortSalePriceTestStatusMessage&) {}
-    virtual void visit(const SecurityEventMessage&) {}
     virtual void visit(const QuoteUpdateMessage&) {}
     virtual void visit(const TradeReportMessage&) {}
     virtual void visit(const OfficialPriceMessage&) {}

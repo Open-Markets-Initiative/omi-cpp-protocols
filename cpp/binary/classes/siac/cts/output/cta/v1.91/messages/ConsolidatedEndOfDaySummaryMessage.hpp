@@ -1,9 +1,11 @@
 // Siac.Cts.Output.Cta.v1.91: messages/ConsolidatedEndOfDaySummaryMessage.hpp
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
+#include <optional>
 #include <ostream>
 #include <string>
 #include <string_view>
@@ -32,7 +34,7 @@ class ConsolidatedEndOfDaySummaryMessage : public SummaryMessagePayload {
     static constexpr std::size_t wire_size = 75;
 
     ConsolidatedEndOfDaySummaryMessage() = default;
-    ConsolidatedEndOfDaySummaryMessage(ParticipantId participant_id, const Timestamp1& timestamp_1, std::uint8_t message_id, std::uint32_t transaction_id, std::int64_t participant_reference_number, const std::string& security_symbol, InstrumentType instrument_type, LastParticipantId last_participant_id, std::uint32_t previous_close_price_date, Decimal last_price, Decimal high_price, Decimal low_price, std::uint64_t total_volume, ShortSaleRestrictionIndicator short_sale_restriction_indicator, PrimaryListingMarketParticipantId primary_listing_market_participant_id, FinancialStatusIndicator financial_status_indicator, std::uint8_t number_of_participants);
+    ConsolidatedEndOfDaySummaryMessage(ParticipantId participant_id, const Timestamp1& timestamp_1, std::uint8_t message_id, std::uint32_t transaction_id, std::int64_t participant_reference_number, const std::string& security_symbol, InstrumentType instrument_type, LastParticipantId last_participant_id, std::optional<std::chrono::seconds> previous_close_price_date, Decimal last_price, Decimal high_price, Decimal low_price, std::uint64_t total_volume, ShortSaleRestrictionIndicator short_sale_restriction_indicator, PrimaryListingMarketParticipantId primary_listing_market_participant_id, FinancialStatusIndicator financial_status_indicator, std::uint8_t number_of_participants);
 
     // Participant Id: Participant or Processor that generated the message
     ParticipantId participant_id() const;
@@ -72,8 +74,8 @@ class ConsolidatedEndOfDaySummaryMessage : public SummaryMessagePayload {
     void set_last_participant_id(LastParticipantId value);
 
     // Previous Close Price Date: Represents the date the security last traded
-    std::uint32_t previous_close_price_date() const;
-    void set_previous_close_price_date(std::uint32_t value);
+    std::optional<std::chrono::seconds> previous_close_price_date() const;
+    void set_previous_close_price_date(std::optional<std::chrono::seconds> value);
 
     // Last Price: The Last Price represents the last price for that security either on a
     // Consolidated or an individual Participant basis at the time it is disseminated
@@ -137,7 +139,7 @@ class ConsolidatedEndOfDaySummaryMessage : public SummaryMessagePayload {
     std::string security_symbol_{};
     InstrumentType instrument_type_{};
     LastParticipantId last_participant_id_{};
-    std::uint32_t previous_close_price_date_{};
+    std::optional<std::chrono::seconds> previous_close_price_date_{};
     Decimal last_price_{ 0, -6 };
     Decimal high_price_{ 0, -6 };
     Decimal low_price_{ 0, -6 };

@@ -7,7 +7,7 @@
 
 namespace nyse::nationalequities::trades::pillar::v2_6 {
 
-TrfFractionalPriorDayTradeCancelMessage::TrfFractionalPriorDayTradeCancelMessage(std::chrono::seconds source_time, std::chrono::nanoseconds source_time_ns, std::uint32_t symbol_index, std::uint32_t symbol_seq_num, std::uint32_t trade_id, std::int32_t price, std::uint64_t fractional_volume, std::uint32_t prior_day_time, std::uint32_t prior_day_time_ns)
+TrfFractionalPriorDayTradeCancelMessage::TrfFractionalPriorDayTradeCancelMessage(std::chrono::seconds source_time, std::chrono::nanoseconds source_time_ns, std::uint32_t symbol_index, std::uint32_t symbol_seq_num, std::uint32_t trade_id, std::int32_t price, std::uint64_t fractional_volume, std::chrono::seconds prior_day_time, std::uint32_t prior_day_time_ns)
   : source_time_(source_time), source_time_ns_(source_time_ns), symbol_index_(symbol_index), symbol_seq_num_(symbol_seq_num), trade_id_(trade_id), price_(price), fractional_volume_(fractional_volume), prior_day_time_(prior_day_time), prior_day_time_ns_(prior_day_time_ns) {}
 
 std::chrono::seconds TrfFractionalPriorDayTradeCancelMessage::source_time() const { return source_time_; }
@@ -31,8 +31,8 @@ void TrfFractionalPriorDayTradeCancelMessage::set_price(std::int32_t value) { pr
 std::uint64_t TrfFractionalPriorDayTradeCancelMessage::fractional_volume() const { return fractional_volume_; }
 void TrfFractionalPriorDayTradeCancelMessage::set_fractional_volume(std::uint64_t value) { fractional_volume_ = value; }
 
-std::uint32_t TrfFractionalPriorDayTradeCancelMessage::prior_day_time() const { return prior_day_time_; }
-void TrfFractionalPriorDayTradeCancelMessage::set_prior_day_time(std::uint32_t value) { prior_day_time_ = value; }
+std::chrono::seconds TrfFractionalPriorDayTradeCancelMessage::prior_day_time() const { return prior_day_time_; }
+void TrfFractionalPriorDayTradeCancelMessage::set_prior_day_time(std::chrono::seconds value) { prior_day_time_ = value; }
 
 std::uint32_t TrfFractionalPriorDayTradeCancelMessage::prior_day_time_ns() const { return prior_day_time_ns_; }
 void TrfFractionalPriorDayTradeCancelMessage::set_prior_day_time_ns(std::uint32_t value) { prior_day_time_ns_ = value; }
@@ -66,7 +66,7 @@ std::size_t TrfFractionalPriorDayTradeCancelMessage::decode(const std::byte* dat
     fractional_volume_ = wire::read_u64_le(data + offset);
     offset += 8;
 
-    prior_day_time_ = wire::read_u32_le(data + offset);
+    prior_day_time_ = std::chrono::seconds(static_cast<std::int64_t>(wire::read_u32_le(data + offset)));
     offset += 4;
 
     prior_day_time_ns_ = wire::read_u32_le(data + offset);
@@ -100,7 +100,7 @@ std::size_t TrfFractionalPriorDayTradeCancelMessage::encode(std::byte* data, std
     wire::write_u64_le(data + offset, static_cast<std::uint64_t>(fractional_volume_));
     offset += 8;
 
-    wire::write_u32_le(data + offset, static_cast<std::uint32_t>(prior_day_time_));
+    wire::write_u32_le(data + offset, static_cast<std::uint32_t>(prior_day_time_.count()));
     offset += 4;
 
     wire::write_u32_le(data + offset, static_cast<std::uint32_t>(prior_day_time_ns_));
@@ -138,7 +138,7 @@ void TrfFractionalPriorDayTradeCancelMessage::print(std::ostream& out) const {
     out << ", fractional_volume=";
     out << fractional_volume_;
     out << ", prior_day_time=";
-    out << prior_day_time_;
+    out << prior_day_time_.count();
     out << ", prior_day_time_ns=";
     out << prior_day_time_ns_;
     out << '}';

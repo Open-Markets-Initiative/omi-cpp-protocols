@@ -331,7 +331,7 @@ struct SummaryMessagePayloadHandler {
         checksum += bench::digest(message.security_symbol());
         checksum += bench::digest(message.instrument_type());
         checksum += bench::digest(message.summary_participant_id());
-        checksum += bench::digest(message.previous_close_price_date());
+        checksum += (message.previous_close_price_date().has_value() ? bench::digest((*message.previous_close_price_date())) : std::uint64_t{0});
         checksum += bench::digest(message.previous_close_price().mantissa());
         checksum += bench::digest(message.short_sale_restriction_indicator());
         checksum += bench::digest(message.primary_listing_market_participant_id());
@@ -349,7 +349,7 @@ struct SummaryMessagePayloadHandler {
         checksum += bench::digest(message.security_symbol());
         checksum += bench::digest(message.instrument_type());
         checksum += bench::digest(message.summary_participant_id());
-        checksum += bench::digest(message.previous_close_price_date());
+        checksum += (message.previous_close_price_date().has_value() ? bench::digest((*message.previous_close_price_date())) : std::uint64_t{0});
         checksum += bench::digest(message.previous_close_price().mantissa());
     }
 
@@ -363,7 +363,7 @@ struct SummaryMessagePayloadHandler {
         checksum += bench::digest(message.security_symbol());
         checksum += bench::digest(message.instrument_type());
         checksum += bench::digest(message.last_participant_id());
-        checksum += bench::digest(message.previous_close_price_date());
+        checksum += (message.previous_close_price_date().has_value() ? bench::digest((*message.previous_close_price_date())) : std::uint64_t{0});
         checksum += bench::digest(message.last_price().mantissa());
         checksum += bench::digest(message.high_price().mantissa());
         checksum += bench::digest(message.low_price().mantissa());
@@ -384,7 +384,7 @@ struct SummaryMessagePayloadHandler {
         checksum += bench::digest(message.security_symbol());
         checksum += bench::digest(message.instrument_type());
         checksum += bench::digest(message.summary_participant_id());
-        checksum += bench::digest(message.previous_close_price_date());
+        checksum += (message.previous_close_price_date().has_value() ? bench::digest((*message.previous_close_price_date())) : std::uint64_t{0});
         checksum += bench::digest(message.last_price().mantissa());
         checksum += bench::digest(message.high_price().mantissa());
         checksum += bench::digest(message.low_price().mantissa());
@@ -456,14 +456,14 @@ struct TradeMessagePayloadHandler {
         checksum += bench::digest(message.original_trade().prior_day_trade_date_and_time().nanoseconds());
         checksum += bench::digest(message.primary_listing_market_participant_id());
         checksum += bench::digest(message.financial_status_indicator());
-        checksum += bench::digest(message.consolidated_data().previous_close_price_date());
+        checksum += (message.consolidated_data().previous_close_price_date().has_value() ? bench::digest((*message.consolidated_data().previous_close_price_date())) : std::uint64_t{0});
         checksum += bench::digest(message.consolidated_data().last_participant_id());
         checksum += bench::digest(message.consolidated_data().last_price().mantissa());
         checksum += bench::digest(message.consolidated_data().high_price().mantissa());
         checksum += bench::digest(message.consolidated_data().low_price().mantissa());
         checksum += bench::digest(message.consolidated_data().total_volume());
         checksum += bench::digest(message.consolidated_data().tick());
-        checksum += bench::digest(message.participant_data().previous_close_price_date());
+        checksum += (message.participant_data().previous_close_price_date().has_value() ? bench::digest((*message.participant_data().previous_close_price_date())) : std::uint64_t{0});
         checksum += bench::digest(message.participant_data().last_participant_id());
         checksum += bench::digest(message.participant_data().last_price().mantissa());
         checksum += bench::digest(message.participant_data().high_price().mantissa());
@@ -566,14 +566,14 @@ struct TradeMessagePayloadHandler {
         checksum += bench::digest(message.short_sale_restriction_indicator());
         checksum += bench::digest(message.primary_listing_market_participant_id());
         checksum += bench::digest(message.financial_status_indicator());
-        checksum += bench::digest(message.consolidated_data().previous_close_price_date());
+        checksum += (message.consolidated_data().previous_close_price_date().has_value() ? bench::digest((*message.consolidated_data().previous_close_price_date())) : std::uint64_t{0});
         checksum += bench::digest(message.consolidated_data().last_participant_id());
         checksum += bench::digest(message.consolidated_data().last_price().mantissa());
         checksum += bench::digest(message.consolidated_data().high_price().mantissa());
         checksum += bench::digest(message.consolidated_data().low_price().mantissa());
         checksum += bench::digest(message.consolidated_data().total_volume());
         checksum += bench::digest(message.consolidated_data().tick());
-        checksum += bench::digest(message.participant_data().previous_close_price_date());
+        checksum += (message.participant_data().previous_close_price_date().has_value() ? bench::digest((*message.participant_data().previous_close_price_date())) : std::uint64_t{0});
         checksum += bench::digest(message.participant_data().last_participant_id());
         checksum += bench::digest(message.participant_data().last_price().mantissa());
         checksum += bench::digest(message.participant_data().high_price().mantissa());

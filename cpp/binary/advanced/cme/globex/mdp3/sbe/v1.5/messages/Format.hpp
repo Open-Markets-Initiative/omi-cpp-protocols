@@ -50,14 +50,10 @@
 #include "../structs/OptionUnderlyingsGroups.hpp"
 #include "../structs/IncrementalRefreshTradeSummaryGroups.hpp"
 #include "../structs/IncrementalRefreshTradeSummaryOrderIdGroups.hpp"
-#include "../structs/MarketDataRequestSecurityGroups.hpp"
-#include "../structs/MarketDataRequestRelatedSymbolGroups.hpp"
+#include "../structs/RequestedSecurityGroups.hpp"
+#include "../structs/RelatedSymbolGroups.hpp"
 #include "../structs/RequestAckSecurityGroups.hpp"
 #include "../structs/RequestAckRelatedSymbolGroups.hpp"
-#include "../structs/SecurityListRequestSecurityGroups.hpp"
-#include "../structs/SecurityListRequestRelatedSymbolGroups.hpp"
-#include "../structs/SecurityStatusRequestSecurityGroups.hpp"
-#include "../structs/SecurityStatusRequestRelatedSymbolGroups.hpp"
 #include "../structs/ClientTechnicalHeader.hpp"
 #include "../structs/ServerTechnicalHeader.hpp"
 #include "../structs/SimpleBinaryHeader.hpp"
@@ -203,14 +199,14 @@ inline std::ostream& operator<<(std::ostream& os, const incremental_refresh_trad
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const market_data_request_security_groups& value) {
+inline std::ostream& operator<<(std::ostream& os, const requested_security_groups& value) {
     os << "group_size.block_length=" << value.group_size.block_length.get().value()
        << ",group_size.num_in_group=" << static_cast<unsigned>(value.group_size.num_in_group.get().value())
        ;
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const market_data_request_related_symbol_groups& value) {
+inline std::ostream& operator<<(std::ostream& os, const related_symbol_groups& value) {
     os << "group_size.block_length=" << value.group_size.block_length.get().value()
        << ",group_size.num_in_group=" << static_cast<unsigned>(value.group_size.num_in_group.get().value())
        ;
@@ -225,34 +221,6 @@ inline std::ostream& operator<<(std::ostream& os, const request_ack_security_gro
 }
 
 inline std::ostream& operator<<(std::ostream& os, const request_ack_related_symbol_groups& value) {
-    os << "group_size.block_length=" << value.group_size.block_length.get().value()
-       << ",group_size.num_in_group=" << static_cast<unsigned>(value.group_size.num_in_group.get().value())
-       ;
-    return os;
-}
-
-inline std::ostream& operator<<(std::ostream& os, const security_list_request_security_groups& value) {
-    os << "group_size.block_length=" << value.group_size.block_length.get().value()
-       << ",group_size.num_in_group=" << static_cast<unsigned>(value.group_size.num_in_group.get().value())
-       ;
-    return os;
-}
-
-inline std::ostream& operator<<(std::ostream& os, const security_list_request_related_symbol_groups& value) {
-    os << "group_size.block_length=" << value.group_size.block_length.get().value()
-       << ",group_size.num_in_group=" << static_cast<unsigned>(value.group_size.num_in_group.get().value())
-       ;
-    return os;
-}
-
-inline std::ostream& operator<<(std::ostream& os, const security_status_request_security_groups& value) {
-    os << "group_size.block_length=" << value.group_size.block_length.get().value()
-       << ",group_size.num_in_group=" << static_cast<unsigned>(value.group_size.num_in_group.get().value())
-       ;
-    return os;
-}
-
-inline std::ostream& operator<<(std::ostream& os, const security_status_request_related_symbol_groups& value) {
     os << "group_size.block_length=" << value.group_size.block_length.get().value()
        << ",group_size.num_in_group=" << static_cast<unsigned>(value.group_size.num_in_group.get().value())
        ;

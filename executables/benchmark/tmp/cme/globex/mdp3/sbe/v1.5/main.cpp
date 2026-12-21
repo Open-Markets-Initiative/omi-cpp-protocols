@@ -1058,9 +1058,9 @@ std::size_t parse_server_tcp_packet([[maybe_unused]] const std::byte* data, [[ma
     return offset;
 }
 
-// Security Status Request Related Symbol Groups: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
+// Related Symbol Groups: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
 template <typename Handler>
-std::size_t parse_security_status_request_related_symbol_groups([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
+std::size_t parse_related_symbol_groups([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
     std::size_t offset = 0;
     const std::size_t bound = length;
     [[maybe_unused]] const auto& group_size_ = tmp::read<group_size>(data + offset, bound - offset, handler); offset += group_size::size;
@@ -1070,7 +1070,7 @@ std::size_t parse_security_status_request_related_symbol_groups([[maybe_unused]]
             {
                 const std::size_t block = static_cast<std::size_t>(tmp::rule(group_size_.template get<block_length>()));
                 const std::size_t start = offset;
-                offset += tmp::take<security_status_request_related_symbol_group>(data + offset, bound - offset, handler);
+                offset += tmp::take<related_symbol_group>(data + offset, bound - offset, handler);
                 if (offset - start < block) { offset = start + block; }
                 tmp::require(offset, bound);
             }
@@ -1079,9 +1079,9 @@ std::size_t parse_security_status_request_related_symbol_groups([[maybe_unused]]
     return offset;
 }
 
-// Security Status Request Security Groups: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
+// Requested Security Groups: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
 template <typename Handler>
-std::size_t parse_security_status_request_security_groups([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
+std::size_t parse_requested_security_groups([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
     std::size_t offset = 0;
     const std::size_t bound = length;
     [[maybe_unused]] const auto& group_size_ = tmp::read<group_size>(data + offset, bound - offset, handler); offset += group_size::size;
@@ -1091,7 +1091,7 @@ std::size_t parse_security_status_request_security_groups([[maybe_unused]] const
             {
                 const std::size_t block = static_cast<std::size_t>(tmp::rule(group_size_.template get<block_length>()));
                 const std::size_t start = offset;
-                offset += tmp::take<security_status_request_security_group>(data + offset, bound - offset, handler);
+                offset += tmp::take<requested_security_group>(data + offset, bound - offset, handler);
                 if (offset - start < block) { offset = start + block; }
                 tmp::require(offset, bound);
             }
@@ -1106,50 +1106,8 @@ std::size_t parse_security_status_request([[maybe_unused]] const std::byte* data
     std::size_t offset = 0;
     const std::size_t bound = length;
     [[maybe_unused]] const auto& security_status_request_section_1_ = tmp::read<security_status_request_section_1>(data + offset, bound - offset, handler); offset += security_status_request_section_1::size;
-    offset += parse_security_status_request_security_groups(data + offset, bound - offset, handler);
-    offset += parse_security_status_request_related_symbol_groups(data + offset, bound - offset, handler);
-    return offset;
-}
-
-// Security List Request Related Symbol Groups: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
-template <typename Handler>
-std::size_t parse_security_list_request_related_symbol_groups([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
-    std::size_t offset = 0;
-    const std::size_t bound = length;
-    [[maybe_unused]] const auto& group_size_ = tmp::read<group_size>(data + offset, bound - offset, handler); offset += group_size::size;
-    {
-        std::size_t count = static_cast<std::size_t>(tmp::rule(group_size_.template get<num_in_group>()));
-        while (count-- > 0) {
-            {
-                const std::size_t block = static_cast<std::size_t>(tmp::rule(group_size_.template get<block_length>()));
-                const std::size_t start = offset;
-                offset += tmp::take<security_list_request_related_symbol_group>(data + offset, bound - offset, handler);
-                if (offset - start < block) { offset = start + block; }
-                tmp::require(offset, bound);
-            }
-        }
-    }
-    return offset;
-}
-
-// Security List Request Security Groups: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
-template <typename Handler>
-std::size_t parse_security_list_request_security_groups([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
-    std::size_t offset = 0;
-    const std::size_t bound = length;
-    [[maybe_unused]] const auto& group_size_ = tmp::read<group_size>(data + offset, bound - offset, handler); offset += group_size::size;
-    {
-        std::size_t count = static_cast<std::size_t>(tmp::rule(group_size_.template get<num_in_group>()));
-        while (count-- > 0) {
-            {
-                const std::size_t block = static_cast<std::size_t>(tmp::rule(group_size_.template get<block_length>()));
-                const std::size_t start = offset;
-                offset += tmp::take<security_list_request_security_group>(data + offset, bound - offset, handler);
-                if (offset - start < block) { offset = start + block; }
-                tmp::require(offset, bound);
-            }
-        }
-    }
+    offset += parse_requested_security_groups(data + offset, bound - offset, handler);
+    offset += parse_related_symbol_groups(data + offset, bound - offset, handler);
     return offset;
 }
 
@@ -1159,50 +1117,8 @@ std::size_t parse_security_list_request([[maybe_unused]] const std::byte* data, 
     std::size_t offset = 0;
     const std::size_t bound = length;
     [[maybe_unused]] const auto& security_list_request_section_1_ = tmp::read<security_list_request_section_1>(data + offset, bound - offset, handler); offset += security_list_request_section_1::size;
-    offset += parse_security_list_request_security_groups(data + offset, bound - offset, handler);
-    offset += parse_security_list_request_related_symbol_groups(data + offset, bound - offset, handler);
-    return offset;
-}
-
-// Market Data Request Related Symbol Groups: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
-template <typename Handler>
-std::size_t parse_market_data_request_related_symbol_groups([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
-    std::size_t offset = 0;
-    const std::size_t bound = length;
-    [[maybe_unused]] const auto& group_size_ = tmp::read<group_size>(data + offset, bound - offset, handler); offset += group_size::size;
-    {
-        std::size_t count = static_cast<std::size_t>(tmp::rule(group_size_.template get<num_in_group>()));
-        while (count-- > 0) {
-            {
-                const std::size_t block = static_cast<std::size_t>(tmp::rule(group_size_.template get<block_length>()));
-                const std::size_t start = offset;
-                offset += tmp::take<market_data_request_related_symbol_group>(data + offset, bound - offset, handler);
-                if (offset - start < block) { offset = start + block; }
-                tmp::require(offset, bound);
-            }
-        }
-    }
-    return offset;
-}
-
-// Market Data Request Security Groups: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
-template <typename Handler>
-std::size_t parse_market_data_request_security_groups([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
-    std::size_t offset = 0;
-    const std::size_t bound = length;
-    [[maybe_unused]] const auto& group_size_ = tmp::read<group_size>(data + offset, bound - offset, handler); offset += group_size::size;
-    {
-        std::size_t count = static_cast<std::size_t>(tmp::rule(group_size_.template get<num_in_group>()));
-        while (count-- > 0) {
-            {
-                const std::size_t block = static_cast<std::size_t>(tmp::rule(group_size_.template get<block_length>()));
-                const std::size_t start = offset;
-                offset += tmp::take<market_data_request_security_group>(data + offset, bound - offset, handler);
-                if (offset - start < block) { offset = start + block; }
-                tmp::require(offset, bound);
-            }
-        }
-    }
+    offset += parse_requested_security_groups(data + offset, bound - offset, handler);
+    offset += parse_related_symbol_groups(data + offset, bound - offset, handler);
     return offset;
 }
 
@@ -1212,8 +1128,8 @@ std::size_t parse_market_data_request([[maybe_unused]] const std::byte* data, [[
     std::size_t offset = 0;
     const std::size_t bound = length;
     [[maybe_unused]] const auto& market_data_request_section_1_ = tmp::read<market_data_request_section_1>(data + offset, bound - offset, handler); offset += market_data_request_section_1::size;
-    offset += parse_market_data_request_security_groups(data + offset, bound - offset, handler);
-    offset += parse_market_data_request_related_symbol_groups(data + offset, bound - offset, handler);
+    offset += parse_requested_security_groups(data + offset, bound - offset, handler);
+    offset += parse_related_symbol_groups(data + offset, bound - offset, handler);
     return offset;
 }
 
@@ -1763,14 +1679,8 @@ struct Reader {
     std::size_t option_underlyings_group_index = 0;
     std::size_t incremental_refresh_trade_summary_group_index = 0;
     std::size_t incremental_refresh_trade_summary_order_id_group_index = 0;
-    std::size_t market_data_request_security_group_index = 0;
-    std::size_t market_data_request_related_symbol_group_index = 0;
     std::size_t request_ack_security_group_index = 0;
     std::size_t request_ack_related_symbol_group_index = 0;
-    std::size_t security_list_request_security_group_index = 0;
-    std::size_t security_list_request_related_symbol_group_index = 0;
-    std::size_t security_status_request_security_group_index = 0;
-    std::size_t security_status_request_related_symbol_group_index = 0;
 
     // a type this test prints no values of
     template <typename T>
@@ -1796,14 +1706,8 @@ struct Reader {
         option_underlyings_group_index = 0;
         incremental_refresh_trade_summary_group_index = 0;
         incremental_refresh_trade_summary_order_id_group_index = 0;
-        market_data_request_security_group_index = 0;
-        market_data_request_related_symbol_group_index = 0;
         request_ack_security_group_index = 0;
         request_ack_related_symbol_group_index = 0;
-        security_list_request_security_group_index = 0;
-        security_list_request_related_symbol_group_index = 0;
-        security_status_request_security_group_index = 0;
-        security_status_request_related_symbol_group_index = 0;
         if constexpr (requires { header.template get<protocol::message_size>(); }) { checksum += bench::digest(header.template get<protocol::message_size>().value()); }
         if constexpr (requires { header.template get<protocol::simple_binary_header>().template get<protocol::block_length>(); }) { checksum += bench::digest(header.template get<protocol::simple_binary_header>().template get<protocol::block_length>().value()); }
         if constexpr (requires { header.template get<protocol::simple_binary_header>().template get<protocol::template_id>(); }) { checksum += bench::digest(header.template get<protocol::simple_binary_header>().template get<protocol::template_id>().value()); }
@@ -2336,16 +2240,6 @@ struct Reader {
         if constexpr (requires { section.template get<protocol::subscription_req_type>(); }) { checksum += bench::digest(section.template get<protocol::subscription_req_type>().value()); }
     }
 
-    void operator()(const protocol::market_data_request_security_group& read) {
-        checksum += market_data_request_security_group_index++;
-        if constexpr (requires { read.template get<protocol::security_group>(); }) { checksum += bench::digest(read.template get<protocol::security_group>().value()); }
-    }
-
-    void operator()(const protocol::market_data_request_related_symbol_group& read) {
-        checksum += market_data_request_related_symbol_group_index++;
-        if constexpr (requires { read.template get<protocol::security_id>(); }) { checksum += bench::digest(read.template get<protocol::security_id>().value()); }
-    }
-
     void operator()(const protocol::request_ack&) {
     }
 
@@ -2379,32 +2273,12 @@ struct Reader {
         if constexpr (requires { section.template get<protocol::subscription_req_type>(); }) { checksum += bench::digest(section.template get<protocol::subscription_req_type>().value()); }
     }
 
-    void operator()(const protocol::security_list_request_security_group& read) {
-        checksum += security_list_request_security_group_index++;
-        if constexpr (requires { read.template get<protocol::security_group>(); }) { checksum += bench::digest(read.template get<protocol::security_group>().value()); }
-    }
-
-    void operator()(const protocol::security_list_request_related_symbol_group& read) {
-        checksum += security_list_request_related_symbol_group_index++;
-        if constexpr (requires { read.template get<protocol::security_id>(); }) { checksum += bench::digest(read.template get<protocol::security_id>().value()); }
-    }
-
     void operator()(const protocol::security_status_request&) {
     }
 
     void operator()(const protocol::security_status_request_section_1& section) {
         if constexpr (requires { section.template get<protocol::md_req_id>(); }) { checksum += bench::digest(section.template get<protocol::md_req_id>().value()); }
         if constexpr (requires { section.template get<protocol::subscription_req_type>(); }) { checksum += bench::digest(section.template get<protocol::subscription_req_type>().value()); }
-    }
-
-    void operator()(const protocol::security_status_request_security_group& read) {
-        checksum += security_status_request_security_group_index++;
-        if constexpr (requires { read.template get<protocol::security_group>(); }) { checksum += bench::digest(read.template get<protocol::security_group>().value()); }
-    }
-
-    void operator()(const protocol::security_status_request_related_symbol_group& read) {
-        checksum += security_status_request_related_symbol_group_index++;
-        if constexpr (requires { read.template get<protocol::security_id>(); }) { checksum += bench::digest(read.template get<protocol::security_id>().value()); }
     }
 };
 

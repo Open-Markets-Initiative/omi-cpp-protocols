@@ -83,7 +83,7 @@ struct deprecated_security_definition_message_deprecated_underlyings_groups_entr
 #pragma pack(pop)
 
 #pragma pack(push, 1)
-struct deprecated_security_definition_message_deprecated_legs_groups_entry {
+struct deprecated_security_definition_message_legs_groups_entry {
     sbe_binaryumdf::leg_security_id leg_security_id;
     sbe_binaryumdf::leg_ratio_qty leg_ratio_qty;
     sbe_binaryumdf::leg_security_type leg_security_type;
@@ -93,7 +93,7 @@ struct deprecated_security_definition_message_deprecated_legs_groups_entry {
 #pragma pack(pop)
 
 #pragma pack(push, 1)
-struct deprecated_security_definition_message_deprecated_instr_attribs_groups_entry {
+struct deprecated_security_definition_message_instr_attribs_groups_entry {
     sbe_binaryumdf::instr_attrib_type instr_attrib_type;
     sbe_binaryumdf::instr_attrib_value instr_attrib_value;
 };
@@ -160,7 +160,7 @@ struct deprecated_security_definition_message {
     };
 
     sbe_binaryumdf::framing_header header = {std::uint16_t(sizeof(sbe_binaryumdf::framing_header) + sizeof(fields_type) + sizeof(sbe_binaryumdf::message_header)), encoding_type(60240)};
-    sbe_binaryumdf::message_header message_header = {block_length(sizeof(fields_type)), template_id::enum_type::deprecatedsecurity_definition_message, schema_id(2), version(7)};
+    sbe_binaryumdf::message_header message_header = {block_length(sizeof(fields_type)), template_id::enum_type::deprecated_security_definition_message, schema_id(2), version(7)};
 
     static constexpr std::size_t max_message_size = 1280;
     static constexpr std::size_t tail_capacity = max_message_size - sizeof(sbe_binaryumdf::framing_header) - sizeof(fields_type) - sizeof(sbe_binaryumdf::message_header);
@@ -182,11 +182,11 @@ struct deprecated_security_definition_message {
         return { tail_begin(), tail_end() };
     }
 
-    sbe_group_iterator<deprecated_security_definition_message_deprecated_legs_groups_entry, group_size_encoding> deprecated_legs_groups(const std::byte* position) const {
+    sbe_group_iterator<deprecated_security_definition_message_legs_groups_entry, group_size_encoding> legs_groups(const std::byte* position) const {
         return { position, tail_end() };
     }
 
-    sbe_group_iterator<deprecated_security_definition_message_deprecated_instr_attribs_groups_entry, group_size_encoding> deprecated_instr_attribs_groups(const std::byte* position) const {
+    sbe_group_iterator<deprecated_security_definition_message_instr_attribs_groups_entry, group_size_encoding> instr_attribs_groups(const std::byte* position) const {
         return { position, tail_end() };
     }
 

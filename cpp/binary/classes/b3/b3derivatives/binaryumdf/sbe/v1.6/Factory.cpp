@@ -8,31 +8,31 @@ namespace b3::b3derivatives::binaryumdf::sbe::v1_6 {
 std::unique_ptr<Message> Factory::create(MessageCode code) {
     switch (code) {
         case SequenceMessage::message_type: return std::make_unique<SequenceMessage>();
-        case SecurityStatus3Message::message_type: return std::make_unique<SecurityStatus3Message>();
-        case SecurityGroupPhase10Message::message_type: return std::make_unique<SecurityGroupPhase10Message>();
+        case SecurityStatusMessage::message_type: return std::make_unique<SecurityStatusMessage>();
+        case SecurityGroupPhaseMessage::message_type: return std::make_unique<SecurityGroupPhaseMessage>();
         case DeprecatedSecurityDefinitionMessage::message_type: return std::make_unique<DeprecatedSecurityDefinitionMessage>();
-        case News5Message::message_type: return std::make_unique<News5Message>();
+        case NewsMessage::message_type: return std::make_unique<NewsMessage>();
         case EmptyBookMessage::message_type: return std::make_unique<EmptyBookMessage>();
-        case ChannelReset11Message::message_type: return std::make_unique<ChannelReset11Message>();
-        case OpeningPrice15Message::message_type: return std::make_unique<OpeningPrice15Message>();
-        case TheoreticalOpeningPrice16Message::message_type: return std::make_unique<TheoreticalOpeningPrice16Message>();
-        case ClosingPrice17Message::message_type: return std::make_unique<ClosingPrice17Message>();
-        case AuctionImbalance19Message::message_type: return std::make_unique<AuctionImbalance19Message>();
-        case PriceBand20Message::message_type: return std::make_unique<PriceBand20Message>();
-        case QuantityBand21Message::message_type: return std::make_unique<QuantityBand21Message>();
-        case HighPrice24Message::message_type: return std::make_unique<HighPrice24Message>();
-        case LowPrice25Message::message_type: return std::make_unique<LowPrice25Message>();
-        case LastTradePrice27Message::message_type: return std::make_unique<LastTradePrice27Message>();
-        case SnapshotFullRefreshHeader30Message::message_type: return std::make_unique<SnapshotFullRefreshHeader30Message>();
-        case OrderMbO50Message::message_type: return std::make_unique<OrderMbO50Message>();
-        case DeleteOrderMbO51Message::message_type: return std::make_unique<DeleteOrderMbO51Message>();
-        case MassDeleteOrdersMbO52Message::message_type: return std::make_unique<MassDeleteOrdersMbO52Message>();
-        case Trade53Message::message_type: return std::make_unique<Trade53Message>();
-        case ForwardTrade54Message::message_type: return std::make_unique<ForwardTrade54Message>();
-        case ExecutionSummary55Message::message_type: return std::make_unique<ExecutionSummary55Message>();
-        case ExecutionStatistics56Message::message_type: return std::make_unique<ExecutionStatistics56Message>();
-        case TradeBust57Message::message_type: return std::make_unique<TradeBust57Message>();
-        case SnapshotFullRefreshOrdersMbO71Message::message_type: return std::make_unique<SnapshotFullRefreshOrdersMbO71Message>();
+        case ChannelResetMessage::message_type: return std::make_unique<ChannelResetMessage>();
+        case OpeningPriceMessage::message_type: return std::make_unique<OpeningPriceMessage>();
+        case TheoreticalOpeningPriceMessage::message_type: return std::make_unique<TheoreticalOpeningPriceMessage>();
+        case ClosingPriceMessage::message_type: return std::make_unique<ClosingPriceMessage>();
+        case AuctionImbalanceMessage::message_type: return std::make_unique<AuctionImbalanceMessage>();
+        case DeprecatedPriceBandMessage::message_type: return std::make_unique<DeprecatedPriceBandMessage>();
+        case QuantityBandMessage::message_type: return std::make_unique<QuantityBandMessage>();
+        case HighPriceMessage::message_type: return std::make_unique<HighPriceMessage>();
+        case LowPriceMessage::message_type: return std::make_unique<LowPriceMessage>();
+        case LastTradePriceMessage::message_type: return std::make_unique<LastTradePriceMessage>();
+        case SnapshotFullRefreshHeaderMessage::message_type: return std::make_unique<SnapshotFullRefreshHeaderMessage>();
+        case OrderMboMessage::message_type: return std::make_unique<OrderMboMessage>();
+        case DeleteOrderMboMessage::message_type: return std::make_unique<DeleteOrderMboMessage>();
+        case MassDeleteOrdersMboMessage::message_type: return std::make_unique<MassDeleteOrdersMboMessage>();
+        case TradeMessage::message_type: return std::make_unique<TradeMessage>();
+        case ForwardTradeMessage::message_type: return std::make_unique<ForwardTradeMessage>();
+        case ExecutionSummaryMessage::message_type: return std::make_unique<ExecutionSummaryMessage>();
+        case ExecutionStatisticsMessage::message_type: return std::make_unique<ExecutionStatisticsMessage>();
+        case TradeBustMessage::message_type: return std::make_unique<TradeBustMessage>();
+        case SnapshotFullRefreshOrdersMboMessage::message_type: return std::make_unique<SnapshotFullRefreshOrdersMboMessage>();
         default: return std::make_unique<UnknownMessage>(code);
     }
 }

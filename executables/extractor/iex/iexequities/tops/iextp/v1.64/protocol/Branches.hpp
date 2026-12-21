@@ -12,7 +12,6 @@ inline const char* name(std::uint64_t id) {
         case 65ull: return "AuctionInformationMessage";
         case 66ull: return "TradeBreakMessage";
         case 68ull: return "SecurityDirectoryMessage";
-        case 69ull: return "SecurityEventMessage";
         case 72ull: return "TradingStatusMessage";
         case 79ull: return "OperationalHaltStatusMessage";
         case 80ull: return "ShortSalePriceTestStatusMessage";

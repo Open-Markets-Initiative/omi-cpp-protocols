@@ -7,8 +7,8 @@
 
 namespace cme::globex::mdp3::sbe::v1_13 {
 
-ServerPayloadMdIncrementalRefreshBookLongQty::ServerPayloadMdIncrementalRefreshBookLongQty(std::chrono::nanoseconds transact_time, const MatchEventIndicator& match_event_indicator, const std::array<std::byte, 2>& padding_2, const IncrementalRefreshBookLongGroups& incremental_refresh_book_long_groups, const IncrementalRefreshBookLongOrderIdGroups& incremental_refresh_book_long_order_id_groups)
-  : transact_time_(transact_time), match_event_indicator_(match_event_indicator), padding_2_(padding_2), incremental_refresh_book_long_groups_(incremental_refresh_book_long_groups), incremental_refresh_book_long_order_id_groups_(incremental_refresh_book_long_order_id_groups) {}
+ServerPayloadMdIncrementalRefreshBookLongQty::ServerPayloadMdIncrementalRefreshBookLongQty(std::chrono::nanoseconds transact_time, const MatchEventIndicator& match_event_indicator, const std::array<std::byte, 2>& padding_2, const IncrementalRefreshBookLongGroups& incremental_refresh_book_long_groups, const IncrementalRefreshBookOrderIdGroups& incremental_refresh_book_order_id_groups)
+  : transact_time_(transact_time), match_event_indicator_(match_event_indicator), padding_2_(padding_2), incremental_refresh_book_long_groups_(incremental_refresh_book_long_groups), incremental_refresh_book_order_id_groups_(incremental_refresh_book_order_id_groups) {}
 
 std::chrono::nanoseconds ServerPayloadMdIncrementalRefreshBookLongQty::transact_time() const { return transact_time_; }
 void ServerPayloadMdIncrementalRefreshBookLongQty::set_transact_time(std::chrono::nanoseconds value) { transact_time_ = value; }
@@ -25,9 +25,9 @@ const IncrementalRefreshBookLongGroups& ServerPayloadMdIncrementalRefreshBookLon
 IncrementalRefreshBookLongGroups& ServerPayloadMdIncrementalRefreshBookLongQty::incremental_refresh_book_long_groups() { return incremental_refresh_book_long_groups_; }
 void ServerPayloadMdIncrementalRefreshBookLongQty::set_incremental_refresh_book_long_groups(const IncrementalRefreshBookLongGroups& value) { incremental_refresh_book_long_groups_ = value; }
 
-const IncrementalRefreshBookLongOrderIdGroups& ServerPayloadMdIncrementalRefreshBookLongQty::incremental_refresh_book_long_order_id_groups() const { return incremental_refresh_book_long_order_id_groups_; }
-IncrementalRefreshBookLongOrderIdGroups& ServerPayloadMdIncrementalRefreshBookLongQty::incremental_refresh_book_long_order_id_groups() { return incremental_refresh_book_long_order_id_groups_; }
-void ServerPayloadMdIncrementalRefreshBookLongQty::set_incremental_refresh_book_long_order_id_groups(const IncrementalRefreshBookLongOrderIdGroups& value) { incremental_refresh_book_long_order_id_groups_ = value; }
+const IncrementalRefreshBookOrderIdGroups& ServerPayloadMdIncrementalRefreshBookLongQty::incremental_refresh_book_order_id_groups() const { return incremental_refresh_book_order_id_groups_; }
+IncrementalRefreshBookOrderIdGroups& ServerPayloadMdIncrementalRefreshBookLongQty::incremental_refresh_book_order_id_groups() { return incremental_refresh_book_order_id_groups_; }
+void ServerPayloadMdIncrementalRefreshBookLongQty::set_incremental_refresh_book_order_id_groups(const IncrementalRefreshBookOrderIdGroups& value) { incremental_refresh_book_order_id_groups_ = value; }
 
 ServerTcpMessageCode ServerPayloadMdIncrementalRefreshBookLongQty::type() const { return message_type; }
 
@@ -48,7 +48,7 @@ std::size_t ServerPayloadMdIncrementalRefreshBookLongQty::decode(const std::byte
 
     offset += incremental_refresh_book_long_groups_.decode(data + offset, length - offset);
 
-    offset += incremental_refresh_book_long_order_id_groups_.decode(data + offset, length - offset);
+    offset += incremental_refresh_book_order_id_groups_.decode(data + offset, length - offset);
 
     return offset;
 }
@@ -67,13 +67,13 @@ std::size_t ServerPayloadMdIncrementalRefreshBookLongQty::encode(std::byte* data
 
     offset += incremental_refresh_book_long_groups_.encode(data + offset, capacity - offset);
 
-    offset += incremental_refresh_book_long_order_id_groups_.encode(data + offset, capacity - offset);
+    offset += incremental_refresh_book_order_id_groups_.encode(data + offset, capacity - offset);
 
     return offset;
 }
 
 std::size_t ServerPayloadMdIncrementalRefreshBookLongQty::encoded_size() const {
-    return 8 + match_event_indicator_.encoded_size() + 2 + incremental_refresh_book_long_groups_.encoded_size() + incremental_refresh_book_long_order_id_groups_.encoded_size();
+    return 8 + match_event_indicator_.encoded_size() + 2 + incremental_refresh_book_long_groups_.encoded_size() + incremental_refresh_book_order_id_groups_.encoded_size();
 }
 
 void ServerPayloadMdIncrementalRefreshBookLongQty::accept(ServerTcpMessageVisitor& visitor) const {
@@ -94,8 +94,8 @@ void ServerPayloadMdIncrementalRefreshBookLongQty::print(std::ostream& out) cons
     print::hex(out, padding_2_.data(), padding_2_.size());
     out << ", incremental_refresh_book_long_groups=";
     incremental_refresh_book_long_groups_.print(out);
-    out << ", incremental_refresh_book_long_order_id_groups=";
-    incremental_refresh_book_long_order_id_groups_.print(out);
+    out << ", incremental_refresh_book_order_id_groups=";
+    incremental_refresh_book_order_id_groups_.print(out);
     out << '}';
 }
 
@@ -109,7 +109,7 @@ bool ServerPayloadMdIncrementalRefreshBookLongQty::operator==(const ServerPayloa
         && match_event_indicator_ == other.match_event_indicator_
         && padding_2_ == other.padding_2_
         && incremental_refresh_book_long_groups_ == other.incremental_refresh_book_long_groups_
-        && incremental_refresh_book_long_order_id_groups_ == other.incremental_refresh_book_long_order_id_groups_;
+        && incremental_refresh_book_order_id_groups_ == other.incremental_refresh_book_order_id_groups_;
 }
 
 bool ServerPayloadMdIncrementalRefreshBookLongQty::operator!=(const ServerPayloadMdIncrementalRefreshBookLongQty& other) const {

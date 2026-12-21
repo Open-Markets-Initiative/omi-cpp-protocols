@@ -11,7 +11,7 @@
 #include "../bitfields/MatchEventIndicator.hpp"
 #include "../messages/MktdataPayload.hpp"
 #include "../structs/IncrementalRefreshBookLongGroups.hpp"
-#include "../structs/IncrementalRefreshBookLongOrderIdGroups.hpp"
+#include "../structs/IncrementalRefreshBookOrderIdGroups.hpp"
 
 namespace cme::globex::mdp3::sbe::v1_13 {
 
@@ -24,7 +24,7 @@ class MdIncrementalRefreshBookLongQty : public MktdataPayload {
     static constexpr MktdataPayloadCode message_type = TemplateId::MdIncrementalRefreshBookLongQty;
 
     MdIncrementalRefreshBookLongQty() = default;
-    MdIncrementalRefreshBookLongQty(std::chrono::nanoseconds transact_time, const MatchEventIndicator& match_event_indicator, const std::array<std::byte, 2>& padding_2, const IncrementalRefreshBookLongGroups& incremental_refresh_book_long_groups, const IncrementalRefreshBookLongOrderIdGroups& incremental_refresh_book_long_order_id_groups);
+    MdIncrementalRefreshBookLongQty(std::chrono::nanoseconds transact_time, const MatchEventIndicator& match_event_indicator, const std::array<std::byte, 2>& padding_2, const IncrementalRefreshBookLongGroups& incremental_refresh_book_long_groups, const IncrementalRefreshBookOrderIdGroups& incremental_refresh_book_order_id_groups);
 
     // Transact Time: Start of event processing time in number of nanoseconds since Unix epoch
     std::chrono::nanoseconds transact_time() const;
@@ -45,10 +45,10 @@ class MdIncrementalRefreshBookLongQty : public MktdataPayload {
     IncrementalRefreshBookLongGroups& incremental_refresh_book_long_groups();
     void set_incremental_refresh_book_long_groups(const IncrementalRefreshBookLongGroups& value);
 
-    // Incremental Refresh Book Long Order Id Groups: NoOrderIDEntries Block
-    const IncrementalRefreshBookLongOrderIdGroups& incremental_refresh_book_long_order_id_groups() const;
-    IncrementalRefreshBookLongOrderIdGroups& incremental_refresh_book_long_order_id_groups();
-    void set_incremental_refresh_book_long_order_id_groups(const IncrementalRefreshBookLongOrderIdGroups& value);
+    // Incremental Refresh Book Order Id Groups: NoOrderIDEntries Block
+    const IncrementalRefreshBookOrderIdGroups& incremental_refresh_book_order_id_groups() const;
+    IncrementalRefreshBookOrderIdGroups& incremental_refresh_book_order_id_groups();
+    void set_incremental_refresh_book_order_id_groups(const IncrementalRefreshBookOrderIdGroups& value);
 
     // MktdataPayload
     MktdataPayloadCode type() const override;
@@ -69,7 +69,7 @@ class MdIncrementalRefreshBookLongQty : public MktdataPayload {
     MatchEventIndicator match_event_indicator_{};
     std::array<std::byte, 2> padding_2_{};
     IncrementalRefreshBookLongGroups incremental_refresh_book_long_groups_{};
-    IncrementalRefreshBookLongOrderIdGroups incremental_refresh_book_long_order_id_groups_{};
+    IncrementalRefreshBookOrderIdGroups incremental_refresh_book_order_id_groups_{};
 };
 
 } // namespace cme::globex::mdp3::sbe::v1_13

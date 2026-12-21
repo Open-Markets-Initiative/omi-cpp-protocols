@@ -26,7 +26,7 @@ Updates are greatly appreciated; however, this entire repository is source gener
 
 | Repository | Protocol Count | Generated Lines |
 | --- | --- | --- |
-| Omi C++ Protocols | 113 | 3,062,510 |
+| Omi C++ Protocols | 113 | 3,049,455 |
 
 ## Programs
 

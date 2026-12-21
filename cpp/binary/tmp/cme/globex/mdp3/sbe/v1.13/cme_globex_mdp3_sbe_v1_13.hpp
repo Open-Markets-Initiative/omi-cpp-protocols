@@ -1999,7 +1999,7 @@ struct open_close_settl_flag {
         daily_open_price = 0,
         indicative_opening_price = 5,
         intraday_vwap = 100,
-        repo_average_830_am = 101,
+        repo_average_8_30_am = 101,
         repo_average_10_am = 102,
         prev_session_repo_average_10_am = 103,
     };
@@ -3852,45 +3852,6 @@ struct snapshot_full_refresh_long_qty {
     static constexpr bool is_message = true;
 };
 
-// Snapshotfull Refresh Tcp Long Group: Number of entries in Market Data message
-struct snapshotfull_refresh_tcp_long_group {
-    static constexpr std::string_view name = "Snapshotfull Refresh Tcp Long Group";
-    static constexpr std::size_t size = 23;
-    static constexpr bool is_message = false;
-
-    // the types of its members, in wire order
-    using fields = tmp::list<
-        md_entry_px_optional_ex,
-        md_entry_size_optional,
-        number_of_orders_optional,
-        md_price_level_unsigned_optional,
-        open_close_settl_flag,
-        md_entry_type>;
-
-    // the member of the type asked for
-    template <typename Field>
-    constexpr const Field& get() const noexcept { return ref(static_cast<const Field*>(nullptr)); }
-
-  protected:
-    MDP3FIELD(md_entry_px_optional_ex);
-    MDP3FIELD(md_entry_size_optional);
-    MDP3FIELD(number_of_orders_optional);
-    MDP3FIELD(md_price_level_unsigned_optional);
-    MDP3FIELD(open_close_settl_flag);
-    MDP3FIELD(md_entry_type);
-};
-
-static_assert(sizeof(snapshotfull_refresh_tcp_long_group) == snapshotfull_refresh_tcp_long_group::size, "snapshotfull_refresh_tcp_long_group lies over its bytes exactly");
-
-// Snapshotfull Refresh Tcp Long Groups: NoMDEntries Block
-struct snapshotfull_refresh_tcp_long_groups {
-    static constexpr std::string_view name = "Snapshotfull Refresh Tcp Long Groups";
-    static constexpr bool is_message = false;
-
-    // its repeating groups, whose entries the parse hands over one at a time
-    MDP3SEQUENCE(snapshotfull_refresh_tcp_long_group);
-};
-
 // Match Event Indicator: MatchEventIndicator bit set
 struct match_event_indicator {
     static constexpr std::string_view name = "Match Event Indicator";
@@ -4091,9 +4052,9 @@ struct md_incremental_refresh_volume_long_qty {
     static constexpr bool is_message = true;
 };
 
-// Incremental Refresh Trade Summary Long Order Id Group: Number of OrderID and LastQty entries in Trade Summary message
-struct incremental_refresh_trade_summary_long_order_id_group {
-    static constexpr std::string_view name = "Incremental Refresh Trade Summary Long Order Id Group";
+// Incremental Refresh Trade Summary Order Id Group: Number of OrderID entries
+struct incremental_refresh_trade_summary_order_id_group {
+    static constexpr std::string_view name = "Incremental Refresh Trade Summary Order Id Group";
     static constexpr std::size_t size = 16;
     static constexpr bool is_message = false;
 
@@ -4113,7 +4074,7 @@ struct incremental_refresh_trade_summary_long_order_id_group {
     MDP3FIELD(padding_4);
 };
 
-static_assert(sizeof(incremental_refresh_trade_summary_long_order_id_group) == incremental_refresh_trade_summary_long_order_id_group::size, "incremental_refresh_trade_summary_long_order_id_group lies over its bytes exactly");
+static_assert(sizeof(incremental_refresh_trade_summary_order_id_group) == incremental_refresh_trade_summary_order_id_group::size, "incremental_refresh_trade_summary_order_id_group lies over its bytes exactly");
 
 // Group Size 8 Byte: 8 Byte aligned repeating group dimensions
 struct group_size_8_byte {
@@ -4139,13 +4100,13 @@ struct group_size_8_byte {
 
 static_assert(sizeof(group_size_8_byte) == group_size_8_byte::size, "group_size_8_byte lies over its bytes exactly");
 
-// Incremental Refresh Trade Summary Long Order Id Groups: NoOrderIDEntries Block
-struct incremental_refresh_trade_summary_long_order_id_groups {
-    static constexpr std::string_view name = "Incremental Refresh Trade Summary Long Order Id Groups";
+// Incremental Refresh Trade Summary Order Id Groups: NoOrderIDEntries Block
+struct incremental_refresh_trade_summary_order_id_groups {
+    static constexpr std::string_view name = "Incremental Refresh Trade Summary Order Id Groups";
     static constexpr bool is_message = false;
 
     // its repeating groups, whose entries the parse hands over one at a time
-    MDP3SEQUENCE(incremental_refresh_trade_summary_long_order_id_group);
+    MDP3SEQUENCE(incremental_refresh_trade_summary_order_id_group);
 };
 
 // Incremental Refresh Trade Summary Long Group: Number of Trade Summary entries
@@ -4225,9 +4186,9 @@ struct md_incremental_refresh_trade_summary_long_qty {
     static constexpr bool is_message = true;
 };
 
-// Incremental Refresh Book Long Order Id Group: Number of OrderID entries
-struct incremental_refresh_book_long_order_id_group {
-    static constexpr std::string_view name = "Incremental Refresh Book Long Order Id Group";
+// Incremental Refresh Book Order Id Group: Number of OrderID entries
+struct incremental_refresh_book_order_id_group {
+    static constexpr std::string_view name = "Incremental Refresh Book Order Id Group";
     static constexpr std::size_t size = 24;
     static constexpr bool is_message = false;
 
@@ -4253,15 +4214,15 @@ struct incremental_refresh_book_long_order_id_group {
     MDP3FIELD(padding_2);
 };
 
-static_assert(sizeof(incremental_refresh_book_long_order_id_group) == incremental_refresh_book_long_order_id_group::size, "incremental_refresh_book_long_order_id_group lies over its bytes exactly");
+static_assert(sizeof(incremental_refresh_book_order_id_group) == incremental_refresh_book_order_id_group::size, "incremental_refresh_book_order_id_group lies over its bytes exactly");
 
-// Incremental Refresh Book Long Order Id Groups: NoOrderIDEntries Block
-struct incremental_refresh_book_long_order_id_groups {
-    static constexpr std::string_view name = "Incremental Refresh Book Long Order Id Groups";
+// Incremental Refresh Book Order Id Groups: NoOrderIDEntries Block
+struct incremental_refresh_book_order_id_groups {
+    static constexpr std::string_view name = "Incremental Refresh Book Order Id Groups";
     static constexpr bool is_message = false;
 
     // its repeating groups, whose entries the parse hands over one at a time
-    MDP3SEQUENCE(incremental_refresh_book_long_order_id_group);
+    MDP3SEQUENCE(incremental_refresh_book_order_id_group);
 };
 
 // Incremental Refresh Book Long Group: Number of entries in Market Data message.
@@ -6203,39 +6164,6 @@ struct md_incremental_refresh_daily_statistics {
     static constexpr bool is_message = true;
 };
 
-// Incremental Refresh Trade Summary Order Id Group: Number of OrderID entries
-struct incremental_refresh_trade_summary_order_id_group {
-    static constexpr std::string_view name = "Incremental Refresh Trade Summary Order Id Group";
-    static constexpr std::size_t size = 16;
-    static constexpr bool is_message = false;
-
-    // the types of its members, in wire order
-    using fields = tmp::list<
-        order_id,
-        last_qty,
-        padding_4>;
-
-    // the member of the type asked for
-    template <typename Field>
-    constexpr const Field& get() const noexcept { return ref(static_cast<const Field*>(nullptr)); }
-
-  protected:
-    MDP3FIELD(order_id);
-    MDP3FIELD(last_qty);
-    MDP3FIELD(padding_4);
-};
-
-static_assert(sizeof(incremental_refresh_trade_summary_order_id_group) == incremental_refresh_trade_summary_order_id_group::size, "incremental_refresh_trade_summary_order_id_group lies over its bytes exactly");
-
-// Incremental Refresh Trade Summary Order Id Groups: NoOrderIDEntries Block
-struct incremental_refresh_trade_summary_order_id_groups {
-    static constexpr std::string_view name = "Incremental Refresh Trade Summary Order Id Groups";
-    static constexpr bool is_message = false;
-
-    // its repeating groups, whose entries the parse hands over one at a time
-    MDP3SEQUENCE(incremental_refresh_trade_summary_order_id_group);
-};
-
 // Incremental Refresh Trade Summary Group: Number of Trade Summary entries
 struct incremental_refresh_trade_summary_group {
     static constexpr std::string_view name = "Incremental Refresh Trade Summary Group";
@@ -6386,45 +6314,6 @@ static_assert(sizeof(md_incremental_refresh_order_book_section_1) == md_incremen
 struct md_incremental_refresh_order_book {
     static constexpr std::string_view name = "Md Incremental Refresh Order Book";
     static constexpr bool is_message = true;
-};
-
-// Incremental Refresh Book Order Id Group: Number of OrderID entries
-struct incremental_refresh_book_order_id_group {
-    static constexpr std::string_view name = "Incremental Refresh Book Order Id Group";
-    static constexpr std::size_t size = 24;
-    static constexpr bool is_message = false;
-
-    // the types of its members, in wire order
-    using fields = tmp::list<
-        order_id,
-        md_order_priority_optional,
-        md_display_qty_optional,
-        reference_id,
-        order_update_action,
-        padding_2>;
-
-    // the member of the type asked for
-    template <typename Field>
-    constexpr const Field& get() const noexcept { return ref(static_cast<const Field*>(nullptr)); }
-
-  protected:
-    MDP3FIELD(order_id);
-    MDP3FIELD(md_order_priority_optional);
-    MDP3FIELD(md_display_qty_optional);
-    MDP3FIELD(reference_id);
-    MDP3FIELD(order_update_action);
-    MDP3FIELD(padding_2);
-};
-
-static_assert(sizeof(incremental_refresh_book_order_id_group) == incremental_refresh_book_order_id_group::size, "incremental_refresh_book_order_id_group lies over its bytes exactly");
-
-// Incremental Refresh Book Order Id Groups: NoOrderIDEntries Block
-struct incremental_refresh_book_order_id_groups {
-    static constexpr std::string_view name = "Incremental Refresh Book Order Id Groups";
-    static constexpr bool is_message = false;
-
-    // its repeating groups, whose entries the parse hands over one at a time
-    MDP3SEQUENCE(incremental_refresh_book_order_id_group);
 };
 
 // Incremental Refresh Book Group: Number of entries in Market Data message
@@ -6893,9 +6782,9 @@ struct subscriber_heartbeat {
     static constexpr bool is_message = true;
 };
 
-// Security Status Request Related Symbol Group: Number of instruments requested. When NoSecurityGroups > 0 specified in the request, the NoRelatedSym should be equal 0
-struct security_status_request_related_symbol_group {
-    static constexpr std::string_view name = "Security Status Request Related Symbol Group";
+// Related Symbol Group: Number of instruments requested. When NoSecurityGroups > 0 specified in the request, the NoRelatedSym should be equal 0
+struct related_symbol_group {
+    static constexpr std::string_view name = "Related Symbol Group";
     static constexpr std::size_t size = 4;
     static constexpr bool is_message = false;
 
@@ -6911,20 +6800,20 @@ struct security_status_request_related_symbol_group {
     MDP3FIELD(security_id);
 };
 
-static_assert(sizeof(security_status_request_related_symbol_group) == security_status_request_related_symbol_group::size, "security_status_request_related_symbol_group lies over its bytes exactly");
+static_assert(sizeof(related_symbol_group) == related_symbol_group::size, "related_symbol_group lies over its bytes exactly");
 
-// Security Status Request Related Symbol Groups: NoRelatedSym Block
-struct security_status_request_related_symbol_groups {
-    static constexpr std::string_view name = "Security Status Request Related Symbol Groups";
+// Related Symbol Groups: NoRelatedSym Block
+struct related_symbol_groups {
+    static constexpr std::string_view name = "Related Symbol Groups";
     static constexpr bool is_message = false;
 
     // its repeating groups, whose entries the parse hands over one at a time
-    MDP3SEQUENCE(security_status_request_related_symbol_group);
+    MDP3SEQUENCE(related_symbol_group);
 };
 
-// Security Status Request Security Group: Number of SecurityGroups specified in subscription request. Should be equal 0, when subscription is requested for all groups on the segment or individual Security IDs are listed in the criteria for subscription
-struct security_status_request_security_group {
-    static constexpr std::string_view name = "Security Status Request Security Group";
+// Requested Security Group: Number of SecurityGroups specified in subscription request. Should be equal 0, when subscription is requested for all groups on the segment or individual Security IDs are listed in the criteria for subscription
+struct requested_security_group {
+    static constexpr std::string_view name = "Requested Security Group";
     static constexpr std::size_t size = 6;
     static constexpr bool is_message = false;
 
@@ -6940,15 +6829,15 @@ struct security_status_request_security_group {
     MDP3FIELD(security_group);
 };
 
-static_assert(sizeof(security_status_request_security_group) == security_status_request_security_group::size, "security_status_request_security_group lies over its bytes exactly");
+static_assert(sizeof(requested_security_group) == requested_security_group::size, "requested_security_group lies over its bytes exactly");
 
-// Security Status Request Security Groups: NoSecurityGroups Block
-struct security_status_request_security_groups {
-    static constexpr std::string_view name = "Security Status Request Security Groups";
+// Requested Security Groups: NoSecurityGroups Block
+struct requested_security_groups {
+    static constexpr std::string_view name = "Requested Security Groups";
     static constexpr bool is_message = false;
 
     // its repeating groups, whose entries the parse hands over one at a time
-    MDP3SEQUENCE(security_status_request_security_group);
+    MDP3SEQUENCE(requested_security_group);
 };
 
 // Security Status Request Section 1
@@ -6981,64 +6870,6 @@ struct security_status_request {
     static constexpr bool is_message = true;
 };
 
-// Security List Request Related Symbol Group: Number of instruments requested. When NoSecurityGroups > 0 specified in the request, the NoRelatedSym should be equal 0
-struct security_list_request_related_symbol_group {
-    static constexpr std::string_view name = "Security List Request Related Symbol Group";
-    static constexpr std::size_t size = 4;
-    static constexpr bool is_message = false;
-
-    // the types of its members, in wire order
-    using fields = tmp::list<
-        security_id>;
-
-    // the member of the type asked for
-    template <typename Field>
-    constexpr const Field& get() const noexcept { return ref(static_cast<const Field*>(nullptr)); }
-
-  protected:
-    MDP3FIELD(security_id);
-};
-
-static_assert(sizeof(security_list_request_related_symbol_group) == security_list_request_related_symbol_group::size, "security_list_request_related_symbol_group lies over its bytes exactly");
-
-// Security List Request Related Symbol Groups: NoRelatedSym Block
-struct security_list_request_related_symbol_groups {
-    static constexpr std::string_view name = "Security List Request Related Symbol Groups";
-    static constexpr bool is_message = false;
-
-    // its repeating groups, whose entries the parse hands over one at a time
-    MDP3SEQUENCE(security_list_request_related_symbol_group);
-};
-
-// Security List Request Security Group: Number of SecurityGroups specified in subscription request. Should be equal 0, when subscription is requested for all groups on the segment or individual Security IDs are listed in the criteria for subscription
-struct security_list_request_security_group {
-    static constexpr std::string_view name = "Security List Request Security Group";
-    static constexpr std::size_t size = 6;
-    static constexpr bool is_message = false;
-
-    // the types of its members, in wire order
-    using fields = tmp::list<
-        security_group>;
-
-    // the member of the type asked for
-    template <typename Field>
-    constexpr const Field& get() const noexcept { return ref(static_cast<const Field*>(nullptr)); }
-
-  protected:
-    MDP3FIELD(security_group);
-};
-
-static_assert(sizeof(security_list_request_security_group) == security_list_request_security_group::size, "security_list_request_security_group lies over its bytes exactly");
-
-// Security List Request Security Groups: NoSecurityGroups Block
-struct security_list_request_security_groups {
-    static constexpr std::string_view name = "Security List Request Security Groups";
-    static constexpr bool is_message = false;
-
-    // its repeating groups, whose entries the parse hands over one at a time
-    MDP3SEQUENCE(security_list_request_security_group);
-};
-
 // Security List Request Section 1
 struct security_list_request_section_1 {
     static constexpr std::string_view name = "Security List Request Section 1";
@@ -7067,64 +6898,6 @@ static_assert(sizeof(security_list_request_section_1) == security_list_request_s
 struct security_list_request {
     static constexpr std::string_view name = "Security List Request";
     static constexpr bool is_message = true;
-};
-
-// Market Data Request Related Symbol Group: Number of instruments requested. When NoSecurityGroups > 0 specified in the request, the NoRelatedSym should be equal 0
-struct market_data_request_related_symbol_group {
-    static constexpr std::string_view name = "Market Data Request Related Symbol Group";
-    static constexpr std::size_t size = 4;
-    static constexpr bool is_message = false;
-
-    // the types of its members, in wire order
-    using fields = tmp::list<
-        security_id>;
-
-    // the member of the type asked for
-    template <typename Field>
-    constexpr const Field& get() const noexcept { return ref(static_cast<const Field*>(nullptr)); }
-
-  protected:
-    MDP3FIELD(security_id);
-};
-
-static_assert(sizeof(market_data_request_related_symbol_group) == market_data_request_related_symbol_group::size, "market_data_request_related_symbol_group lies over its bytes exactly");
-
-// Market Data Request Related Symbol Groups: NoRelatedSym Block
-struct market_data_request_related_symbol_groups {
-    static constexpr std::string_view name = "Market Data Request Related Symbol Groups";
-    static constexpr bool is_message = false;
-
-    // its repeating groups, whose entries the parse hands over one at a time
-    MDP3SEQUENCE(market_data_request_related_symbol_group);
-};
-
-// Market Data Request Security Group: Number of SecurityGroups specified in subscription request. Should be equal 0, when subscription is requested for all groups on the segment or individual Security IDs are listed in the criteria for subscription
-struct market_data_request_security_group {
-    static constexpr std::string_view name = "Market Data Request Security Group";
-    static constexpr std::size_t size = 6;
-    static constexpr bool is_message = false;
-
-    // the types of its members, in wire order
-    using fields = tmp::list<
-        security_group>;
-
-    // the member of the type asked for
-    template <typename Field>
-    constexpr const Field& get() const noexcept { return ref(static_cast<const Field*>(nullptr)); }
-
-  protected:
-    MDP3FIELD(security_group);
-};
-
-static_assert(sizeof(market_data_request_security_group) == market_data_request_security_group::size, "market_data_request_security_group lies over its bytes exactly");
-
-// Market Data Request Security Groups: NoSecurityGroups Block
-struct market_data_request_security_groups {
-    static constexpr std::string_view name = "Market Data Request Security Groups";
-    static constexpr bool is_message = false;
-
-    // its repeating groups, whose entries the parse hands over one at a time
-    MDP3SEQUENCE(market_data_request_security_group);
 };
 
 // Market Data Request Section 1

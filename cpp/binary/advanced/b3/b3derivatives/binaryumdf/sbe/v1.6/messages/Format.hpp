@@ -6,37 +6,37 @@
 
 #include "SequenceResetMessage.hpp"
 #include "SequenceMessage.hpp"
-#include "SecurityStatus3Message.hpp"
-#include "SecurityGroupPhase10Message.hpp"
+#include "SecurityStatusMessage.hpp"
+#include "SecurityGroupPhaseMessage.hpp"
 #include "DeprecatedSecurityDefinitionMessage.hpp"
-#include "News5Message.hpp"
+#include "NewsMessage.hpp"
 #include "EmptyBookMessage.hpp"
-#include "ChannelReset11Message.hpp"
-#include "OpeningPrice15Message.hpp"
-#include "TheoreticalOpeningPrice16Message.hpp"
-#include "ClosingPrice17Message.hpp"
-#include "AuctionImbalance19Message.hpp"
-#include "PriceBand20Message.hpp"
-#include "QuantityBand21Message.hpp"
-#include "HighPrice24Message.hpp"
-#include "LowPrice25Message.hpp"
-#include "LastTradePrice27Message.hpp"
-#include "SnapshotFullRefreshHeader30Message.hpp"
-#include "OrderMbO50Message.hpp"
-#include "DeleteOrderMbO51Message.hpp"
-#include "MassDeleteOrdersMbO52Message.hpp"
-#include "Trade53Message.hpp"
-#include "ForwardTrade54Message.hpp"
-#include "ExecutionSummary55Message.hpp"
-#include "ExecutionStatistics56Message.hpp"
-#include "TradeBust57Message.hpp"
-#include "SnapshotFullRefreshOrdersMbO71Message.hpp"
+#include "ChannelResetMessage.hpp"
+#include "OpeningPriceMessage.hpp"
+#include "TheoreticalOpeningPriceMessage.hpp"
+#include "ClosingPriceMessage.hpp"
+#include "AuctionImbalanceMessage.hpp"
+#include "DeprecatedPriceBandMessage.hpp"
+#include "QuantityBandMessage.hpp"
+#include "HighPriceMessage.hpp"
+#include "LowPriceMessage.hpp"
+#include "LastTradePriceMessage.hpp"
+#include "SnapshotFullRefreshHeaderMessage.hpp"
+#include "OrderMboMessage.hpp"
+#include "DeleteOrderMboMessage.hpp"
+#include "MassDeleteOrdersMboMessage.hpp"
+#include "TradeMessage.hpp"
+#include "ForwardTradeMessage.hpp"
+#include "ExecutionSummaryMessage.hpp"
+#include "ExecutionStatisticsMessage.hpp"
+#include "TradeBustMessage.hpp"
+#include "SnapshotFullRefreshOrdersMboMessage.hpp"
 #include "../structs/PacketHeader.hpp"
 #include "../structs/MessageHeader.hpp"
 #include "../structs/DeprecatedUnderlyingsGroups.hpp"
-#include "../structs/DeprecatedLegsGroups.hpp"
-#include "../structs/DeprecatedInstrAttribsGroups.hpp"
-#include "../structs/SnapshotFullRefreshOrdersMbO71MessageNoMDEntriesGroups.hpp"
+#include "../structs/LegsGroups.hpp"
+#include "../structs/InstrAttribsGroups.hpp"
+#include "../structs/MdEntriesGroups.hpp"
 #include "../structs/MaturityMonthYear.hpp"
 #include "../structs/ContractSettlMonth.hpp"
 
@@ -69,21 +69,21 @@ inline std::ostream& operator<<(std::ostream& os, const deprecated_underlyings_g
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const deprecated_legs_groups& value) {
+inline std::ostream& operator<<(std::ostream& os, const legs_groups& value) {
     os << "group_size_encoding.block_length=" << value.group_size_encoding.block_length.get().value()
        << ",group_size_encoding.num_in_group=" << static_cast<unsigned>(value.group_size_encoding.num_in_group.get().value())
        ;
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const deprecated_instr_attribs_groups& value) {
+inline std::ostream& operator<<(std::ostream& os, const instr_attribs_groups& value) {
     os << "group_size_encoding.block_length=" << value.group_size_encoding.block_length.get().value()
        << ",group_size_encoding.num_in_group=" << static_cast<unsigned>(value.group_size_encoding.num_in_group.get().value())
        ;
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_groups& value) {
+inline std::ostream& operator<<(std::ostream& os, const md_entries_groups& value) {
     os << "group_size_encoding.block_length=" << value.group_size_encoding.block_length.get().value()
        << ",group_size_encoding.num_in_group=" << static_cast<unsigned>(value.group_size_encoding.num_in_group.get().value())
        ;
@@ -118,7 +118,7 @@ inline std::ostream& operator<<(std::ostream& os, const sequence_message& msg) {
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const security_status_3_message& msg) {
+inline std::ostream& operator<<(std::ostream& os, const security_status_message& msg) {
     os << "security_id=" << msg.fields.security_id.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
        << ",trading_session_id=\"" << sbe_binaryumdf::trading_session_id::to_string(msg.fields.trading_session_id.get().value()) << '"'
@@ -132,7 +132,7 @@ inline std::ostream& operator<<(std::ostream& os, const security_status_3_messag
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const security_group_phase_10_message& msg) {
+inline std::ostream& operator<<(std::ostream& os, const security_group_phase_message& msg) {
     os << "security_group=\"" << msg.fields.security_group.get_trimmed().value() << '"'
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
        << ",trading_session_id=\"" << sbe_binaryumdf::trading_session_id::to_string(msg.fields.trading_session_id.get().value()) << '"'
@@ -207,7 +207,7 @@ inline std::ostream& operator<<(std::ostream& os, const deprecated_security_defi
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const news_5_message& msg) {
+inline std::ostream& operator<<(std::ostream& os, const news_message& msg) {
     os << "security_id_optional=" << (msg.fields.security_id_optional.get().has_value() ? std::to_string(msg.fields.security_id_optional.get().value()) : std::string_view("null"))
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
        << ",news_source=\"" << sbe_binaryumdf::news_source::to_string(msg.fields.news_source.get().value()) << '"'
@@ -229,14 +229,14 @@ inline std::ostream& operator<<(std::ostream& os, const empty_book_message& msg)
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const channel_reset_11_message& msg) {
+inline std::ostream& operator<<(std::ostream& os, const channel_reset_message& msg) {
     os << "match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
        << ",md_entry_timestamp=" << (msg.fields.md_entry_timestamp.get().has_value() ? std::to_string(msg.fields.md_entry_timestamp.get().value()) : std::string_view("null"))
        ;
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const opening_price_15_message& msg) {
+inline std::ostream& operator<<(std::ostream& os, const opening_price_message& msg) {
     os << "security_id=" << msg.fields.security_id.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
        << ",md_update_action=\"" << sbe_binaryumdf::md_update_action::to_string(msg.fields.md_update_action.get().value()) << '"'
@@ -250,7 +250,7 @@ inline std::ostream& operator<<(std::ostream& os, const opening_price_15_message
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const theoretical_opening_price_16_message& msg) {
+inline std::ostream& operator<<(std::ostream& os, const theoretical_opening_price_message& msg) {
     os << "security_id=" << msg.fields.security_id.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
        << ",md_update_action=\"" << sbe_binaryumdf::md_update_action::to_string(msg.fields.md_update_action.get().value()) << '"'
@@ -263,7 +263,7 @@ inline std::ostream& operator<<(std::ostream& os, const theoretical_opening_pric
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const closing_price_17_message& msg) {
+inline std::ostream& operator<<(std::ostream& os, const closing_price_message& msg) {
     os << "security_id=" << msg.fields.security_id.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
        << ",open_close_settl_flag=\"" << sbe_binaryumdf::open_close_settl_flag::to_string(msg.fields.open_close_settl_flag.get().value()) << '"'
@@ -276,7 +276,7 @@ inline std::ostream& operator<<(std::ostream& os, const closing_price_17_message
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const auction_imbalance_19_message& msg) {
+inline std::ostream& operator<<(std::ostream& os, const auction_imbalance_message& msg) {
     os << "security_id=" << msg.fields.security_id.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
        << ",md_update_action=\"" << sbe_binaryumdf::md_update_action::to_string(msg.fields.md_update_action.get().value()) << '"'
@@ -288,7 +288,7 @@ inline std::ostream& operator<<(std::ostream& os, const auction_imbalance_19_mes
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const price_band_20_message& msg) {
+inline std::ostream& operator<<(std::ostream& os, const deprecated_price_band_message& msg) {
     os << "security_id=" << msg.fields.security_id.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
        << ",price_band_type=\"" << (msg.fields.price_band_type.get().has_value() ? sbe_binaryumdf::price_band_type::to_string(msg.fields.price_band_type.get().value()) : std::string_view("null")) << '"'
@@ -303,7 +303,7 @@ inline std::ostream& operator<<(std::ostream& os, const price_band_20_message& m
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const quantity_band_21_message& msg) {
+inline std::ostream& operator<<(std::ostream& os, const quantity_band_message& msg) {
     os << "security_id=" << msg.fields.security_id.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
        << ",avg_daily_traded_qty=" << (msg.fields.avg_daily_traded_qty.get().has_value() ? std::to_string(msg.fields.avg_daily_traded_qty.get().value()) : std::string_view("null"))
@@ -314,7 +314,7 @@ inline std::ostream& operator<<(std::ostream& os, const quantity_band_21_message
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const high_price_24_message& msg) {
+inline std::ostream& operator<<(std::ostream& os, const high_price_message& msg) {
     os << "security_id=" << msg.fields.security_id.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
        << ",md_update_action=\"" << sbe_binaryumdf::md_update_action::to_string(msg.fields.md_update_action.get().value()) << '"'
@@ -326,7 +326,7 @@ inline std::ostream& operator<<(std::ostream& os, const high_price_24_message& m
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const low_price_25_message& msg) {
+inline std::ostream& operator<<(std::ostream& os, const low_price_message& msg) {
     os << "security_id=" << msg.fields.security_id.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
        << ",md_update_action=\"" << sbe_binaryumdf::md_update_action::to_string(msg.fields.md_update_action.get().value()) << '"'
@@ -338,7 +338,7 @@ inline std::ostream& operator<<(std::ostream& os, const low_price_25_message& ms
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const last_trade_price_27_message& msg) {
+inline std::ostream& operator<<(std::ostream& os, const last_trade_price_message& msg) {
     os << "security_id=" << msg.fields.security_id.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
        << ",trading_session_id=\"" << sbe_binaryumdf::trading_session_id::to_string(msg.fields.trading_session_id.get().value()) << '"'
@@ -358,7 +358,7 @@ inline std::ostream& operator<<(std::ostream& os, const last_trade_price_27_mess
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const snapshot_full_refresh_header_30_message& msg) {
+inline std::ostream& operator<<(std::ostream& os, const snapshot_full_refresh_header_message& msg) {
     os << "security_id=" << msg.fields.security_id.get().value()
        << ",last_msg_seq_num_processed=" << msg.fields.last_msg_seq_num_processed.get().value()
        << ",tot_num_reports=" << msg.fields.tot_num_reports.get().value()
@@ -370,7 +370,7 @@ inline std::ostream& operator<<(std::ostream& os, const snapshot_full_refresh_he
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const order_mb_o_50_message& msg) {
+inline std::ostream& operator<<(std::ostream& os, const order_mbo_message& msg) {
     os << "security_id=" << msg.fields.security_id.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
        << ",md_update_action=\"" << sbe_binaryumdf::md_update_action::to_string(msg.fields.md_update_action.get().value()) << '"'
@@ -387,7 +387,7 @@ inline std::ostream& operator<<(std::ostream& os, const order_mb_o_50_message& m
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const delete_order_mb_o_51_message& msg) {
+inline std::ostream& operator<<(std::ostream& os, const delete_order_mbo_message& msg) {
     os << "security_id=" << msg.fields.security_id.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
        << ",md_entry_type=\"" << sbe_binaryumdf::md_entry_type::to_string(msg.fields.md_entry_type.get().value()) << '"'
@@ -400,7 +400,7 @@ inline std::ostream& operator<<(std::ostream& os, const delete_order_mb_o_51_mes
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const mass_delete_orders_mb_o_52_message& msg) {
+inline std::ostream& operator<<(std::ostream& os, const mass_delete_orders_mbo_message& msg) {
     os << "security_id=" << msg.fields.security_id.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
        << ",md_update_action=\"" << sbe_binaryumdf::md_update_action::to_string(msg.fields.md_update_action.get().value()) << '"'
@@ -412,7 +412,7 @@ inline std::ostream& operator<<(std::ostream& os, const mass_delete_orders_mb_o_
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const trade_53_message& msg) {
+inline std::ostream& operator<<(std::ostream& os, const trade_message& msg) {
     os << "security_id=" << msg.fields.security_id.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
        << ",trading_session_id=\"" << sbe_binaryumdf::trading_session_id::to_string(msg.fields.trading_session_id.get().value()) << '"'
@@ -430,7 +430,7 @@ inline std::ostream& operator<<(std::ostream& os, const trade_53_message& msg) {
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const forward_trade_54_message& msg) {
+inline std::ostream& operator<<(std::ostream& os, const forward_trade_message& msg) {
     os << "security_id=" << msg.fields.security_id.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
        << ",trading_session_id=\"" << sbe_binaryumdf::trading_session_id::to_string(msg.fields.trading_session_id.get().value()) << '"'
@@ -450,7 +450,7 @@ inline std::ostream& operator<<(std::ostream& os, const forward_trade_54_message
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const execution_summary_55_message& msg) {
+inline std::ostream& operator<<(std::ostream& os, const execution_summary_message& msg) {
     os << "security_id=" << msg.fields.security_id.get().value()
        << ",aggressor_side=\"" << sbe_binaryumdf::aggressor_side::to_string(msg.fields.aggressor_side.get().value()) << '"'
        << ",last_px=" << msg.fields.last_px.get().value()
@@ -464,7 +464,7 @@ inline std::ostream& operator<<(std::ostream& os, const execution_summary_55_mes
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const execution_statistics_56_message& msg) {
+inline std::ostream& operator<<(std::ostream& os, const execution_statistics_message& msg) {
     os << "security_id=" << msg.fields.security_id.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
        << ",trading_session_id=\"" << sbe_binaryumdf::trading_session_id::to_string(msg.fields.trading_session_id.get().value()) << '"'
@@ -479,7 +479,7 @@ inline std::ostream& operator<<(std::ostream& os, const execution_statistics_56_
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const trade_bust_57_message& msg) {
+inline std::ostream& operator<<(std::ostream& os, const trade_bust_message& msg) {
     os << "security_id=" << msg.fields.security_id.get().value()
        << ",match_event_indicator=" << static_cast<unsigned>(msg.fields.match_event_indicator.get().value())
        << ",trading_session_id=\"" << sbe_binaryumdf::trading_session_id::to_string(msg.fields.trading_session_id.get().value()) << '"'
@@ -493,7 +493,7 @@ inline std::ostream& operator<<(std::ostream& os, const trade_bust_57_message& m
     return os;
 }
 
-inline std::ostream& operator<<(std::ostream& os, const snapshot_full_refresh_orders_mb_o_71_message& msg) {
+inline std::ostream& operator<<(std::ostream& os, const snapshot_full_refresh_orders_mbo_message& msg) {
     os << "security_id=" << msg.fields.security_id.get().value()
        ;
     return os;

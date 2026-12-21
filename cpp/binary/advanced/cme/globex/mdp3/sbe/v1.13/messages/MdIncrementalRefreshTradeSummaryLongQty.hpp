@@ -41,7 +41,7 @@ struct md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_s
 #pragma pack(pop)
 
 #pragma pack(push, 1)
-struct md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_groups_entry {
+struct md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_groups_entry {
     sbe_mdp3::order_id order_id;
     sbe_mdp3::last_qty last_qty;
     sbe_mdp3::padding_4 padding_4;
@@ -82,7 +82,7 @@ struct md_incremental_refresh_trade_summary_long_qty {
         return { tail_begin(), tail_end() };
     }
 
-    sbe_group_iterator<md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_groups_entry, group_size_8_byte> incremental_refresh_trade_summary_long_order_id_groups(const std::byte* position) const {
+    sbe_group_iterator<md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_groups_entry, group_size_8_byte> incremental_refresh_trade_summary_order_id_groups(const std::byte* position) const {
         return { position, tail_end() };
     }
 

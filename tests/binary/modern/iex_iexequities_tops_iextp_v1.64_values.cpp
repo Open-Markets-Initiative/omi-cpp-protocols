@@ -77,12 +77,6 @@ canonical::Listing read(const packet::Frame& frame) {
             values[entry + ".messagedata.shortsalepriceteststatusmessage.timestamp"] = canonical::number(message->timestamp.get());
             values[entry + ".messagedata.shortsalepriceteststatusmessage.symbol"] = canonical::text(std::string(message->symbol.get()), ' ', false);
             values[entry + ".messagedata.shortsalepriceteststatusmessage.detail"] = canonical::text(canonical::character(message->detail.get()));
-        } else if (iterator.message_type == protocol::SecurityEventMessage::message_type) {
-            values[entry + ".messagedata"] = "packet.messages.message.messagedata.securityeventmessage";
-            [[maybe_unused]] const auto* message = protocol::SecurityEventMessage::parse(iterator.message);
-            values[entry + ".messagedata.securityeventmessage.securityevent"] = canonical::text(canonical::character(message->security_event.get()));
-            values[entry + ".messagedata.securityeventmessage.timestamp"] = canonical::number(message->timestamp.get());
-            values[entry + ".messagedata.securityeventmessage.symbol"] = canonical::text(std::string(message->symbol.get()), ' ', false);
         } else if (iterator.message_type == protocol::QuoteUpdateMessage::message_type) {
             values[entry + ".messagedata"] = "packet.messages.message.messagedata.quoteupdatemessage";
             [[maybe_unused]] const auto* message = protocol::QuoteUpdateMessage::parse(iterator.message);

@@ -7,7 +7,7 @@
 
 namespace otcmarkets::linkats::multicast::link::v4_3 {
 
-ReferencePriceUpdateMessage::ReferencePriceUpdateMessage(std::uint32_t channel_seq_num, std::uint32_t reference_price_id, const QuoteFlags& quote_flags, Decimal price, std::uint32_t size, std::uint64_t time_milli)
+ReferencePriceUpdateMessage::ReferencePriceUpdateMessage(std::uint32_t channel_seq_num, std::uint32_t reference_price_id, const QuoteFlags& quote_flags, Decimal price, std::uint32_t size, std::chrono::milliseconds time_milli)
   : channel_seq_num_(channel_seq_num), reference_price_id_(reference_price_id), quote_flags_(quote_flags), price_(price), size_(size), time_milli_(time_milli) {}
 
 std::uint32_t ReferencePriceUpdateMessage::channel_seq_num() const { return channel_seq_num_; }
@@ -26,8 +26,8 @@ void ReferencePriceUpdateMessage::set_price(Decimal value) { price_ = value; }
 std::uint32_t ReferencePriceUpdateMessage::size() const { return size_; }
 void ReferencePriceUpdateMessage::set_size(std::uint32_t value) { size_ = value; }
 
-std::uint64_t ReferencePriceUpdateMessage::time_milli() const { return time_milli_; }
-void ReferencePriceUpdateMessage::set_time_milli(std::uint64_t value) { time_milli_ = value; }
+std::chrono::milliseconds ReferencePriceUpdateMessage::time_milli() const { return time_milli_; }
+void ReferencePriceUpdateMessage::set_time_milli(std::chrono::milliseconds value) { time_milli_ = value; }
 
 MessageCode ReferencePriceUpdateMessage::type() const { return message_type; }
 
@@ -51,7 +51,7 @@ std::size_t ReferencePriceUpdateMessage::decode(const std::byte* data, std::size
     size_ = wire::read_u32_be(data + offset);
     offset += 4;
 
-    time_milli_ = wire::read_u64_be(data + offset);
+    time_milli_ = std::chrono::milliseconds(static_cast<std::int64_t>(wire::read_u64_be(data + offset)));
     offset += 8;
 
     return offset;
@@ -75,7 +75,7 @@ std::size_t ReferencePriceUpdateMessage::encode(std::byte* data, std::size_t cap
     wire::write_u32_be(data + offset, static_cast<std::uint32_t>(size_));
     offset += 4;
 
-    wire::write_u64_be(data + offset, static_cast<std::uint64_t>(time_milli_));
+    wire::write_u64_be(data + offset, static_cast<std::uint64_t>(time_milli_.count()));
     offset += 8;
 
     return offset;
@@ -106,7 +106,7 @@ void ReferencePriceUpdateMessage::print(std::ostream& out) const {
     out << ", size=";
     out << size_;
     out << ", time_milli=";
-    out << time_milli_;
+    out << time_milli_.count();
     out << '}';
 }
 

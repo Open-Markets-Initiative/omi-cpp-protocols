@@ -7,8 +7,8 @@
 
 namespace cme::globex::mdp3::sbe::v1_13 {
 
-ServerPayloadMdIncrementalRefreshTradeSummaryLongQty::ServerPayloadMdIncrementalRefreshTradeSummaryLongQty(std::chrono::nanoseconds transact_time, const MatchEventIndicator& match_event_indicator, const std::array<std::byte, 2>& padding_2, const IncrementalRefreshTradeSummaryLongGroups& incremental_refresh_trade_summary_long_groups, const IncrementalRefreshTradeSummaryLongOrderIdGroups& incremental_refresh_trade_summary_long_order_id_groups)
-  : transact_time_(transact_time), match_event_indicator_(match_event_indicator), padding_2_(padding_2), incremental_refresh_trade_summary_long_groups_(incremental_refresh_trade_summary_long_groups), incremental_refresh_trade_summary_long_order_id_groups_(incremental_refresh_trade_summary_long_order_id_groups) {}
+ServerPayloadMdIncrementalRefreshTradeSummaryLongQty::ServerPayloadMdIncrementalRefreshTradeSummaryLongQty(std::chrono::nanoseconds transact_time, const MatchEventIndicator& match_event_indicator, const std::array<std::byte, 2>& padding_2, const IncrementalRefreshTradeSummaryLongGroups& incremental_refresh_trade_summary_long_groups, const IncrementalRefreshTradeSummaryOrderIdGroups& incremental_refresh_trade_summary_order_id_groups)
+  : transact_time_(transact_time), match_event_indicator_(match_event_indicator), padding_2_(padding_2), incremental_refresh_trade_summary_long_groups_(incremental_refresh_trade_summary_long_groups), incremental_refresh_trade_summary_order_id_groups_(incremental_refresh_trade_summary_order_id_groups) {}
 
 std::chrono::nanoseconds ServerPayloadMdIncrementalRefreshTradeSummaryLongQty::transact_time() const { return transact_time_; }
 void ServerPayloadMdIncrementalRefreshTradeSummaryLongQty::set_transact_time(std::chrono::nanoseconds value) { transact_time_ = value; }
@@ -25,9 +25,9 @@ const IncrementalRefreshTradeSummaryLongGroups& ServerPayloadMdIncrementalRefres
 IncrementalRefreshTradeSummaryLongGroups& ServerPayloadMdIncrementalRefreshTradeSummaryLongQty::incremental_refresh_trade_summary_long_groups() { return incremental_refresh_trade_summary_long_groups_; }
 void ServerPayloadMdIncrementalRefreshTradeSummaryLongQty::set_incremental_refresh_trade_summary_long_groups(const IncrementalRefreshTradeSummaryLongGroups& value) { incremental_refresh_trade_summary_long_groups_ = value; }
 
-const IncrementalRefreshTradeSummaryLongOrderIdGroups& ServerPayloadMdIncrementalRefreshTradeSummaryLongQty::incremental_refresh_trade_summary_long_order_id_groups() const { return incremental_refresh_trade_summary_long_order_id_groups_; }
-IncrementalRefreshTradeSummaryLongOrderIdGroups& ServerPayloadMdIncrementalRefreshTradeSummaryLongQty::incremental_refresh_trade_summary_long_order_id_groups() { return incremental_refresh_trade_summary_long_order_id_groups_; }
-void ServerPayloadMdIncrementalRefreshTradeSummaryLongQty::set_incremental_refresh_trade_summary_long_order_id_groups(const IncrementalRefreshTradeSummaryLongOrderIdGroups& value) { incremental_refresh_trade_summary_long_order_id_groups_ = value; }
+const IncrementalRefreshTradeSummaryOrderIdGroups& ServerPayloadMdIncrementalRefreshTradeSummaryLongQty::incremental_refresh_trade_summary_order_id_groups() const { return incremental_refresh_trade_summary_order_id_groups_; }
+IncrementalRefreshTradeSummaryOrderIdGroups& ServerPayloadMdIncrementalRefreshTradeSummaryLongQty::incremental_refresh_trade_summary_order_id_groups() { return incremental_refresh_trade_summary_order_id_groups_; }
+void ServerPayloadMdIncrementalRefreshTradeSummaryLongQty::set_incremental_refresh_trade_summary_order_id_groups(const IncrementalRefreshTradeSummaryOrderIdGroups& value) { incremental_refresh_trade_summary_order_id_groups_ = value; }
 
 ServerTcpMessageCode ServerPayloadMdIncrementalRefreshTradeSummaryLongQty::type() const { return message_type; }
 
@@ -48,7 +48,7 @@ std::size_t ServerPayloadMdIncrementalRefreshTradeSummaryLongQty::decode(const s
 
     offset += incremental_refresh_trade_summary_long_groups_.decode(data + offset, length - offset);
 
-    offset += incremental_refresh_trade_summary_long_order_id_groups_.decode(data + offset, length - offset);
+    offset += incremental_refresh_trade_summary_order_id_groups_.decode(data + offset, length - offset);
 
     return offset;
 }
@@ -67,13 +67,13 @@ std::size_t ServerPayloadMdIncrementalRefreshTradeSummaryLongQty::encode(std::by
 
     offset += incremental_refresh_trade_summary_long_groups_.encode(data + offset, capacity - offset);
 
-    offset += incremental_refresh_trade_summary_long_order_id_groups_.encode(data + offset, capacity - offset);
+    offset += incremental_refresh_trade_summary_order_id_groups_.encode(data + offset, capacity - offset);
 
     return offset;
 }
 
 std::size_t ServerPayloadMdIncrementalRefreshTradeSummaryLongQty::encoded_size() const {
-    return 8 + match_event_indicator_.encoded_size() + 2 + incremental_refresh_trade_summary_long_groups_.encoded_size() + incremental_refresh_trade_summary_long_order_id_groups_.encoded_size();
+    return 8 + match_event_indicator_.encoded_size() + 2 + incremental_refresh_trade_summary_long_groups_.encoded_size() + incremental_refresh_trade_summary_order_id_groups_.encoded_size();
 }
 
 void ServerPayloadMdIncrementalRefreshTradeSummaryLongQty::accept(ServerTcpMessageVisitor& visitor) const {
@@ -94,8 +94,8 @@ void ServerPayloadMdIncrementalRefreshTradeSummaryLongQty::print(std::ostream& o
     print::hex(out, padding_2_.data(), padding_2_.size());
     out << ", incremental_refresh_trade_summary_long_groups=";
     incremental_refresh_trade_summary_long_groups_.print(out);
-    out << ", incremental_refresh_trade_summary_long_order_id_groups=";
-    incremental_refresh_trade_summary_long_order_id_groups_.print(out);
+    out << ", incremental_refresh_trade_summary_order_id_groups=";
+    incremental_refresh_trade_summary_order_id_groups_.print(out);
     out << '}';
 }
 
@@ -109,7 +109,7 @@ bool ServerPayloadMdIncrementalRefreshTradeSummaryLongQty::operator==(const Serv
         && match_event_indicator_ == other.match_event_indicator_
         && padding_2_ == other.padding_2_
         && incremental_refresh_trade_summary_long_groups_ == other.incremental_refresh_trade_summary_long_groups_
-        && incremental_refresh_trade_summary_long_order_id_groups_ == other.incremental_refresh_trade_summary_long_order_id_groups_;
+        && incremental_refresh_trade_summary_order_id_groups_ == other.incremental_refresh_trade_summary_order_id_groups_;
 }
 
 bool ServerPayloadMdIncrementalRefreshTradeSummaryLongQty::operator!=(const ServerPayloadMdIncrementalRefreshTradeSummaryLongQty& other) const {

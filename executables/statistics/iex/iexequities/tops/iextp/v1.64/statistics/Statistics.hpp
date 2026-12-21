@@ -32,7 +32,6 @@ struct Statistics {
     uint64_t trading_status_message = 0;
     uint64_t operational_halt_status_message = 0;
     uint64_t short_sale_price_test_status_message = 0;
-    uint64_t security_event_message = 0;
     uint64_t quote_update_message = 0;
     uint64_t trade_report_message = 0;
     uint64_t official_price_message = 0;
@@ -76,8 +75,6 @@ struct Statistics {
         { ++operational_halt_status_message; ++matched_messages; }
     void on_message(const iex::iexequities::tops::iextp::v1_64::short_sale_price_test_status_message&, std::uint64_t, const iex::iexequities::tops::iextp::v1_64::iextp_header&)
         { ++short_sale_price_test_status_message; ++matched_messages; }
-    void on_message(const iex::iexequities::tops::iextp::v1_64::security_event_message&, std::uint64_t, const iex::iexequities::tops::iextp::v1_64::iextp_header&)
-        { ++security_event_message; ++matched_messages; }
     void on_message(const iex::iexequities::tops::iextp::v1_64::quote_update_message&, std::uint64_t, const iex::iexequities::tops::iextp::v1_64::iextp_header&)
         { ++quote_update_message; ++matched_messages; }
     void on_message(const iex::iexequities::tops::iextp::v1_64::trade_report_message&, std::uint64_t, const iex::iexequities::tops::iextp::v1_64::iextp_header&)
@@ -108,7 +105,6 @@ struct Statistics {
         std::cout << "  TradingStatusMessage (H)             " << trading_status_message << std::endl;
         std::cout << "  OperationalHaltStatusMessage (O)     " << operational_halt_status_message << std::endl;
         std::cout << "  ShortSalePriceTestStatusMessage (P)  " << short_sale_price_test_status_message << std::endl;
-        std::cout << "  SecurityEventMessage (E)             " << security_event_message << std::endl;
         std::cout << "  QuoteUpdateMessage (Q)               " << quote_update_message << std::endl;
         std::cout << "  TradeReportMessage (T)               " << trade_report_message << std::endl;
         std::cout << "  OfficialPriceMessage (X)             " << official_price_message << std::endl;

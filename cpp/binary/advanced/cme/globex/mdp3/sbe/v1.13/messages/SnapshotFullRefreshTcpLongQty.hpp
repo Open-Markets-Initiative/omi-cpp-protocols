@@ -23,7 +23,7 @@ namespace cme::mdp3::v13 {
 namespace sbe_mdp3 = ::cme::mdp3::v13;
 
 #pragma pack(push, 1)
-struct snapshot_full_refresh_tcp_long_qty_snapshotfull_refresh_tcp_long_groups_entry {
+struct snapshot_full_refresh_tcp_long_qty_snapshot_full_refresh_long_groups_entry {
     sbe_mdp3::md_entry_px_optional_ex md_entry_px_optional_ex;
     sbe_mdp3::md_entry_size_optional md_entry_size_optional;
     sbe_mdp3::number_of_orders_optional number_of_orders_optional;
@@ -66,7 +66,7 @@ struct snapshot_full_refresh_tcp_long_qty {
     }
 
     // sequential access to variable-length regions
-    sbe_group_iterator<snapshot_full_refresh_tcp_long_qty_snapshotfull_refresh_tcp_long_groups_entry, group_size> snapshotfull_refresh_tcp_long_groups() const {
+    sbe_group_iterator<snapshot_full_refresh_tcp_long_qty_snapshot_full_refresh_long_groups_entry, group_size> snapshot_full_refresh_long_groups() const {
         return { tail_begin(), tail_end() };
     }
 

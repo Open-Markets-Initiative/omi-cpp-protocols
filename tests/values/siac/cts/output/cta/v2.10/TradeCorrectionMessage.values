@@ -51,14 +51,14 @@ packet.message[0].categorypayload.trademessage.trademessagepayload.tradecorrecti
 packet.message[0].categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.originaltrade.shortsalerestrictionindicator =  
 packet.message[0].categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.primarylistingmarketparticipantid = N
 packet.message[0].categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.financialstatusindicator = 0
-packet.message[0].categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.consolidateddata.previousclosepricedate = 0
+packet.message[0].categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.consolidateddata.previousclosepricedate = (null)
 packet.message[0].categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.consolidateddata.lastparticipantid = N
 packet.message[0].categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.consolidateddata.lastprice = 5.33
 packet.message[0].categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.consolidateddata.highprice = 5.405
 packet.message[0].categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.consolidateddata.lowprice = 5.22
 packet.message[0].categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.consolidateddata.totalvolumeshort = 19217623
 packet.message[0].categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.consolidateddata.tick = 4
-packet.message[0].categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.participantdata.previousclosepricedate = 0
+packet.message[0].categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.participantdata.previousclosepricedate = (null)
 packet.message[0].categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.participantdata.lastprice = 5.335
 packet.message[0].categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.participantdata.highprice = 5.405
 packet.message[0].categorypayload.trademessage.trademessagepayload.tradecorrectionmessage.participantdata.lowprice = 5.22

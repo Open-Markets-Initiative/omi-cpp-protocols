@@ -9,8 +9,8 @@
 
 #include "../enums/SubscriptionReqType.hpp"
 #include "../messages/ClientTcpMessage.hpp"
-#include "../structs/SecurityListRequestRelatedSymbolGroups.hpp"
-#include "../structs/SecurityListRequestSecurityGroups.hpp"
+#include "../structs/RelatedSymbolGroups.hpp"
+#include "../structs/RequestedSecurityGroups.hpp"
 
 namespace cme::globex::mdp3::sbe::v1_8 {
 
@@ -23,7 +23,7 @@ class ClientPayloadSecurityListRequest : public ClientTcpMessage {
     static constexpr ClientTcpMessageCode message_type = TemplateId::SecurityListRequest;
 
     ClientPayloadSecurityListRequest() = default;
-    ClientPayloadSecurityListRequest(std::uint32_t md_req_id, SubscriptionReqType subscription_req_type, const SecurityListRequestSecurityGroups& security_list_request_security_groups, const SecurityListRequestRelatedSymbolGroups& security_list_request_related_symbol_groups);
+    ClientPayloadSecurityListRequest(std::uint32_t md_req_id, SubscriptionReqType subscription_req_type, const RequestedSecurityGroups& requested_security_groups, const RelatedSymbolGroups& related_symbol_groups);
 
     // Md Req Id: Unique identifier for Market Data Request. Must be unique per session so it
     // can be referenced in Request Ack or Request Reject responses from the exchange
@@ -35,15 +35,15 @@ class ClientPayloadSecurityListRequest : public ClientTcpMessage {
     SubscriptionReqType subscription_req_type() const;
     void set_subscription_req_type(SubscriptionReqType value);
 
-    // Security List Request Security Groups: NoSecurityGroups Block
-    const SecurityListRequestSecurityGroups& security_list_request_security_groups() const;
-    SecurityListRequestSecurityGroups& security_list_request_security_groups();
-    void set_security_list_request_security_groups(const SecurityListRequestSecurityGroups& value);
+    // Requested Security Groups: NoSecurityGroups Block
+    const RequestedSecurityGroups& requested_security_groups() const;
+    RequestedSecurityGroups& requested_security_groups();
+    void set_requested_security_groups(const RequestedSecurityGroups& value);
 
-    // Security List Request Related Symbol Groups: NoRelatedSym Block
-    const SecurityListRequestRelatedSymbolGroups& security_list_request_related_symbol_groups() const;
-    SecurityListRequestRelatedSymbolGroups& security_list_request_related_symbol_groups();
-    void set_security_list_request_related_symbol_groups(const SecurityListRequestRelatedSymbolGroups& value);
+    // Related Symbol Groups: NoRelatedSym Block
+    const RelatedSymbolGroups& related_symbol_groups() const;
+    RelatedSymbolGroups& related_symbol_groups();
+    void set_related_symbol_groups(const RelatedSymbolGroups& value);
 
     // ClientTcpMessage
     ClientTcpMessageCode type() const override;
@@ -62,8 +62,8 @@ class ClientPayloadSecurityListRequest : public ClientTcpMessage {
   private:
     std::uint32_t md_req_id_{};
     SubscriptionReqType subscription_req_type_{};
-    SecurityListRequestSecurityGroups security_list_request_security_groups_{};
-    SecurityListRequestRelatedSymbolGroups security_list_request_related_symbol_groups_{};
+    RequestedSecurityGroups requested_security_groups_{};
+    RelatedSymbolGroups related_symbol_groups_{};
 };
 
 } // namespace cme::globex::mdp3::sbe::v1_8

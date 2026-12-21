@@ -1,6 +1,7 @@
 // OtcMarkets.LinkAts.Multicast.Link.v4.3: messages/StartOfSpinMessage.hpp
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <ostream>
@@ -33,7 +34,7 @@ class StartOfSpinMessage {
 
     SpinType spin_type() const { return static_cast<SpinType>(wire::read_u8(at(4))); }
 
-    std::uint64_t spin_start_time_milli() const { return wire::read_u64_be(at(5)); }
+    std::chrono::milliseconds spin_start_time_milli() const { return std::chrono::milliseconds(static_cast<std::int64_t>(wire::read_u64_be(at(5)))); }
 
     std::uint32_t spin_last_seq_num() const { return wire::read_u32_be(at(13)); }
 
@@ -44,7 +45,7 @@ class StartOfSpinMessage {
         out << ", spin_type=";
         out << spin_type();
         out << ", spin_start_time_milli=";
-        out << spin_start_time_milli();
+        out << spin_start_time_milli().count();
         out << ", spin_last_seq_num=";
         out << spin_last_seq_num();
         out << '}';

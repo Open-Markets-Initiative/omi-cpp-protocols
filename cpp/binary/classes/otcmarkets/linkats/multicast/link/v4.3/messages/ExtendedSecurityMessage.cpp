@@ -7,7 +7,7 @@
 
 namespace otcmarkets::linkats::multicast::link::v4_3 {
 
-ExtendedSecurityMessage::ExtendedSecurityMessage(std::uint32_t channel_seq_num, const std::string& symbol, std::uint64_t last_update_milli, SecurityAction security_action, std::uint32_t otc_issuer_id, const std::string& security_desc, const std::string& short_name, AssetClass asset_class, const std::string& security_type, const std::string& primary_market, std::uint32_t security_id, const ExtendedSecurityFlags& extended_security_flags, Tier tier, ReportingStatus reporting_status, DisclosureStatus disclosure_status, SecurityStatus security_status, Decimal par_value, Decimal coupon, std::uint64_t maturity_date_milli, std::uint64_t callable_date_milli, Decimal adr_ratio, const std::string& adr_level, const SecurityDetail& security_detail, const Issuer& issuer, const std::string& cusip)
+ExtendedSecurityMessage::ExtendedSecurityMessage(std::uint32_t channel_seq_num, const std::string& symbol, std::chrono::milliseconds last_update_milli, SecurityAction security_action, std::uint32_t otc_issuer_id, const std::string& security_desc, const std::string& short_name, AssetClass asset_class, const std::string& security_type, const std::string& primary_market, std::uint32_t security_id, const ExtendedSecurityFlags& extended_security_flags, Tier tier, ReportingStatus reporting_status, DisclosureStatus disclosure_status, SecurityStatus security_status, Decimal par_value, Decimal coupon, std::chrono::milliseconds maturity_date_milli, std::chrono::milliseconds callable_date_milli, Decimal adr_ratio, const std::string& adr_level, const SecurityDetail& security_detail, const Issuer& issuer, const std::string& cusip)
   : channel_seq_num_(channel_seq_num), symbol_(symbol), last_update_milli_(last_update_milli), security_action_(security_action), otc_issuer_id_(otc_issuer_id), security_desc_(security_desc), short_name_(short_name), asset_class_(asset_class), security_type_(security_type), primary_market_(primary_market), security_id_(security_id), extended_security_flags_(extended_security_flags), tier_(tier), reporting_status_(reporting_status), disclosure_status_(disclosure_status), security_status_(security_status), par_value_(par_value), coupon_(coupon), maturity_date_milli_(maturity_date_milli), callable_date_milli_(callable_date_milli), adr_ratio_(adr_ratio), adr_level_(adr_level), security_detail_(security_detail), issuer_(issuer), cusip_(cusip) {}
 
 std::uint32_t ExtendedSecurityMessage::channel_seq_num() const { return channel_seq_num_; }
@@ -17,8 +17,8 @@ const std::string& ExtendedSecurityMessage::symbol() const { return symbol_; }
 std::string& ExtendedSecurityMessage::symbol() { return symbol_; }
 void ExtendedSecurityMessage::set_symbol(const std::string& value) { symbol_ = value; }
 
-std::uint64_t ExtendedSecurityMessage::last_update_milli() const { return last_update_milli_; }
-void ExtendedSecurityMessage::set_last_update_milli(std::uint64_t value) { last_update_milli_ = value; }
+std::chrono::milliseconds ExtendedSecurityMessage::last_update_milli() const { return last_update_milli_; }
+void ExtendedSecurityMessage::set_last_update_milli(std::chrono::milliseconds value) { last_update_milli_ = value; }
 
 SecurityAction ExtendedSecurityMessage::security_action() const { return security_action_; }
 void ExtendedSecurityMessage::set_security_action(SecurityAction value) { security_action_ = value; }
@@ -70,11 +70,11 @@ void ExtendedSecurityMessage::set_par_value(Decimal value) { par_value_ = value;
 Decimal ExtendedSecurityMessage::coupon() const { return coupon_; }
 void ExtendedSecurityMessage::set_coupon(Decimal value) { coupon_ = value; }
 
-std::uint64_t ExtendedSecurityMessage::maturity_date_milli() const { return maturity_date_milli_; }
-void ExtendedSecurityMessage::set_maturity_date_milli(std::uint64_t value) { maturity_date_milli_ = value; }
+std::chrono::milliseconds ExtendedSecurityMessage::maturity_date_milli() const { return maturity_date_milli_; }
+void ExtendedSecurityMessage::set_maturity_date_milli(std::chrono::milliseconds value) { maturity_date_milli_ = value; }
 
-std::uint64_t ExtendedSecurityMessage::callable_date_milli() const { return callable_date_milli_; }
-void ExtendedSecurityMessage::set_callable_date_milli(std::uint64_t value) { callable_date_milli_ = value; }
+std::chrono::milliseconds ExtendedSecurityMessage::callable_date_milli() const { return callable_date_milli_; }
+void ExtendedSecurityMessage::set_callable_date_milli(std::chrono::milliseconds value) { callable_date_milli_ = value; }
 
 Decimal ExtendedSecurityMessage::adr_ratio() const { return adr_ratio_; }
 void ExtendedSecurityMessage::set_adr_ratio(Decimal value) { adr_ratio_ = value; }
@@ -111,7 +111,7 @@ std::size_t ExtendedSecurityMessage::decode(const std::byte* data, std::size_t l
     offset += 10;
 
     wire::require("ExtendedSecurityMessage", offset + 8, length);
-    last_update_milli_ = wire::read_u64_be(data + offset);
+    last_update_milli_ = std::chrono::milliseconds(static_cast<std::int64_t>(wire::read_u64_be(data + offset)));
     offset += 8;
 
     wire::require("ExtendedSecurityMessage", offset + 1, length);
@@ -173,11 +173,11 @@ std::size_t ExtendedSecurityMessage::decode(const std::byte* data, std::size_t l
     offset += 8;
 
     wire::require("ExtendedSecurityMessage", offset + 8, length);
-    maturity_date_milli_ = wire::read_u64_be(data + offset);
+    maturity_date_milli_ = std::chrono::milliseconds(static_cast<std::int64_t>(wire::read_u64_be(data + offset)));
     offset += 8;
 
     wire::require("ExtendedSecurityMessage", offset + 8, length);
-    callable_date_milli_ = wire::read_u64_be(data + offset);
+    callable_date_milli_ = std::chrono::milliseconds(static_cast<std::int64_t>(wire::read_u64_be(data + offset)));
     offset += 8;
 
     wire::require("ExtendedSecurityMessage", offset + 8, length);
@@ -209,7 +209,7 @@ std::size_t ExtendedSecurityMessage::encode(std::byte* data, std::size_t capacit
     wire::write_text(data + offset, 10, ' ', symbol_);
     offset += 10;
 
-    wire::write_u64_be(data + offset, static_cast<std::uint64_t>(last_update_milli_));
+    wire::write_u64_be(data + offset, static_cast<std::uint64_t>(last_update_milli_.count()));
     offset += 8;
 
     wire::write_u8(data + offset, static_cast<std::uint8_t>(security_action_));
@@ -256,10 +256,10 @@ std::size_t ExtendedSecurityMessage::encode(std::byte* data, std::size_t capacit
     wire::write_u64_be(data + offset, static_cast<std::uint64_t>(coupon_.mantissa()));
     offset += 8;
 
-    wire::write_u64_be(data + offset, static_cast<std::uint64_t>(maturity_date_milli_));
+    wire::write_u64_be(data + offset, static_cast<std::uint64_t>(maturity_date_milli_.count()));
     offset += 8;
 
-    wire::write_u64_be(data + offset, static_cast<std::uint64_t>(callable_date_milli_));
+    wire::write_u64_be(data + offset, static_cast<std::uint64_t>(callable_date_milli_.count()));
     offset += 8;
 
     wire::write_u64_be(data + offset, static_cast<std::uint64_t>(adr_ratio_.mantissa()));
@@ -297,7 +297,7 @@ void ExtendedSecurityMessage::print(std::ostream& out) const {
     out << ", symbol=";
     print::text(out, symbol_);
     out << ", last_update_milli=";
-    out << last_update_milli_;
+    out << last_update_milli_.count();
     out << ", security_action=";
     out << security_action_;
     out << ", otc_issuer_id=";
@@ -329,9 +329,9 @@ void ExtendedSecurityMessage::print(std::ostream& out) const {
     out << ", coupon=";
     out << coupon_;
     out << ", maturity_date_milli=";
-    out << maturity_date_milli_;
+    out << maturity_date_milli_.count();
     out << ", callable_date_milli=";
-    out << callable_date_milli_;
+    out << callable_date_milli_.count();
     out << ", adr_ratio=";
     out << adr_ratio_;
     out << ", adr_level=";

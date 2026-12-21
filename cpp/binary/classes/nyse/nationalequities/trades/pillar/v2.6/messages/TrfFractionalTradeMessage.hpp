@@ -27,7 +27,7 @@ class TrfFractionalTradeMessage : public Message {
     static constexpr std::size_t wire_size = 44;
 
     TrfFractionalTradeMessage() = default;
-    TrfFractionalTradeMessage(std::chrono::seconds source_time, std::chrono::nanoseconds source_time_ns, std::uint32_t symbol_index, std::uint32_t symbol_seq_num, std::uint32_t trade_id, std::int32_t price, std::uint64_t fractional_volume, TradeCond1 trade_cond_1, TradeCond2 trade_cond_2, TradeCond3 trade_cond_3, TradeCond4 trade_cond_4, std::uint32_t exec_day_time, std::uint32_t exec_day_time_ns);
+    TrfFractionalTradeMessage(std::chrono::seconds source_time, std::chrono::nanoseconds source_time_ns, std::uint32_t symbol_index, std::uint32_t symbol_seq_num, std::uint32_t trade_id, std::int32_t price, std::uint64_t fractional_volume, TradeCond1 trade_cond_1, TradeCond2 trade_cond_2, TradeCond3 trade_cond_3, TradeCond4 trade_cond_4, std::chrono::seconds exec_day_time, std::uint32_t exec_day_time_ns);
 
     // Source Time: The time when this msg was generated in the order book, in seconds since
     // Jan 1, 1970 00:00:00 UTC.
@@ -78,8 +78,8 @@ class TrfFractionalTradeMessage : public Message {
 
     // Exec Day Time: The date and time when this Trade occurred at the participant firm, in
     // seconds since Jan 1, 1970 00:00:00 UTC.
-    std::uint32_t exec_day_time() const;
-    void set_exec_day_time(std::uint32_t value);
+    std::chrono::seconds exec_day_time() const;
+    void set_exec_day_time(std::chrono::seconds value);
 
     // Exec Day Time Ns: The nanosecond offset from the ExecutionDayTime.
     std::uint32_t exec_day_time_ns() const;
@@ -111,7 +111,7 @@ class TrfFractionalTradeMessage : public Message {
     TradeCond2 trade_cond_2_{};
     TradeCond3 trade_cond_3_{};
     TradeCond4 trade_cond_4_{};
-    std::uint32_t exec_day_time_{};
+    std::chrono::seconds exec_day_time_{};
     std::uint32_t exec_day_time_ns_{};
 };
 

@@ -14,7 +14,6 @@ enum class MessageType : char {
     TradingStatusMessage = 'H',            // Trading Status Message
     OperationalHaltStatusMessage = 'O',    // Operational Halt Status Message
     ShortSalePriceTestStatusMessage = 'P', // Short Sale Price Test Status Message
-    SecurityEventMessage = 'E',            // Security Event Message
     QuoteUpdateMessage = 'Q',              // Quote Update Message
     TradeReportMessage = 'T',              // Trade Report Message
     OfficialPriceMessage = 'X',            // Official Price Message

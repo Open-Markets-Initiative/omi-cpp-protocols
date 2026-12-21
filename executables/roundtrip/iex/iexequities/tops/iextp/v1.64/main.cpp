@@ -123,15 +123,6 @@ std::unique_ptr<protocol::Message> build_ShortSalePriceTestStatusMessage() {
     return message;
 }
 
-// SecurityEventMessage built with each field it sets
-std::unique_ptr<protocol::Message> build_SecurityEventMessage() {
-    auto message = std::make_unique<protocol::SecurityEventMessage>();
-    message->set_security_event(protocol::SecurityEvent::ClosingProcessComplete);
-    message->set_timestamp(std::chrono::nanoseconds{2});
-    message->set_symbol(std::string("DEF"));
-    return message;
-}
-
 // QuoteUpdateMessage built with each field it sets
 std::unique_ptr<protocol::Message> build_QuoteUpdateMessage() {
     auto message = std::make_unique<protocol::QuoteUpdateMessage>();
@@ -343,31 +334,6 @@ int check_ShortSalePriceTestStatusMessage(const protocol::Message* read) {
     }
     if (!(message->detail() == protocol::Detail::DetailNotAvailable)) {
         std::printf("FAIL ShortSalePriceTestStatusMessage: detail does not read as it was written\n");
-        ++failures;
-    }
-    return failures;
-}
-
-// SecurityEventMessage read back: each field it set must read as it was written
-int check_SecurityEventMessage(const protocol::Message* read) {
-    const auto* message = dynamic_cast<const protocol::SecurityEventMessage*>(read);
-
-    if (message == nullptr) {
-        std::printf("FAIL SecurityEventMessage: read back as another message\n");
-        return 1;
-    }
-
-    int failures = 0;
-    if (!(message->security_event() == protocol::SecurityEvent::ClosingProcessComplete)) {
-        std::printf("FAIL SecurityEventMessage: security_event does not read as it was written\n");
-        ++failures;
-    }
-    if (!(message->timestamp() == std::chrono::nanoseconds{2})) {
-        std::printf("FAIL SecurityEventMessage: timestamp does not read as it was written\n");
-        ++failures;
-    }
-    if (!(message->symbol() == std::string("DEF"))) {
-        std::printf("FAIL SecurityEventMessage: symbol does not read as it was written\n");
         ++failures;
     }
     return failures;
@@ -635,7 +601,6 @@ const Case cases[] = {
     { "TradingStatusMessage", build_TradingStatusMessage, check_TradingStatusMessage },
     { "OperationalHaltStatusMessage", build_OperationalHaltStatusMessage, check_OperationalHaltStatusMessage },
     { "ShortSalePriceTestStatusMessage", build_ShortSalePriceTestStatusMessage, check_ShortSalePriceTestStatusMessage },
-    { "SecurityEventMessage", build_SecurityEventMessage, check_SecurityEventMessage },
     { "QuoteUpdateMessage", build_QuoteUpdateMessage, check_QuoteUpdateMessage },
     { "TradeReportMessage", build_TradeReportMessage, check_TradeReportMessage },
     { "OfficialPriceMessage", build_OfficialPriceMessage, check_OfficialPriceMessage },

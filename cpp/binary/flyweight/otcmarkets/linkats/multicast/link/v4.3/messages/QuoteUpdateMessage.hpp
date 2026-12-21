@@ -1,6 +1,7 @@
 // OtcMarkets.LinkAts.Multicast.Link.v4.3: messages/QuoteUpdateMessage.hpp
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <ostream>
@@ -43,7 +44,7 @@ class QuoteUpdateMessage {
 
     std::int8_t qap() const { return wire::read_i8(at(21)); }
 
-    std::uint64_t quote_time_milli() const { return wire::read_u64_be(at(22)); }
+    std::chrono::milliseconds quote_time_milli() const { return std::chrono::milliseconds(static_cast<std::int64_t>(wire::read_u64_be(at(22)))); }
 
     std::uint16_t quote_reference_id() const { return wire::read_u16_be(at(30)); }
 
@@ -64,7 +65,7 @@ class QuoteUpdateMessage {
         out << ", qap=";
         out << static_cast<int>(qap());
         out << ", quote_time_milli=";
-        out << quote_time_milli();
+        out << quote_time_milli().count();
         out << ", quote_reference_id=";
         out << quote_reference_id();
         out << ", extended_quote_flags=";

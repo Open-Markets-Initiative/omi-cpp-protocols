@@ -7,7 +7,7 @@
 
 namespace otcmarkets::linkats::multicast::link::v4_3 {
 
-QuoteUpdateMessage::QuoteUpdateMessage(std::uint32_t channel_seq_num, std::uint32_t quote_id, const QuoteFlags& quote_flags, Decimal price, std::uint32_t size, std::int8_t qap, std::uint64_t quote_time_milli, std::uint16_t quote_reference_id, const ExtendedQuoteFlags& extended_quote_flags)
+QuoteUpdateMessage::QuoteUpdateMessage(std::uint32_t channel_seq_num, std::uint32_t quote_id, const QuoteFlags& quote_flags, Decimal price, std::uint32_t size, std::int8_t qap, std::chrono::milliseconds quote_time_milli, std::uint16_t quote_reference_id, const ExtendedQuoteFlags& extended_quote_flags)
   : channel_seq_num_(channel_seq_num), quote_id_(quote_id), quote_flags_(quote_flags), price_(price), size_(size), qap_(qap), quote_time_milli_(quote_time_milli), quote_reference_id_(quote_reference_id), extended_quote_flags_(extended_quote_flags) {}
 
 std::uint32_t QuoteUpdateMessage::channel_seq_num() const { return channel_seq_num_; }
@@ -29,8 +29,8 @@ void QuoteUpdateMessage::set_size(std::uint32_t value) { size_ = value; }
 std::int8_t QuoteUpdateMessage::qap() const { return qap_; }
 void QuoteUpdateMessage::set_qap(std::int8_t value) { qap_ = value; }
 
-std::uint64_t QuoteUpdateMessage::quote_time_milli() const { return quote_time_milli_; }
-void QuoteUpdateMessage::set_quote_time_milli(std::uint64_t value) { quote_time_milli_ = value; }
+std::chrono::milliseconds QuoteUpdateMessage::quote_time_milli() const { return quote_time_milli_; }
+void QuoteUpdateMessage::set_quote_time_milli(std::chrono::milliseconds value) { quote_time_milli_ = value; }
 
 std::uint16_t QuoteUpdateMessage::quote_reference_id() const { return quote_reference_id_; }
 void QuoteUpdateMessage::set_quote_reference_id(std::uint16_t value) { quote_reference_id_ = value; }
@@ -64,7 +64,7 @@ std::size_t QuoteUpdateMessage::decode(const std::byte* data, std::size_t length
     qap_ = wire::read_i8(data + offset);
     offset += 1;
 
-    quote_time_milli_ = wire::read_u64_be(data + offset);
+    quote_time_milli_ = std::chrono::milliseconds(static_cast<std::int64_t>(wire::read_u64_be(data + offset)));
     offset += 8;
 
     quote_reference_id_ = wire::read_u16_be(data + offset);
@@ -96,7 +96,7 @@ std::size_t QuoteUpdateMessage::encode(std::byte* data, std::size_t capacity) co
     wire::write_i8(data + offset, static_cast<std::int8_t>(qap_));
     offset += 1;
 
-    wire::write_u64_be(data + offset, static_cast<std::uint64_t>(quote_time_milli_));
+    wire::write_u64_be(data + offset, static_cast<std::uint64_t>(quote_time_milli_.count()));
     offset += 8;
 
     wire::write_u16_be(data + offset, static_cast<std::uint16_t>(quote_reference_id_));
@@ -134,7 +134,7 @@ void QuoteUpdateMessage::print(std::ostream& out) const {
     out << ", qap=";
     out << static_cast<int>(qap_);
     out << ", quote_time_milli=";
-    out << quote_time_milli_;
+    out << quote_time_milli_.count();
     out << ", quote_reference_id=";
     out << quote_reference_id_;
     out << ", extended_quote_flags=";

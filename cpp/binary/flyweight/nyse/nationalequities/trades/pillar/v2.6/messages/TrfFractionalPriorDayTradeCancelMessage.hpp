@@ -45,7 +45,7 @@ class TrfFractionalPriorDayTradeCancelMessage {
 
     std::uint64_t fractional_volume() const { return wire::read_u64_le(at(24)); }
 
-    std::uint32_t prior_day_time() const { return wire::read_u32_le(at(32)); }
+    std::chrono::seconds prior_day_time() const { return std::chrono::seconds(static_cast<std::int64_t>(wire::read_u32_le(at(32)))); }
 
     std::uint32_t prior_day_time_ns() const { return wire::read_u32_le(at(36)); }
 
@@ -66,7 +66,7 @@ class TrfFractionalPriorDayTradeCancelMessage {
         out << ", fractional_volume=";
         out << fractional_volume();
         out << ", prior_day_time=";
-        out << prior_day_time();
+        out << prior_day_time().count();
         out << ", prior_day_time_ns=";
         out << prior_day_time_ns();
         out << '}';

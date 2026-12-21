@@ -7,7 +7,7 @@
 
 namespace siac::cts::output::cta::v2_9 {
 
-ParticipantStartOfDaySummaryMessage::ParticipantStartOfDaySummaryMessage(ParticipantId participant_id, const Timestamp1& timestamp_1, std::uint8_t message_id, std::uint32_t transaction_id, std::int64_t participant_reference_number, const std::string& security_symbol, InstrumentType instrument_type, char summary_participant_id, std::uint32_t previous_close_price_date, Decimal previous_close_price)
+ParticipantStartOfDaySummaryMessage::ParticipantStartOfDaySummaryMessage(ParticipantId participant_id, const Timestamp1& timestamp_1, std::uint8_t message_id, std::uint32_t transaction_id, std::int64_t participant_reference_number, const std::string& security_symbol, InstrumentType instrument_type, char summary_participant_id, std::optional<std::chrono::seconds> previous_close_price_date, Decimal previous_close_price)
   : participant_id_(participant_id), timestamp_1_(timestamp_1), message_id_(message_id), transaction_id_(transaction_id), participant_reference_number_(participant_reference_number), security_symbol_(security_symbol), instrument_type_(instrument_type), summary_participant_id_(summary_participant_id), previous_close_price_date_(previous_close_price_date), previous_close_price_(previous_close_price) {}
 
 ParticipantId ParticipantStartOfDaySummaryMessage::participant_id() const { return participant_id_; }
@@ -36,8 +36,8 @@ void ParticipantStartOfDaySummaryMessage::set_instrument_type(InstrumentType val
 char ParticipantStartOfDaySummaryMessage::summary_participant_id() const { return summary_participant_id_; }
 void ParticipantStartOfDaySummaryMessage::set_summary_participant_id(char value) { summary_participant_id_ = value; }
 
-std::uint32_t ParticipantStartOfDaySummaryMessage::previous_close_price_date() const { return previous_close_price_date_; }
-void ParticipantStartOfDaySummaryMessage::set_previous_close_price_date(std::uint32_t value) { previous_close_price_date_ = value; }
+std::optional<std::chrono::seconds> ParticipantStartOfDaySummaryMessage::previous_close_price_date() const { return previous_close_price_date_; }
+void ParticipantStartOfDaySummaryMessage::set_previous_close_price_date(std::optional<std::chrono::seconds> value) { previous_close_price_date_ = value; }
 
 Decimal ParticipantStartOfDaySummaryMessage::previous_close_price() const { return previous_close_price_; }
 void ParticipantStartOfDaySummaryMessage::set_previous_close_price(Decimal value) { previous_close_price_ = value; }
@@ -73,7 +73,7 @@ std::size_t ParticipantStartOfDaySummaryMessage::decode(const std::byte* data, s
     summary_participant_id_ = wire::read_char(data + offset);
     offset += 1;
 
-    previous_close_price_date_ = wire::read_u32_be(data + offset);
+    previous_close_price_date_ = wire::nullable_duration<std::chrono::seconds>(wire::read_u32_be(data + offset), static_cast<std::uint32_t>(0ULL));
     offset += 4;
 
     previous_close_price_ = Decimal(static_cast<std::int64_t>(wire::read_u64_be(data + offset)), -6);
@@ -109,7 +109,7 @@ std::size_t ParticipantStartOfDaySummaryMessage::encode(std::byte* data, std::si
     wire::write_char(data + offset, summary_participant_id_);
     offset += 1;
 
-    wire::write_u32_be(data + offset, static_cast<std::uint32_t>(previous_close_price_date_));
+    wire::write_u32_be(data + offset, previous_close_price_date_ ? static_cast<std::uint32_t>(previous_close_price_date_->count()) : static_cast<std::uint32_t>(0ULL));
     offset += 4;
 
     wire::write_u64_be(data + offset, static_cast<std::uint64_t>(previous_close_price_.mantissa()));
@@ -149,7 +149,7 @@ void ParticipantStartOfDaySummaryMessage::print(std::ostream& out) const {
     out << ", summary_participant_id=";
     print::character(out, summary_participant_id_);
     out << ", previous_close_price_date=";
-    out << previous_close_price_date_;
+    print::optional_duration(out, previous_close_price_date_);
     out << ", previous_close_price=";
     out << previous_close_price_;
     out << '}';

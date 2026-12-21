@@ -9,8 +9,8 @@ namespace eurex::t7::eobi::fbe::v15_0 {
 
 enum class TradingStyle : std::uint8_t {
     Regular = 1, // Regular
-    Trftac = 2,  // Trftac
-    Trftam = 3,  // Trftam
+    TrfTac = 2,  // Trf Tac
+    TrfTam = 3,  // Trf Tam
     Moc = 4,     // Moc
 };
 

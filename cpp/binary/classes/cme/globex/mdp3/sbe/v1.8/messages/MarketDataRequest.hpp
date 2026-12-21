@@ -9,8 +9,8 @@
 
 #include "../enums/SubscriptionReqType.hpp"
 #include "../messages/MdpsessionmgmtPayload.hpp"
-#include "../structs/MarketDataRequestRelatedSymbolGroups.hpp"
-#include "../structs/MarketDataRequestSecurityGroups.hpp"
+#include "../structs/RelatedSymbolGroups.hpp"
+#include "../structs/RequestedSecurityGroups.hpp"
 
 namespace cme::globex::mdp3::sbe::v1_8 {
 
@@ -23,7 +23,7 @@ class MarketDataRequest : public MdpsessionmgmtPayload {
     static constexpr MdpsessionmgmtPayloadCode message_type = TemplateId::MarketDataRequest;
 
     MarketDataRequest() = default;
-    MarketDataRequest(std::uint32_t md_req_id, SubscriptionReqType subscription_req_type, const MarketDataRequestSecurityGroups& market_data_request_security_groups, const MarketDataRequestRelatedSymbolGroups& market_data_request_related_symbol_groups);
+    MarketDataRequest(std::uint32_t md_req_id, SubscriptionReqType subscription_req_type, const RequestedSecurityGroups& requested_security_groups, const RelatedSymbolGroups& related_symbol_groups);
 
     // Md Req Id: Unique identifier for Market Data Request. Must be unique per session so it
     // can be referenced in Request Ack or Request Reject responses from the exchange
@@ -35,15 +35,15 @@ class MarketDataRequest : public MdpsessionmgmtPayload {
     SubscriptionReqType subscription_req_type() const;
     void set_subscription_req_type(SubscriptionReqType value);
 
-    // Market Data Request Security Groups: NoSecurityGroups Block
-    const MarketDataRequestSecurityGroups& market_data_request_security_groups() const;
-    MarketDataRequestSecurityGroups& market_data_request_security_groups();
-    void set_market_data_request_security_groups(const MarketDataRequestSecurityGroups& value);
+    // Requested Security Groups: NoSecurityGroups Block
+    const RequestedSecurityGroups& requested_security_groups() const;
+    RequestedSecurityGroups& requested_security_groups();
+    void set_requested_security_groups(const RequestedSecurityGroups& value);
 
-    // Market Data Request Related Symbol Groups: NoRelatedSym Block
-    const MarketDataRequestRelatedSymbolGroups& market_data_request_related_symbol_groups() const;
-    MarketDataRequestRelatedSymbolGroups& market_data_request_related_symbol_groups();
-    void set_market_data_request_related_symbol_groups(const MarketDataRequestRelatedSymbolGroups& value);
+    // Related Symbol Groups: NoRelatedSym Block
+    const RelatedSymbolGroups& related_symbol_groups() const;
+    RelatedSymbolGroups& related_symbol_groups();
+    void set_related_symbol_groups(const RelatedSymbolGroups& value);
 
     // MdpsessionmgmtPayload
     MdpsessionmgmtPayloadCode type() const override;
@@ -62,8 +62,8 @@ class MarketDataRequest : public MdpsessionmgmtPayload {
   private:
     std::uint32_t md_req_id_{};
     SubscriptionReqType subscription_req_type_{};
-    MarketDataRequestSecurityGroups market_data_request_security_groups_{};
-    MarketDataRequestRelatedSymbolGroups market_data_request_related_symbol_groups_{};
+    RequestedSecurityGroups requested_security_groups_{};
+    RelatedSymbolGroups related_symbol_groups_{};
 };
 
 } // namespace cme::globex::mdp3::sbe::v1_8

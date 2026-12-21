@@ -7,7 +7,7 @@
 
 namespace nyse::nationalequities::trades::pillar::v2_6 {
 
-TrfFractionalPriorDayTradeMessage::TrfFractionalPriorDayTradeMessage(std::chrono::seconds source_time, std::chrono::nanoseconds source_time_ns, std::uint32_t symbol_index, std::uint32_t symbol_seq_num, std::uint32_t trade_id, std::int32_t price, std::uint64_t fractional_volume, TradeCond1 trade_cond_1, TradeCond2 trade_cond_2, TradeCond3 trade_cond_3, TradeCond4 trade_cond_4, std::uint32_t prior_day_time, std::uint32_t prior_day_time_ns)
+TrfFractionalPriorDayTradeMessage::TrfFractionalPriorDayTradeMessage(std::chrono::seconds source_time, std::chrono::nanoseconds source_time_ns, std::uint32_t symbol_index, std::uint32_t symbol_seq_num, std::uint32_t trade_id, std::int32_t price, std::uint64_t fractional_volume, TradeCond1 trade_cond_1, TradeCond2 trade_cond_2, TradeCond3 trade_cond_3, TradeCond4 trade_cond_4, std::chrono::seconds prior_day_time, std::uint32_t prior_day_time_ns)
   : source_time_(source_time), source_time_ns_(source_time_ns), symbol_index_(symbol_index), symbol_seq_num_(symbol_seq_num), trade_id_(trade_id), price_(price), fractional_volume_(fractional_volume), trade_cond_1_(trade_cond_1), trade_cond_2_(trade_cond_2), trade_cond_3_(trade_cond_3), trade_cond_4_(trade_cond_4), prior_day_time_(prior_day_time), prior_day_time_ns_(prior_day_time_ns) {}
 
 std::chrono::seconds TrfFractionalPriorDayTradeMessage::source_time() const { return source_time_; }
@@ -43,8 +43,8 @@ void TrfFractionalPriorDayTradeMessage::set_trade_cond_3(TradeCond3 value) { tra
 TradeCond4 TrfFractionalPriorDayTradeMessage::trade_cond_4() const { return trade_cond_4_; }
 void TrfFractionalPriorDayTradeMessage::set_trade_cond_4(TradeCond4 value) { trade_cond_4_ = value; }
 
-std::uint32_t TrfFractionalPriorDayTradeMessage::prior_day_time() const { return prior_day_time_; }
-void TrfFractionalPriorDayTradeMessage::set_prior_day_time(std::uint32_t value) { prior_day_time_ = value; }
+std::chrono::seconds TrfFractionalPriorDayTradeMessage::prior_day_time() const { return prior_day_time_; }
+void TrfFractionalPriorDayTradeMessage::set_prior_day_time(std::chrono::seconds value) { prior_day_time_ = value; }
 
 std::uint32_t TrfFractionalPriorDayTradeMessage::prior_day_time_ns() const { return prior_day_time_ns_; }
 void TrfFractionalPriorDayTradeMessage::set_prior_day_time_ns(std::uint32_t value) { prior_day_time_ns_ = value; }
@@ -90,7 +90,7 @@ std::size_t TrfFractionalPriorDayTradeMessage::decode(const std::byte* data, std
     trade_cond_4_ = static_cast<TradeCond4>(wire::read_char(data + offset));
     offset += 1;
 
-    prior_day_time_ = wire::read_u32_le(data + offset);
+    prior_day_time_ = std::chrono::seconds(static_cast<std::int64_t>(wire::read_u32_le(data + offset)));
     offset += 4;
 
     prior_day_time_ns_ = wire::read_u32_le(data + offset);
@@ -136,7 +136,7 @@ std::size_t TrfFractionalPriorDayTradeMessage::encode(std::byte* data, std::size
     wire::write_char(data + offset, static_cast<char>(trade_cond_4_));
     offset += 1;
 
-    wire::write_u32_le(data + offset, static_cast<std::uint32_t>(prior_day_time_));
+    wire::write_u32_le(data + offset, static_cast<std::uint32_t>(prior_day_time_.count()));
     offset += 4;
 
     wire::write_u32_le(data + offset, static_cast<std::uint32_t>(prior_day_time_ns_));
@@ -182,7 +182,7 @@ void TrfFractionalPriorDayTradeMessage::print(std::ostream& out) const {
     out << ", trade_cond_4=";
     out << trade_cond_4_;
     out << ", prior_day_time=";
-    out << prior_day_time_;
+    out << prior_day_time_.count();
     out << ", prior_day_time_ns=";
     out << prior_day_time_ns_;
     out << '}';

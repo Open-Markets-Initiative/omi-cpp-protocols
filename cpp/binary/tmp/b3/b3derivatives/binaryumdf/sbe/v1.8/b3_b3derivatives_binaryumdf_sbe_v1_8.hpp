@@ -2289,37 +2289,37 @@ struct symbol {
 // Template Id: Template ID used to encode the message
 struct template_id {
     enum class type : std::uint16_t {
-        sequence_reset_1_message = 1,
-        sequence_2_message = 2,
-        empty_book_9_message = 9,
-        channel_reset_11_message = 11,
-        security_status_3_message = 3,
-        security_group_phase_10_message = 10,
-        deprecatedsecurity_definition_message = 4,
+        sequence_reset_message = 1,
+        sequence_message = 2,
+        empty_book_message = 9,
+        channel_reset_message = 11,
+        security_status_message = 3,
+        security_group_phase_message = 10,
+        deprecated_security_definition_message = 4,
         security_definition_message = 12,
-        news_5_message = 5,
-        opening_price_15_message = 15,
-        theoretical_opening_price_16_message = 16,
-        closing_price_17_message = 17,
-        auction_imbalance_19_message = 19,
-        price_band_20_message = 20,
-        quantity_band_21_message = 21,
-        price_band_22_message = 22,
-        high_price_24_message = 24,
-        low_price_25_message = 25,
-        last_trade_price_27_message = 27,
-        settlement_price_28_message = 28,
-        open_interest_29_message = 29,
-        snapshot_full_refresh_header_30_message = 30,
-        order_mb_o_50_message = 50,
-        delete_order_mb_o_51_message = 51,
-        mass_delete_orders_mb_o_52_message = 52,
-        trade_53_message = 53,
-        forward_trade_54_message = 54,
-        execution_summary_55_message = 55,
-        execution_statistics_56_message = 56,
-        trade_bust_57_message = 57,
-        snapshot_full_refresh_orders_mb_o_71_message = 71,
+        news_message = 5,
+        opening_price_message = 15,
+        theoretical_opening_price_message = 16,
+        closing_price_message = 17,
+        auction_imbalance_message = 19,
+        deprecated_price_band_message = 20,
+        quantity_band_message = 21,
+        price_band_message = 22,
+        high_price_message = 24,
+        low_price_message = 25,
+        last_trade_price_message = 27,
+        settlement_price_message = 28,
+        open_interest_message = 29,
+        snapshot_full_refresh_header_message = 30,
+        order_mbo_message = 50,
+        delete_order_mbo_message = 51,
+        mass_delete_orders_mbo_message = 52,
+        trade_message = 53,
+        forward_trade_message = 54,
+        execution_summary_message = 55,
+        execution_statistics_message = 56,
+        trade_bust_message = 57,
+        snapshot_full_refresh_orders_mbo_message = 71,
     };
 
     static constexpr std::size_t size = 2;
@@ -2775,9 +2775,9 @@ struct year {
 
 #pragma pack(push, 1)
 
-// Snapshot Full Refresh Orders Mb O 71 Message No M D Entries Group: noMDEntries
-struct snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group {
-    static constexpr std::string_view name = "Snapshot Full Refresh Orders Mb O 71 Message No M D Entries Group";
+// Md Entries Group: noMDEntries
+struct md_entries_group {
+    static constexpr std::string_view name = "Md Entries Group";
     static constexpr std::size_t size = 41;
     static constexpr bool is_message = false;
 
@@ -2805,7 +2805,7 @@ struct snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group {
     BINARYUMDFFIELD(md_entry_type);
 };
 
-static_assert(sizeof(snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group) == snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group::size, "snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group lies over its bytes exactly");
+static_assert(sizeof(md_entries_group) == md_entries_group::size, "md_entries_group lies over its bytes exactly");
 
 // Group Size Encoding: GroupSizeEncoding
 struct group_size_encoding {
@@ -2829,18 +2829,18 @@ struct group_size_encoding {
 
 static_assert(sizeof(group_size_encoding) == group_size_encoding::size, "group_size_encoding lies over its bytes exactly");
 
-// Snapshot Full Refresh Orders Mb O 71 Message No M D Entries Groups: noMDEntries Block
-struct snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_groups {
-    static constexpr std::string_view name = "Snapshot Full Refresh Orders Mb O 71 Message No M D Entries Groups";
+// Md Entries Groups: noMDEntries Block
+struct md_entries_groups {
+    static constexpr std::string_view name = "Md Entries Groups";
     static constexpr bool is_message = false;
 
     // its repeating groups, whose entries the parse hands over one at a time
-    BINARYUMDFSEQUENCE(snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group);
+    BINARYUMDFSEQUENCE(md_entries_group);
 };
 
-// Snapshot Full Refresh Orders Mb O 71 Message Section 1
-struct snapshot_full_refresh_orders_mb_o_71_message_section_1 {
-    static constexpr std::string_view name = "Snapshot Full Refresh Orders Mb O 71 Message Section 1";
+// Snapshot Full Refresh Orders Mbo Message Section 1
+struct snapshot_full_refresh_orders_mbo_message_section_1 {
+    static constexpr std::string_view name = "Snapshot Full Refresh Orders Mbo Message Section 1";
     static constexpr std::size_t size = 8;
     static constexpr bool is_message = false;
     // a section of a message no struct lies over: the fields it lays over in turn
@@ -2858,11 +2858,11 @@ struct snapshot_full_refresh_orders_mb_o_71_message_section_1 {
     BINARYUMDFFIELD(security_id);
 };
 
-static_assert(sizeof(snapshot_full_refresh_orders_mb_o_71_message_section_1) == snapshot_full_refresh_orders_mb_o_71_message_section_1::size, "snapshot_full_refresh_orders_mb_o_71_message_section_1 lies over its bytes exactly");
+static_assert(sizeof(snapshot_full_refresh_orders_mbo_message_section_1) == snapshot_full_refresh_orders_mbo_message_section_1::size, "snapshot_full_refresh_orders_mbo_message_section_1 lies over its bytes exactly");
 
-// Snapshot Full Refresh Orders Mb O 71 Message: SnapshotFullRefresh_Orders_MBO_71Message
-struct snapshot_full_refresh_orders_mb_o_71_message {
-    static constexpr std::string_view name = "Snapshot Full Refresh Orders Mb O 71 Message";
+// Snapshot Full Refresh Orders Mbo Message: SnapshotFullRefresh_Orders_MBO_71Message
+struct snapshot_full_refresh_orders_mbo_message {
+    static constexpr std::string_view name = "Snapshot Full Refresh Orders Mbo Message";
     static constexpr bool is_message = true;
 };
 
@@ -2884,9 +2884,9 @@ struct match_event_indicator {
 
 static_assert(sizeof(match_event_indicator) == match_event_indicator::size, "match_event_indicator lies over its bytes exactly");
 
-// Trade Bust 57 Message: TradeBust_57Message
-struct trade_bust_57_message {
-    static constexpr std::string_view name = "Trade Bust 57 Message";
+// Trade Bust Message: TradeBust_57Message
+struct trade_bust_message {
+    static constexpr std::string_view name = "Trade Bust Message";
     static constexpr std::size_t size = 48;
     static constexpr bool is_message = true;
 
@@ -2922,11 +2922,11 @@ struct trade_bust_57_message {
     BINARYUMDFFIELD(rpt_seq);
 };
 
-static_assert(sizeof(trade_bust_57_message) == trade_bust_57_message::size, "trade_bust_57_message lies over its bytes exactly");
+static_assert(sizeof(trade_bust_message) == trade_bust_message::size, "trade_bust_message lies over its bytes exactly");
 
-// Execution Statistics 56 Message: ExecutionStatistics_56Message
-struct execution_statistics_56_message {
-    static constexpr std::string_view name = "Execution Statistics 56 Message";
+// Execution Statistics Message: ExecutionStatistics_56Message
+struct execution_statistics_message {
+    static constexpr std::string_view name = "Execution Statistics Message";
     static constexpr std::size_t size = 52;
     static constexpr bool is_message = true;
 
@@ -2960,11 +2960,11 @@ struct execution_statistics_56_message {
     BINARYUMDFFIELD(rpt_seq);
 };
 
-static_assert(sizeof(execution_statistics_56_message) == execution_statistics_56_message::size, "execution_statistics_56_message lies over its bytes exactly");
+static_assert(sizeof(execution_statistics_message) == execution_statistics_message::size, "execution_statistics_message lies over its bytes exactly");
 
-// Execution Summary 55 Message: ExecutionSummary_55Message
-struct execution_summary_55_message {
-    static constexpr std::string_view name = "Execution Summary 55 Message";
+// Execution Summary Message: ExecutionSummary_55Message
+struct execution_summary_message {
+    static constexpr std::string_view name = "Execution Summary Message";
     static constexpr std::size_t size = 64;
     static constexpr bool is_message = true;
 
@@ -3000,7 +3000,7 @@ struct execution_summary_55_message {
     BINARYUMDFFIELD(md_entry_timestamp);
 };
 
-static_assert(sizeof(execution_summary_55_message) == execution_summary_55_message::size, "execution_summary_55_message lies over its bytes exactly");
+static_assert(sizeof(execution_summary_message) == execution_summary_message::size, "execution_summary_message lies over its bytes exactly");
 
 // Trade Condition: TradeCondition bit set
 struct trade_condition {
@@ -3021,9 +3021,9 @@ struct trade_condition {
 
 static_assert(sizeof(trade_condition) == trade_condition::size, "trade_condition lies over its bytes exactly");
 
-// Forward Trade 54 Message: ForwardTrade_54Message
-struct forward_trade_54_message {
-    static constexpr std::string_view name = "Forward Trade 54 Message";
+// Forward Trade Message: ForwardTrade_54Message
+struct forward_trade_message {
+    static constexpr std::string_view name = "Forward Trade Message";
     static constexpr std::size_t size = 68;
     static constexpr bool is_message = true;
 
@@ -3069,11 +3069,11 @@ struct forward_trade_54_message {
     BINARYUMDFFIELD(padding_3);
 };
 
-static_assert(sizeof(forward_trade_54_message) == forward_trade_54_message::size, "forward_trade_54_message lies over its bytes exactly");
+static_assert(sizeof(forward_trade_message) == forward_trade_message::size, "forward_trade_message lies over its bytes exactly");
 
-// Trade 53 Message: Trade_53Message
-struct trade_53_message {
-    static constexpr std::string_view name = "Trade 53 Message";
+// Trade Message: Trade_53Message
+struct trade_message {
+    static constexpr std::string_view name = "Trade Message";
     static constexpr std::size_t size = 56;
     static constexpr bool is_message = true;
 
@@ -3115,11 +3115,11 @@ struct trade_53_message {
     BINARYUMDFFIELD(rpt_seq);
 };
 
-static_assert(sizeof(trade_53_message) == trade_53_message::size, "trade_53_message lies over its bytes exactly");
+static_assert(sizeof(trade_message) == trade_message::size, "trade_message lies over its bytes exactly");
 
-// Mass Delete Orders Mb O 52 Message: MassDeleteOrders_MBO_52Message
-struct mass_delete_orders_mb_o_52_message {
-    static constexpr std::string_view name = "Mass Delete Orders Mb O 52 Message";
+// Mass Delete Orders Mbo Message: MassDeleteOrders_MBO_52Message
+struct mass_delete_orders_mbo_message {
+    static constexpr std::string_view name = "Mass Delete Orders Mbo Message";
     static constexpr std::size_t size = 28;
     static constexpr bool is_message = true;
 
@@ -3149,11 +3149,11 @@ struct mass_delete_orders_mb_o_52_message {
     BINARYUMDFFIELD(rpt_seq);
 };
 
-static_assert(sizeof(mass_delete_orders_mb_o_52_message) == mass_delete_orders_mb_o_52_message::size, "mass_delete_orders_mb_o_52_message lies over its bytes exactly");
+static_assert(sizeof(mass_delete_orders_mbo_message) == mass_delete_orders_mbo_message::size, "mass_delete_orders_mbo_message lies over its bytes exactly");
 
-// Delete Order Mb O 51 Message: DeleteOrder_MBO_51Message
-struct delete_order_mb_o_51_message {
-    static constexpr std::string_view name = "Delete Order Mb O 51 Message";
+// Delete Order Mbo Message: DeleteOrder_MBO_51Message
+struct delete_order_mbo_message {
+    static constexpr std::string_view name = "Delete Order Mbo Message";
     static constexpr std::size_t size = 44;
     static constexpr bool is_message = true;
 
@@ -3187,11 +3187,11 @@ struct delete_order_mb_o_51_message {
     BINARYUMDFFIELD(rpt_seq);
 };
 
-static_assert(sizeof(delete_order_mb_o_51_message) == delete_order_mb_o_51_message::size, "delete_order_mb_o_51_message lies over its bytes exactly");
+static_assert(sizeof(delete_order_mbo_message) == delete_order_mbo_message::size, "delete_order_mbo_message lies over its bytes exactly");
 
-// Order Mb O 50 Message: Order_MBO_50Message
-struct order_mb_o_50_message {
-    static constexpr std::string_view name = "Order Mb O 50 Message";
+// Order Mbo Message: Order_MBO_50Message
+struct order_mbo_message {
+    static constexpr std::string_view name = "Order Mbo Message";
     static constexpr std::size_t size = 64;
     static constexpr bool is_message = true;
 
@@ -3231,11 +3231,11 @@ struct order_mb_o_50_message {
     BINARYUMDFFIELD(md_entry_timestamp);
 };
 
-static_assert(sizeof(order_mb_o_50_message) == order_mb_o_50_message::size, "order_mb_o_50_message lies over its bytes exactly");
+static_assert(sizeof(order_mbo_message) == order_mbo_message::size, "order_mbo_message lies over its bytes exactly");
 
-// Snapshot Full Refresh Header 30 Message: SnapshotFullRefresh_Header_30Message
-struct snapshot_full_refresh_header_30_message {
-    static constexpr std::string_view name = "Snapshot Full Refresh Header 30 Message";
+// Snapshot Full Refresh Header Message: SnapshotFullRefresh_Header_30Message
+struct snapshot_full_refresh_header_message {
+    static constexpr std::string_view name = "Snapshot Full Refresh Header Message";
     static constexpr std::size_t size = 32;
     static constexpr bool is_message = true;
 
@@ -3265,11 +3265,11 @@ struct snapshot_full_refresh_header_30_message {
     BINARYUMDFFIELD(last_rpt_seq);
 };
 
-static_assert(sizeof(snapshot_full_refresh_header_30_message) == snapshot_full_refresh_header_30_message::size, "snapshot_full_refresh_header_30_message lies over its bytes exactly");
+static_assert(sizeof(snapshot_full_refresh_header_message) == snapshot_full_refresh_header_message::size, "snapshot_full_refresh_header_message lies over its bytes exactly");
 
-// Open Interest 29 Message: OpenInterest_29Message
-struct open_interest_29_message {
-    static constexpr std::string_view name = "Open Interest 29 Message";
+// Open Interest Message: OpenInterest_29Message
+struct open_interest_message {
+    static constexpr std::string_view name = "Open Interest Message";
     static constexpr std::size_t size = 32;
     static constexpr bool is_message = true;
 
@@ -3297,11 +3297,11 @@ struct open_interest_29_message {
     BINARYUMDFFIELD(rpt_seq);
 };
 
-static_assert(sizeof(open_interest_29_message) == open_interest_29_message::size, "open_interest_29_message lies over its bytes exactly");
+static_assert(sizeof(open_interest_message) == open_interest_message::size, "open_interest_message lies over its bytes exactly");
 
-// Settlement Price 28 Message: SettlementPrice_28Message
-struct settlement_price_28_message {
-    static constexpr std::string_view name = "Settlement Price 28 Message";
+// Settlement Price Message: SettlementPrice_28Message
+struct settlement_price_message {
+    static constexpr std::string_view name = "Settlement Price Message";
     static constexpr std::size_t size = 36;
     static constexpr bool is_message = true;
 
@@ -3337,11 +3337,11 @@ struct settlement_price_28_message {
     BINARYUMDFFIELD(padding_1);
 };
 
-static_assert(sizeof(settlement_price_28_message) == settlement_price_28_message::size, "settlement_price_28_message lies over its bytes exactly");
+static_assert(sizeof(settlement_price_message) == settlement_price_message::size, "settlement_price_message lies over its bytes exactly");
 
-// Last Trade Price 27 Message: LastTradePrice_27Message
-struct last_trade_price_27_message {
-    static constexpr std::string_view name = "Last Trade Price 27 Message";
+// Last Trade Price Message: LastTradePrice_27Message
+struct last_trade_price_message {
+    static constexpr std::string_view name = "Last Trade Price Message";
     static constexpr std::size_t size = 68;
     static constexpr bool is_message = true;
 
@@ -3387,11 +3387,11 @@ struct last_trade_price_27_message {
     BINARYUMDFFIELD(padding_3);
 };
 
-static_assert(sizeof(last_trade_price_27_message) == last_trade_price_27_message::size, "last_trade_price_27_message lies over its bytes exactly");
+static_assert(sizeof(last_trade_price_message) == last_trade_price_message::size, "last_trade_price_message lies over its bytes exactly");
 
-// Low Price 25 Message: LowPrice_25Message
-struct low_price_25_message {
-    static constexpr std::string_view name = "Low Price 25 Message";
+// Low Price Message: LowPrice_25Message
+struct low_price_message {
+    static constexpr std::string_view name = "Low Price Message";
     static constexpr std::size_t size = 32;
     static constexpr bool is_message = true;
 
@@ -3419,11 +3419,11 @@ struct low_price_25_message {
     BINARYUMDFFIELD(rpt_seq);
 };
 
-static_assert(sizeof(low_price_25_message) == low_price_25_message::size, "low_price_25_message lies over its bytes exactly");
+static_assert(sizeof(low_price_message) == low_price_message::size, "low_price_message lies over its bytes exactly");
 
-// High Price 24 Message: HighPrice_24Message
-struct high_price_24_message {
-    static constexpr std::string_view name = "High Price 24 Message";
+// High Price Message: HighPrice_24Message
+struct high_price_message {
+    static constexpr std::string_view name = "High Price Message";
     static constexpr std::size_t size = 32;
     static constexpr bool is_message = true;
 
@@ -3451,11 +3451,11 @@ struct high_price_24_message {
     BINARYUMDFFIELD(rpt_seq);
 };
 
-static_assert(sizeof(high_price_24_message) == high_price_24_message::size, "high_price_24_message lies over its bytes exactly");
+static_assert(sizeof(high_price_message) == high_price_message::size, "high_price_message lies over its bytes exactly");
 
-// Price Band 22 Message: PriceBand_22Message
-struct price_band_22_message {
-    static constexpr std::string_view name = "Price Band 22 Message";
+// Price Band Message: PriceBand_22Message
+struct price_band_message {
+    static constexpr std::string_view name = "Price Band Message";
     static constexpr std::size_t size = 48;
     static constexpr bool is_message = true;
 
@@ -3489,11 +3489,11 @@ struct price_band_22_message {
     BINARYUMDFFIELD(rpt_seq);
 };
 
-static_assert(sizeof(price_band_22_message) == price_band_22_message::size, "price_band_22_message lies over its bytes exactly");
+static_assert(sizeof(price_band_message) == price_band_message::size, "price_band_message lies over its bytes exactly");
 
-// Quantity Band 21 Message: QuantityBand_21Message
-struct quantity_band_21_message {
-    static constexpr std::string_view name = "Quantity Band 21 Message";
+// Quantity Band Message: QuantityBand_21Message
+struct quantity_band_message {
+    static constexpr std::string_view name = "Quantity Band Message";
     static constexpr std::size_t size = 40;
     static constexpr bool is_message = true;
 
@@ -3521,11 +3521,11 @@ struct quantity_band_21_message {
     BINARYUMDFFIELD(rpt_seq);
 };
 
-static_assert(sizeof(quantity_band_21_message) == quantity_band_21_message::size, "quantity_band_21_message lies over its bytes exactly");
+static_assert(sizeof(quantity_band_message) == quantity_band_message::size, "quantity_band_message lies over its bytes exactly");
 
-// Price Band 20 Message: PriceBand_20Message
-struct price_band_20_message {
-    static constexpr std::string_view name = "Price Band 20 Message";
+// Deprecated Price Band Message: PriceBand_20Message
+struct deprecated_price_band_message {
+    static constexpr std::string_view name = "Deprecated Price Band Message";
     static constexpr std::size_t size = 48;
     static constexpr bool is_message = true;
 
@@ -3559,7 +3559,7 @@ struct price_band_20_message {
     BINARYUMDFFIELD(rpt_seq);
 };
 
-static_assert(sizeof(price_band_20_message) == price_band_20_message::size, "price_band_20_message lies over its bytes exactly");
+static_assert(sizeof(deprecated_price_band_message) == deprecated_price_band_message::size, "deprecated_price_band_message lies over its bytes exactly");
 
 // Imbalance Condition: ImbalanceCondition bit set
 struct imbalance_condition {
@@ -3580,9 +3580,9 @@ struct imbalance_condition {
 
 static_assert(sizeof(imbalance_condition) == imbalance_condition::size, "imbalance_condition lies over its bytes exactly");
 
-// Auction Imbalance 19 Message: AuctionImbalance_19Message
-struct auction_imbalance_19_message {
-    static constexpr std::string_view name = "Auction Imbalance 19 Message";
+// Auction Imbalance Message: AuctionImbalance_19Message
+struct auction_imbalance_message {
+    static constexpr std::string_view name = "Auction Imbalance Message";
     static constexpr std::size_t size = 32;
     static constexpr bool is_message = true;
 
@@ -3610,11 +3610,11 @@ struct auction_imbalance_19_message {
     BINARYUMDFFIELD(rpt_seq);
 };
 
-static_assert(sizeof(auction_imbalance_19_message) == auction_imbalance_19_message::size, "auction_imbalance_19_message lies over its bytes exactly");
+static_assert(sizeof(auction_imbalance_message) == auction_imbalance_message::size, "auction_imbalance_message lies over its bytes exactly");
 
-// Closing Price 17 Message: ClosingPrice_17Message
-struct closing_price_17_message {
-    static constexpr std::string_view name = "Closing Price 17 Message";
+// Closing Price Message: ClosingPrice_17Message
+struct closing_price_message {
+    static constexpr std::string_view name = "Closing Price Message";
     static constexpr std::size_t size = 36;
     static constexpr bool is_message = true;
 
@@ -3646,11 +3646,11 @@ struct closing_price_17_message {
     BINARYUMDFFIELD(rpt_seq);
 };
 
-static_assert(sizeof(closing_price_17_message) == closing_price_17_message::size, "closing_price_17_message lies over its bytes exactly");
+static_assert(sizeof(closing_price_message) == closing_price_message::size, "closing_price_message lies over its bytes exactly");
 
-// Theoretical Opening Price 16 Message: TheoreticalOpeningPrice_16Message
-struct theoretical_opening_price_16_message {
-    static constexpr std::string_view name = "Theoretical Opening Price 16 Message";
+// Theoretical Opening Price Message: TheoreticalOpeningPrice_16Message
+struct theoretical_opening_price_message {
+    static constexpr std::string_view name = "Theoretical Opening Price Message";
     static constexpr std::size_t size = 40;
     static constexpr bool is_message = true;
 
@@ -3680,11 +3680,11 @@ struct theoretical_opening_price_16_message {
     BINARYUMDFFIELD(rpt_seq);
 };
 
-static_assert(sizeof(theoretical_opening_price_16_message) == theoretical_opening_price_16_message::size, "theoretical_opening_price_16_message lies over its bytes exactly");
+static_assert(sizeof(theoretical_opening_price_message) == theoretical_opening_price_message::size, "theoretical_opening_price_message lies over its bytes exactly");
 
-// Opening Price 15 Message: OpeningPrice_15Message
-struct opening_price_15_message {
-    static constexpr std::string_view name = "Opening Price 15 Message";
+// Opening Price Message: OpeningPrice_15Message
+struct opening_price_message {
+    static constexpr std::string_view name = "Opening Price Message";
     static constexpr std::size_t size = 44;
     static constexpr bool is_message = true;
 
@@ -3720,7 +3720,7 @@ struct opening_price_15_message {
     BINARYUMDFFIELD(padding_2);
 };
 
-static_assert(sizeof(opening_price_15_message) == opening_price_15_message::size, "opening_price_15_message lies over its bytes exactly");
+static_assert(sizeof(opening_price_message) == opening_price_message::size, "opening_price_message lies over its bytes exactly");
 
 // Url Link Section 1
 struct url_link_section_1 {
@@ -3806,9 +3806,9 @@ struct headline {
     static constexpr bool is_message = false;
 };
 
-// News 5 Message Section 1
-struct news_5_message_section_1 {
-    static constexpr std::string_view name = "News 5 Message Section 1";
+// News Message Section 1
+struct news_message_section_1 {
+    static constexpr std::string_view name = "News Message Section 1";
     static constexpr std::size_t size = 36;
     static constexpr bool is_message = false;
     // a section of a message no struct lies over: the fields it lays over in turn
@@ -3842,11 +3842,11 @@ struct news_5_message_section_1 {
     BINARYUMDFFIELD(total_text_length);
 };
 
-static_assert(sizeof(news_5_message_section_1) == news_5_message_section_1::size, "news_5_message_section_1 lies over its bytes exactly");
+static_assert(sizeof(news_message_section_1) == news_message_section_1::size, "news_message_section_1 lies over its bytes exactly");
 
-// News 5 Message: News_5Message
-struct news_5_message {
-    static constexpr std::string_view name = "News 5 Message";
+// News Message: News_5Message
+struct news_message {
+    static constexpr std::string_view name = "News Message";
     static constexpr bool is_message = true;
 };
 
@@ -4157,74 +4157,6 @@ struct security_definition_message {
     static constexpr bool is_message = true;
 };
 
-// Deprecated Instr Attribs Group: noInstrAttribs
-struct deprecated_instr_attribs_group {
-    static constexpr std::string_view name = "Deprecated Instr Attribs Group";
-    static constexpr std::size_t size = 2;
-    static constexpr bool is_message = false;
-
-    // the types of its members, in wire order
-    using fields = tmp::list<
-        instr_attrib_type,
-        instr_attrib_value>;
-
-    // the member of the type asked for
-    template <typename Field>
-    constexpr const Field& get() const noexcept { return ref(static_cast<const Field*>(nullptr)); }
-
-  protected:
-    BINARYUMDFFIELD(instr_attrib_type);
-    BINARYUMDFFIELD(instr_attrib_value);
-};
-
-static_assert(sizeof(deprecated_instr_attribs_group) == deprecated_instr_attribs_group::size, "deprecated_instr_attribs_group lies over its bytes exactly");
-
-// Deprecated Instr Attribs Groups: noInstrAttribs Block
-struct deprecated_instr_attribs_groups {
-    static constexpr std::string_view name = "Deprecated Instr Attribs Groups";
-    static constexpr bool is_message = false;
-
-    // its repeating groups, whose entries the parse hands over one at a time
-    BINARYUMDFSEQUENCE(deprecated_instr_attribs_group);
-};
-
-// Deprecated Legs Group: noLegs
-struct deprecated_legs_group {
-    static constexpr std::string_view name = "Deprecated Legs Group";
-    static constexpr std::size_t size = 38;
-    static constexpr bool is_message = false;
-
-    // the types of its members, in wire order
-    using fields = tmp::list<
-        leg_security_id,
-        leg_ratio_qty,
-        leg_security_type,
-        leg_side,
-        leg_symbol>;
-
-    // the member of the type asked for
-    template <typename Field>
-    constexpr const Field& get() const noexcept { return ref(static_cast<const Field*>(nullptr)); }
-
-  protected:
-    BINARYUMDFFIELD(leg_security_id);
-    BINARYUMDFFIELD(leg_ratio_qty);
-    BINARYUMDFFIELD(leg_security_type);
-    BINARYUMDFFIELD(leg_side);
-    BINARYUMDFFIELD(leg_symbol);
-};
-
-static_assert(sizeof(deprecated_legs_group) == deprecated_legs_group::size, "deprecated_legs_group lies over its bytes exactly");
-
-// Deprecated Legs Groups: noLegs Block
-struct deprecated_legs_groups {
-    static constexpr std::string_view name = "Deprecated Legs Groups";
-    static constexpr bool is_message = false;
-
-    // its repeating groups, whose entries the parse hands over one at a time
-    BINARYUMDFSEQUENCE(deprecated_legs_group);
-};
-
 // Deprecated Underlyings Group: noUnderlyings
 struct deprecated_underlyings_group {
     static constexpr std::string_view name = "Deprecated Underlyings Group";
@@ -4388,9 +4320,9 @@ struct deprecated_security_definition_message {
     static constexpr bool is_message = true;
 };
 
-// Security Group Phase 10 Message: SecurityGroupPhase_10Message
-struct security_group_phase_10_message {
-    static constexpr std::string_view name = "Security Group Phase 10 Message";
+// Security Group Phase Message: SecurityGroupPhase_10Message
+struct security_group_phase_message {
+    static constexpr std::string_view name = "Security Group Phase Message";
     static constexpr std::size_t size = 32;
     static constexpr bool is_message = true;
 
@@ -4424,11 +4356,11 @@ struct security_group_phase_10_message {
     BINARYUMDFFIELD(transact_time);
 };
 
-static_assert(sizeof(security_group_phase_10_message) == security_group_phase_10_message::size, "security_group_phase_10_message lies over its bytes exactly");
+static_assert(sizeof(security_group_phase_message) == security_group_phase_message::size, "security_group_phase_message lies over its bytes exactly");
 
-// Security Status 3 Message: SecurityStatus_3Message
-struct security_status_3_message {
-    static constexpr std::string_view name = "Security Status 3 Message";
+// Security Status Message: SecurityStatus_3Message
+struct security_status_message {
+    static constexpr std::string_view name = "Security Status Message";
     static constexpr std::size_t size = 36;
     static constexpr bool is_message = true;
 
@@ -4462,11 +4394,11 @@ struct security_status_3_message {
     BINARYUMDFFIELD(rpt_seq);
 };
 
-static_assert(sizeof(security_status_3_message) == security_status_3_message::size, "security_status_3_message lies over its bytes exactly");
+static_assert(sizeof(security_status_message) == security_status_message::size, "security_status_message lies over its bytes exactly");
 
-// Channel Reset 11 Message: ChannelReset_11Message
-struct channel_reset_11_message {
-    static constexpr std::string_view name = "Channel Reset 11 Message";
+// Channel Reset Message: ChannelReset_11Message
+struct channel_reset_message {
+    static constexpr std::string_view name = "Channel Reset Message";
     static constexpr std::size_t size = 12;
     static constexpr bool is_message = true;
 
@@ -4486,7 +4418,7 @@ struct channel_reset_11_message {
     BINARYUMDFFIELD(md_entry_timestamp);
 };
 
-static_assert(sizeof(channel_reset_11_message) == channel_reset_11_message::size, "channel_reset_11_message lies over its bytes exactly");
+static_assert(sizeof(channel_reset_message) == channel_reset_message::size, "channel_reset_message lies over its bytes exactly");
 
 // Empty Book Message: EmptyBook_9Message
 struct empty_book_message {

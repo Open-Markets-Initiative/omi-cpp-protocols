@@ -15,7 +15,7 @@ namespace cme::mdp3::v13 {
 namespace sbe_mdp3 = ::cme::mdp3::v13;
 
 #pragma pack(push, 1)
-struct security_list_request_security_groups_entry {
+struct security_list_request_requested_security_groups_entry {
     sbe_mdp3::security_group security_group;
 };
 #pragma pack(pop)
@@ -55,11 +55,11 @@ struct security_list_request {
     }
 
     // sequential access to variable-length regions
-    sbe_group_iterator<security_list_request_security_groups_entry, group_size> security_list_request_security_groups() const {
+    sbe_group_iterator<security_list_request_requested_security_groups_entry, group_size> requested_security_groups() const {
         return { tail_begin(), tail_end() };
     }
 
-    sbe_group_iterator<security_list_request_related_symbol_groups_entry, group_size> security_list_request_related_symbol_groups(const std::byte* position) const {
+    sbe_group_iterator<security_list_request_related_symbol_groups_entry, group_size> related_symbol_groups(const std::byte* position) const {
         return { position, tail_end() };
     }
 

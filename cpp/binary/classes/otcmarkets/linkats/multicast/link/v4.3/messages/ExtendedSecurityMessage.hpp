@@ -1,6 +1,7 @@
 // OtcMarkets.LinkAts.Multicast.Link.v4.3: messages/ExtendedSecurityMessage.hpp
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -31,7 +32,7 @@ class ExtendedSecurityMessage : public Message {
     static constexpr MessageCode message_type = MessageType::ExtendedSecurityMessage;
 
     ExtendedSecurityMessage() = default;
-    ExtendedSecurityMessage(std::uint32_t channel_seq_num, const std::string& symbol, std::uint64_t last_update_milli, SecurityAction security_action, std::uint32_t otc_issuer_id, const std::string& security_desc, const std::string& short_name, AssetClass asset_class, const std::string& security_type, const std::string& primary_market, std::uint32_t security_id, const ExtendedSecurityFlags& extended_security_flags, Tier tier, ReportingStatus reporting_status, DisclosureStatus disclosure_status, SecurityStatus security_status, Decimal par_value, Decimal coupon, std::uint64_t maturity_date_milli, std::uint64_t callable_date_milli, Decimal adr_ratio, const std::string& adr_level, const SecurityDetail& security_detail, const Issuer& issuer, const std::string& cusip);
+    ExtendedSecurityMessage(std::uint32_t channel_seq_num, const std::string& symbol, std::chrono::milliseconds last_update_milli, SecurityAction security_action, std::uint32_t otc_issuer_id, const std::string& security_desc, const std::string& short_name, AssetClass asset_class, const std::string& security_type, const std::string& primary_market, std::uint32_t security_id, const ExtendedSecurityFlags& extended_security_flags, Tier tier, ReportingStatus reporting_status, DisclosureStatus disclosure_status, SecurityStatus security_status, Decimal par_value, Decimal coupon, std::chrono::milliseconds maturity_date_milli, std::chrono::milliseconds callable_date_milli, Decimal adr_ratio, const std::string& adr_level, const SecurityDetail& security_detail, const Issuer& issuer, const std::string& cusip);
 
     // Channel Seq Num: Monotonically increasing message sequence number at the channel level.
     std::uint32_t channel_seq_num() const;
@@ -45,8 +46,8 @@ class ExtendedSecurityMessage : public Message {
     void set_symbol(const std::string& value);
 
     // Last Update Milli: Milliseconds from UTC epoch.
-    std::uint64_t last_update_milli() const;
-    void set_last_update_milli(std::uint64_t value);
+    std::chrono::milliseconds last_update_milli() const;
+    void set_last_update_milli(std::chrono::milliseconds value);
 
     // Security Action: Security action indicator.
     SecurityAction security_action() const;
@@ -115,13 +116,13 @@ class ExtendedSecurityMessage : public Message {
 
     // Maturity Date Milli: Maturity date in milliseconds from UTC epoch. Applies to fixed
     // income securities only.
-    std::uint64_t maturity_date_milli() const;
-    void set_maturity_date_milli(std::uint64_t value);
+    std::chrono::milliseconds maturity_date_milli() const;
+    void set_maturity_date_milli(std::chrono::milliseconds value);
 
     // Callable Date Milli: Callable date in milliseconds from UTC epoch. Applies to fixed
     // income securities only.
-    std::uint64_t callable_date_milli() const;
-    void set_callable_date_milli(std::uint64_t value);
+    std::chrono::milliseconds callable_date_milli() const;
+    void set_callable_date_milli(std::chrono::milliseconds value);
 
     // Adr Ratio: ADR ratio with 6 decimal places assumed. Applies to ADR/GDR/NYRS securities
     // only.
@@ -165,7 +166,7 @@ class ExtendedSecurityMessage : public Message {
   private:
     std::uint32_t channel_seq_num_{};
     std::string symbol_{};
-    std::uint64_t last_update_milli_{};
+    std::chrono::milliseconds last_update_milli_{};
     SecurityAction security_action_{};
     std::uint32_t otc_issuer_id_{};
     std::string security_desc_{};
@@ -181,8 +182,8 @@ class ExtendedSecurityMessage : public Message {
     SecurityStatus security_status_{};
     Decimal par_value_{ 0, -6 };
     Decimal coupon_{ 0, -6 };
-    std::uint64_t maturity_date_milli_{};
-    std::uint64_t callable_date_milli_{};
+    std::chrono::milliseconds maturity_date_milli_{};
+    std::chrono::milliseconds callable_date_milli_{};
     Decimal adr_ratio_{ 0, -6 };
     std::string adr_level_{};
     SecurityDetail security_detail_{};

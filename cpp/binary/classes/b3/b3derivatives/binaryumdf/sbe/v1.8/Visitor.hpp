@@ -5,34 +5,34 @@ namespace b3::b3derivatives::binaryumdf::sbe::v1_8 {
 
 class SequenceMessage;
 class EmptyBookMessage;
-class ChannelReset11Message;
-class SecurityStatus3Message;
-class SecurityGroupPhase10Message;
+class ChannelResetMessage;
+class SecurityStatusMessage;
+class SecurityGroupPhaseMessage;
 class DeprecatedSecurityDefinitionMessage;
 class SecurityDefinitionMessage;
-class News5Message;
-class OpeningPrice15Message;
-class TheoreticalOpeningPrice16Message;
-class ClosingPrice17Message;
-class AuctionImbalance19Message;
-class PriceBand20Message;
-class QuantityBand21Message;
-class PriceBand22Message;
-class HighPrice24Message;
-class LowPrice25Message;
-class LastTradePrice27Message;
-class SettlementPrice28Message;
-class OpenInterest29Message;
-class SnapshotFullRefreshHeader30Message;
-class OrderMbO50Message;
-class DeleteOrderMbO51Message;
-class MassDeleteOrdersMbO52Message;
-class Trade53Message;
-class ForwardTrade54Message;
-class ExecutionSummary55Message;
-class ExecutionStatistics56Message;
-class TradeBust57Message;
-class SnapshotFullRefreshOrdersMbO71Message;
+class NewsMessage;
+class OpeningPriceMessage;
+class TheoreticalOpeningPriceMessage;
+class ClosingPriceMessage;
+class AuctionImbalanceMessage;
+class DeprecatedPriceBandMessage;
+class QuantityBandMessage;
+class PriceBandMessage;
+class HighPriceMessage;
+class LowPriceMessage;
+class LastTradePriceMessage;
+class SettlementPriceMessage;
+class OpenInterestMessage;
+class SnapshotFullRefreshHeaderMessage;
+class OrderMboMessage;
+class DeleteOrderMboMessage;
+class MassDeleteOrdersMboMessage;
+class TradeMessage;
+class ForwardTradeMessage;
+class ExecutionSummaryMessage;
+class ExecutionStatisticsMessage;
+class TradeBustMessage;
+class SnapshotFullRefreshOrdersMboMessage;
 class UnknownMessage;
 
 // What a packet's messages are dispatched to. Derive from it, override the visits you
@@ -43,34 +43,34 @@ class Visitor {
 
     virtual void visit(const SequenceMessage&) {}
     virtual void visit(const EmptyBookMessage&) {}
-    virtual void visit(const ChannelReset11Message&) {}
-    virtual void visit(const SecurityStatus3Message&) {}
-    virtual void visit(const SecurityGroupPhase10Message&) {}
+    virtual void visit(const ChannelResetMessage&) {}
+    virtual void visit(const SecurityStatusMessage&) {}
+    virtual void visit(const SecurityGroupPhaseMessage&) {}
     virtual void visit(const DeprecatedSecurityDefinitionMessage&) {}
     virtual void visit(const SecurityDefinitionMessage&) {}
-    virtual void visit(const News5Message&) {}
-    virtual void visit(const OpeningPrice15Message&) {}
-    virtual void visit(const TheoreticalOpeningPrice16Message&) {}
-    virtual void visit(const ClosingPrice17Message&) {}
-    virtual void visit(const AuctionImbalance19Message&) {}
-    virtual void visit(const PriceBand20Message&) {}
-    virtual void visit(const QuantityBand21Message&) {}
-    virtual void visit(const PriceBand22Message&) {}
-    virtual void visit(const HighPrice24Message&) {}
-    virtual void visit(const LowPrice25Message&) {}
-    virtual void visit(const LastTradePrice27Message&) {}
-    virtual void visit(const SettlementPrice28Message&) {}
-    virtual void visit(const OpenInterest29Message&) {}
-    virtual void visit(const SnapshotFullRefreshHeader30Message&) {}
-    virtual void visit(const OrderMbO50Message&) {}
-    virtual void visit(const DeleteOrderMbO51Message&) {}
-    virtual void visit(const MassDeleteOrdersMbO52Message&) {}
-    virtual void visit(const Trade53Message&) {}
-    virtual void visit(const ForwardTrade54Message&) {}
-    virtual void visit(const ExecutionSummary55Message&) {}
-    virtual void visit(const ExecutionStatistics56Message&) {}
-    virtual void visit(const TradeBust57Message&) {}
-    virtual void visit(const SnapshotFullRefreshOrdersMbO71Message&) {}
+    virtual void visit(const NewsMessage&) {}
+    virtual void visit(const OpeningPriceMessage&) {}
+    virtual void visit(const TheoreticalOpeningPriceMessage&) {}
+    virtual void visit(const ClosingPriceMessage&) {}
+    virtual void visit(const AuctionImbalanceMessage&) {}
+    virtual void visit(const DeprecatedPriceBandMessage&) {}
+    virtual void visit(const QuantityBandMessage&) {}
+    virtual void visit(const PriceBandMessage&) {}
+    virtual void visit(const HighPriceMessage&) {}
+    virtual void visit(const LowPriceMessage&) {}
+    virtual void visit(const LastTradePriceMessage&) {}
+    virtual void visit(const SettlementPriceMessage&) {}
+    virtual void visit(const OpenInterestMessage&) {}
+    virtual void visit(const SnapshotFullRefreshHeaderMessage&) {}
+    virtual void visit(const OrderMboMessage&) {}
+    virtual void visit(const DeleteOrderMboMessage&) {}
+    virtual void visit(const MassDeleteOrdersMboMessage&) {}
+    virtual void visit(const TradeMessage&) {}
+    virtual void visit(const ForwardTradeMessage&) {}
+    virtual void visit(const ExecutionSummaryMessage&) {}
+    virtual void visit(const ExecutionStatisticsMessage&) {}
+    virtual void visit(const TradeBustMessage&) {}
+    virtual void visit(const SnapshotFullRefreshOrdersMboMessage&) {}
     virtual void visit(const UnknownMessage&) {}
 };
 

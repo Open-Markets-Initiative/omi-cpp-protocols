@@ -1,6 +1,7 @@
 // OtcMarkets.LinkAts.Multicast.Link.v4.3: messages/ReferencePriceUpdateMessage.hpp
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <ostream>
@@ -39,7 +40,7 @@ class ReferencePriceUpdateMessage {
 
     std::uint32_t size() const { return wire::read_u32_be(at(17)); }
 
-    std::uint64_t time_milli() const { return wire::read_u64_be(at(21)); }
+    std::chrono::milliseconds time_milli() const { return std::chrono::milliseconds(static_cast<std::int64_t>(wire::read_u64_be(at(21)))); }
 
     void print(std::ostream& out) const {
         out << "ReferencePriceUpdateMessage{";
@@ -54,7 +55,7 @@ class ReferencePriceUpdateMessage {
         out << ", size=";
         out << size();
         out << ", time_milli=";
-        out << time_milli();
+        out << time_milli().count();
         out << '}';
     }
 

@@ -10,32 +10,32 @@
 #include "enums/TemplateId.hpp"
 #include "messages/SequenceMessage.hpp"
 #include "messages/EmptyBookMessage.hpp"
-#include "messages/ChannelReset11Message.hpp"
-#include "messages/SecurityStatus3Message.hpp"
-#include "messages/SecurityGroupPhase10Message.hpp"
+#include "messages/ChannelResetMessage.hpp"
+#include "messages/SecurityStatusMessage.hpp"
+#include "messages/SecurityGroupPhaseMessage.hpp"
 #include "messages/SecurityDefinitionMessage.hpp"
-#include "messages/News5Message.hpp"
-#include "messages/OpeningPrice15Message.hpp"
-#include "messages/TheoreticalOpeningPrice16Message.hpp"
-#include "messages/ClosingPrice17Message.hpp"
-#include "messages/AuctionImbalance19Message.hpp"
-#include "messages/QuantityBand21Message.hpp"
-#include "messages/PriceBand22Message.hpp"
-#include "messages/HighPrice24Message.hpp"
-#include "messages/LowPrice25Message.hpp"
-#include "messages/LastTradePrice27Message.hpp"
-#include "messages/SettlementPrice28Message.hpp"
-#include "messages/OpenInterest29Message.hpp"
-#include "messages/SnapshotFullRefreshHeader30Message.hpp"
-#include "messages/OrderMbO50Message.hpp"
-#include "messages/DeleteOrderMbO51Message.hpp"
-#include "messages/MassDeleteOrdersMbO52Message.hpp"
-#include "messages/Trade53Message.hpp"
-#include "messages/ForwardTrade54Message.hpp"
-#include "messages/ExecutionSummary55Message.hpp"
-#include "messages/ExecutionStatistics56Message.hpp"
-#include "messages/TradeBust57Message.hpp"
-#include "messages/SnapshotFullRefreshOrdersMbO71Message.hpp"
+#include "messages/NewsMessage.hpp"
+#include "messages/OpeningPriceMessage.hpp"
+#include "messages/TheoreticalOpeningPriceMessage.hpp"
+#include "messages/ClosingPriceMessage.hpp"
+#include "messages/AuctionImbalanceMessage.hpp"
+#include "messages/QuantityBandMessage.hpp"
+#include "messages/PriceBandMessage.hpp"
+#include "messages/HighPriceMessage.hpp"
+#include "messages/LowPriceMessage.hpp"
+#include "messages/LastTradePriceMessage.hpp"
+#include "messages/SettlementPriceMessage.hpp"
+#include "messages/OpenInterestMessage.hpp"
+#include "messages/SnapshotFullRefreshHeaderMessage.hpp"
+#include "messages/OrderMboMessage.hpp"
+#include "messages/DeleteOrderMboMessage.hpp"
+#include "messages/MassDeleteOrdersMboMessage.hpp"
+#include "messages/TradeMessage.hpp"
+#include "messages/ForwardTradeMessage.hpp"
+#include "messages/ExecutionSummaryMessage.hpp"
+#include "messages/ExecutionStatisticsMessage.hpp"
+#include "messages/TradeBustMessage.hpp"
+#include "messages/SnapshotFullRefreshOrdersMboMessage.hpp"
 
 namespace b3::b3derivatives::binaryumdf::sbe::v2_3 {
 
@@ -71,34 +71,34 @@ struct PacketReader {
     template <typename Handler>
     static std::size_t dispatch(const Frame& frame, std::span<const std::byte> body, Handler& handler) {
         switch (frame.message_header().template_id()) {
-            case TemplateId::Sequence2Message: return handle<SequenceMessage>(body, handler);
-            case TemplateId::EmptyBook9Message: return handle<EmptyBookMessage>(body, handler);
-            case TemplateId::ChannelReset11Message: return handle<ChannelReset11Message>(body, handler);
-            case TemplateId::SecurityStatus3Message: return handle<SecurityStatus3Message>(body, handler);
-            case TemplateId::SecurityGroupPhase10Message: return handle<SecurityGroupPhase10Message>(body, handler);
+            case TemplateId::SequenceMessage: return handle<SequenceMessage>(body, handler);
+            case TemplateId::EmptyBookMessage: return handle<EmptyBookMessage>(body, handler);
+            case TemplateId::ChannelResetMessage: return handle<ChannelResetMessage>(body, handler);
+            case TemplateId::SecurityStatusMessage: return handle<SecurityStatusMessage>(body, handler);
+            case TemplateId::SecurityGroupPhaseMessage: return handle<SecurityGroupPhaseMessage>(body, handler);
             case TemplateId::SecurityDefinitionMessage: return handle<SecurityDefinitionMessage>(body, handler);
-            case TemplateId::News5Message: return handle<News5Message>(body, handler);
-            case TemplateId::OpeningPrice15Message: return handle<OpeningPrice15Message>(body, handler);
-            case TemplateId::TheoreticalOpeningPrice16Message: return handle<TheoreticalOpeningPrice16Message>(body, handler);
-            case TemplateId::ClosingPrice17Message: return handle<ClosingPrice17Message>(body, handler);
-            case TemplateId::AuctionImbalance19Message: return handle<AuctionImbalance19Message>(body, handler);
-            case TemplateId::QuantityBand21Message: return handle<QuantityBand21Message>(body, handler);
-            case TemplateId::PriceBand22Message: return handle<PriceBand22Message>(body, handler);
-            case TemplateId::HighPrice24Message: return handle<HighPrice24Message>(body, handler);
-            case TemplateId::LowPrice25Message: return handle<LowPrice25Message>(body, handler);
-            case TemplateId::LastTradePrice27Message: return handle<LastTradePrice27Message>(body, handler);
-            case TemplateId::SettlementPrice28Message: return handle<SettlementPrice28Message>(body, handler);
-            case TemplateId::OpenInterest29Message: return handle<OpenInterest29Message>(body, handler);
-            case TemplateId::SnapshotFullRefreshHeader30Message: return handle<SnapshotFullRefreshHeader30Message>(body, handler);
-            case TemplateId::OrderMbO50Message: return handle<OrderMbO50Message>(body, handler);
-            case TemplateId::DeleteOrderMbO51Message: return handle<DeleteOrderMbO51Message>(body, handler);
-            case TemplateId::MassDeleteOrdersMbO52Message: return handle<MassDeleteOrdersMbO52Message>(body, handler);
-            case TemplateId::Trade53Message: return handle<Trade53Message>(body, handler);
-            case TemplateId::ForwardTrade54Message: return handle<ForwardTrade54Message>(body, handler);
-            case TemplateId::ExecutionSummary55Message: return handle<ExecutionSummary55Message>(body, handler);
-            case TemplateId::ExecutionStatistics56Message: return handle<ExecutionStatistics56Message>(body, handler);
-            case TemplateId::TradeBust57Message: return handle<TradeBust57Message>(body, handler);
-            case TemplateId::SnapshotFullRefreshOrdersMbO71Message: return handle<SnapshotFullRefreshOrdersMbO71Message>(body, handler);
+            case TemplateId::NewsMessage: return handle<NewsMessage>(body, handler);
+            case TemplateId::OpeningPriceMessage: return handle<OpeningPriceMessage>(body, handler);
+            case TemplateId::TheoreticalOpeningPriceMessage: return handle<TheoreticalOpeningPriceMessage>(body, handler);
+            case TemplateId::ClosingPriceMessage: return handle<ClosingPriceMessage>(body, handler);
+            case TemplateId::AuctionImbalanceMessage: return handle<AuctionImbalanceMessage>(body, handler);
+            case TemplateId::QuantityBandMessage: return handle<QuantityBandMessage>(body, handler);
+            case TemplateId::PriceBandMessage: return handle<PriceBandMessage>(body, handler);
+            case TemplateId::HighPriceMessage: return handle<HighPriceMessage>(body, handler);
+            case TemplateId::LowPriceMessage: return handle<LowPriceMessage>(body, handler);
+            case TemplateId::LastTradePriceMessage: return handle<LastTradePriceMessage>(body, handler);
+            case TemplateId::SettlementPriceMessage: return handle<SettlementPriceMessage>(body, handler);
+            case TemplateId::OpenInterestMessage: return handle<OpenInterestMessage>(body, handler);
+            case TemplateId::SnapshotFullRefreshHeaderMessage: return handle<SnapshotFullRefreshHeaderMessage>(body, handler);
+            case TemplateId::OrderMboMessage: return handle<OrderMboMessage>(body, handler);
+            case TemplateId::DeleteOrderMboMessage: return handle<DeleteOrderMboMessage>(body, handler);
+            case TemplateId::MassDeleteOrdersMboMessage: return handle<MassDeleteOrdersMboMessage>(body, handler);
+            case TemplateId::TradeMessage: return handle<TradeMessage>(body, handler);
+            case TemplateId::ForwardTradeMessage: return handle<ForwardTradeMessage>(body, handler);
+            case TemplateId::ExecutionSummaryMessage: return handle<ExecutionSummaryMessage>(body, handler);
+            case TemplateId::ExecutionStatisticsMessage: return handle<ExecutionStatisticsMessage>(body, handler);
+            case TemplateId::TradeBustMessage: return handle<TradeBustMessage>(body, handler);
+            case TemplateId::SnapshotFullRefreshOrdersMboMessage: return handle<SnapshotFullRefreshOrdersMboMessage>(body, handler);
             default:
                 if constexpr (requires { handler.on_unknown(frame.message_header().template_id(), body); }) { handler.on_unknown(frame.message_header().template_id(), body); }
                 return body.size();

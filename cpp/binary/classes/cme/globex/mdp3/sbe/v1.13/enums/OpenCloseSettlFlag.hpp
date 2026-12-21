@@ -12,7 +12,7 @@ enum class OpenCloseSettlFlag : std::uint8_t {
     DailyOpenPrice = 0,               // Daily Open Price
     IndicativeOpeningPrice = 5,       // Indicative Opening Price
     IntradayVwap = 100,               // Intraday Vwap
-    RepoAverage830Am = 101,           // Repo Average 830 Am
+    RepoAverage830Am = 101,           // Repo Average 8 30 Am
     RepoAverage10Am = 102,            // Repo Average 10 Am
     PrevSessionRepoAverage10Am = 103, // Prev Session Repo Average 10 Am
 };

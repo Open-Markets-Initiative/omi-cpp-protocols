@@ -7,7 +7,7 @@
 
 namespace otcmarkets::linkats::multicast::link::v4_3 {
 
-SecurityMessage::SecurityMessage(std::uint32_t channel_seq_num, const std::string& symbol, std::uint64_t last_update_milli, SecurityAction security_action, AssetClass asset_class, std::uint32_t security_id, const SecurityFlags& security_flags, Tier tier, ReportingStatus reporting_status, SecurityStatus security_status)
+SecurityMessage::SecurityMessage(std::uint32_t channel_seq_num, const std::string& symbol, std::chrono::milliseconds last_update_milli, SecurityAction security_action, AssetClass asset_class, std::uint32_t security_id, const SecurityFlags& security_flags, Tier tier, ReportingStatus reporting_status, SecurityStatus security_status)
   : channel_seq_num_(channel_seq_num), symbol_(symbol), last_update_milli_(last_update_milli), security_action_(security_action), asset_class_(asset_class), security_id_(security_id), security_flags_(security_flags), tier_(tier), reporting_status_(reporting_status), security_status_(security_status) {}
 
 std::uint32_t SecurityMessage::channel_seq_num() const { return channel_seq_num_; }
@@ -17,8 +17,8 @@ const std::string& SecurityMessage::symbol() const { return symbol_; }
 std::string& SecurityMessage::symbol() { return symbol_; }
 void SecurityMessage::set_symbol(const std::string& value) { symbol_ = value; }
 
-std::uint64_t SecurityMessage::last_update_milli() const { return last_update_milli_; }
-void SecurityMessage::set_last_update_milli(std::uint64_t value) { last_update_milli_ = value; }
+std::chrono::milliseconds SecurityMessage::last_update_milli() const { return last_update_milli_; }
+void SecurityMessage::set_last_update_milli(std::chrono::milliseconds value) { last_update_milli_ = value; }
 
 SecurityAction SecurityMessage::security_action() const { return security_action_; }
 void SecurityMessage::set_security_action(SecurityAction value) { security_action_ = value; }
@@ -56,7 +56,7 @@ std::size_t SecurityMessage::decode(const std::byte* data, std::size_t length) {
     symbol_ = wire::read_text(data + offset, 10, ' ');
     offset += 10;
 
-    last_update_milli_ = wire::read_u64_be(data + offset);
+    last_update_milli_ = std::chrono::milliseconds(static_cast<std::int64_t>(wire::read_u64_be(data + offset)));
     offset += 8;
 
     security_action_ = static_cast<SecurityAction>(wire::read_u8(data + offset));
@@ -92,7 +92,7 @@ std::size_t SecurityMessage::encode(std::byte* data, std::size_t capacity) const
     wire::write_text(data + offset, 10, ' ', symbol_);
     offset += 10;
 
-    wire::write_u64_be(data + offset, static_cast<std::uint64_t>(last_update_milli_));
+    wire::write_u64_be(data + offset, static_cast<std::uint64_t>(last_update_milli_.count()));
     offset += 8;
 
     wire::write_u8(data + offset, static_cast<std::uint8_t>(security_action_));
@@ -137,7 +137,7 @@ void SecurityMessage::print(std::ostream& out) const {
     out << ", symbol=";
     print::text(out, symbol_);
     out << ", last_update_milli=";
-    out << last_update_milli_;
+    out << last_update_milli_.count();
     out << ", security_action=";
     out << security_action_;
     out << ", asset_class=";

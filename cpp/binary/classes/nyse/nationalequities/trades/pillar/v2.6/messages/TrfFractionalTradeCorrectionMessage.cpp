@@ -7,7 +7,7 @@
 
 namespace nyse::nationalequities::trades::pillar::v2_6 {
 
-TrfFractionalTradeCorrectionMessage::TrfFractionalTradeCorrectionMessage(std::chrono::seconds source_time, std::chrono::nanoseconds source_time_ns, std::uint32_t symbol_index, std::uint32_t symbol_seq_num, std::uint32_t original_trade_id, std::uint32_t trade_id, std::int32_t price, std::uint64_t fractional_volume, TradeCond1 trade_cond_1, TradeCond2 trade_cond_2, TradeCond3 trade_cond_3, TradeCond4 trade_cond_4, std::uint32_t exec_day_time, std::uint32_t exec_day_time_ns)
+TrfFractionalTradeCorrectionMessage::TrfFractionalTradeCorrectionMessage(std::chrono::seconds source_time, std::chrono::nanoseconds source_time_ns, std::uint32_t symbol_index, std::uint32_t symbol_seq_num, std::uint32_t original_trade_id, std::uint32_t trade_id, std::int32_t price, std::uint64_t fractional_volume, TradeCond1 trade_cond_1, TradeCond2 trade_cond_2, TradeCond3 trade_cond_3, TradeCond4 trade_cond_4, std::chrono::seconds exec_day_time, std::uint32_t exec_day_time_ns)
   : source_time_(source_time), source_time_ns_(source_time_ns), symbol_index_(symbol_index), symbol_seq_num_(symbol_seq_num), original_trade_id_(original_trade_id), trade_id_(trade_id), price_(price), fractional_volume_(fractional_volume), trade_cond_1_(trade_cond_1), trade_cond_2_(trade_cond_2), trade_cond_3_(trade_cond_3), trade_cond_4_(trade_cond_4), exec_day_time_(exec_day_time), exec_day_time_ns_(exec_day_time_ns) {}
 
 std::chrono::seconds TrfFractionalTradeCorrectionMessage::source_time() const { return source_time_; }
@@ -46,8 +46,8 @@ void TrfFractionalTradeCorrectionMessage::set_trade_cond_3(TradeCond3 value) { t
 TradeCond4 TrfFractionalTradeCorrectionMessage::trade_cond_4() const { return trade_cond_4_; }
 void TrfFractionalTradeCorrectionMessage::set_trade_cond_4(TradeCond4 value) { trade_cond_4_ = value; }
 
-std::uint32_t TrfFractionalTradeCorrectionMessage::exec_day_time() const { return exec_day_time_; }
-void TrfFractionalTradeCorrectionMessage::set_exec_day_time(std::uint32_t value) { exec_day_time_ = value; }
+std::chrono::seconds TrfFractionalTradeCorrectionMessage::exec_day_time() const { return exec_day_time_; }
+void TrfFractionalTradeCorrectionMessage::set_exec_day_time(std::chrono::seconds value) { exec_day_time_ = value; }
 
 std::uint32_t TrfFractionalTradeCorrectionMessage::exec_day_time_ns() const { return exec_day_time_ns_; }
 void TrfFractionalTradeCorrectionMessage::set_exec_day_time_ns(std::uint32_t value) { exec_day_time_ns_ = value; }
@@ -96,7 +96,7 @@ std::size_t TrfFractionalTradeCorrectionMessage::decode(const std::byte* data, s
     trade_cond_4_ = static_cast<TradeCond4>(wire::read_char(data + offset));
     offset += 1;
 
-    exec_day_time_ = wire::read_u32_le(data + offset);
+    exec_day_time_ = std::chrono::seconds(static_cast<std::int64_t>(wire::read_u32_le(data + offset)));
     offset += 4;
 
     exec_day_time_ns_ = wire::read_u32_le(data + offset);
@@ -145,7 +145,7 @@ std::size_t TrfFractionalTradeCorrectionMessage::encode(std::byte* data, std::si
     wire::write_char(data + offset, static_cast<char>(trade_cond_4_));
     offset += 1;
 
-    wire::write_u32_le(data + offset, static_cast<std::uint32_t>(exec_day_time_));
+    wire::write_u32_le(data + offset, static_cast<std::uint32_t>(exec_day_time_.count()));
     offset += 4;
 
     wire::write_u32_le(data + offset, static_cast<std::uint32_t>(exec_day_time_ns_));
@@ -193,7 +193,7 @@ void TrfFractionalTradeCorrectionMessage::print(std::ostream& out) const {
     out << ", trade_cond_4=";
     out << trade_cond_4_;
     out << ", exec_day_time=";
-    out << exec_day_time_;
+    out << exec_day_time_.count();
     out << ", exec_day_time_ns=";
     out << exec_day_time_ns_;
     out << '}';

@@ -94,15 +94,6 @@ struct Reader {
         checksum += bench::digest(message.fields.detail.get().value());
     }
 
-    void on_message(const protocol::security_event_message& message, std::uint64_t, const protocol::iextp_header&) {
-        checksum += index++;
-        checksum += bench::digest(message.header.message_length.get().value());
-        checksum += bench::digest(message.header.message_type.get().value());
-        checksum += bench::digest(message.fields.security_event.get().value());
-        checksum += bench::digest(message.fields.timestamp.get().value());
-        checksum += bench::digest(message.fields.symbol.get().value());
-    }
-
     void on_message(const protocol::quote_update_message& message, std::uint64_t, const protocol::iextp_header&) {
         checksum += index++;
         checksum += bench::digest(message.header.message_length.get().value());

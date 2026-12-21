@@ -35,8 +35,8 @@
 #include "../enums/MultiLegModel.hpp"
 #include "../enums/MultiLegPriceMethod.hpp"
 #include "../structs/DeprecatedUnderlyingsGroups.hpp"
-#include "../structs/DeprecatedLegsGroups.hpp"
-#include "../structs/DeprecatedInstrAttribsGroups.hpp"
+#include "../structs/LegsGroups.hpp"
+#include "../structs/InstrAttribsGroups.hpp"
 #include "../structs/SecurityDesc.hpp"
 
 namespace b3::b3derivatives::binaryumdf::sbe::v1_6 {
@@ -159,19 +159,19 @@ class DeprecatedSecurityDefinitionMessage {
 
     DeprecatedUnderlyingsGroups deprecated_underlyings_groups() const { return DeprecatedUnderlyingsGroups{ bytes_.subspan(230) }; }
 
-    DeprecatedLegsGroups deprecated_legs_groups() const {
-        wire::require("DeprecatedSecurityDefinitionMessage", deprecated_underlyings_groups_end() + DeprecatedLegsGroups::minimum_size, bytes_.size());
-        return DeprecatedLegsGroups{ bytes_.subspan(deprecated_underlyings_groups_end()) };
+    LegsGroups legs_groups() const {
+        wire::require("DeprecatedSecurityDefinitionMessage", deprecated_underlyings_groups_end() + LegsGroups::minimum_size, bytes_.size());
+        return LegsGroups{ bytes_.subspan(deprecated_underlyings_groups_end()) };
     }
 
-    DeprecatedInstrAttribsGroups deprecated_instr_attribs_groups() const {
-        wire::require("DeprecatedSecurityDefinitionMessage", deprecated_legs_groups_end() + DeprecatedInstrAttribsGroups::minimum_size, bytes_.size());
-        return DeprecatedInstrAttribsGroups{ bytes_.subspan(deprecated_legs_groups_end()) };
+    InstrAttribsGroups instr_attribs_groups() const {
+        wire::require("DeprecatedSecurityDefinitionMessage", legs_groups_end() + InstrAttribsGroups::minimum_size, bytes_.size());
+        return InstrAttribsGroups{ bytes_.subspan(legs_groups_end()) };
     }
 
     SecurityDesc security_desc() const {
-        wire::require("DeprecatedSecurityDefinitionMessage", deprecated_instr_attribs_groups_end() + SecurityDesc::minimum_size, bytes_.size());
-        return SecurityDesc{ bytes_.subspan(deprecated_instr_attribs_groups_end()) };
+        wire::require("DeprecatedSecurityDefinitionMessage", instr_attribs_groups_end() + SecurityDesc::minimum_size, bytes_.size());
+        return SecurityDesc{ bytes_.subspan(instr_attribs_groups_end()) };
     }
 
     void print(std::ostream& out) const {
@@ -280,10 +280,10 @@ class DeprecatedSecurityDefinitionMessage {
         print::optional(out, min_cross_qty());
         out << ", deprecated_underlyings_groups=";
         deprecated_underlyings_groups().print(out);
-        out << ", deprecated_legs_groups=";
-        deprecated_legs_groups().print(out);
-        out << ", deprecated_instr_attribs_groups=";
-        deprecated_instr_attribs_groups().print(out);
+        out << ", legs_groups=";
+        legs_groups().print(out);
+        out << ", instr_attribs_groups=";
+        instr_attribs_groups().print(out);
         out << ", security_desc=";
         security_desc().print(out);
         out << '}';
@@ -292,9 +292,9 @@ class DeprecatedSecurityDefinitionMessage {
   private:
     const std::byte* at(std::size_t offset) const noexcept { return bytes_.data() + offset; }
     std::size_t deprecated_underlyings_groups_end() const { return 230 + deprecated_underlyings_groups().encoded_size(); }
-    std::size_t deprecated_legs_groups_end() const { return deprecated_underlyings_groups_end() + deprecated_legs_groups().encoded_size(); }
-    std::size_t deprecated_instr_attribs_groups_end() const { return deprecated_legs_groups_end() + deprecated_instr_attribs_groups().encoded_size(); }
-    std::size_t security_desc_end() const { return deprecated_instr_attribs_groups_end() + security_desc().encoded_size(); }
+    std::size_t legs_groups_end() const { return deprecated_underlyings_groups_end() + legs_groups().encoded_size(); }
+    std::size_t instr_attribs_groups_end() const { return legs_groups_end() + instr_attribs_groups().encoded_size(); }
+    std::size_t security_desc_end() const { return instr_attribs_groups_end() + security_desc().encoded_size(); }
 
     std::span<const std::byte> bytes_;
 };

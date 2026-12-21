@@ -1,6 +1,7 @@
 // OtcMarkets.LinkAts.Multicast.Link.v4.3: messages/ReferencePriceUpdateMessage.hpp
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -24,7 +25,7 @@ class ReferencePriceUpdateMessage : public Message {
     static constexpr std::size_t wire_size = 29;
 
     ReferencePriceUpdateMessage() = default;
-    ReferencePriceUpdateMessage(std::uint32_t channel_seq_num, std::uint32_t reference_price_id, const QuoteFlags& quote_flags, Decimal price, std::uint32_t size, std::uint64_t time_milli);
+    ReferencePriceUpdateMessage(std::uint32_t channel_seq_num, std::uint32_t reference_price_id, const QuoteFlags& quote_flags, Decimal price, std::uint32_t size, std::chrono::milliseconds time_milli);
 
     // Channel Seq Num: Monotonically increasing message sequence number at the channel level.
     std::uint32_t channel_seq_num() const;
@@ -48,8 +49,8 @@ class ReferencePriceUpdateMessage : public Message {
     void set_size(std::uint32_t value);
 
     // Time Milli: Timestamp in milliseconds from UTC epoch.
-    std::uint64_t time_milli() const;
-    void set_time_milli(std::uint64_t value);
+    std::chrono::milliseconds time_milli() const;
+    void set_time_milli(std::chrono::milliseconds value);
 
     // Message
     MessageCode type() const override;
@@ -71,7 +72,7 @@ class ReferencePriceUpdateMessage : public Message {
     QuoteFlags quote_flags_{};
     Decimal price_{ 0, -6 };
     std::uint32_t size_{};
-    std::uint64_t time_milli_{};
+    std::chrono::milliseconds time_milli_{};
 };
 
 } // namespace otcmarkets::linkats::multicast::link::v4_3

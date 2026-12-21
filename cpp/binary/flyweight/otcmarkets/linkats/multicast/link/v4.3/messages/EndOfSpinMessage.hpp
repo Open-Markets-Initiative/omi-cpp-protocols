@@ -1,6 +1,7 @@
 // OtcMarkets.LinkAts.Multicast.Link.v4.3: messages/EndOfSpinMessage.hpp
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <ostream>
@@ -34,7 +35,7 @@ class EndOfSpinMessage {
 
     std::uint32_t spin_msg_ct() const { return wire::read_u32_be(at(5)); }
 
-    std::uint64_t spin_end_time_milli() const { return wire::read_u64_be(at(9)); }
+    std::chrono::milliseconds spin_end_time_milli() const { return std::chrono::milliseconds(static_cast<std::int64_t>(wire::read_u64_be(at(9)))); }
 
     std::uint32_t spin_last_seq_num() const { return wire::read_u32_be(at(17)); }
 
@@ -47,7 +48,7 @@ class EndOfSpinMessage {
         out << ", spin_msg_ct=";
         out << spin_msg_ct();
         out << ", spin_end_time_milli=";
-        out << spin_end_time_milli();
+        out << spin_end_time_milli().count();
         out << ", spin_last_seq_num=";
         out << spin_last_seq_num();
         out << '}';

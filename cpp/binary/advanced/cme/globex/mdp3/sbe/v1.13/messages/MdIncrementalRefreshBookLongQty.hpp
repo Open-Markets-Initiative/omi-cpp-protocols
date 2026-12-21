@@ -43,7 +43,7 @@ struct md_incremental_refresh_book_long_qty_incremental_refresh_book_long_groups
 #pragma pack(pop)
 
 #pragma pack(push, 1)
-struct md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_groups_entry {
+struct md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_groups_entry {
     sbe_mdp3::order_id order_id;
     sbe_mdp3::md_order_priority_optional md_order_priority_optional;
     sbe_mdp3::md_display_qty_optional md_display_qty_optional;
@@ -87,7 +87,7 @@ struct md_incremental_refresh_book_long_qty {
         return { tail_begin(), tail_end() };
     }
 
-    sbe_group_iterator<md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_groups_entry, group_size_8_byte> incremental_refresh_book_long_order_id_groups(const std::byte* position) const {
+    sbe_group_iterator<md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_groups_entry, group_size_8_byte> incremental_refresh_book_order_id_groups(const std::byte* position) const {
         return { position, tail_end() };
     }
 

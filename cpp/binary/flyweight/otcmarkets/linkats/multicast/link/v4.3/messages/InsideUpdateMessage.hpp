@@ -1,6 +1,7 @@
 // OtcMarkets.LinkAts.Multicast.Link.v4.3: messages/InsideUpdateMessage.hpp
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <ostream>
@@ -40,7 +41,7 @@ class InsideUpdateMessage {
 
     std::uint32_t size() const { return wire::read_u32_be(at(17)); }
 
-    std::uint64_t inside_time_milli() const { return wire::read_u64_be(at(21)); }
+    std::chrono::milliseconds inside_time_milli() const { return std::chrono::milliseconds(static_cast<std::int64_t>(wire::read_u64_be(at(21)))); }
 
     std::uint8_t num_priced_mp() const { return wire::read_u8(at(29)); }
 
@@ -57,7 +58,7 @@ class InsideUpdateMessage {
         out << ", size=";
         out << size();
         out << ", inside_time_milli=";
-        out << inside_time_milli();
+        out << inside_time_milli().count();
         out << ", num_priced_mp=";
         out << static_cast<int>(num_priced_mp());
         out << '}';

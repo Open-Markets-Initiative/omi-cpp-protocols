@@ -1,8 +1,10 @@
 // Siac.Cts.Output.Cta.v2.9: structs/ParticipantData.hpp
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
+#include <optional>
 #include <ostream>
 
 #include "../common/Decimal.hpp"
@@ -17,11 +19,11 @@ class ParticipantData {
     static constexpr std::size_t wire_size = 41;
 
     ParticipantData() = default;
-    ParticipantData(std::uint32_t previous_close_price_date, Decimal last_price, Decimal high_price, Decimal low_price, Decimal open_price, std::uint32_t total_volume_short, Tick tick);
+    ParticipantData(std::optional<std::chrono::seconds> previous_close_price_date, Decimal last_price, Decimal high_price, Decimal low_price, Decimal open_price, std::uint32_t total_volume_short, Tick tick);
 
     // Previous Close Price Date: Represents the date the security last traded
-    std::uint32_t previous_close_price_date() const;
-    void set_previous_close_price_date(std::uint32_t value);
+    std::optional<std::chrono::seconds> previous_close_price_date() const;
+    void set_previous_close_price_date(std::optional<std::chrono::seconds> value);
 
     // Last Price: The Last Price represents the last price for that security either on a
     // Consolidated or an individual Participant basis at the time it is disseminated
@@ -65,7 +67,7 @@ class ParticipantData {
     bool operator!=(const ParticipantData& other) const;
 
   private:
-    std::uint32_t previous_close_price_date_{};
+    std::optional<std::chrono::seconds> previous_close_price_date_{};
     Decimal last_price_{ 0, -6 };
     Decimal high_price_{ 0, -6 };
     Decimal low_price_{ 0, -6 };

@@ -6,11 +6,11 @@
 
 namespace siac::cts::output::cta::v2_10 {
 
-FractionalParticipantData::FractionalParticipantData(std::uint32_t previous_close_price_date, Decimal last_price, Decimal high_price, Decimal low_price, Decimal open_price, Decimal fractional_total_volume, Tick tick)
+FractionalParticipantData::FractionalParticipantData(std::optional<std::chrono::seconds> previous_close_price_date, Decimal last_price, Decimal high_price, Decimal low_price, Decimal open_price, Decimal fractional_total_volume, Tick tick)
   : previous_close_price_date_(previous_close_price_date), last_price_(last_price), high_price_(high_price), low_price_(low_price), open_price_(open_price), fractional_total_volume_(fractional_total_volume), tick_(tick) {}
 
-std::uint32_t FractionalParticipantData::previous_close_price_date() const { return previous_close_price_date_; }
-void FractionalParticipantData::set_previous_close_price_date(std::uint32_t value) { previous_close_price_date_ = value; }
+std::optional<std::chrono::seconds> FractionalParticipantData::previous_close_price_date() const { return previous_close_price_date_; }
+void FractionalParticipantData::set_previous_close_price_date(std::optional<std::chrono::seconds> value) { previous_close_price_date_ = value; }
 
 Decimal FractionalParticipantData::last_price() const { return last_price_; }
 void FractionalParticipantData::set_last_price(Decimal value) { last_price_ = value; }
@@ -34,7 +34,7 @@ std::size_t FractionalParticipantData::decode(const std::byte* data, std::size_t
     std::size_t offset = 0;
     wire::require("FractionalParticipantData", wire_size, length);
 
-    previous_close_price_date_ = wire::read_u32_be(data + offset);
+    previous_close_price_date_ = wire::nullable_duration<std::chrono::seconds>(wire::read_u32_be(data + offset), static_cast<std::uint32_t>(0ULL));
     offset += 4;
 
     last_price_ = Decimal(static_cast<std::int64_t>(wire::read_u64_be(data + offset)), -6);
@@ -62,7 +62,7 @@ std::size_t FractionalParticipantData::encode(std::byte* data, std::size_t capac
     std::size_t offset = 0;
     wire::require_capacity("FractionalParticipantData", wire_size, capacity);
 
-    wire::write_u32_be(data + offset, static_cast<std::uint32_t>(previous_close_price_date_));
+    wire::write_u32_be(data + offset, previous_close_price_date_ ? static_cast<std::uint32_t>(previous_close_price_date_->count()) : static_cast<std::uint32_t>(0ULL));
     offset += 4;
 
     wire::write_u64_be(data + offset, static_cast<std::uint64_t>(last_price_.mantissa()));
@@ -93,7 +93,7 @@ std::size_t FractionalParticipantData::encoded_size() const {
 void FractionalParticipantData::print(std::ostream& out) const {
     out << "FractionalParticipantData{";
     out << "previous_close_price_date=";
-    out << previous_close_price_date_;
+    print::optional_duration(out, previous_close_price_date_);
     out << ", last_price=";
     out << last_price_;
     out << ", high_price=";

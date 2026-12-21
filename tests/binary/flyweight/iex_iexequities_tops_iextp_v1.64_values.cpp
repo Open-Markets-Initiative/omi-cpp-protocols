@@ -93,14 +93,6 @@ struct Reader {
         values[entry + ".messagedata.shortsalepriceteststatusmessage.detail"] = canonical::text(canonical::character(message.detail()));
     }
 
-    void on(const protocol::SecurityEventMessage& message) {
-        const std::string entry = "packet.messages.message[" + std::to_string(index++) + "]";
-        values[entry + ".messagedata"] = "packet.messages.message.messagedata.securityeventmessage";
-        values[entry + ".messagedata.securityeventmessage.securityevent"] = canonical::text(canonical::character(message.security_event()));
-        values[entry + ".messagedata.securityeventmessage.timestamp"] = canonical::number(message.timestamp());
-        values[entry + ".messagedata.securityeventmessage.symbol"] = canonical::text(std::string(message.symbol()), ' ', false);
-    }
-
     void on(const protocol::QuoteUpdateMessage& message) {
         const std::string entry = "packet.messages.message[" + std::to_string(index++) + "]";
         values[entry + ".messagedata"] = "packet.messages.message.messagedata.quoteupdatemessage";

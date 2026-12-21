@@ -9,7 +9,6 @@
 #include "TradingStatusMessage.hpp"
 #include "OperationalHaltStatusMessage.hpp"
 #include "ShortSalePriceTestStatusMessage.hpp"
-#include "SecurityEventMessage.hpp"
 #include "QuoteUpdateMessage.hpp"
 #include "TradeReportMessage.hpp"
 #include "OfficialPriceMessage.hpp"
@@ -83,14 +82,6 @@ inline std::ostream& operator<<(std::ostream& os, const short_sale_price_test_st
        << ",timestamp=" << msg.fields.timestamp.get().value()
        << ",symbol=\"" << msg.fields.symbol.get_trimmed().value() << '"'
        << ",detail=\"" << iextp_tops::detail::to_string(msg.fields.detail.get().value()) << '"'
-       ;
-    return os;
-}
-
-inline std::ostream& operator<<(std::ostream& os, const security_event_message& msg) {
-    os << "security_event=\"" << iextp_tops::security_event::to_string(msg.fields.security_event.get().value()) << '"'
-       << ",timestamp=" << msg.fields.timestamp.get().value()
-       << ",symbol=\"" << msg.fields.symbol.get_trimmed().value() << '"'
        ;
     return os;
 }

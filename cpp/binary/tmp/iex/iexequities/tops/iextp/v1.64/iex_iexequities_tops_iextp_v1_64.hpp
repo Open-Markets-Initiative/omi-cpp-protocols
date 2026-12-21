@@ -424,7 +424,6 @@ struct message_type {
         trading_status_message = 'H',
         operational_halt_status_message = 'O',
         short_sale_price_test_status_message = 'P',
-        security_event_message = 'E',
         quote_update_message = 'Q',
         trade_report_message = 'T',
         official_price_message = 'X',
@@ -600,23 +599,6 @@ struct scheduled_auction_time {
 
   protected:
     type value_;
-};
-
-// Security Event: Security event identifier
-struct security_event {
-    enum class type : char {
-        opening_process_complete = 'O',
-        closing_process_complete = 'C',
-    };
-
-    static constexpr std::size_t size = 1;
-
-    constexpr type value() const noexcept { return static_cast<type>(raw()); }
-    constexpr operator type() const noexcept { return value(); }
-    constexpr std::underlying_type_t<type> raw() const noexcept { return value_; }
-
-  protected:
-    std::underlying_type_t<type> value_;
 };
 
 // Send Time: Send time of segment
@@ -1053,30 +1035,6 @@ struct quote_update_message {
 };
 
 static_assert(sizeof(quote_update_message) == quote_update_message::size, "quote_update_message lies over its bytes exactly");
-
-// Security Event Message: The Security Event Message is used to indicate events that apply to a security
-struct security_event_message {
-    static constexpr std::string_view name = "Security Event Message";
-    static constexpr std::size_t size = 17;
-    static constexpr bool is_message = true;
-
-    // the types of its members, in wire order
-    using fields = tmp::list<
-        security_event,
-        timestamp,
-        symbol>;
-
-    // the member of the type asked for
-    template <typename Field>
-    constexpr const Field& get() const noexcept { return ref(static_cast<const Field*>(nullptr)); }
-
-  protected:
-    IEXTPFIELD(security_event);
-    IEXTPFIELD(timestamp);
-    IEXTPFIELD(symbol);
-};
-
-static_assert(sizeof(security_event_message) == security_event_message::size, "security_event_message lies over its bytes exactly");
 
 // Short Sale Price Test Status Message: The Short Sale Price Test Message is used to indicate when a short sale price test restriction is in effect for a security.
 struct short_sale_price_test_status_message {

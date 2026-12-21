@@ -12,7 +12,7 @@
 #include "../common/View.hpp"
 #include "../bitfields/MatchEventIndicator.hpp"
 #include "../structs/IncrementalRefreshBookLongGroups.hpp"
-#include "../structs/IncrementalRefreshBookLongOrderIdGroups.hpp"
+#include "../structs/IncrementalRefreshBookOrderIdGroups.hpp"
 
 namespace cme::globex::mdp3::sbe::v1_13 {
 
@@ -28,7 +28,7 @@ class MdIncrementalRefreshBookLongQty {
 
     // the bytes every MdIncrementalRefreshBookLongQty has, which a reader checks before it views them
     static constexpr std::size_t minimum_size = 11;
-    std::size_t encoded_size() const { return incremental_refresh_book_long_order_id_groups_end(); }
+    std::size_t encoded_size() const { return incremental_refresh_book_order_id_groups_end(); }
 
     std::chrono::nanoseconds transact_time() const { return std::chrono::nanoseconds(static_cast<std::int64_t>(wire::read_u64_le(at(0)))); }
 
@@ -38,9 +38,9 @@ class MdIncrementalRefreshBookLongQty {
 
     IncrementalRefreshBookLongGroups incremental_refresh_book_long_groups() const { return IncrementalRefreshBookLongGroups{ bytes_.subspan(11) }; }
 
-    IncrementalRefreshBookLongOrderIdGroups incremental_refresh_book_long_order_id_groups() const {
-        wire::require("MdIncrementalRefreshBookLongQty", incremental_refresh_book_long_groups_end() + IncrementalRefreshBookLongOrderIdGroups::minimum_size, bytes_.size());
-        return IncrementalRefreshBookLongOrderIdGroups{ bytes_.subspan(incremental_refresh_book_long_groups_end()) };
+    IncrementalRefreshBookOrderIdGroups incremental_refresh_book_order_id_groups() const {
+        wire::require("MdIncrementalRefreshBookLongQty", incremental_refresh_book_long_groups_end() + IncrementalRefreshBookOrderIdGroups::minimum_size, bytes_.size());
+        return IncrementalRefreshBookOrderIdGroups{ bytes_.subspan(incremental_refresh_book_long_groups_end()) };
     }
 
     void print(std::ostream& out) const {
@@ -53,15 +53,15 @@ class MdIncrementalRefreshBookLongQty {
         print::hex(out, padding_2().data(), padding_2().size());
         out << ", incremental_refresh_book_long_groups=";
         incremental_refresh_book_long_groups().print(out);
-        out << ", incremental_refresh_book_long_order_id_groups=";
-        incremental_refresh_book_long_order_id_groups().print(out);
+        out << ", incremental_refresh_book_order_id_groups=";
+        incremental_refresh_book_order_id_groups().print(out);
         out << '}';
     }
 
   private:
     const std::byte* at(std::size_t offset) const noexcept { return bytes_.data() + offset; }
     std::size_t incremental_refresh_book_long_groups_end() const { return 11 + incremental_refresh_book_long_groups().encoded_size(); }
-    std::size_t incremental_refresh_book_long_order_id_groups_end() const { return incremental_refresh_book_long_groups_end() + incremental_refresh_book_long_order_id_groups().encoded_size(); }
+    std::size_t incremental_refresh_book_order_id_groups_end() const { return incremental_refresh_book_long_groups_end() + incremental_refresh_book_order_id_groups().encoded_size(); }
 
     std::span<const std::byte> bytes_;
 };

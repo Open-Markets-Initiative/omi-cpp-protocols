@@ -326,7 +326,7 @@ std::uint64_t read(const packet::Frame& frame) {
                 checksum += bench::digest(message_2->security_symbol.get());
                 checksum += bench::digest(message_2->instrument_type.get());
                 checksum += bench::digest(message_2->summary_participant_id.get());
-                checksum += bench::digest(message_2->previous_close_price_date.get());
+                checksum += (static_cast<std::uint32_t>(message_2->previous_close_price_date.get()) != 0x0U ? bench::digest(message_2->previous_close_price_date.get()) : std::uint64_t{0});
                 checksum += bench::digest(message_2->previous_close_price.integer());
                 checksum += bench::digest(message_2->short_sale_restriction_indicator.get());
                 checksum += bench::digest(message_2->primary_listing_market_participant_id.get());
@@ -343,7 +343,7 @@ std::uint64_t read(const packet::Frame& frame) {
                 checksum += bench::digest(message_2->security_symbol.get());
                 checksum += bench::digest(message_2->instrument_type.get());
                 checksum += bench::digest(message_2->summary_participant_id.get());
-                checksum += bench::digest(message_2->previous_close_price_date.get());
+                checksum += (static_cast<std::uint32_t>(message_2->previous_close_price_date.get()) != 0x0U ? bench::digest(message_2->previous_close_price_date.get()) : std::uint64_t{0});
                 checksum += bench::digest(message_2->previous_close_price.integer());
             } else if (message->summary_message_type.get() == 'C') {
                 [[maybe_unused]] const auto* message_2 = protocol::ConsolidatedEndOfDaySummaryMessage::parse(iterator.message + sizeof(protocol::SummaryMessage));
@@ -356,7 +356,7 @@ std::uint64_t read(const packet::Frame& frame) {
                 checksum += bench::digest(message_2->security_symbol.get());
                 checksum += bench::digest(message_2->instrument_type.get());
                 checksum += bench::digest(message_2->last_participant_id.get());
-                checksum += bench::digest(message_2->previous_close_price_date.get());
+                checksum += (static_cast<std::uint32_t>(message_2->previous_close_price_date.get()) != 0x0U ? bench::digest(message_2->previous_close_price_date.get()) : std::uint64_t{0});
                 checksum += bench::digest(message_2->last_price.integer());
                 checksum += bench::digest(message_2->high_price.integer());
                 checksum += bench::digest(message_2->low_price.integer());
@@ -376,7 +376,7 @@ std::uint64_t read(const packet::Frame& frame) {
                 checksum += bench::digest(message_2->security_symbol.get());
                 checksum += bench::digest(message_2->instrument_type.get());
                 checksum += bench::digest(message_2->summary_participant_id.get());
-                checksum += bench::digest(message_2->previous_close_price_date.get());
+                checksum += (static_cast<std::uint32_t>(message_2->previous_close_price_date.get()) != 0x0U ? bench::digest(message_2->previous_close_price_date.get()) : std::uint64_t{0});
                 checksum += bench::digest(message_2->last_price.integer());
                 checksum += bench::digest(message_2->high_price.integer());
                 checksum += bench::digest(message_2->low_price.integer());
@@ -445,14 +445,14 @@ std::uint64_t read(const packet::Frame& frame) {
                 checksum += bench::digest(message_2->original_trade.prior_day_trade_date_and_time.nanoseconds.get());
                 checksum += bench::digest(message_2->primary_listing_market_participant_id.get());
                 checksum += bench::digest(message_2->financial_status_indicator.get());
-                checksum += bench::digest(message_2->consolidated_data.previous_close_price_date.get());
+                checksum += (static_cast<std::uint32_t>(message_2->consolidated_data.previous_close_price_date.get()) != 0x0U ? bench::digest(message_2->consolidated_data.previous_close_price_date.get()) : std::uint64_t{0});
                 checksum += bench::digest(message_2->consolidated_data.last_participant_id.get());
                 checksum += bench::digest(message_2->consolidated_data.last_price.integer());
                 checksum += bench::digest(message_2->consolidated_data.high_price.integer());
                 checksum += bench::digest(message_2->consolidated_data.low_price.integer());
                 checksum += bench::digest(message_2->consolidated_data.total_volume.get());
                 checksum += bench::digest(message_2->consolidated_data.tick.get());
-                checksum += bench::digest(message_2->participant_data.previous_close_price_date.get());
+                checksum += (static_cast<std::uint32_t>(message_2->participant_data.previous_close_price_date.get()) != 0x0U ? bench::digest(message_2->participant_data.previous_close_price_date.get()) : std::uint64_t{0});
                 checksum += bench::digest(message_2->participant_data.last_participant_id.get());
                 checksum += bench::digest(message_2->participant_data.last_price.integer());
                 checksum += bench::digest(message_2->participant_data.high_price.integer());
@@ -551,14 +551,14 @@ std::uint64_t read(const packet::Frame& frame) {
                 checksum += bench::digest(message_2->short_sale_restriction_indicator.get());
                 checksum += bench::digest(message_2->primary_listing_market_participant_id.get());
                 checksum += bench::digest(message_2->financial_status_indicator.get());
-                checksum += bench::digest(message_2->consolidated_data.previous_close_price_date.get());
+                checksum += (static_cast<std::uint32_t>(message_2->consolidated_data.previous_close_price_date.get()) != 0x0U ? bench::digest(message_2->consolidated_data.previous_close_price_date.get()) : std::uint64_t{0});
                 checksum += bench::digest(message_2->consolidated_data.last_participant_id.get());
                 checksum += bench::digest(message_2->consolidated_data.last_price.integer());
                 checksum += bench::digest(message_2->consolidated_data.high_price.integer());
                 checksum += bench::digest(message_2->consolidated_data.low_price.integer());
                 checksum += bench::digest(message_2->consolidated_data.total_volume.get());
                 checksum += bench::digest(message_2->consolidated_data.tick.get());
-                checksum += bench::digest(message_2->participant_data.previous_close_price_date.get());
+                checksum += (static_cast<std::uint32_t>(message_2->participant_data.previous_close_price_date.get()) != 0x0U ? bench::digest(message_2->participant_data.previous_close_price_date.get()) : std::uint64_t{0});
                 checksum += bench::digest(message_2->participant_data.last_participant_id.get());
                 checksum += bench::digest(message_2->participant_data.last_price.integer());
                 checksum += bench::digest(message_2->participant_data.high_price.integer());

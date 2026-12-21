@@ -21,7 +21,7 @@ class Visitor;
 class EmptyBookMessage : public Message {
   public:
     // The code that selects this message
-    static constexpr MessageCode message_type = TemplateId::EmptyBook9Message;
+    static constexpr MessageCode message_type = TemplateId::EmptyBookMessage;
     // Bytes of this message on the wire
     static constexpr std::size_t wire_size = 20;
 

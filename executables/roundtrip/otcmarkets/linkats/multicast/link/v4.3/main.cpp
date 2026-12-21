@@ -79,7 +79,7 @@ std::unique_ptr<protocol::Message> build_StartOfSpinMessage() {
     auto message = std::make_unique<protocol::StartOfSpinMessage>();
     message->set_channel_seq_num(static_cast<std::uint32_t>(1));
     message->set_spin_type(protocol::SpinType::Opening);
-    message->set_spin_start_time_milli(static_cast<std::uint64_t>(3));
+    message->set_spin_start_time_milli(std::chrono::milliseconds{3});
     message->set_spin_last_seq_num(static_cast<std::uint32_t>(4));
     return message;
 }
@@ -90,7 +90,7 @@ std::unique_ptr<protocol::Message> build_EndOfSpinMessage() {
     message->set_channel_seq_num(static_cast<std::uint32_t>(1));
     message->set_spin_type(protocol::SpinType::Opening);
     message->set_spin_msg_ct(static_cast<std::uint32_t>(3));
-    message->set_spin_end_time_milli(static_cast<std::uint64_t>(4));
+    message->set_spin_end_time_milli(std::chrono::milliseconds{4});
     message->set_spin_last_seq_num(static_cast<std::uint32_t>(5));
     return message;
 }
@@ -118,7 +118,7 @@ std::unique_ptr<protocol::Message> build_SecurityMessage() {
     auto message = std::make_unique<protocol::SecurityMessage>();
     message->set_channel_seq_num(static_cast<std::uint32_t>(1));
     message->set_symbol(std::string("CDE"));
-    message->set_last_update_milli(static_cast<std::uint64_t>(3));
+    message->set_last_update_milli(std::chrono::milliseconds{3});
     message->set_security_action(protocol::SecurityAction::Update);
     message->set_asset_class(protocol::AssetClass::FixedIncome);
     message->set_security_id(static_cast<std::uint32_t>(6));
@@ -141,11 +141,11 @@ std::unique_ptr<protocol::Message> build_QuoteMessage() {
     message->set_ask_price(protocol::Decimal(7, -6));
     message->set_ask_size(static_cast<std::uint32_t>(8));
     message->set_ask_qap(static_cast<std::int8_t>(9));
-    message->set_ask_time_milli(static_cast<std::uint64_t>(10));
+    message->set_ask_time_milli(std::chrono::milliseconds{10});
     message->set_bid_price(protocol::Decimal(11, -6));
     message->set_bid_size(static_cast<std::uint32_t>(12));
     message->set_bid_qap(static_cast<std::int8_t>(13));
-    message->set_bid_time_milli(static_cast<std::uint64_t>(14));
+    message->set_bid_time_milli(std::chrono::milliseconds{14});
     message->set_quote_reference_id(static_cast<std::uint16_t>(15));
     message->set_extended_quote_flags([] { protocol::ExtendedQuoteFlags value; value.set_quote_saturated(true); value.set_bid_auto_ex(true); value.set_offer_auto_ex(true); value.set_nms_conditional_quote(true); return value; }());
     return message;
@@ -160,7 +160,7 @@ std::unique_ptr<protocol::Message> build_QuoteUpdateMessage() {
     message->set_price(protocol::Decimal(4, -6));
     message->set_size(static_cast<std::uint32_t>(5));
     message->set_qap(static_cast<std::int8_t>(6));
-    message->set_quote_time_milli(static_cast<std::uint64_t>(7));
+    message->set_quote_time_milli(std::chrono::milliseconds{7});
     message->set_quote_reference_id(static_cast<std::uint16_t>(8));
     message->set_extended_quote_flags([] { protocol::ExtendedQuoteFlags value; value.set_quote_saturated(true); value.set_bid_auto_ex(true); value.set_offer_auto_ex(true); value.set_nms_conditional_quote(true); return value; }());
     return message;
@@ -176,10 +176,10 @@ std::unique_ptr<protocol::Message> build_InsideMessage() {
     message->set_security_id(static_cast<std::uint32_t>(5));
     message->set_ask_price(protocol::Decimal(6, -6));
     message->set_ask_size(static_cast<std::uint32_t>(7));
-    message->set_ask_time_milli(static_cast<std::uint64_t>(8));
+    message->set_ask_time_milli(std::chrono::milliseconds{8});
     message->set_bid_price(protocol::Decimal(9, -6));
     message->set_bid_size(static_cast<std::uint32_t>(10));
-    message->set_bid_time_milli(static_cast<std::uint64_t>(11));
+    message->set_bid_time_milli(std::chrono::milliseconds{11});
     message->set_ask_num_priced_mp(static_cast<std::uint8_t>(12));
     message->set_bid_num_priced_mp(static_cast<std::uint8_t>(13));
     return message;
@@ -193,7 +193,7 @@ std::unique_ptr<protocol::Message> build_InsideUpdateMessage() {
     message->set_quote_flags([] { protocol::QuoteFlags value; value.set_update_side(true); value.set_state(true); value.set_ask_unsolicited(true); value.set_ask_priced(true); value.set_ask_bid_wanted(true); value.set_bid_unsolicited(true); value.set_bid_priced(true); value.set_bid_ask_wanted(true); return value; }());
     message->set_price(protocol::Decimal(4, -6));
     message->set_size(static_cast<std::uint32_t>(5));
-    message->set_inside_time_milli(static_cast<std::uint64_t>(6));
+    message->set_inside_time_milli(std::chrono::milliseconds{6});
     message->set_num_priced_mp(static_cast<std::uint8_t>(7));
     return message;
 }
@@ -208,10 +208,10 @@ std::unique_ptr<protocol::Message> build_ReferencePriceMessage() {
     message->set_security_id(static_cast<std::uint32_t>(5));
     message->set_ask_price(protocol::Decimal(6, -6));
     message->set_ask_size(static_cast<std::uint32_t>(7));
-    message->set_ask_time_milli(static_cast<std::uint64_t>(8));
+    message->set_ask_time_milli(std::chrono::milliseconds{8});
     message->set_bid_price(protocol::Decimal(9, -6));
     message->set_bid_size(static_cast<std::uint32_t>(10));
-    message->set_bid_time_milli(static_cast<std::uint64_t>(11));
+    message->set_bid_time_milli(std::chrono::milliseconds{11});
     return message;
 }
 
@@ -223,7 +223,7 @@ std::unique_ptr<protocol::Message> build_ReferencePriceUpdateMessage() {
     message->set_quote_flags([] { protocol::QuoteFlags value; value.set_update_side(true); value.set_state(true); value.set_ask_unsolicited(true); value.set_ask_priced(true); value.set_ask_bid_wanted(true); value.set_bid_unsolicited(true); value.set_bid_priced(true); value.set_bid_ask_wanted(true); return value; }());
     message->set_price(protocol::Decimal(4, -6));
     message->set_size(static_cast<std::uint32_t>(5));
-    message->set_time_milli(static_cast<std::uint64_t>(6));
+    message->set_time_milli(std::chrono::milliseconds{6});
     return message;
 }
 
@@ -232,7 +232,7 @@ std::unique_ptr<protocol::Message> build_ExtendedSecurityMessage() {
     auto message = std::make_unique<protocol::ExtendedSecurityMessage>();
     message->set_channel_seq_num(static_cast<std::uint32_t>(1));
     message->set_symbol(std::string("CDE"));
-    message->set_last_update_milli(static_cast<std::uint64_t>(3));
+    message->set_last_update_milli(std::chrono::milliseconds{3});
     message->set_security_action(protocol::SecurityAction::Update);
     message->set_otc_issuer_id(static_cast<std::uint32_t>(5));
     message->set_security_desc(std::string("GHI"));
@@ -248,8 +248,8 @@ std::unique_ptr<protocol::Message> build_ExtendedSecurityMessage() {
     message->set_security_status(protocol::SecurityStatus::Suspended);
     message->set_par_value(protocol::Decimal(17, -6));
     message->set_coupon(protocol::Decimal(18, -6));
-    message->set_maturity_date_milli(static_cast<std::uint64_t>(19));
-    message->set_callable_date_milli(static_cast<std::uint64_t>(20));
+    message->set_maturity_date_milli(std::chrono::milliseconds{19});
+    message->set_callable_date_milli(std::chrono::milliseconds{20});
     message->set_adr_ratio(protocol::Decimal(21, -6));
     message->set_adr_level(std::string("WXY"));
     message->set_security_detail([] { protocol::SecurityDetail value; value.set_security_detail_name(std::string("XYZ")); return value; }());
@@ -263,7 +263,7 @@ std::unique_ptr<protocol::Message> build_ExtendedSecurityNoCusipMessage() {
     auto message = std::make_unique<protocol::ExtendedSecurityNoCusipMessage>();
     message->set_channel_seq_num(static_cast<std::uint32_t>(1));
     message->set_symbol(std::string("CDE"));
-    message->set_last_update_milli(static_cast<std::uint64_t>(3));
+    message->set_last_update_milli(std::chrono::milliseconds{3});
     message->set_security_action(protocol::SecurityAction::Update);
     message->set_otc_issuer_id(static_cast<std::uint32_t>(5));
     message->set_security_desc(std::string("GHI"));
@@ -279,8 +279,8 @@ std::unique_ptr<protocol::Message> build_ExtendedSecurityNoCusipMessage() {
     message->set_security_status(protocol::SecurityStatus::Suspended);
     message->set_par_value(protocol::Decimal(17, -6));
     message->set_coupon(protocol::Decimal(18, -6));
-    message->set_maturity_date_milli(static_cast<std::uint64_t>(19));
-    message->set_callable_date_milli(static_cast<std::uint64_t>(20));
+    message->set_maturity_date_milli(std::chrono::milliseconds{19});
+    message->set_callable_date_milli(std::chrono::milliseconds{20});
     message->set_adr_ratio(protocol::Decimal(21, -6));
     message->set_adr_level(std::string("WXY"));
     message->set_security_detail([] { protocol::SecurityDetail value; value.set_security_detail_name(std::string("XYZ")); return value; }());
@@ -300,7 +300,7 @@ std::unique_ptr<protocol::Message> build_TradeMessage() {
     message->set_deprecated(std::string("HIJ"));
     message->set_trade_price(protocol::Decimal(8, -6));
     message->set_trade_size(static_cast<std::uint32_t>(9));
-    message->set_trade_time_milli(static_cast<std::uint64_t>(10));
+    message->set_trade_time_milli(std::chrono::milliseconds{10});
     return message;
 }
 
@@ -322,7 +322,7 @@ int check_StartOfSpinMessage(const protocol::Message* read) {
         std::printf("FAIL StartOfSpinMessage: spin_type does not read as it was written\n");
         ++failures;
     }
-    if (!(message->spin_start_time_milli() == static_cast<std::uint64_t>(3))) {
+    if (!(message->spin_start_time_milli() == std::chrono::milliseconds{3})) {
         std::printf("FAIL StartOfSpinMessage: spin_start_time_milli does not read as it was written\n");
         ++failures;
     }
@@ -355,7 +355,7 @@ int check_EndOfSpinMessage(const protocol::Message* read) {
         std::printf("FAIL EndOfSpinMessage: spin_msg_ct does not read as it was written\n");
         ++failures;
     }
-    if (!(message->spin_end_time_milli() == static_cast<std::uint64_t>(4))) {
+    if (!(message->spin_end_time_milli() == std::chrono::milliseconds{4})) {
         std::printf("FAIL EndOfSpinMessage: spin_end_time_milli does not read as it was written\n");
         ++failures;
     }
@@ -434,7 +434,7 @@ int check_SecurityMessage(const protocol::Message* read) {
         std::printf("FAIL SecurityMessage: symbol does not read as it was written\n");
         ++failures;
     }
-    if (!(message->last_update_milli() == static_cast<std::uint64_t>(3))) {
+    if (!(message->last_update_milli() == std::chrono::milliseconds{3})) {
         std::printf("FAIL SecurityMessage: last_update_milli does not read as it was written\n");
         ++failures;
     }
@@ -571,7 +571,7 @@ int check_QuoteMessage(const protocol::Message* read) {
         std::printf("FAIL QuoteMessage: ask_qap does not read as it was written\n");
         ++failures;
     }
-    if (!(message->ask_time_milli() == static_cast<std::uint64_t>(10))) {
+    if (!(message->ask_time_milli() == std::chrono::milliseconds{10})) {
         std::printf("FAIL QuoteMessage: ask_time_milli does not read as it was written\n");
         ++failures;
     }
@@ -587,7 +587,7 @@ int check_QuoteMessage(const protocol::Message* read) {
         std::printf("FAIL QuoteMessage: bid_qap does not read as it was written\n");
         ++failures;
     }
-    if (!(message->bid_time_milli() == static_cast<std::uint64_t>(14))) {
+    if (!(message->bid_time_milli() == std::chrono::milliseconds{14})) {
         std::printf("FAIL QuoteMessage: bid_time_milli does not read as it was written\n");
         ++failures;
     }
@@ -676,7 +676,7 @@ int check_QuoteUpdateMessage(const protocol::Message* read) {
         std::printf("FAIL QuoteUpdateMessage: qap does not read as it was written\n");
         ++failures;
     }
-    if (!(message->quote_time_milli() == static_cast<std::uint64_t>(7))) {
+    if (!(message->quote_time_milli() == std::chrono::milliseconds{7})) {
         std::printf("FAIL QuoteUpdateMessage: quote_time_milli does not read as it was written\n");
         ++failures;
     }
@@ -769,7 +769,7 @@ int check_InsideMessage(const protocol::Message* read) {
         std::printf("FAIL InsideMessage: ask_size does not read as it was written\n");
         ++failures;
     }
-    if (!(message->ask_time_milli() == static_cast<std::uint64_t>(8))) {
+    if (!(message->ask_time_milli() == std::chrono::milliseconds{8})) {
         std::printf("FAIL InsideMessage: ask_time_milli does not read as it was written\n");
         ++failures;
     }
@@ -781,7 +781,7 @@ int check_InsideMessage(const protocol::Message* read) {
         std::printf("FAIL InsideMessage: bid_size does not read as it was written\n");
         ++failures;
     }
-    if (!(message->bid_time_milli() == static_cast<std::uint64_t>(11))) {
+    if (!(message->bid_time_milli() == std::chrono::milliseconds{11})) {
         std::printf("FAIL InsideMessage: bid_time_milli does not read as it was written\n");
         ++failures;
     }
@@ -854,7 +854,7 @@ int check_InsideUpdateMessage(const protocol::Message* read) {
         std::printf("FAIL InsideUpdateMessage: size does not read as it was written\n");
         ++failures;
     }
-    if (!(message->inside_time_milli() == static_cast<std::uint64_t>(6))) {
+    if (!(message->inside_time_milli() == std::chrono::milliseconds{6})) {
         std::printf("FAIL InsideUpdateMessage: inside_time_milli does not read as it was written\n");
         ++failures;
     }
@@ -931,7 +931,7 @@ int check_ReferencePriceMessage(const protocol::Message* read) {
         std::printf("FAIL ReferencePriceMessage: ask_size does not read as it was written\n");
         ++failures;
     }
-    if (!(message->ask_time_milli() == static_cast<std::uint64_t>(8))) {
+    if (!(message->ask_time_milli() == std::chrono::milliseconds{8})) {
         std::printf("FAIL ReferencePriceMessage: ask_time_milli does not read as it was written\n");
         ++failures;
     }
@@ -943,7 +943,7 @@ int check_ReferencePriceMessage(const protocol::Message* read) {
         std::printf("FAIL ReferencePriceMessage: bid_size does not read as it was written\n");
         ++failures;
     }
-    if (!(message->bid_time_milli() == static_cast<std::uint64_t>(11))) {
+    if (!(message->bid_time_milli() == std::chrono::milliseconds{11})) {
         std::printf("FAIL ReferencePriceMessage: bid_time_milli does not read as it was written\n");
         ++failures;
     }
@@ -1008,7 +1008,7 @@ int check_ReferencePriceUpdateMessage(const protocol::Message* read) {
         std::printf("FAIL ReferencePriceUpdateMessage: size does not read as it was written\n");
         ++failures;
     }
-    if (!(message->time_milli() == static_cast<std::uint64_t>(6))) {
+    if (!(message->time_milli() == std::chrono::milliseconds{6})) {
         std::printf("FAIL ReferencePriceUpdateMessage: time_milli does not read as it was written\n");
         ++failures;
     }
@@ -1033,7 +1033,7 @@ int check_ExtendedSecurityMessage(const protocol::Message* read) {
         std::printf("FAIL ExtendedSecurityMessage: symbol does not read as it was written\n");
         ++failures;
     }
-    if (!(message->last_update_milli() == static_cast<std::uint64_t>(3))) {
+    if (!(message->last_update_milli() == std::chrono::milliseconds{3})) {
         std::printf("FAIL ExtendedSecurityMessage: last_update_milli does not read as it was written\n");
         ++failures;
     }
@@ -1137,11 +1137,11 @@ int check_ExtendedSecurityMessage(const protocol::Message* read) {
         std::printf("FAIL ExtendedSecurityMessage: coupon does not read as it was written\n");
         ++failures;
     }
-    if (!(message->maturity_date_milli() == static_cast<std::uint64_t>(19))) {
+    if (!(message->maturity_date_milli() == std::chrono::milliseconds{19})) {
         std::printf("FAIL ExtendedSecurityMessage: maturity_date_milli does not read as it was written\n");
         ++failures;
     }
-    if (!(message->callable_date_milli() == static_cast<std::uint64_t>(20))) {
+    if (!(message->callable_date_milli() == std::chrono::milliseconds{20})) {
         std::printf("FAIL ExtendedSecurityMessage: callable_date_milli does not read as it was written\n");
         ++failures;
     }
@@ -1186,7 +1186,7 @@ int check_ExtendedSecurityNoCusipMessage(const protocol::Message* read) {
         std::printf("FAIL ExtendedSecurityNoCusipMessage: symbol does not read as it was written\n");
         ++failures;
     }
-    if (!(message->last_update_milli() == static_cast<std::uint64_t>(3))) {
+    if (!(message->last_update_milli() == std::chrono::milliseconds{3})) {
         std::printf("FAIL ExtendedSecurityNoCusipMessage: last_update_milli does not read as it was written\n");
         ++failures;
     }
@@ -1278,11 +1278,11 @@ int check_ExtendedSecurityNoCusipMessage(const protocol::Message* read) {
         std::printf("FAIL ExtendedSecurityNoCusipMessage: coupon does not read as it was written\n");
         ++failures;
     }
-    if (!(message->maturity_date_milli() == static_cast<std::uint64_t>(19))) {
+    if (!(message->maturity_date_milli() == std::chrono::milliseconds{19})) {
         std::printf("FAIL ExtendedSecurityNoCusipMessage: maturity_date_milli does not read as it was written\n");
         ++failures;
     }
-    if (!(message->callable_date_milli() == static_cast<std::uint64_t>(20))) {
+    if (!(message->callable_date_milli() == std::chrono::milliseconds{20})) {
         std::printf("FAIL ExtendedSecurityNoCusipMessage: callable_date_milli does not read as it was written\n");
         ++failures;
     }
@@ -1351,7 +1351,7 @@ int check_TradeMessage(const protocol::Message* read) {
         std::printf("FAIL TradeMessage: trade_size does not read as it was written\n");
         ++failures;
     }
-    if (!(message->trade_time_milli() == static_cast<std::uint64_t>(10))) {
+    if (!(message->trade_time_milli() == std::chrono::milliseconds{10})) {
         std::printf("FAIL TradeMessage: trade_time_milli does not read as it was written\n");
         ++failures;
     }

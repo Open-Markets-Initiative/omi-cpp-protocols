@@ -6,11 +6,11 @@
 
 namespace siac::cts::output::cta::v2_9 {
 
-ParticipantData::ParticipantData(std::uint32_t previous_close_price_date, Decimal last_price, Decimal high_price, Decimal low_price, Decimal open_price, std::uint32_t total_volume_short, Tick tick)
+ParticipantData::ParticipantData(std::optional<std::chrono::seconds> previous_close_price_date, Decimal last_price, Decimal high_price, Decimal low_price, Decimal open_price, std::uint32_t total_volume_short, Tick tick)
   : previous_close_price_date_(previous_close_price_date), last_price_(last_price), high_price_(high_price), low_price_(low_price), open_price_(open_price), total_volume_short_(total_volume_short), tick_(tick) {}
 
-std::uint32_t ParticipantData::previous_close_price_date() const { return previous_close_price_date_; }
-void ParticipantData::set_previous_close_price_date(std::uint32_t value) { previous_close_price_date_ = value; }
+std::optional<std::chrono::seconds> ParticipantData::previous_close_price_date() const { return previous_close_price_date_; }
+void ParticipantData::set_previous_close_price_date(std::optional<std::chrono::seconds> value) { previous_close_price_date_ = value; }
 
 Decimal ParticipantData::last_price() const { return last_price_; }
 void ParticipantData::set_last_price(Decimal value) { last_price_ = value; }
@@ -34,7 +34,7 @@ std::size_t ParticipantData::decode(const std::byte* data, std::size_t length) {
     std::size_t offset = 0;
     wire::require("ParticipantData", wire_size, length);
 
-    previous_close_price_date_ = wire::read_u32_be(data + offset);
+    previous_close_price_date_ = wire::nullable_duration<std::chrono::seconds>(wire::read_u32_be(data + offset), static_cast<std::uint32_t>(0ULL));
     offset += 4;
 
     last_price_ = Decimal(static_cast<std::int64_t>(wire::read_u64_be(data + offset)), -6);
@@ -62,7 +62,7 @@ std::size_t ParticipantData::encode(std::byte* data, std::size_t capacity) const
     std::size_t offset = 0;
     wire::require_capacity("ParticipantData", wire_size, capacity);
 
-    wire::write_u32_be(data + offset, static_cast<std::uint32_t>(previous_close_price_date_));
+    wire::write_u32_be(data + offset, previous_close_price_date_ ? static_cast<std::uint32_t>(previous_close_price_date_->count()) : static_cast<std::uint32_t>(0ULL));
     offset += 4;
 
     wire::write_u64_be(data + offset, static_cast<std::uint64_t>(last_price_.mantissa()));
@@ -93,7 +93,7 @@ std::size_t ParticipantData::encoded_size() const {
 void ParticipantData::print(std::ostream& out) const {
     out << "ParticipantData{";
     out << "previous_close_price_date=";
-    out << previous_close_price_date_;
+    print::optional_duration(out, previous_close_price_date_);
     out << ", last_price=";
     out << last_price_;
     out << ", high_price=";

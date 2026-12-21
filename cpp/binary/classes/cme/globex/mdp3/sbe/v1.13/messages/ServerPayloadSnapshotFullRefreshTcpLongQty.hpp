@@ -12,7 +12,7 @@
 #include "../bitfields/MatchEventIndicator.hpp"
 #include "../common/Decimal.hpp"
 #include "../messages/ServerTcpMessage.hpp"
-#include "../structs/SnapshotfullRefreshTcpLongGroups.hpp"
+#include "../structs/SnapshotFullRefreshLongGroups.hpp"
 
 namespace cme::globex::mdp3::sbe::v1_13 {
 
@@ -25,7 +25,7 @@ class ServerPayloadSnapshotFullRefreshTcpLongQty : public ServerTcpMessage {
     static constexpr ServerTcpMessageCode message_type = TemplateId::SnapshotFullRefreshTcpLongQty;
 
     ServerPayloadSnapshotFullRefreshTcpLongQty() = default;
-    ServerPayloadSnapshotFullRefreshTcpLongQty(std::chrono::nanoseconds transact_time, const MatchEventIndicator& match_event_indicator, std::int32_t security_id, std::optional<Decimal> high_limit_price, std::optional<Decimal> low_limit_price, std::optional<Decimal> max_price_variation, const SnapshotfullRefreshTcpLongGroups& snapshotfull_refresh_tcp_long_groups);
+    ServerPayloadSnapshotFullRefreshTcpLongQty(std::chrono::nanoseconds transact_time, const MatchEventIndicator& match_event_indicator, std::int32_t security_id, std::optional<Decimal> high_limit_price, std::optional<Decimal> low_limit_price, std::optional<Decimal> max_price_variation, const SnapshotFullRefreshLongGroups& snapshot_full_refresh_long_groups);
 
     // Transact Time: Start of event processing time in number of nanoseconds since Unix epoch
     std::chrono::nanoseconds transact_time() const;
@@ -52,10 +52,10 @@ class ServerPayloadSnapshotFullRefreshTcpLongQty : public ServerTcpMessage {
     std::optional<Decimal> max_price_variation() const;
     void set_max_price_variation(std::optional<Decimal> value);
 
-    // Snapshotfull Refresh Tcp Long Groups: NoMDEntries Block
-    const SnapshotfullRefreshTcpLongGroups& snapshotfull_refresh_tcp_long_groups() const;
-    SnapshotfullRefreshTcpLongGroups& snapshotfull_refresh_tcp_long_groups();
-    void set_snapshotfull_refresh_tcp_long_groups(const SnapshotfullRefreshTcpLongGroups& value);
+    // Snapshot Full Refresh Long Groups: NoMDEntries Block
+    const SnapshotFullRefreshLongGroups& snapshot_full_refresh_long_groups() const;
+    SnapshotFullRefreshLongGroups& snapshot_full_refresh_long_groups();
+    void set_snapshot_full_refresh_long_groups(const SnapshotFullRefreshLongGroups& value);
 
     // ServerTcpMessage
     ServerTcpMessageCode type() const override;
@@ -78,7 +78,7 @@ class ServerPayloadSnapshotFullRefreshTcpLongQty : public ServerTcpMessage {
     std::optional<Decimal> high_limit_price_{};
     std::optional<Decimal> low_limit_price_{};
     std::optional<Decimal> max_price_variation_{};
-    SnapshotfullRefreshTcpLongGroups snapshotfull_refresh_tcp_long_groups_{};
+    SnapshotFullRefreshLongGroups snapshot_full_refresh_long_groups_{};
 };
 
 } // namespace cme::globex::mdp3::sbe::v1_13

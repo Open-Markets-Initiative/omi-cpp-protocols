@@ -9,7 +9,6 @@
 #include "application/messages/TradingStatusMessage.hpp"
 #include "application/messages/OperationalHaltStatusMessage.hpp"
 #include "application/messages/ShortSalePriceTestStatusMessage.hpp"
-#include "application/messages/SecurityEventMessage.hpp"
 #include "application/messages/QuoteUpdateMessage.hpp"
 #include "application/messages/TradeReportMessage.hpp"
 #include "application/messages/OfficialPriceMessage.hpp"

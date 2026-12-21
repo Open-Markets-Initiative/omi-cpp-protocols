@@ -6,11 +6,11 @@
 
 namespace siac::cts::output::cta::v1_91 {
 
-ParticipantData::ParticipantData(std::uint32_t previous_close_price_date, LastParticipantId last_participant_id, Decimal last_price, Decimal high_price, Decimal low_price, std::uint64_t total_volume, Tick tick)
+ParticipantData::ParticipantData(std::optional<std::chrono::seconds> previous_close_price_date, LastParticipantId last_participant_id, Decimal last_price, Decimal high_price, Decimal low_price, std::uint64_t total_volume, Tick tick)
   : previous_close_price_date_(previous_close_price_date), last_participant_id_(last_participant_id), last_price_(last_price), high_price_(high_price), low_price_(low_price), total_volume_(total_volume), tick_(tick) {}
 
-std::uint32_t ParticipantData::previous_close_price_date() const { return previous_close_price_date_; }
-void ParticipantData::set_previous_close_price_date(std::uint32_t value) { previous_close_price_date_ = value; }
+std::optional<std::chrono::seconds> ParticipantData::previous_close_price_date() const { return previous_close_price_date_; }
+void ParticipantData::set_previous_close_price_date(std::optional<std::chrono::seconds> value) { previous_close_price_date_ = value; }
 
 LastParticipantId ParticipantData::last_participant_id() const { return last_participant_id_; }
 void ParticipantData::set_last_participant_id(LastParticipantId value) { last_participant_id_ = value; }
@@ -34,7 +34,7 @@ std::size_t ParticipantData::decode(const std::byte* data, std::size_t length) {
     std::size_t offset = 0;
     wire::require("ParticipantData", wire_size, length);
 
-    previous_close_price_date_ = wire::read_u32_be(data + offset);
+    previous_close_price_date_ = wire::nullable_duration<std::chrono::seconds>(wire::read_u32_be(data + offset), static_cast<std::uint32_t>(0ULL));
     offset += 4;
 
     last_participant_id_ = static_cast<LastParticipantId>(wire::read_char(data + offset));
@@ -62,7 +62,7 @@ std::size_t ParticipantData::encode(std::byte* data, std::size_t capacity) const
     std::size_t offset = 0;
     wire::require_capacity("ParticipantData", wire_size, capacity);
 
-    wire::write_u32_be(data + offset, static_cast<std::uint32_t>(previous_close_price_date_));
+    wire::write_u32_be(data + offset, previous_close_price_date_ ? static_cast<std::uint32_t>(previous_close_price_date_->count()) : static_cast<std::uint32_t>(0ULL));
     offset += 4;
 
     wire::write_char(data + offset, static_cast<char>(last_participant_id_));
@@ -93,7 +93,7 @@ std::size_t ParticipantData::encoded_size() const {
 void ParticipantData::print(std::ostream& out) const {
     out << "ParticipantData{";
     out << "previous_close_price_date=";
-    out << previous_close_price_date_;
+    print::optional_duration(out, previous_close_price_date_);
     out << ", last_participant_id=";
     out << last_participant_id_;
     out << ", last_price=";

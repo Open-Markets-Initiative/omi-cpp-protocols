@@ -7,8 +7,8 @@
 
 namespace cme::globex::mdp3::sbe::v1_9 {
 
-MarketDataRequest::MarketDataRequest(std::uint32_t md_req_id, SubscriptionReqType subscription_req_type, const MarketDataRequestSecurityGroups& market_data_request_security_groups, const MarketDataRequestRelatedSymbolGroups& market_data_request_related_symbol_groups)
-  : md_req_id_(md_req_id), subscription_req_type_(subscription_req_type), market_data_request_security_groups_(market_data_request_security_groups), market_data_request_related_symbol_groups_(market_data_request_related_symbol_groups) {}
+MarketDataRequest::MarketDataRequest(std::uint32_t md_req_id, SubscriptionReqType subscription_req_type, const RequestedSecurityGroups& requested_security_groups, const RelatedSymbolGroups& related_symbol_groups)
+  : md_req_id_(md_req_id), subscription_req_type_(subscription_req_type), requested_security_groups_(requested_security_groups), related_symbol_groups_(related_symbol_groups) {}
 
 std::uint32_t MarketDataRequest::md_req_id() const { return md_req_id_; }
 void MarketDataRequest::set_md_req_id(std::uint32_t value) { md_req_id_ = value; }
@@ -16,13 +16,13 @@ void MarketDataRequest::set_md_req_id(std::uint32_t value) { md_req_id_ = value;
 SubscriptionReqType MarketDataRequest::subscription_req_type() const { return subscription_req_type_; }
 void MarketDataRequest::set_subscription_req_type(SubscriptionReqType value) { subscription_req_type_ = value; }
 
-const MarketDataRequestSecurityGroups& MarketDataRequest::market_data_request_security_groups() const { return market_data_request_security_groups_; }
-MarketDataRequestSecurityGroups& MarketDataRequest::market_data_request_security_groups() { return market_data_request_security_groups_; }
-void MarketDataRequest::set_market_data_request_security_groups(const MarketDataRequestSecurityGroups& value) { market_data_request_security_groups_ = value; }
+const RequestedSecurityGroups& MarketDataRequest::requested_security_groups() const { return requested_security_groups_; }
+RequestedSecurityGroups& MarketDataRequest::requested_security_groups() { return requested_security_groups_; }
+void MarketDataRequest::set_requested_security_groups(const RequestedSecurityGroups& value) { requested_security_groups_ = value; }
 
-const MarketDataRequestRelatedSymbolGroups& MarketDataRequest::market_data_request_related_symbol_groups() const { return market_data_request_related_symbol_groups_; }
-MarketDataRequestRelatedSymbolGroups& MarketDataRequest::market_data_request_related_symbol_groups() { return market_data_request_related_symbol_groups_; }
-void MarketDataRequest::set_market_data_request_related_symbol_groups(const MarketDataRequestRelatedSymbolGroups& value) { market_data_request_related_symbol_groups_ = value; }
+const RelatedSymbolGroups& MarketDataRequest::related_symbol_groups() const { return related_symbol_groups_; }
+RelatedSymbolGroups& MarketDataRequest::related_symbol_groups() { return related_symbol_groups_; }
+void MarketDataRequest::set_related_symbol_groups(const RelatedSymbolGroups& value) { related_symbol_groups_ = value; }
 
 MdpsessionmgmtPayloadCode MarketDataRequest::type() const { return message_type; }
 
@@ -39,9 +39,9 @@ std::size_t MarketDataRequest::decode(const std::byte* data, std::size_t length)
     subscription_req_type_ = static_cast<SubscriptionReqType>(wire::read_u8(data + offset));
     offset += 1;
 
-    offset += market_data_request_security_groups_.decode(data + offset, length - offset);
+    offset += requested_security_groups_.decode(data + offset, length - offset);
 
-    offset += market_data_request_related_symbol_groups_.decode(data + offset, length - offset);
+    offset += related_symbol_groups_.decode(data + offset, length - offset);
 
     return offset;
 }
@@ -56,15 +56,15 @@ std::size_t MarketDataRequest::encode(std::byte* data, std::size_t capacity) con
     wire::write_u8(data + offset, static_cast<std::uint8_t>(subscription_req_type_));
     offset += 1;
 
-    offset += market_data_request_security_groups_.encode(data + offset, capacity - offset);
+    offset += requested_security_groups_.encode(data + offset, capacity - offset);
 
-    offset += market_data_request_related_symbol_groups_.encode(data + offset, capacity - offset);
+    offset += related_symbol_groups_.encode(data + offset, capacity - offset);
 
     return offset;
 }
 
 std::size_t MarketDataRequest::encoded_size() const {
-    return 4 + 1 + market_data_request_security_groups_.encoded_size() + market_data_request_related_symbol_groups_.encoded_size();
+    return 4 + 1 + requested_security_groups_.encoded_size() + related_symbol_groups_.encoded_size();
 }
 
 void MarketDataRequest::accept(MdpsessionmgmtPayloadVisitor& visitor) const {
@@ -81,10 +81,10 @@ void MarketDataRequest::print(std::ostream& out) const {
     out << md_req_id_;
     out << ", subscription_req_type=";
     out << subscription_req_type_;
-    out << ", market_data_request_security_groups=";
-    market_data_request_security_groups_.print(out);
-    out << ", market_data_request_related_symbol_groups=";
-    market_data_request_related_symbol_groups_.print(out);
+    out << ", requested_security_groups=";
+    requested_security_groups_.print(out);
+    out << ", related_symbol_groups=";
+    related_symbol_groups_.print(out);
     out << '}';
 }
 
@@ -96,8 +96,8 @@ bool MarketDataRequest::equals(const MdpsessionmgmtPayload& other) const {
 bool MarketDataRequest::operator==(const MarketDataRequest& other) const {
     return md_req_id_ == other.md_req_id_
         && subscription_req_type_ == other.subscription_req_type_
-        && market_data_request_security_groups_ == other.market_data_request_security_groups_
-        && market_data_request_related_symbol_groups_ == other.market_data_request_related_symbol_groups_;
+        && requested_security_groups_ == other.requested_security_groups_
+        && related_symbol_groups_ == other.related_symbol_groups_;
 }
 
 bool MarketDataRequest::operator!=(const MarketDataRequest& other) const {

@@ -1,0 +1,40 @@
+// B3.B3Derivatives.BinaryUmdf.Sbe.v2.3: groups/MdEntriesGroup.hpp
+#pragma once
+
+#include "../types/MdCorporateOffsetPriceOptional.hpp"
+#include "../types/MdEntrySize.hpp"
+#include "../types/Offset16Padding4.hpp"
+#include "../types/EnteringFirm.hpp"
+#include "../types/MdInsertTimestamp.hpp"
+#include "../types/SecondaryOrderId.hpp"
+#include "../types/MdEntryType.hpp"
+#include "../bitfields/MatchEventIndicator.hpp"
+
+namespace b3::b3derivatives::binaryumdf::sbe::v2_3 {
+
+#pragma pack(push, 1)
+
+struct MdEntriesGroup {
+
+    MdCorporateOffsetPriceOptional md_corporate_offset_price_optional;
+    MdEntrySize md_entry_size;
+    Offset16Padding4 offset_16_padding_4;
+    EnteringFirm entering_firm;
+    MdInsertTimestamp md_insert_timestamp;
+    SecondaryOrderId secondary_order_id;
+    MdEntryType md_entry_type;
+    MatchEventIndicator match_event_indicator;
+
+    // parse method
+    static MdEntriesGroup* parse(std::byte* buffer) {
+        return reinterpret_cast<MdEntriesGroup*>(buffer);
+    }
+
+    // parse method const
+    static const MdEntriesGroup* parse(const std::byte* buffer) {
+        return reinterpret_cast<const MdEntriesGroup*>(buffer);
+    }
+};
+
+#pragma pack(pop)
+}

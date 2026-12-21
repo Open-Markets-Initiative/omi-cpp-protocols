@@ -10,7 +10,6 @@ std::string_view to_string(MessageType value) {
         case MessageType::TradingStatusMessage: return "Trading Status Message";
         case MessageType::OperationalHaltStatusMessage: return "Operational Halt Status Message";
         case MessageType::ShortSalePriceTestStatusMessage: return "Short Sale Price Test Status Message";
-        case MessageType::SecurityEventMessage: return "Security Event Message";
         case MessageType::QuoteUpdateMessage: return "Quote Update Message";
         case MessageType::TradeReportMessage: return "Trade Report Message";
         case MessageType::OfficialPriceMessage: return "Official Price Message";

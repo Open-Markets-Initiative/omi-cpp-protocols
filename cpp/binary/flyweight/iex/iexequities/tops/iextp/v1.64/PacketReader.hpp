@@ -13,7 +13,6 @@
 #include "messages/TradingStatusMessage.hpp"
 #include "messages/OperationalHaltStatusMessage.hpp"
 #include "messages/ShortSalePriceTestStatusMessage.hpp"
-#include "messages/SecurityEventMessage.hpp"
 #include "messages/QuoteUpdateMessage.hpp"
 #include "messages/TradeReportMessage.hpp"
 #include "messages/OfficialPriceMessage.hpp"
@@ -63,7 +62,6 @@ struct PacketReader {
             case MessageType::TradingStatusMessage: return handle<TradingStatusMessage>(body, handler);
             case MessageType::OperationalHaltStatusMessage: return handle<OperationalHaltStatusMessage>(body, handler);
             case MessageType::ShortSalePriceTestStatusMessage: return handle<ShortSalePriceTestStatusMessage>(body, handler);
-            case MessageType::SecurityEventMessage: return handle<SecurityEventMessage>(body, handler);
             case MessageType::QuoteUpdateMessage: return handle<QuoteUpdateMessage>(body, handler);
             case MessageType::TradeReportMessage: return handle<TradeReportMessage>(body, handler);
             case MessageType::OfficialPriceMessage: return handle<OfficialPriceMessage>(body, handler);

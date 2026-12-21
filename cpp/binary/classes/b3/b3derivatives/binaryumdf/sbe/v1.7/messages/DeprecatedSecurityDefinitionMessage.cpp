@@ -7,8 +7,8 @@
 
 namespace b3::b3derivatives::binaryumdf::sbe::v1_7 {
 
-DeprecatedSecurityDefinitionMessage::DeprecatedSecurityDefinitionMessage(std::uint64_t security_id, const std::string& security_exchange, SecurityIdSource security_id_source, const std::string& security_group, const std::string& symbol, SecurityUpdateAction security_update_action, SecurityType security_type, std::uint16_t security_sub_type, std::uint32_t tot_no_related_sym, std::optional<Decimal> min_price_increment_legacy, std::optional<Decimal> strike_price, std::optional<Decimal> contract_multiplier, std::optional<Decimal> price_divisor, std::optional<SecurityValidityTimestamp> security_validity_timestamp, std::optional<std::uint64_t> no_shares_issued, std::optional<std::uint64_t> clearing_house_id, std::optional<std::int64_t> min_order_qty, std::optional<std::int64_t> max_order_qty, std::optional<std::int64_t> min_lot_size, std::optional<std::int64_t> min_trade_vol, std::optional<std::uint32_t> corporate_action_event_id, IssueDate issue_date, std::optional<MaturityDate> maturity_date, const std::string& country_of_issue, std::optional<StartDate> start_date, std::optional<EndDate> end_date, std::optional<std::uint16_t> settl_type, std::optional<SettlDate> settl_date, std::optional<DatedDate> dated_date, const std::string& isin_number, const std::string& asset, const std::string& cfi_code, const MaturityMonthYear& maturity_month_year, const ContractSettlMonth& contract_settl_month, const std::string& currency, const std::string& strike_currency, const std::string& settl_currency, const std::string& security_strategy_type, std::optional<LotType> lot_type, std::optional<std::uint8_t> tick_size_denominator, Product product, std::optional<ExerciseStyle> exercise_style, std::optional<PutOrCall> put_or_call, std::optional<PriceType> price_type, std::optional<std::uint8_t> market_segment_id, std::optional<GovernanceIndicator> governance_indicator, std::optional<SecurityMatchType> security_match_type, std::optional<LastFragment> last_fragment, std::optional<MultiLegModel> multi_leg_model, std::optional<MultiLegPriceMethod> multi_leg_price_method, std::optional<std::int64_t> min_cross_qty, const DeprecatedUnderlyingsGroups& deprecated_underlyings_groups, const DeprecatedLegsGroups& deprecated_legs_groups, const DeprecatedInstrAttribsGroups& deprecated_instr_attribs_groups, const SecurityDesc& security_desc)
-  : security_id_(security_id), security_exchange_(security_exchange), security_id_source_(security_id_source), security_group_(security_group), symbol_(symbol), security_update_action_(security_update_action), security_type_(security_type), security_sub_type_(security_sub_type), tot_no_related_sym_(tot_no_related_sym), min_price_increment_legacy_(min_price_increment_legacy), strike_price_(strike_price), contract_multiplier_(contract_multiplier), price_divisor_(price_divisor), security_validity_timestamp_(security_validity_timestamp), no_shares_issued_(no_shares_issued), clearing_house_id_(clearing_house_id), min_order_qty_(min_order_qty), max_order_qty_(max_order_qty), min_lot_size_(min_lot_size), min_trade_vol_(min_trade_vol), corporate_action_event_id_(corporate_action_event_id), issue_date_(issue_date), maturity_date_(maturity_date), country_of_issue_(country_of_issue), start_date_(start_date), end_date_(end_date), settl_type_(settl_type), settl_date_(settl_date), dated_date_(dated_date), isin_number_(isin_number), asset_(asset), cfi_code_(cfi_code), maturity_month_year_(maturity_month_year), contract_settl_month_(contract_settl_month), currency_(currency), strike_currency_(strike_currency), settl_currency_(settl_currency), security_strategy_type_(security_strategy_type), lot_type_(lot_type), tick_size_denominator_(tick_size_denominator), product_(product), exercise_style_(exercise_style), put_or_call_(put_or_call), price_type_(price_type), market_segment_id_(market_segment_id), governance_indicator_(governance_indicator), security_match_type_(security_match_type), last_fragment_(last_fragment), multi_leg_model_(multi_leg_model), multi_leg_price_method_(multi_leg_price_method), min_cross_qty_(min_cross_qty), deprecated_underlyings_groups_(deprecated_underlyings_groups), deprecated_legs_groups_(deprecated_legs_groups), deprecated_instr_attribs_groups_(deprecated_instr_attribs_groups), security_desc_(security_desc) {}
+DeprecatedSecurityDefinitionMessage::DeprecatedSecurityDefinitionMessage(std::uint64_t security_id, const std::string& security_exchange, SecurityIdSource security_id_source, const std::string& security_group, const std::string& symbol, SecurityUpdateAction security_update_action, SecurityType security_type, std::uint16_t security_sub_type, std::uint32_t tot_no_related_sym, std::optional<Decimal> min_price_increment_legacy, std::optional<Decimal> strike_price, std::optional<Decimal> contract_multiplier, std::optional<Decimal> price_divisor, std::optional<SecurityValidityTimestamp> security_validity_timestamp, std::optional<std::uint64_t> no_shares_issued, std::optional<std::uint64_t> clearing_house_id, std::optional<std::int64_t> min_order_qty, std::optional<std::int64_t> max_order_qty, std::optional<std::int64_t> min_lot_size, std::optional<std::int64_t> min_trade_vol, std::optional<std::uint32_t> corporate_action_event_id, IssueDate issue_date, std::optional<MaturityDate> maturity_date, const std::string& country_of_issue, std::optional<StartDate> start_date, std::optional<EndDate> end_date, std::optional<std::uint16_t> settl_type, std::optional<SettlDate> settl_date, std::optional<DatedDate> dated_date, const std::string& isin_number, const std::string& asset, const std::string& cfi_code, const MaturityMonthYear& maturity_month_year, const ContractSettlMonth& contract_settl_month, const std::string& currency, const std::string& strike_currency, const std::string& settl_currency, const std::string& security_strategy_type, std::optional<LotType> lot_type, std::optional<std::uint8_t> tick_size_denominator, Product product, std::optional<ExerciseStyle> exercise_style, std::optional<PutOrCall> put_or_call, std::optional<PriceType> price_type, std::optional<std::uint8_t> market_segment_id, std::optional<GovernanceIndicator> governance_indicator, std::optional<SecurityMatchType> security_match_type, std::optional<LastFragment> last_fragment, std::optional<MultiLegModel> multi_leg_model, std::optional<MultiLegPriceMethod> multi_leg_price_method, std::optional<std::int64_t> min_cross_qty, const DeprecatedUnderlyingsGroups& deprecated_underlyings_groups, const LegsGroups& legs_groups, const InstrAttribsGroups& instr_attribs_groups, const SecurityDesc& security_desc)
+  : security_id_(security_id), security_exchange_(security_exchange), security_id_source_(security_id_source), security_group_(security_group), symbol_(symbol), security_update_action_(security_update_action), security_type_(security_type), security_sub_type_(security_sub_type), tot_no_related_sym_(tot_no_related_sym), min_price_increment_legacy_(min_price_increment_legacy), strike_price_(strike_price), contract_multiplier_(contract_multiplier), price_divisor_(price_divisor), security_validity_timestamp_(security_validity_timestamp), no_shares_issued_(no_shares_issued), clearing_house_id_(clearing_house_id), min_order_qty_(min_order_qty), max_order_qty_(max_order_qty), min_lot_size_(min_lot_size), min_trade_vol_(min_trade_vol), corporate_action_event_id_(corporate_action_event_id), issue_date_(issue_date), maturity_date_(maturity_date), country_of_issue_(country_of_issue), start_date_(start_date), end_date_(end_date), settl_type_(settl_type), settl_date_(settl_date), dated_date_(dated_date), isin_number_(isin_number), asset_(asset), cfi_code_(cfi_code), maturity_month_year_(maturity_month_year), contract_settl_month_(contract_settl_month), currency_(currency), strike_currency_(strike_currency), settl_currency_(settl_currency), security_strategy_type_(security_strategy_type), lot_type_(lot_type), tick_size_denominator_(tick_size_denominator), product_(product), exercise_style_(exercise_style), put_or_call_(put_or_call), price_type_(price_type), market_segment_id_(market_segment_id), governance_indicator_(governance_indicator), security_match_type_(security_match_type), last_fragment_(last_fragment), multi_leg_model_(multi_leg_model), multi_leg_price_method_(multi_leg_price_method), min_cross_qty_(min_cross_qty), deprecated_underlyings_groups_(deprecated_underlyings_groups), legs_groups_(legs_groups), instr_attribs_groups_(instr_attribs_groups), security_desc_(security_desc) {}
 
 std::uint64_t DeprecatedSecurityDefinitionMessage::security_id() const { return security_id_; }
 void DeprecatedSecurityDefinitionMessage::set_security_id(std::uint64_t value) { security_id_ = value; }
@@ -180,13 +180,13 @@ const DeprecatedUnderlyingsGroups& DeprecatedSecurityDefinitionMessage::deprecat
 DeprecatedUnderlyingsGroups& DeprecatedSecurityDefinitionMessage::deprecated_underlyings_groups() { return deprecated_underlyings_groups_; }
 void DeprecatedSecurityDefinitionMessage::set_deprecated_underlyings_groups(const DeprecatedUnderlyingsGroups& value) { deprecated_underlyings_groups_ = value; }
 
-const DeprecatedLegsGroups& DeprecatedSecurityDefinitionMessage::deprecated_legs_groups() const { return deprecated_legs_groups_; }
-DeprecatedLegsGroups& DeprecatedSecurityDefinitionMessage::deprecated_legs_groups() { return deprecated_legs_groups_; }
-void DeprecatedSecurityDefinitionMessage::set_deprecated_legs_groups(const DeprecatedLegsGroups& value) { deprecated_legs_groups_ = value; }
+const LegsGroups& DeprecatedSecurityDefinitionMessage::legs_groups() const { return legs_groups_; }
+LegsGroups& DeprecatedSecurityDefinitionMessage::legs_groups() { return legs_groups_; }
+void DeprecatedSecurityDefinitionMessage::set_legs_groups(const LegsGroups& value) { legs_groups_ = value; }
 
-const DeprecatedInstrAttribsGroups& DeprecatedSecurityDefinitionMessage::deprecated_instr_attribs_groups() const { return deprecated_instr_attribs_groups_; }
-DeprecatedInstrAttribsGroups& DeprecatedSecurityDefinitionMessage::deprecated_instr_attribs_groups() { return deprecated_instr_attribs_groups_; }
-void DeprecatedSecurityDefinitionMessage::set_deprecated_instr_attribs_groups(const DeprecatedInstrAttribsGroups& value) { deprecated_instr_attribs_groups_ = value; }
+const InstrAttribsGroups& DeprecatedSecurityDefinitionMessage::instr_attribs_groups() const { return instr_attribs_groups_; }
+InstrAttribsGroups& DeprecatedSecurityDefinitionMessage::instr_attribs_groups() { return instr_attribs_groups_; }
+void DeprecatedSecurityDefinitionMessage::set_instr_attribs_groups(const InstrAttribsGroups& value) { instr_attribs_groups_ = value; }
 
 const SecurityDesc& DeprecatedSecurityDefinitionMessage::security_desc() const { return security_desc_; }
 SecurityDesc& DeprecatedSecurityDefinitionMessage::security_desc() { return security_desc_; }
@@ -401,9 +401,9 @@ std::size_t DeprecatedSecurityDefinitionMessage::decode(const std::byte* data, s
 
     offset += deprecated_underlyings_groups_.decode(data + offset, length - offset);
 
-    offset += deprecated_legs_groups_.decode(data + offset, length - offset);
+    offset += legs_groups_.decode(data + offset, length - offset);
 
-    offset += deprecated_instr_attribs_groups_.decode(data + offset, length - offset);
+    offset += instr_attribs_groups_.decode(data + offset, length - offset);
 
     offset += security_desc_.decode(data + offset, length - offset);
 
@@ -567,9 +567,9 @@ std::size_t DeprecatedSecurityDefinitionMessage::encode(std::byte* data, std::si
 
     offset += deprecated_underlyings_groups_.encode(data + offset, capacity - offset);
 
-    offset += deprecated_legs_groups_.encode(data + offset, capacity - offset);
+    offset += legs_groups_.encode(data + offset, capacity - offset);
 
-    offset += deprecated_instr_attribs_groups_.encode(data + offset, capacity - offset);
+    offset += instr_attribs_groups_.encode(data + offset, capacity - offset);
 
     offset += security_desc_.encode(data + offset, capacity - offset);
 
@@ -577,7 +577,7 @@ std::size_t DeprecatedSecurityDefinitionMessage::encode(std::byte* data, std::si
 }
 
 std::size_t DeprecatedSecurityDefinitionMessage::encoded_size() const {
-    return 8 + 4 + 1 + 3 + 20 + 1 + 1 + 2 + 4 + 8 + 8 + 8 + 8 + 8 + 8 + 8 + 8 + 8 + 8 + 8 + 4 + 4 + 4 + 2 + 4 + 4 + 2 + 4 + 4 + 12 + 6 + 6 + maturity_month_year_.encoded_size() + contract_settl_month_.encoded_size() + 3 + 3 + 3 + 3 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 8 + deprecated_underlyings_groups_.encoded_size() + deprecated_legs_groups_.encoded_size() + deprecated_instr_attribs_groups_.encoded_size() + security_desc_.encoded_size();
+    return 8 + 4 + 1 + 3 + 20 + 1 + 1 + 2 + 4 + 8 + 8 + 8 + 8 + 8 + 8 + 8 + 8 + 8 + 8 + 8 + 4 + 4 + 4 + 2 + 4 + 4 + 2 + 4 + 4 + 12 + 6 + 6 + maturity_month_year_.encoded_size() + contract_settl_month_.encoded_size() + 3 + 3 + 3 + 3 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 8 + deprecated_underlyings_groups_.encoded_size() + legs_groups_.encoded_size() + instr_attribs_groups_.encoded_size() + security_desc_.encoded_size();
 }
 
 void DeprecatedSecurityDefinitionMessage::accept(Visitor& visitor) const {
@@ -694,10 +694,10 @@ void DeprecatedSecurityDefinitionMessage::print(std::ostream& out) const {
     print::optional(out, min_cross_qty_);
     out << ", deprecated_underlyings_groups=";
     deprecated_underlyings_groups_.print(out);
-    out << ", deprecated_legs_groups=";
-    deprecated_legs_groups_.print(out);
-    out << ", deprecated_instr_attribs_groups=";
-    deprecated_instr_attribs_groups_.print(out);
+    out << ", legs_groups=";
+    legs_groups_.print(out);
+    out << ", instr_attribs_groups=";
+    instr_attribs_groups_.print(out);
     out << ", security_desc=";
     security_desc_.print(out);
     out << '}';
@@ -761,8 +761,8 @@ bool DeprecatedSecurityDefinitionMessage::operator==(const DeprecatedSecurityDef
         && multi_leg_price_method_ == other.multi_leg_price_method_
         && min_cross_qty_ == other.min_cross_qty_
         && deprecated_underlyings_groups_ == other.deprecated_underlyings_groups_
-        && deprecated_legs_groups_ == other.deprecated_legs_groups_
-        && deprecated_instr_attribs_groups_ == other.deprecated_instr_attribs_groups_
+        && legs_groups_ == other.legs_groups_
+        && instr_attribs_groups_ == other.instr_attribs_groups_
         && security_desc_ == other.security_desc_;
 }
 

@@ -1,8 +1,10 @@
 // Siac.Cts.Output.Cta.v2.10: messages/ConsolidatedStartOfDaySummaryMessage.hpp
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
+#include <optional>
 #include <ostream>
 #include <span>
 #include <string_view>
@@ -52,7 +54,7 @@ class ConsolidatedStartOfDaySummaryMessage {
 
     char summary_participant_id() const { return wire::read_char(at(34)); }
 
-    std::uint32_t previous_close_price_date() const { return wire::read_u32_be(at(35)); }
+    std::optional<std::chrono::seconds> previous_close_price_date() const { return wire::nullable_duration<std::chrono::seconds>(wire::read_u32_be(at(35)), static_cast<std::uint32_t>(0ULL)); }
 
     Decimal previous_close_price() const { return Decimal(static_cast<std::int64_t>(wire::read_u64_be(at(39))), -6); }
 
@@ -83,7 +85,7 @@ class ConsolidatedStartOfDaySummaryMessage {
         out << ", summary_participant_id=";
         print::character(out, summary_participant_id());
         out << ", previous_close_price_date=";
-        out << previous_close_price_date();
+        print::optional_duration(out, previous_close_price_date());
         out << ", previous_close_price=";
         out << previous_close_price();
         out << ", short_sale_restriction_indicator=";

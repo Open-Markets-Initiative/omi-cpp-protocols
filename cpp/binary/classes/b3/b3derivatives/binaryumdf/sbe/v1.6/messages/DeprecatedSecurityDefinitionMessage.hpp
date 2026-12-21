@@ -32,9 +32,9 @@
 #include "../enums/StartDate.hpp"
 #include "../messages/Message.hpp"
 #include "../structs/ContractSettlMonth.hpp"
-#include "../structs/DeprecatedInstrAttribsGroups.hpp"
-#include "../structs/DeprecatedLegsGroups.hpp"
 #include "../structs/DeprecatedUnderlyingsGroups.hpp"
+#include "../structs/InstrAttribsGroups.hpp"
+#include "../structs/LegsGroups.hpp"
 #include "../structs/MaturityMonthYear.hpp"
 #include "../structs/SecurityDesc.hpp"
 
@@ -46,10 +46,10 @@ class Visitor;
 class DeprecatedSecurityDefinitionMessage : public Message {
   public:
     // The code that selects this message
-    static constexpr MessageCode message_type = TemplateId::DeprecatedsecurityDefinitionMessage;
+    static constexpr MessageCode message_type = TemplateId::DeprecatedSecurityDefinitionMessage;
 
     DeprecatedSecurityDefinitionMessage() = default;
-    DeprecatedSecurityDefinitionMessage(std::uint64_t security_id, const std::string& security_exchange, SecurityIdSource security_id_source, const std::string& security_group, const std::string& symbol, SecurityUpdateAction security_update_action, SecurityType security_type, std::uint16_t security_sub_type, std::uint32_t tot_no_related_sym, std::optional<Decimal> min_price_increment, std::optional<Decimal> strike_price, std::optional<Decimal> contract_multiplier, std::optional<Decimal> price_divisor, std::optional<SecurityValidityTimestamp> security_validity_timestamp, std::optional<std::uint64_t> no_shares_issued, std::optional<std::uint64_t> clearing_house_id, std::optional<std::int64_t> min_order_qty, std::optional<std::int64_t> max_order_qty, std::optional<std::int64_t> min_lot_size, std::optional<std::int64_t> min_trade_vol, std::optional<std::uint32_t> corporate_action_event_id, IssueDate issue_date, std::optional<MaturityDate> maturity_date, const std::string& country_of_issue, std::optional<StartDate> start_date, std::optional<EndDate> end_date, std::optional<std::uint16_t> settl_type, std::optional<SettlDate> settl_date, std::optional<DatedDate> dated_date, const std::string& isin_number, const std::string& asset, const std::string& cfi_code, const MaturityMonthYear& maturity_month_year, const ContractSettlMonth& contract_settl_month, const std::string& currency, const std::string& strike_currency, const std::string& settl_currency, const std::string& security_strategy_type, std::optional<LotType> lot_type, std::optional<std::uint8_t> tick_size_denominator, Product product, std::optional<ExerciseStyle> exercise_style, std::optional<PutOrCall> put_or_call, std::optional<PriceType> price_type, std::optional<std::uint8_t> market_segment_id, std::optional<GovernanceIndicator> governance_indicator, std::optional<SecurityMatchType> security_match_type, std::optional<LastFragment> last_fragment, std::optional<MultiLegModel> multi_leg_model, std::optional<MultiLegPriceMethod> multi_leg_price_method, std::optional<std::int64_t> min_cross_qty, const DeprecatedUnderlyingsGroups& deprecated_underlyings_groups, const DeprecatedLegsGroups& deprecated_legs_groups, const DeprecatedInstrAttribsGroups& deprecated_instr_attribs_groups, const SecurityDesc& security_desc);
+    DeprecatedSecurityDefinitionMessage(std::uint64_t security_id, const std::string& security_exchange, SecurityIdSource security_id_source, const std::string& security_group, const std::string& symbol, SecurityUpdateAction security_update_action, SecurityType security_type, std::uint16_t security_sub_type, std::uint32_t tot_no_related_sym, std::optional<Decimal> min_price_increment, std::optional<Decimal> strike_price, std::optional<Decimal> contract_multiplier, std::optional<Decimal> price_divisor, std::optional<SecurityValidityTimestamp> security_validity_timestamp, std::optional<std::uint64_t> no_shares_issued, std::optional<std::uint64_t> clearing_house_id, std::optional<std::int64_t> min_order_qty, std::optional<std::int64_t> max_order_qty, std::optional<std::int64_t> min_lot_size, std::optional<std::int64_t> min_trade_vol, std::optional<std::uint32_t> corporate_action_event_id, IssueDate issue_date, std::optional<MaturityDate> maturity_date, const std::string& country_of_issue, std::optional<StartDate> start_date, std::optional<EndDate> end_date, std::optional<std::uint16_t> settl_type, std::optional<SettlDate> settl_date, std::optional<DatedDate> dated_date, const std::string& isin_number, const std::string& asset, const std::string& cfi_code, const MaturityMonthYear& maturity_month_year, const ContractSettlMonth& contract_settl_month, const std::string& currency, const std::string& strike_currency, const std::string& settl_currency, const std::string& security_strategy_type, std::optional<LotType> lot_type, std::optional<std::uint8_t> tick_size_denominator, Product product, std::optional<ExerciseStyle> exercise_style, std::optional<PutOrCall> put_or_call, std::optional<PriceType> price_type, std::optional<std::uint8_t> market_segment_id, std::optional<GovernanceIndicator> governance_indicator, std::optional<SecurityMatchType> security_match_type, std::optional<LastFragment> last_fragment, std::optional<MultiLegModel> multi_leg_model, std::optional<MultiLegPriceMethod> multi_leg_price_method, std::optional<std::int64_t> min_cross_qty, const DeprecatedUnderlyingsGroups& deprecated_underlyings_groups, const LegsGroups& legs_groups, const InstrAttribsGroups& instr_attribs_groups, const SecurityDesc& security_desc);
 
     // Security Id: securityID
     std::uint64_t security_id() const;
@@ -273,15 +273,15 @@ class DeprecatedSecurityDefinitionMessage : public Message {
     DeprecatedUnderlyingsGroups& deprecated_underlyings_groups();
     void set_deprecated_underlyings_groups(const DeprecatedUnderlyingsGroups& value);
 
-    // Deprecated Legs Groups: noLegs Block
-    const DeprecatedLegsGroups& deprecated_legs_groups() const;
-    DeprecatedLegsGroups& deprecated_legs_groups();
-    void set_deprecated_legs_groups(const DeprecatedLegsGroups& value);
+    // Legs Groups: noLegs Block
+    const LegsGroups& legs_groups() const;
+    LegsGroups& legs_groups();
+    void set_legs_groups(const LegsGroups& value);
 
-    // Deprecated Instr Attribs Groups: noInstrAttribs Block
-    const DeprecatedInstrAttribsGroups& deprecated_instr_attribs_groups() const;
-    DeprecatedInstrAttribsGroups& deprecated_instr_attribs_groups();
-    void set_deprecated_instr_attribs_groups(const DeprecatedInstrAttribsGroups& value);
+    // Instr Attribs Groups: noInstrAttribs Block
+    const InstrAttribsGroups& instr_attribs_groups() const;
+    InstrAttribsGroups& instr_attribs_groups();
+    void set_instr_attribs_groups(const InstrAttribsGroups& value);
 
     // Security Desc: securityDesc data struct
     const SecurityDesc& security_desc() const;
@@ -355,8 +355,8 @@ class DeprecatedSecurityDefinitionMessage : public Message {
     std::optional<MultiLegPriceMethod> multi_leg_price_method_{};
     std::optional<std::int64_t> min_cross_qty_{};
     DeprecatedUnderlyingsGroups deprecated_underlyings_groups_{};
-    DeprecatedLegsGroups deprecated_legs_groups_{};
-    DeprecatedInstrAttribsGroups deprecated_instr_attribs_groups_{};
+    LegsGroups legs_groups_{};
+    InstrAttribsGroups instr_attribs_groups_{};
     SecurityDesc security_desc_{};
 };
 

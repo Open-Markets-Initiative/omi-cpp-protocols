@@ -1,6 +1,7 @@
 // OtcMarkets.LinkAts.Multicast.Link.v4.3: messages/InsideMessage.hpp
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <ostream>
@@ -45,13 +46,13 @@ class InsideMessage {
 
     std::uint32_t ask_size() const { return wire::read_u32_be(at(22)); }
 
-    std::uint64_t ask_time_milli() const { return wire::read_u64_be(at(26)); }
+    std::chrono::milliseconds ask_time_milli() const { return std::chrono::milliseconds(static_cast<std::int64_t>(wire::read_u64_be(at(26)))); }
 
     Decimal bid_price() const { return Decimal(static_cast<std::int64_t>(wire::read_u64_be(at(34))), -6); }
 
     std::uint32_t bid_size() const { return wire::read_u32_be(at(42)); }
 
-    std::uint64_t bid_time_milli() const { return wire::read_u64_be(at(46)); }
+    std::chrono::milliseconds bid_time_milli() const { return std::chrono::milliseconds(static_cast<std::int64_t>(wire::read_u64_be(at(46)))); }
 
     std::uint8_t ask_num_priced_mp() const { return wire::read_u8(at(54)); }
 
@@ -74,13 +75,13 @@ class InsideMessage {
         out << ", ask_size=";
         out << ask_size();
         out << ", ask_time_milli=";
-        out << ask_time_milli();
+        out << ask_time_milli().count();
         out << ", bid_price=";
         out << bid_price();
         out << ", bid_size=";
         out << bid_size();
         out << ", bid_time_milli=";
-        out << bid_time_milli();
+        out << bid_time_milli().count();
         out << ", ask_num_priced_mp=";
         out << static_cast<int>(ask_num_priced_mp());
         out << ", bid_num_priced_mp=";

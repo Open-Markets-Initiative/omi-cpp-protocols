@@ -56,12 +56,12 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest((*message).match_event_indicator().recovery_msg());
             checksum += bench::digest((*message).match_event_indicator().end_of_event());
             checksum += ((*message).md_entry_timestamp().has_value() ? bench::digest((*(*message).md_entry_timestamp())) : std::uint64_t{0});
-        } else if (const auto* message = dynamic_cast<const protocol::ChannelReset11Message*>(each.message())) {
+        } else if (const auto* message = dynamic_cast<const protocol::ChannelResetMessage*>(each.message())) {
             checksum += bench::digest((*message).match_event_indicator().implied());
             checksum += bench::digest((*message).match_event_indicator().recovery_msg());
             checksum += bench::digest((*message).match_event_indicator().end_of_event());
             checksum += ((*message).md_entry_timestamp().has_value() ? bench::digest((*(*message).md_entry_timestamp())) : std::uint64_t{0});
-        } else if (const auto* message = dynamic_cast<const protocol::SecurityStatus3Message*>(each.message())) {
+        } else if (const auto* message = dynamic_cast<const protocol::SecurityStatusMessage*>(each.message())) {
             checksum += bench::digest((*message).security_id());
             checksum += bench::digest((*message).match_event_indicator().implied());
             checksum += bench::digest((*message).match_event_indicator().recovery_msg());
@@ -73,7 +73,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += ((*message).trad_ses_open_time().has_value() ? bench::digest((*(*message).trad_ses_open_time())) : std::uint64_t{0});
             checksum += ((*message).transact_time().has_value() ? bench::digest((*(*message).transact_time())) : std::uint64_t{0});
             checksum += ((*message).rpt_seq().has_value() ? bench::digest((*(*message).rpt_seq())) : std::uint64_t{0});
-        } else if (const auto* message = dynamic_cast<const protocol::SecurityGroupPhase10Message*>(each.message())) {
+        } else if (const auto* message = dynamic_cast<const protocol::SecurityGroupPhaseMessage*>(each.message())) {
             checksum += bench::digest((*message).security_group());
             checksum += bench::digest((*message).match_event_indicator().implied());
             checksum += bench::digest((*message).match_event_indicator().recovery_msg());
@@ -143,7 +143,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += ((*message).multi_leg_price_method().has_value() ? bench::digest((*(*message).multi_leg_price_method())) : std::uint64_t{0});
             checksum += ((*message).min_cross_qty().has_value() ? bench::digest((*(*message).min_cross_qty())) : std::uint64_t{0});
             checksum += ((*message).implied_market_indicator().has_value() ? bench::digest((*(*message).implied_market_indicator())) : std::uint64_t{0});
-        } else if (const auto* message = dynamic_cast<const protocol::News5Message*>(each.message())) {
+        } else if (const auto* message = dynamic_cast<const protocol::NewsMessage*>(each.message())) {
             checksum += ((*message).security_id_optional().has_value() ? bench::digest((*(*message).security_id_optional())) : std::uint64_t{0});
             checksum += bench::digest((*message).match_event_indicator().implied());
             checksum += bench::digest((*message).match_event_indicator().recovery_msg());
@@ -155,7 +155,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += ((*message).news_id().has_value() ? bench::digest((*(*message).news_id())) : std::uint64_t{0});
             checksum += ((*message).orig_time().has_value() ? bench::digest((*(*message).orig_time())) : std::uint64_t{0});
             checksum += bench::digest((*message).total_text_length());
-        } else if (const auto* message = dynamic_cast<const protocol::OpeningPrice15Message*>(each.message())) {
+        } else if (const auto* message = dynamic_cast<const protocol::OpeningPriceMessage*>(each.message())) {
             checksum += bench::digest((*message).security_id());
             checksum += bench::digest((*message).match_event_indicator().implied());
             checksum += bench::digest((*message).match_event_indicator().recovery_msg());
@@ -167,7 +167,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest((*message).trade_date());
             checksum += ((*message).md_entry_timestamp().has_value() ? bench::digest((*(*message).md_entry_timestamp())) : std::uint64_t{0});
             checksum += ((*message).rpt_seq().has_value() ? bench::digest((*(*message).rpt_seq())) : std::uint64_t{0});
-        } else if (const auto* message = dynamic_cast<const protocol::TheoreticalOpeningPrice16Message*>(each.message())) {
+        } else if (const auto* message = dynamic_cast<const protocol::TheoreticalOpeningPriceMessage*>(each.message())) {
             checksum += bench::digest((*message).security_id());
             checksum += bench::digest((*message).match_event_indicator().implied());
             checksum += bench::digest((*message).match_event_indicator().recovery_msg());
@@ -178,7 +178,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += ((*message).md_entry_size_optional().has_value() ? bench::digest((*(*message).md_entry_size_optional())) : std::uint64_t{0});
             checksum += ((*message).md_entry_timestamp().has_value() ? bench::digest((*(*message).md_entry_timestamp())) : std::uint64_t{0});
             checksum += ((*message).rpt_seq().has_value() ? bench::digest((*(*message).rpt_seq())) : std::uint64_t{0});
-        } else if (const auto* message = dynamic_cast<const protocol::ClosingPrice17Message*>(each.message())) {
+        } else if (const auto* message = dynamic_cast<const protocol::ClosingPriceMessage*>(each.message())) {
             checksum += bench::digest((*message).security_id());
             checksum += bench::digest((*message).match_event_indicator().implied());
             checksum += bench::digest((*message).match_event_indicator().recovery_msg());
@@ -189,7 +189,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest((*message).trade_date());
             checksum += ((*message).md_entry_timestamp().has_value() ? bench::digest((*(*message).md_entry_timestamp())) : std::uint64_t{0});
             checksum += ((*message).rpt_seq().has_value() ? bench::digest((*(*message).rpt_seq())) : std::uint64_t{0});
-        } else if (const auto* message = dynamic_cast<const protocol::AuctionImbalance19Message*>(each.message())) {
+        } else if (const auto* message = dynamic_cast<const protocol::AuctionImbalanceMessage*>(each.message())) {
             checksum += bench::digest((*message).security_id());
             checksum += bench::digest((*message).match_event_indicator().implied());
             checksum += bench::digest((*message).match_event_indicator().recovery_msg());
@@ -200,7 +200,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += ((*message).md_entry_size_optional().has_value() ? bench::digest((*(*message).md_entry_size_optional())) : std::uint64_t{0});
             checksum += ((*message).md_entry_timestamp().has_value() ? bench::digest((*(*message).md_entry_timestamp())) : std::uint64_t{0});
             checksum += ((*message).rpt_seq().has_value() ? bench::digest((*(*message).rpt_seq())) : std::uint64_t{0});
-        } else if (const auto* message = dynamic_cast<const protocol::QuantityBand21Message*>(each.message())) {
+        } else if (const auto* message = dynamic_cast<const protocol::QuantityBandMessage*>(each.message())) {
             checksum += bench::digest((*message).security_id());
             checksum += bench::digest((*message).match_event_indicator().implied());
             checksum += bench::digest((*message).match_event_indicator().recovery_msg());
@@ -209,7 +209,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += ((*message).max_trade_vol().has_value() ? bench::digest((*(*message).max_trade_vol())) : std::uint64_t{0});
             checksum += ((*message).md_entry_timestamp().has_value() ? bench::digest((*(*message).md_entry_timestamp())) : std::uint64_t{0});
             checksum += ((*message).rpt_seq().has_value() ? bench::digest((*(*message).rpt_seq())) : std::uint64_t{0});
-        } else if (const auto* message = dynamic_cast<const protocol::PriceBand22Message*>(each.message())) {
+        } else if (const auto* message = dynamic_cast<const protocol::PriceBandMessage*>(each.message())) {
             checksum += bench::digest((*message).security_id());
             checksum += bench::digest((*message).match_event_indicator().implied());
             checksum += bench::digest((*message).match_event_indicator().recovery_msg());
@@ -222,7 +222,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += ((*message).trading_reference_price().has_value() ? bench::digest((*(*message).trading_reference_price()).mantissa()) : std::uint64_t{0});
             checksum += ((*message).md_entry_timestamp().has_value() ? bench::digest((*(*message).md_entry_timestamp())) : std::uint64_t{0});
             checksum += ((*message).rpt_seq().has_value() ? bench::digest((*(*message).rpt_seq())) : std::uint64_t{0});
-        } else if (const auto* message = dynamic_cast<const protocol::HighPrice24Message*>(each.message())) {
+        } else if (const auto* message = dynamic_cast<const protocol::HighPriceMessage*>(each.message())) {
             checksum += bench::digest((*message).security_id());
             checksum += bench::digest((*message).match_event_indicator().implied());
             checksum += bench::digest((*message).match_event_indicator().recovery_msg());
@@ -232,7 +232,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest((*message).md_future_price().mantissa());
             checksum += ((*message).md_entry_timestamp().has_value() ? bench::digest((*(*message).md_entry_timestamp())) : std::uint64_t{0});
             checksum += ((*message).rpt_seq().has_value() ? bench::digest((*(*message).rpt_seq())) : std::uint64_t{0});
-        } else if (const auto* message = dynamic_cast<const protocol::LowPrice25Message*>(each.message())) {
+        } else if (const auto* message = dynamic_cast<const protocol::LowPriceMessage*>(each.message())) {
             checksum += bench::digest((*message).security_id());
             checksum += bench::digest((*message).match_event_indicator().implied());
             checksum += bench::digest((*message).match_event_indicator().recovery_msg());
@@ -242,7 +242,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest((*message).md_future_price().mantissa());
             checksum += ((*message).md_entry_timestamp().has_value() ? bench::digest((*(*message).md_entry_timestamp())) : std::uint64_t{0});
             checksum += ((*message).rpt_seq().has_value() ? bench::digest((*(*message).rpt_seq())) : std::uint64_t{0});
-        } else if (const auto* message = dynamic_cast<const protocol::LastTradePrice27Message*>(each.message())) {
+        } else if (const auto* message = dynamic_cast<const protocol::LastTradePriceMessage*>(each.message())) {
             checksum += bench::digest((*message).security_id());
             checksum += bench::digest((*message).match_event_indicator().implied());
             checksum += bench::digest((*message).match_event_indicator().recovery_msg());
@@ -266,7 +266,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += ((*message).seller_days().has_value() ? bench::digest((*(*message).seller_days())) : std::uint64_t{0});
             checksum += ((*message).md_entry_interest_rate().has_value() ? bench::digest((*(*message).md_entry_interest_rate()).mantissa()) : std::uint64_t{0});
             checksum += ((*message).trd_sub_type().has_value() ? bench::digest((*(*message).trd_sub_type())) : std::uint64_t{0});
-        } else if (const auto* message = dynamic_cast<const protocol::SettlementPrice28Message*>(each.message())) {
+        } else if (const auto* message = dynamic_cast<const protocol::SettlementPriceMessage*>(each.message())) {
             checksum += bench::digest((*message).security_id());
             checksum += bench::digest((*message).match_event_indicator().implied());
             checksum += bench::digest((*message).match_event_indicator().recovery_msg());
@@ -278,7 +278,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest((*message).price_type());
             checksum += bench::digest((*message).settl_price_type());
             checksum += ((*message).rpt_seq().has_value() ? bench::digest((*(*message).rpt_seq())) : std::uint64_t{0});
-        } else if (const auto* message = dynamic_cast<const protocol::OpenInterest29Message*>(each.message())) {
+        } else if (const auto* message = dynamic_cast<const protocol::OpenInterestMessage*>(each.message())) {
             checksum += bench::digest((*message).security_id());
             checksum += bench::digest((*message).match_event_indicator().implied());
             checksum += bench::digest((*message).match_event_indicator().recovery_msg());
@@ -287,7 +287,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest((*message).md_entry_size());
             checksum += ((*message).md_entry_timestamp().has_value() ? bench::digest((*(*message).md_entry_timestamp())) : std::uint64_t{0});
             checksum += ((*message).rpt_seq().has_value() ? bench::digest((*(*message).rpt_seq())) : std::uint64_t{0});
-        } else if (const auto* message = dynamic_cast<const protocol::SnapshotFullRefreshHeader30Message*>(each.message())) {
+        } else if (const auto* message = dynamic_cast<const protocol::SnapshotFullRefreshHeaderMessage*>(each.message())) {
             checksum += bench::digest((*message).security_id());
             checksum += bench::digest((*message).last_msg_seq_num_processed());
             checksum += bench::digest((*message).tot_num_reports());
@@ -295,7 +295,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest((*message).tot_num_offers());
             checksum += bench::digest((*message).tot_num_stats());
             checksum += ((*message).last_rpt_seq().has_value() ? bench::digest((*(*message).last_rpt_seq())) : std::uint64_t{0});
-        } else if (const auto* message = dynamic_cast<const protocol::OrderMbO50Message*>(each.message())) {
+        } else if (const auto* message = dynamic_cast<const protocol::OrderMboMessage*>(each.message())) {
             checksum += bench::digest((*message).security_id());
             checksum += bench::digest((*message).match_event_indicator().implied());
             checksum += bench::digest((*message).match_event_indicator().recovery_msg());
@@ -310,7 +310,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest((*message).secondary_order_id());
             checksum += ((*message).rpt_seq().has_value() ? bench::digest((*(*message).rpt_seq())) : std::uint64_t{0});
             checksum += ((*message).md_entry_timestamp().has_value() ? bench::digest((*(*message).md_entry_timestamp())) : std::uint64_t{0});
-        } else if (const auto* message = dynamic_cast<const protocol::DeleteOrderMbO51Message*>(each.message())) {
+        } else if (const auto* message = dynamic_cast<const protocol::DeleteOrderMboMessage*>(each.message())) {
             checksum += bench::digest((*message).security_id());
             checksum += bench::digest((*message).match_event_indicator().implied());
             checksum += bench::digest((*message).match_event_indicator().recovery_msg());
@@ -321,7 +321,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest((*message).secondary_order_id());
             checksum += ((*message).md_entry_timestamp().has_value() ? bench::digest((*(*message).md_entry_timestamp())) : std::uint64_t{0});
             checksum += ((*message).rpt_seq().has_value() ? bench::digest((*(*message).rpt_seq())) : std::uint64_t{0});
-        } else if (const auto* message = dynamic_cast<const protocol::MassDeleteOrdersMbO52Message*>(each.message())) {
+        } else if (const auto* message = dynamic_cast<const protocol::MassDeleteOrdersMboMessage*>(each.message())) {
             checksum += bench::digest((*message).security_id());
             checksum += bench::digest((*message).match_event_indicator().implied());
             checksum += bench::digest((*message).match_event_indicator().recovery_msg());
@@ -331,7 +331,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest((*message).md_entry_position_no());
             checksum += ((*message).md_entry_timestamp().has_value() ? bench::digest((*(*message).md_entry_timestamp())) : std::uint64_t{0});
             checksum += ((*message).rpt_seq().has_value() ? bench::digest((*(*message).rpt_seq())) : std::uint64_t{0});
-        } else if (const auto* message = dynamic_cast<const protocol::Trade53Message*>(each.message())) {
+        } else if (const auto* message = dynamic_cast<const protocol::TradeMessage*>(each.message())) {
             checksum += bench::digest((*message).security_id());
             checksum += bench::digest((*message).match_event_indicator().implied());
             checksum += bench::digest((*message).match_event_indicator().recovery_msg());
@@ -353,7 +353,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += ((*message).trd_sub_type().has_value() ? bench::digest((*(*message).trd_sub_type())) : std::uint64_t{0});
             checksum += ((*message).md_entry_timestamp().has_value() ? bench::digest((*(*message).md_entry_timestamp())) : std::uint64_t{0});
             checksum += ((*message).rpt_seq().has_value() ? bench::digest((*(*message).rpt_seq())) : std::uint64_t{0});
-        } else if (const auto* message = dynamic_cast<const protocol::ForwardTrade54Message*>(each.message())) {
+        } else if (const auto* message = dynamic_cast<const protocol::ForwardTradeMessage*>(each.message())) {
             checksum += bench::digest((*message).security_id());
             checksum += bench::digest((*message).match_event_indicator().implied());
             checksum += bench::digest((*message).match_event_indicator().recovery_msg());
@@ -377,7 +377,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += ((*message).seller_days().has_value() ? bench::digest((*(*message).seller_days())) : std::uint64_t{0});
             checksum += ((*message).md_entry_interest_rate().has_value() ? bench::digest((*(*message).md_entry_interest_rate()).mantissa()) : std::uint64_t{0});
             checksum += ((*message).trd_sub_type().has_value() ? bench::digest((*(*message).trd_sub_type())) : std::uint64_t{0});
-        } else if (const auto* message = dynamic_cast<const protocol::ExecutionSummary55Message*>(each.message())) {
+        } else if (const auto* message = dynamic_cast<const protocol::ExecutionSummaryMessage*>(each.message())) {
             checksum += bench::digest((*message).security_id());
             checksum += bench::digest((*message).aggressor_side());
             checksum += bench::digest((*message).last_px().mantissa());
@@ -387,7 +387,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += ((*message).aggressor_time().has_value() ? bench::digest((*(*message).aggressor_time())) : std::uint64_t{0});
             checksum += ((*message).rpt_seq().has_value() ? bench::digest((*(*message).rpt_seq())) : std::uint64_t{0});
             checksum += ((*message).md_entry_timestamp().has_value() ? bench::digest((*(*message).md_entry_timestamp())) : std::uint64_t{0});
-        } else if (const auto* message = dynamic_cast<const protocol::ExecutionStatistics56Message*>(each.message())) {
+        } else if (const auto* message = dynamic_cast<const protocol::ExecutionStatisticsMessage*>(each.message())) {
             checksum += bench::digest((*message).security_id());
             checksum += bench::digest((*message).match_event_indicator().implied());
             checksum += bench::digest((*message).match_event_indicator().recovery_msg());
@@ -400,7 +400,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest((*message).number_of_trades());
             checksum += ((*message).md_entry_timestamp().has_value() ? bench::digest((*(*message).md_entry_timestamp())) : std::uint64_t{0});
             checksum += ((*message).rpt_seq().has_value() ? bench::digest((*(*message).rpt_seq())) : std::uint64_t{0});
-        } else if (const auto* message = dynamic_cast<const protocol::TradeBust57Message*>(each.message())) {
+        } else if (const auto* message = dynamic_cast<const protocol::TradeBustMessage*>(each.message())) {
             checksum += bench::digest((*message).security_id());
             checksum += bench::digest((*message).match_event_indicator().implied());
             checksum += bench::digest((*message).match_event_indicator().recovery_msg());
@@ -412,7 +412,7 @@ std::uint64_t read(const packet::Frame& frame) {
             checksum += bench::digest((*message).trade_date());
             checksum += ((*message).md_entry_timestamp().has_value() ? bench::digest((*(*message).md_entry_timestamp())) : std::uint64_t{0});
             checksum += ((*message).rpt_seq().has_value() ? bench::digest((*(*message).rpt_seq())) : std::uint64_t{0});
-        } else if (const auto* message = dynamic_cast<const protocol::SnapshotFullRefreshOrdersMbO71Message*>(each.message())) {
+        } else if (const auto* message = dynamic_cast<const protocol::SnapshotFullRefreshOrdersMboMessage*>(each.message())) {
             checksum += bench::digest((*message).security_id());
         }
     }

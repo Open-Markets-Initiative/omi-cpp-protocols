@@ -7,7 +7,7 @@
 
 namespace otcmarkets::linkats::multicast::link::v4_3 {
 
-TradeMessage::TradeMessage(std::uint32_t channel_seq_num, std::uint32_t trade_id, TradeAction trade_action, std::uint8_t trade_flags, std::uint32_t security_id, const TradeStatus& trade_status, const std::string& deprecated, Decimal trade_price, std::uint32_t trade_size, std::uint64_t trade_time_milli)
+TradeMessage::TradeMessage(std::uint32_t channel_seq_num, std::uint32_t trade_id, TradeAction trade_action, std::uint8_t trade_flags, std::uint32_t security_id, const TradeStatus& trade_status, const std::string& deprecated, Decimal trade_price, std::uint32_t trade_size, std::chrono::milliseconds trade_time_milli)
   : channel_seq_num_(channel_seq_num), trade_id_(trade_id), trade_action_(trade_action), trade_flags_(trade_flags), security_id_(security_id), trade_status_(trade_status), deprecated_(deprecated), trade_price_(trade_price), trade_size_(trade_size), trade_time_milli_(trade_time_milli) {}
 
 std::uint32_t TradeMessage::channel_seq_num() const { return channel_seq_num_; }
@@ -39,8 +39,8 @@ void TradeMessage::set_trade_price(Decimal value) { trade_price_ = value; }
 std::uint32_t TradeMessage::trade_size() const { return trade_size_; }
 void TradeMessage::set_trade_size(std::uint32_t value) { trade_size_ = value; }
 
-std::uint64_t TradeMessage::trade_time_milli() const { return trade_time_milli_; }
-void TradeMessage::set_trade_time_milli(std::uint64_t value) { trade_time_milli_ = value; }
+std::chrono::milliseconds TradeMessage::trade_time_milli() const { return trade_time_milli_; }
+void TradeMessage::set_trade_time_milli(std::chrono::milliseconds value) { trade_time_milli_ = value; }
 
 MessageCode TradeMessage::type() const { return message_type; }
 
@@ -76,7 +76,7 @@ std::size_t TradeMessage::decode(const std::byte* data, std::size_t length) {
     trade_size_ = wire::read_u32_be(data + offset);
     offset += 4;
 
-    trade_time_milli_ = wire::read_u64_be(data + offset);
+    trade_time_milli_ = std::chrono::milliseconds(static_cast<std::int64_t>(wire::read_u64_be(data + offset)));
     offset += 8;
 
     return offset;
@@ -112,7 +112,7 @@ std::size_t TradeMessage::encode(std::byte* data, std::size_t capacity) const {
     wire::write_u32_be(data + offset, static_cast<std::uint32_t>(trade_size_));
     offset += 4;
 
-    wire::write_u64_be(data + offset, static_cast<std::uint64_t>(trade_time_milli_));
+    wire::write_u64_be(data + offset, static_cast<std::uint64_t>(trade_time_milli_.count()));
     offset += 8;
 
     return offset;
@@ -151,7 +151,7 @@ void TradeMessage::print(std::ostream& out) const {
     out << ", trade_size=";
     out << trade_size_;
     out << ", trade_time_milli=";
-    out << trade_time_milli_;
+    out << trade_time_milli_.count();
     out << '}';
 }
 

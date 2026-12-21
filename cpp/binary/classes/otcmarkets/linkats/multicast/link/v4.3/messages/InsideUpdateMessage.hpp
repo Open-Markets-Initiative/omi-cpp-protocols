@@ -1,6 +1,7 @@
 // OtcMarkets.LinkAts.Multicast.Link.v4.3: messages/InsideUpdateMessage.hpp
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -25,7 +26,7 @@ class InsideUpdateMessage : public Message {
     static constexpr std::size_t wire_size = 30;
 
     InsideUpdateMessage() = default;
-    InsideUpdateMessage(std::uint32_t channel_seq_num, std::uint32_t inside_id, const QuoteFlags& quote_flags, Decimal price, std::uint32_t size, std::uint64_t inside_time_milli, std::uint8_t num_priced_mp);
+    InsideUpdateMessage(std::uint32_t channel_seq_num, std::uint32_t inside_id, const QuoteFlags& quote_flags, Decimal price, std::uint32_t size, std::chrono::milliseconds inside_time_milli, std::uint8_t num_priced_mp);
 
     // Channel Seq Num: Monotonically increasing message sequence number at the channel level.
     std::uint32_t channel_seq_num() const;
@@ -49,8 +50,8 @@ class InsideUpdateMessage : public Message {
     void set_size(std::uint32_t value);
 
     // Inside Time Milli: Inside timestamp in milliseconds from UTC epoch.
-    std::uint64_t inside_time_milli() const;
-    void set_inside_time_milli(std::uint64_t value);
+    std::chrono::milliseconds inside_time_milli() const;
+    void set_inside_time_milli(std::chrono::milliseconds value);
 
     // Num Priced Mp: Number of market participants at the inside price level.
     std::uint8_t num_priced_mp() const;
@@ -76,7 +77,7 @@ class InsideUpdateMessage : public Message {
     QuoteFlags quote_flags_{};
     Decimal price_{ 0, -6 };
     std::uint32_t size_{};
-    std::uint64_t inside_time_milli_{};
+    std::chrono::milliseconds inside_time_milli_{};
     std::uint8_t num_priced_mp_{};
 };
 

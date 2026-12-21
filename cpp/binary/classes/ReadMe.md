@@ -26,19 +26,19 @@ dump program and the tests under `tests/binary/classes/` are written against the
 
 | Parser | Protocol Count | Generated Lines |
 | --- | --- | --- |
-| Classes | 102 | 1,044,110 |
+| Classes | 102 | 1,038,052 |
 
 | Organization | Protocol Count | Generated Lines |
 | --- | --- | --- |
 | Asx | 1 | 9,539 |
-| B3 | 10 | 173,854 |
+| B3 | 10 | 172,720 |
 | Bse | 1 | 7,263 |
 | Cboe | 10 | 67,625 |
 | CixAts | 1 | 3,917 |
-| Cme | 4 | 143,950 |
+| Cme | 4 | 139,180 |
 | Databento | 3 | 44,910 |
 | Eurex | 4 | 40,505 |
-| Iex | 10 | 48,298 |
+| Iex | 10 | 48,090 |
 | Jnx | 3 | 19,700 |
 | Jpx | 2 | 11,011 |
 | Lseg | 2 | 11,744 |
@@ -46,8 +46,8 @@ dump program and the tests under `tests/binary/classes/` are written against the
 | Miax | 4 | 26,616 |
 | Nasdaq | 13 | 151,193 |
 | Nyse | 23 | 148,887 |
-| OtcMarkets | 1 | 7,519 |
-| Siac | 7 | 106,491 |
+| OtcMarkets | 1 | 7,531 |
+| Siac | 7 | 106,533 |
 | Tmx | 2 | 16,903 |
 
 ## Protocols (102)

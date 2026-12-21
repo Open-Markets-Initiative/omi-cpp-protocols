@@ -26,7 +26,7 @@ class TrfFractionalPriorDayTradeCancelMessage : public Message {
     static constexpr std::size_t wire_size = 40;
 
     TrfFractionalPriorDayTradeCancelMessage() = default;
-    TrfFractionalPriorDayTradeCancelMessage(std::chrono::seconds source_time, std::chrono::nanoseconds source_time_ns, std::uint32_t symbol_index, std::uint32_t symbol_seq_num, std::uint32_t trade_id, std::int32_t price, std::uint64_t fractional_volume, std::uint32_t prior_day_time, std::uint32_t prior_day_time_ns);
+    TrfFractionalPriorDayTradeCancelMessage(std::chrono::seconds source_time, std::chrono::nanoseconds source_time_ns, std::uint32_t symbol_index, std::uint32_t symbol_seq_num, std::uint32_t trade_id, std::int32_t price, std::uint64_t fractional_volume, std::chrono::seconds prior_day_time, std::uint32_t prior_day_time_ns);
 
     // Source Time: The time when this msg was generated in the order book, in seconds since
     // Jan 1, 1970 00:00:00 UTC.
@@ -61,8 +61,8 @@ class TrfFractionalPriorDayTradeCancelMessage : public Message {
 
     // Prior Day Time: The date and time when this Trade occurred at the participant firm, in
     // seconds since Jan 1, 1970 00:00:00 UTC.
-    std::uint32_t prior_day_time() const;
-    void set_prior_day_time(std::uint32_t value);
+    std::chrono::seconds prior_day_time() const;
+    void set_prior_day_time(std::chrono::seconds value);
 
     // Prior Day Time Ns: The nanosecond offset from the Prior Day Time
     std::uint32_t prior_day_time_ns() const;
@@ -90,7 +90,7 @@ class TrfFractionalPriorDayTradeCancelMessage : public Message {
     std::uint32_t trade_id_{};
     std::int32_t price_{};
     std::uint64_t fractional_volume_{};
-    std::uint32_t prior_day_time_{};
+    std::chrono::seconds prior_day_time_{};
     std::uint32_t prior_day_time_ns_{};
 };
 

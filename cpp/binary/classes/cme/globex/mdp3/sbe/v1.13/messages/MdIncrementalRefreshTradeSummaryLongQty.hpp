@@ -11,7 +11,7 @@
 #include "../bitfields/MatchEventIndicator.hpp"
 #include "../messages/MktdataPayload.hpp"
 #include "../structs/IncrementalRefreshTradeSummaryLongGroups.hpp"
-#include "../structs/IncrementalRefreshTradeSummaryLongOrderIdGroups.hpp"
+#include "../structs/IncrementalRefreshTradeSummaryOrderIdGroups.hpp"
 
 namespace cme::globex::mdp3::sbe::v1_13 {
 
@@ -24,7 +24,7 @@ class MdIncrementalRefreshTradeSummaryLongQty : public MktdataPayload {
     static constexpr MktdataPayloadCode message_type = TemplateId::MdIncrementalRefreshTradeSummaryLongQty;
 
     MdIncrementalRefreshTradeSummaryLongQty() = default;
-    MdIncrementalRefreshTradeSummaryLongQty(std::chrono::nanoseconds transact_time, const MatchEventIndicator& match_event_indicator, const std::array<std::byte, 2>& padding_2, const IncrementalRefreshTradeSummaryLongGroups& incremental_refresh_trade_summary_long_groups, const IncrementalRefreshTradeSummaryLongOrderIdGroups& incremental_refresh_trade_summary_long_order_id_groups);
+    MdIncrementalRefreshTradeSummaryLongQty(std::chrono::nanoseconds transact_time, const MatchEventIndicator& match_event_indicator, const std::array<std::byte, 2>& padding_2, const IncrementalRefreshTradeSummaryLongGroups& incremental_refresh_trade_summary_long_groups, const IncrementalRefreshTradeSummaryOrderIdGroups& incremental_refresh_trade_summary_order_id_groups);
 
     // Transact Time: Start of event processing time in number of nanoseconds since Unix epoch
     std::chrono::nanoseconds transact_time() const;
@@ -45,10 +45,10 @@ class MdIncrementalRefreshTradeSummaryLongQty : public MktdataPayload {
     IncrementalRefreshTradeSummaryLongGroups& incremental_refresh_trade_summary_long_groups();
     void set_incremental_refresh_trade_summary_long_groups(const IncrementalRefreshTradeSummaryLongGroups& value);
 
-    // Incremental Refresh Trade Summary Long Order Id Groups: NoOrderIDEntries Block
-    const IncrementalRefreshTradeSummaryLongOrderIdGroups& incremental_refresh_trade_summary_long_order_id_groups() const;
-    IncrementalRefreshTradeSummaryLongOrderIdGroups& incremental_refresh_trade_summary_long_order_id_groups();
-    void set_incremental_refresh_trade_summary_long_order_id_groups(const IncrementalRefreshTradeSummaryLongOrderIdGroups& value);
+    // Incremental Refresh Trade Summary Order Id Groups: NoOrderIDEntries Block
+    const IncrementalRefreshTradeSummaryOrderIdGroups& incremental_refresh_trade_summary_order_id_groups() const;
+    IncrementalRefreshTradeSummaryOrderIdGroups& incremental_refresh_trade_summary_order_id_groups();
+    void set_incremental_refresh_trade_summary_order_id_groups(const IncrementalRefreshTradeSummaryOrderIdGroups& value);
 
     // MktdataPayload
     MktdataPayloadCode type() const override;
@@ -69,7 +69,7 @@ class MdIncrementalRefreshTradeSummaryLongQty : public MktdataPayload {
     MatchEventIndicator match_event_indicator_{};
     std::array<std::byte, 2> padding_2_{};
     IncrementalRefreshTradeSummaryLongGroups incremental_refresh_trade_summary_long_groups_{};
-    IncrementalRefreshTradeSummaryLongOrderIdGroups incremental_refresh_trade_summary_long_order_id_groups_{};
+    IncrementalRefreshTradeSummaryOrderIdGroups incremental_refresh_trade_summary_order_id_groups_{};
 };
 
 } // namespace cme::globex::mdp3::sbe::v1_13

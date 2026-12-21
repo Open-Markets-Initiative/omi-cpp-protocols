@@ -279,7 +279,7 @@ std::unique_ptr<protocol::Message> build_TrfFractionalTradeMessage() {
     message->set_trade_cond_2(protocol::TradeCond2::IntermarketSweepOrder);
     message->set_trade_cond_3(protocol::TradeCond3::ExtendedHoursSoldOutOfSequence);
     message->set_trade_cond_4(protocol::TradeCond4::ContingentTradeTrfOrTexasOnly);
-    message->set_exec_day_time(static_cast<std::uint32_t>(12));
+    message->set_exec_day_time(std::chrono::seconds{12});
     message->set_exec_day_time_ns(static_cast<std::uint32_t>(13));
     return message;
 }
@@ -310,7 +310,7 @@ std::unique_ptr<protocol::Message> build_TrfFractionalTradeCorrectionMessage() {
     message->set_trade_cond_2(protocol::TradeCond2::MarketCenterOpeningTrade);
     message->set_trade_cond_3(protocol::TradeCond3::Sold);
     message->set_trade_cond_4(protocol::TradeCond4::PriorReferencePriceTrfOnly);
-    message->set_exec_day_time(static_cast<std::uint32_t>(13));
+    message->set_exec_day_time(std::chrono::seconds{13});
     message->set_exec_day_time_ns(static_cast<std::uint32_t>(14));
     return message;
 }
@@ -329,7 +329,7 @@ std::unique_ptr<protocol::Message> build_TrfFractionalPriorDayTradeMessage() {
     message->set_trade_cond_2(protocol::TradeCond2::IntermarketSweepOrder);
     message->set_trade_cond_3(protocol::TradeCond3::ExtendedHoursSoldOutOfSequence);
     message->set_trade_cond_4(protocol::TradeCond4::ContingentTradeTrfOrTexasOnly);
-    message->set_prior_day_time(static_cast<std::uint32_t>(12));
+    message->set_prior_day_time(std::chrono::seconds{12});
     message->set_prior_day_time_ns(static_cast<std::uint32_t>(13));
     return message;
 }
@@ -344,7 +344,7 @@ std::unique_ptr<protocol::Message> build_TrfFractionalPriorDayTradeCancelMessage
     message->set_trade_id(static_cast<std::uint32_t>(5));
     message->set_price(static_cast<std::int32_t>(6));
     message->set_fractional_volume(static_cast<std::uint64_t>(7));
-    message->set_prior_day_time(static_cast<std::uint32_t>(8));
+    message->set_prior_day_time(std::chrono::seconds{8});
     message->set_prior_day_time_ns(static_cast<std::uint32_t>(9));
     return message;
 }
@@ -1002,7 +1002,7 @@ int check_TrfFractionalTradeMessage(const protocol::Message* read) {
         std::printf("FAIL TrfFractionalTradeMessage: trade_cond_4 does not read as it was written\n");
         ++failures;
     }
-    if (!(message->exec_day_time() == static_cast<std::uint32_t>(12))) {
+    if (!(message->exec_day_time() == std::chrono::seconds{12})) {
         std::printf("FAIL TrfFractionalTradeMessage: exec_day_time does not read as it was written\n");
         ++failures;
     }
@@ -1104,7 +1104,7 @@ int check_TrfFractionalTradeCorrectionMessage(const protocol::Message* read) {
         std::printf("FAIL TrfFractionalTradeCorrectionMessage: trade_cond_4 does not read as it was written\n");
         ++failures;
     }
-    if (!(message->exec_day_time() == static_cast<std::uint32_t>(13))) {
+    if (!(message->exec_day_time() == std::chrono::seconds{13})) {
         std::printf("FAIL TrfFractionalTradeCorrectionMessage: exec_day_time does not read as it was written\n");
         ++failures;
     }
@@ -1169,7 +1169,7 @@ int check_TrfFractionalPriorDayTradeMessage(const protocol::Message* read) {
         std::printf("FAIL TrfFractionalPriorDayTradeMessage: trade_cond_4 does not read as it was written\n");
         ++failures;
     }
-    if (!(message->prior_day_time() == static_cast<std::uint32_t>(12))) {
+    if (!(message->prior_day_time() == std::chrono::seconds{12})) {
         std::printf("FAIL TrfFractionalPriorDayTradeMessage: prior_day_time does not read as it was written\n");
         ++failures;
     }
@@ -1218,7 +1218,7 @@ int check_TrfFractionalPriorDayTradeCancelMessage(const protocol::Message* read)
         std::printf("FAIL TrfFractionalPriorDayTradeCancelMessage: fractional_volume does not read as it was written\n");
         ++failures;
     }
-    if (!(message->prior_day_time() == static_cast<std::uint32_t>(8))) {
+    if (!(message->prior_day_time() == std::chrono::seconds{8})) {
         std::printf("FAIL TrfFractionalPriorDayTradeCancelMessage: prior_day_time does not read as it was written\n");
         ++failures;
     }

@@ -256,27 +256,6 @@ std::size_t parse_snapshot_full_refresh_long_qty([[maybe_unused]] const std::byt
     return offset;
 }
 
-// Snapshotfull Refresh Tcp Long Groups: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
-template <typename Handler>
-std::size_t parse_snapshotfull_refresh_tcp_long_groups([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
-    std::size_t offset = 0;
-    const std::size_t bound = length;
-    [[maybe_unused]] const auto& group_size_ = tmp::read<group_size>(data + offset, bound - offset, handler); offset += group_size::size;
-    {
-        std::size_t count = static_cast<std::size_t>(tmp::rule(group_size_.template get<num_in_group>()));
-        while (count-- > 0) {
-            {
-                const std::size_t block = static_cast<std::size_t>(tmp::rule(group_size_.template get<block_length>()));
-                const std::size_t start = offset;
-                offset += tmp::take<snapshotfull_refresh_tcp_long_group>(data + offset, bound - offset, handler);
-                if (offset - start < block) { offset = start + block; }
-                tmp::require(offset, bound);
-            }
-        }
-    }
-    return offset;
-}
-
 // Snapshot Full Refresh Tcp Long Qty: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
 template <typename Handler>
 std::size_t parse_snapshot_full_refresh_tcp_long_qty([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
@@ -284,7 +263,7 @@ std::size_t parse_snapshot_full_refresh_tcp_long_qty([[maybe_unused]] const std:
     const std::size_t bound = length;
     [[maybe_unused]] const auto& snapshot_full_refresh_tcp_long_qty_section_1_ = tmp::read<snapshot_full_refresh_tcp_long_qty_section_1>(data + offset, bound - offset, handler); offset += snapshot_full_refresh_tcp_long_qty_section_1::size;
     tmp::call(handler, snapshot_full_refresh_tcp_long_qty_section_1_.template get<match_event_indicator>());
-    offset += parse_snapshotfull_refresh_tcp_long_groups(data + offset, bound - offset, handler);
+    offset += parse_snapshot_full_refresh_long_groups(data + offset, bound - offset, handler);
     return offset;
 }
 
@@ -352,9 +331,9 @@ std::size_t parse_md_incremental_refresh_volume_long_qty([[maybe_unused]] const 
     return offset;
 }
 
-// Incremental Refresh Trade Summary Long Order Id Groups: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
+// Incremental Refresh Trade Summary Order Id Groups: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
 template <typename Handler>
-std::size_t parse_incremental_refresh_trade_summary_long_order_id_groups([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
+std::size_t parse_incremental_refresh_trade_summary_order_id_groups([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
     std::size_t offset = 0;
     const std::size_t bound = length;
     [[maybe_unused]] const auto& group_size_8_byte_ = tmp::read<group_size_8_byte>(data + offset, bound - offset, handler); offset += group_size_8_byte::size;
@@ -364,7 +343,7 @@ std::size_t parse_incremental_refresh_trade_summary_long_order_id_groups([[maybe
             {
                 const std::size_t block = static_cast<std::size_t>(tmp::rule(group_size_8_byte_.template get<block_length>()));
                 const std::size_t start = offset;
-                offset += tmp::take<incremental_refresh_trade_summary_long_order_id_group>(data + offset, bound - offset, handler);
+                offset += tmp::take<incremental_refresh_trade_summary_order_id_group>(data + offset, bound - offset, handler);
                 if (offset - start < block) { offset = start + block; }
                 tmp::require(offset, bound);
             }
@@ -402,13 +381,13 @@ std::size_t parse_md_incremental_refresh_trade_summary_long_qty([[maybe_unused]]
     [[maybe_unused]] const auto& md_incremental_refresh_trade_summary_long_qty_section_1_ = tmp::read<md_incremental_refresh_trade_summary_long_qty_section_1>(data + offset, bound - offset, handler); offset += md_incremental_refresh_trade_summary_long_qty_section_1::size;
     tmp::call(handler, md_incremental_refresh_trade_summary_long_qty_section_1_.template get<match_event_indicator>());
     offset += parse_incremental_refresh_trade_summary_long_groups(data + offset, bound - offset, handler);
-    offset += parse_incremental_refresh_trade_summary_long_order_id_groups(data + offset, bound - offset, handler);
+    offset += parse_incremental_refresh_trade_summary_order_id_groups(data + offset, bound - offset, handler);
     return offset;
 }
 
-// Incremental Refresh Book Long Order Id Groups: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
+// Incremental Refresh Book Order Id Groups: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
 template <typename Handler>
-std::size_t parse_incremental_refresh_book_long_order_id_groups([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
+std::size_t parse_incremental_refresh_book_order_id_groups([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
     std::size_t offset = 0;
     const std::size_t bound = length;
     [[maybe_unused]] const auto& group_size_8_byte_ = tmp::read<group_size_8_byte>(data + offset, bound - offset, handler); offset += group_size_8_byte::size;
@@ -418,7 +397,7 @@ std::size_t parse_incremental_refresh_book_long_order_id_groups([[maybe_unused]]
             {
                 const std::size_t block = static_cast<std::size_t>(tmp::rule(group_size_8_byte_.template get<block_length>()));
                 const std::size_t start = offset;
-                offset += tmp::take<incremental_refresh_book_long_order_id_group>(data + offset, bound - offset, handler);
+                offset += tmp::take<incremental_refresh_book_order_id_group>(data + offset, bound - offset, handler);
                 if (offset - start < block) { offset = start + block; }
                 tmp::require(offset, bound);
             }
@@ -456,7 +435,7 @@ std::size_t parse_md_incremental_refresh_book_long_qty([[maybe_unused]] const st
     [[maybe_unused]] const auto& md_incremental_refresh_book_long_qty_section_1_ = tmp::read<md_incremental_refresh_book_long_qty_section_1>(data + offset, bound - offset, handler); offset += md_incremental_refresh_book_long_qty_section_1::size;
     tmp::call(handler, md_incremental_refresh_book_long_qty_section_1_.template get<match_event_indicator>());
     offset += parse_incremental_refresh_book_long_groups(data + offset, bound - offset, handler);
-    offset += parse_incremental_refresh_book_long_order_id_groups(data + offset, bound - offset, handler);
+    offset += parse_incremental_refresh_book_order_id_groups(data + offset, bound - offset, handler);
     return offset;
 }
 
@@ -1096,27 +1075,6 @@ std::size_t parse_md_incremental_refresh_daily_statistics([[maybe_unused]] const
     return offset;
 }
 
-// Incremental Refresh Trade Summary Order Id Groups: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
-template <typename Handler>
-std::size_t parse_incremental_refresh_trade_summary_order_id_groups([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
-    std::size_t offset = 0;
-    const std::size_t bound = length;
-    [[maybe_unused]] const auto& group_size_8_byte_ = tmp::read<group_size_8_byte>(data + offset, bound - offset, handler); offset += group_size_8_byte::size;
-    {
-        std::size_t count = static_cast<std::size_t>(tmp::rule(group_size_8_byte_.template get<num_in_group>()));
-        while (count-- > 0) {
-            {
-                const std::size_t block = static_cast<std::size_t>(tmp::rule(group_size_8_byte_.template get<block_length>()));
-                const std::size_t start = offset;
-                offset += tmp::take<incremental_refresh_trade_summary_order_id_group>(data + offset, bound - offset, handler);
-                if (offset - start < block) { offset = start + block; }
-                tmp::require(offset, bound);
-            }
-        }
-    }
-    return offset;
-}
-
 // Incremental Refresh Trade Summary Groups: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
 template <typename Handler>
 std::size_t parse_incremental_refresh_trade_summary_groups([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
@@ -1179,27 +1137,6 @@ std::size_t parse_md_incremental_refresh_order_book([[maybe_unused]] const std::
     [[maybe_unused]] const auto& md_incremental_refresh_order_book_section_1_ = tmp::read<md_incremental_refresh_order_book_section_1>(data + offset, bound - offset, handler); offset += md_incremental_refresh_order_book_section_1::size;
     tmp::call(handler, md_incremental_refresh_order_book_section_1_.template get<match_event_indicator>());
     offset += parse_incremental_refresh_order_book_groups(data + offset, bound - offset, handler);
-    return offset;
-}
-
-// Incremental Refresh Book Order Id Groups: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
-template <typename Handler>
-std::size_t parse_incremental_refresh_book_order_id_groups([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
-    std::size_t offset = 0;
-    const std::size_t bound = length;
-    [[maybe_unused]] const auto& group_size_8_byte_ = tmp::read<group_size_8_byte>(data + offset, bound - offset, handler); offset += group_size_8_byte::size;
-    {
-        std::size_t count = static_cast<std::size_t>(tmp::rule(group_size_8_byte_.template get<num_in_group>()));
-        while (count-- > 0) {
-            {
-                const std::size_t block = static_cast<std::size_t>(tmp::rule(group_size_8_byte_.template get<block_length>()));
-                const std::size_t start = offset;
-                offset += tmp::take<incremental_refresh_book_order_id_group>(data + offset, bound - offset, handler);
-                if (offset - start < block) { offset = start + block; }
-                tmp::require(offset, bound);
-            }
-        }
-    }
     return offset;
 }
 
@@ -1830,9 +1767,9 @@ std::size_t parse_server_tcp_packet([[maybe_unused]] const std::byte* data, [[ma
     return offset;
 }
 
-// Security Status Request Related Symbol Groups: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
+// Related Symbol Groups: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
 template <typename Handler>
-std::size_t parse_security_status_request_related_symbol_groups([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
+std::size_t parse_related_symbol_groups([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
     std::size_t offset = 0;
     const std::size_t bound = length;
     [[maybe_unused]] const auto& group_size_ = tmp::read<group_size>(data + offset, bound - offset, handler); offset += group_size::size;
@@ -1842,7 +1779,7 @@ std::size_t parse_security_status_request_related_symbol_groups([[maybe_unused]]
             {
                 const std::size_t block = static_cast<std::size_t>(tmp::rule(group_size_.template get<block_length>()));
                 const std::size_t start = offset;
-                offset += tmp::take<security_status_request_related_symbol_group>(data + offset, bound - offset, handler);
+                offset += tmp::take<related_symbol_group>(data + offset, bound - offset, handler);
                 if (offset - start < block) { offset = start + block; }
                 tmp::require(offset, bound);
             }
@@ -1851,9 +1788,9 @@ std::size_t parse_security_status_request_related_symbol_groups([[maybe_unused]]
     return offset;
 }
 
-// Security Status Request Security Groups: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
+// Requested Security Groups: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
 template <typename Handler>
-std::size_t parse_security_status_request_security_groups([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
+std::size_t parse_requested_security_groups([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
     std::size_t offset = 0;
     const std::size_t bound = length;
     [[maybe_unused]] const auto& group_size_ = tmp::read<group_size>(data + offset, bound - offset, handler); offset += group_size::size;
@@ -1863,7 +1800,7 @@ std::size_t parse_security_status_request_security_groups([[maybe_unused]] const
             {
                 const std::size_t block = static_cast<std::size_t>(tmp::rule(group_size_.template get<block_length>()));
                 const std::size_t start = offset;
-                offset += tmp::take<security_status_request_security_group>(data + offset, bound - offset, handler);
+                offset += tmp::take<requested_security_group>(data + offset, bound - offset, handler);
                 if (offset - start < block) { offset = start + block; }
                 tmp::require(offset, bound);
             }
@@ -1878,50 +1815,8 @@ std::size_t parse_security_status_request([[maybe_unused]] const std::byte* data
     std::size_t offset = 0;
     const std::size_t bound = length;
     [[maybe_unused]] const auto& security_status_request_section_1_ = tmp::read<security_status_request_section_1>(data + offset, bound - offset, handler); offset += security_status_request_section_1::size;
-    offset += parse_security_status_request_security_groups(data + offset, bound - offset, handler);
-    offset += parse_security_status_request_related_symbol_groups(data + offset, bound - offset, handler);
-    return offset;
-}
-
-// Security List Request Related Symbol Groups: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
-template <typename Handler>
-std::size_t parse_security_list_request_related_symbol_groups([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
-    std::size_t offset = 0;
-    const std::size_t bound = length;
-    [[maybe_unused]] const auto& group_size_ = tmp::read<group_size>(data + offset, bound - offset, handler); offset += group_size::size;
-    {
-        std::size_t count = static_cast<std::size_t>(tmp::rule(group_size_.template get<num_in_group>()));
-        while (count-- > 0) {
-            {
-                const std::size_t block = static_cast<std::size_t>(tmp::rule(group_size_.template get<block_length>()));
-                const std::size_t start = offset;
-                offset += tmp::take<security_list_request_related_symbol_group>(data + offset, bound - offset, handler);
-                if (offset - start < block) { offset = start + block; }
-                tmp::require(offset, bound);
-            }
-        }
-    }
-    return offset;
-}
-
-// Security List Request Security Groups: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
-template <typename Handler>
-std::size_t parse_security_list_request_security_groups([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
-    std::size_t offset = 0;
-    const std::size_t bound = length;
-    [[maybe_unused]] const auto& group_size_ = tmp::read<group_size>(data + offset, bound - offset, handler); offset += group_size::size;
-    {
-        std::size_t count = static_cast<std::size_t>(tmp::rule(group_size_.template get<num_in_group>()));
-        while (count-- > 0) {
-            {
-                const std::size_t block = static_cast<std::size_t>(tmp::rule(group_size_.template get<block_length>()));
-                const std::size_t start = offset;
-                offset += tmp::take<security_list_request_security_group>(data + offset, bound - offset, handler);
-                if (offset - start < block) { offset = start + block; }
-                tmp::require(offset, bound);
-            }
-        }
-    }
+    offset += parse_requested_security_groups(data + offset, bound - offset, handler);
+    offset += parse_related_symbol_groups(data + offset, bound - offset, handler);
     return offset;
 }
 
@@ -1931,50 +1826,8 @@ std::size_t parse_security_list_request([[maybe_unused]] const std::byte* data, 
     std::size_t offset = 0;
     const std::size_t bound = length;
     [[maybe_unused]] const auto& security_list_request_section_1_ = tmp::read<security_list_request_section_1>(data + offset, bound - offset, handler); offset += security_list_request_section_1::size;
-    offset += parse_security_list_request_security_groups(data + offset, bound - offset, handler);
-    offset += parse_security_list_request_related_symbol_groups(data + offset, bound - offset, handler);
-    return offset;
-}
-
-// Market Data Request Related Symbol Groups: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
-template <typename Handler>
-std::size_t parse_market_data_request_related_symbol_groups([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
-    std::size_t offset = 0;
-    const std::size_t bound = length;
-    [[maybe_unused]] const auto& group_size_ = tmp::read<group_size>(data + offset, bound - offset, handler); offset += group_size::size;
-    {
-        std::size_t count = static_cast<std::size_t>(tmp::rule(group_size_.template get<num_in_group>()));
-        while (count-- > 0) {
-            {
-                const std::size_t block = static_cast<std::size_t>(tmp::rule(group_size_.template get<block_length>()));
-                const std::size_t start = offset;
-                offset += tmp::take<market_data_request_related_symbol_group>(data + offset, bound - offset, handler);
-                if (offset - start < block) { offset = start + block; }
-                tmp::require(offset, bound);
-            }
-        }
-    }
-    return offset;
-}
-
-// Market Data Request Security Groups: read from the bytes at data, handing the handler each type laid over them; what it returns is the bytes it took
-template <typename Handler>
-std::size_t parse_market_data_request_security_groups([[maybe_unused]] const std::byte* data, [[maybe_unused]] std::size_t length, [[maybe_unused]] Handler& handler) {
-    std::size_t offset = 0;
-    const std::size_t bound = length;
-    [[maybe_unused]] const auto& group_size_ = tmp::read<group_size>(data + offset, bound - offset, handler); offset += group_size::size;
-    {
-        std::size_t count = static_cast<std::size_t>(tmp::rule(group_size_.template get<num_in_group>()));
-        while (count-- > 0) {
-            {
-                const std::size_t block = static_cast<std::size_t>(tmp::rule(group_size_.template get<block_length>()));
-                const std::size_t start = offset;
-                offset += tmp::take<market_data_request_security_group>(data + offset, bound - offset, handler);
-                if (offset - start < block) { offset = start + block; }
-                tmp::require(offset, bound);
-            }
-        }
-    }
+    offset += parse_requested_security_groups(data + offset, bound - offset, handler);
+    offset += parse_related_symbol_groups(data + offset, bound - offset, handler);
     return offset;
 }
 
@@ -1984,8 +1837,8 @@ std::size_t parse_market_data_request([[maybe_unused]] const std::byte* data, [[
     std::size_t offset = 0;
     const std::size_t bound = length;
     [[maybe_unused]] const auto& market_data_request_section_1_ = tmp::read<market_data_request_section_1>(data + offset, bound - offset, handler); offset += market_data_request_section_1::size;
-    offset += parse_market_data_request_security_groups(data + offset, bound - offset, handler);
-    offset += parse_market_data_request_related_symbol_groups(data + offset, bound - offset, handler);
+    offset += parse_requested_security_groups(data + offset, bound - offset, handler);
+    offset += parse_related_symbol_groups(data + offset, bound - offset, handler);
     return offset;
 }
 
@@ -2708,10 +2561,8 @@ struct Reader {
     std::size_t incremental_refresh_volume_group_index = 0;
     std::size_t related_sym_group_index = 0;
     std::size_t incremental_refresh_book_group_index = 0;
-    std::size_t incremental_refresh_book_order_id_group_index = 0;
     std::size_t incremental_refresh_order_book_group_index = 0;
     std::size_t incremental_refresh_trade_summary_group_index = 0;
-    std::size_t incremental_refresh_trade_summary_order_id_group_index = 0;
     std::size_t incremental_refresh_daily_statistics_group_index = 0;
     std::size_t incremental_refresh_limits_banding_group_index = 0;
     std::size_t incremental_refresh_session_statistics_group_index = 0;
@@ -2730,21 +2581,11 @@ struct Reader {
     std::size_t fx_lot_type_rules_group_index = 0;
     std::size_t trading_sessions_group_index = 0;
     std::size_t incremental_refresh_book_long_group_index = 0;
-    std::size_t incremental_refresh_book_long_order_id_group_index = 0;
     std::size_t incremental_refresh_trade_summary_long_group_index = 0;
-    std::size_t incremental_refresh_trade_summary_long_order_id_group_index = 0;
     std::size_t incremental_refresh_volume_long_group_index = 0;
     std::size_t incremental_refresh_session_statistics_long_group_index = 0;
-    std::size_t snapshotfull_refresh_tcp_long_group_index = 0;
-    std::size_t snapshot_full_refresh_long_group_index = 0;
-    std::size_t market_data_request_security_group_index = 0;
-    std::size_t market_data_request_related_symbol_group_index = 0;
     std::size_t request_ack_security_group_index = 0;
     std::size_t request_ack_related_symbol_group_index = 0;
-    std::size_t security_list_request_security_group_index = 0;
-    std::size_t security_list_request_related_symbol_group_index = 0;
-    std::size_t security_status_request_security_group_index = 0;
-    std::size_t security_status_request_related_symbol_group_index = 0;
 
     // a type this test prints no values of
     template <typename T>
@@ -2761,10 +2602,8 @@ struct Reader {
         incremental_refresh_volume_group_index = 0;
         related_sym_group_index = 0;
         incremental_refresh_book_group_index = 0;
-        incremental_refresh_book_order_id_group_index = 0;
         incremental_refresh_order_book_group_index = 0;
         incremental_refresh_trade_summary_group_index = 0;
-        incremental_refresh_trade_summary_order_id_group_index = 0;
         incremental_refresh_daily_statistics_group_index = 0;
         incremental_refresh_limits_banding_group_index = 0;
         incremental_refresh_session_statistics_group_index = 0;
@@ -2783,21 +2622,11 @@ struct Reader {
         fx_lot_type_rules_group_index = 0;
         trading_sessions_group_index = 0;
         incremental_refresh_book_long_group_index = 0;
-        incremental_refresh_book_long_order_id_group_index = 0;
         incremental_refresh_trade_summary_long_group_index = 0;
-        incremental_refresh_trade_summary_long_order_id_group_index = 0;
         incremental_refresh_volume_long_group_index = 0;
         incremental_refresh_session_statistics_long_group_index = 0;
-        snapshotfull_refresh_tcp_long_group_index = 0;
-        snapshot_full_refresh_long_group_index = 0;
-        market_data_request_security_group_index = 0;
-        market_data_request_related_symbol_group_index = 0;
         request_ack_security_group_index = 0;
         request_ack_related_symbol_group_index = 0;
-        security_list_request_security_group_index = 0;
-        security_list_request_related_symbol_group_index = 0;
-        security_status_request_security_group_index = 0;
-        security_status_request_related_symbol_group_index = 0;
         if constexpr (requires { header.template get<protocol::message_size>(); }) { checksum += bench::digest(header.template get<protocol::message_size>().value()); }
         if constexpr (requires { header.template get<protocol::simple_binary_header>().template get<protocol::block_length>(); }) { checksum += bench::digest(header.template get<protocol::simple_binary_header>().template get<protocol::block_length>().value()); }
         if constexpr (requires { header.template get<protocol::simple_binary_header>().template get<protocol::template_id>(); }) { checksum += bench::digest(header.template get<protocol::simple_binary_header>().template get<protocol::template_id>().value()); }
@@ -2929,15 +2758,6 @@ struct Reader {
         if constexpr (requires { read.template get<protocol::tradeable_size>(); }) { checksum += (static_cast<std::uint32_t>(read.template get<protocol::tradeable_size>().value()) != 0x7FFFFFFFU ? bench::digest(read.template get<protocol::tradeable_size>().value()) : std::uint64_t{0}); }
     }
 
-    void operator()(const protocol::incremental_refresh_book_order_id_group& read) {
-        checksum += incremental_refresh_book_order_id_group_index++;
-        if constexpr (requires { read.template get<protocol::order_id>(); }) { checksum += bench::digest(read.template get<protocol::order_id>().value()); }
-        if constexpr (requires { read.template get<protocol::md_order_priority_optional>(); }) { checksum += (static_cast<std::uint64_t>(read.template get<protocol::md_order_priority_optional>().value()) != 0x0FFFFFFFFFFFFFFFFULL ? bench::digest(read.template get<protocol::md_order_priority_optional>().value()) : std::uint64_t{0}); }
-        if constexpr (requires { read.template get<protocol::md_display_qty_optional>(); }) { checksum += (static_cast<std::uint32_t>(read.template get<protocol::md_display_qty_optional>().value()) != 0x7FFFFFFFU ? bench::digest(read.template get<protocol::md_display_qty_optional>().value()) : std::uint64_t{0}); }
-        if constexpr (requires { read.template get<protocol::reference_id>(); }) { checksum += (static_cast<std::uint8_t>(read.template get<protocol::reference_id>().value()) != 0x0FFU ? bench::digest(read.template get<protocol::reference_id>().value()) : std::uint64_t{0}); }
-        if constexpr (requires { read.template get<protocol::order_update_action>(); }) { checksum += bench::digest(read.template get<protocol::order_update_action>().value()); }
-    }
-
     void operator()(const protocol::md_incremental_refresh_order_book&) {
     }
 
@@ -2987,12 +2807,6 @@ struct Reader {
         if constexpr (requires { read.template get<protocol::aggressor_side>(); }) { checksum += (static_cast<std::uint8_t>(read.template get<protocol::aggressor_side>().value()) != 0x0FFU ? bench::digest(read.template get<protocol::aggressor_side>().value()) : std::uint64_t{0}); }
         if constexpr (requires { read.template get<protocol::md_update_action>(); }) { checksum += bench::digest(read.template get<protocol::md_update_action>().value()); }
         if constexpr (requires { read.template get<protocol::md_trade_entry_optional>(); }) { checksum += (static_cast<std::uint32_t>(read.template get<protocol::md_trade_entry_optional>().value()) != 0x0FFFFFFFFU ? bench::digest(read.template get<protocol::md_trade_entry_optional>().value()) : std::uint64_t{0}); }
-    }
-
-    void operator()(const protocol::incremental_refresh_trade_summary_order_id_group& read) {
-        checksum += incremental_refresh_trade_summary_order_id_group_index++;
-        if constexpr (requires { read.template get<protocol::order_id>(); }) { checksum += bench::digest(read.template get<protocol::order_id>().value()); }
-        if constexpr (requires { read.template get<protocol::last_qty>(); }) { checksum += bench::digest(read.template get<protocol::last_qty>().value()); }
     }
 
     void operator()(const protocol::md_incremental_refresh_daily_statistics&) {
@@ -3700,15 +3514,6 @@ struct Reader {
         if constexpr (requires { read.template get<protocol::md_entry_type_book>(); }) { checksum += bench::digest(read.template get<protocol::md_entry_type_book>().value()); }
     }
 
-    void operator()(const protocol::incremental_refresh_book_long_order_id_group& read) {
-        checksum += incremental_refresh_book_long_order_id_group_index++;
-        if constexpr (requires { read.template get<protocol::order_id>(); }) { checksum += bench::digest(read.template get<protocol::order_id>().value()); }
-        if constexpr (requires { read.template get<protocol::md_order_priority_optional>(); }) { checksum += (static_cast<std::uint64_t>(read.template get<protocol::md_order_priority_optional>().value()) != 0x0FFFFFFFFFFFFFFFFULL ? bench::digest(read.template get<protocol::md_order_priority_optional>().value()) : std::uint64_t{0}); }
-        if constexpr (requires { read.template get<protocol::md_display_qty_optional>(); }) { checksum += (static_cast<std::uint32_t>(read.template get<protocol::md_display_qty_optional>().value()) != 0x7FFFFFFFU ? bench::digest(read.template get<protocol::md_display_qty_optional>().value()) : std::uint64_t{0}); }
-        if constexpr (requires { read.template get<protocol::reference_id>(); }) { checksum += (static_cast<std::uint8_t>(read.template get<protocol::reference_id>().value()) != 0x0FFU ? bench::digest(read.template get<protocol::reference_id>().value()) : std::uint64_t{0}); }
-        if constexpr (requires { read.template get<protocol::order_update_action>(); }) { checksum += bench::digest(read.template get<protocol::order_update_action>().value()); }
-    }
-
     void operator()(const protocol::md_incremental_refresh_trade_summary_long_qty&) {
     }
 
@@ -3733,12 +3538,6 @@ struct Reader {
         if constexpr (requires { read.template get<protocol::md_trade_entry>(); }) { checksum += bench::digest(read.template get<protocol::md_trade_entry>().value()); }
         if constexpr (requires { read.template get<protocol::aggressor_side>(); }) { checksum += (static_cast<std::uint8_t>(read.template get<protocol::aggressor_side>().value()) != 0x0FFU ? bench::digest(read.template get<protocol::aggressor_side>().value()) : std::uint64_t{0}); }
         if constexpr (requires { read.template get<protocol::md_update_action>(); }) { checksum += bench::digest(read.template get<protocol::md_update_action>().value()); }
-    }
-
-    void operator()(const protocol::incremental_refresh_trade_summary_long_order_id_group& read) {
-        checksum += incremental_refresh_trade_summary_long_order_id_group_index++;
-        if constexpr (requires { read.template get<protocol::order_id>(); }) { checksum += bench::digest(read.template get<protocol::order_id>().value()); }
-        if constexpr (requires { read.template get<protocol::last_qty>(); }) { checksum += bench::digest(read.template get<protocol::last_qty>().value()); }
     }
 
     void operator()(const protocol::md_incremental_refresh_volume_long_qty&) {
@@ -3806,16 +3605,6 @@ struct Reader {
         if constexpr (requires { section.template get<protocol::max_price_variation>(); }) { checksum += (static_cast<std::uint64_t>(section.template get<protocol::max_price_variation>().value()) != 0x7FFFFFFFFFFFFFFFULL ? bench::digest(section.template get<protocol::max_price_variation>().value()) : std::uint64_t{0}); }
     }
 
-    void operator()(const protocol::snapshotfull_refresh_tcp_long_group& read) {
-        checksum += snapshotfull_refresh_tcp_long_group_index++;
-        if constexpr (requires { read.template get<protocol::md_entry_px_optional_ex>(); }) { checksum += (static_cast<std::uint64_t>(read.template get<protocol::md_entry_px_optional_ex>().value()) != 0x7FFFFFFFFFFFFFFFULL ? bench::digest(read.template get<protocol::md_entry_px_optional_ex>().value()) : std::uint64_t{0}); }
-        if constexpr (requires { read.template get<protocol::md_entry_size_optional>(); }) { checksum += (static_cast<std::uint64_t>(read.template get<protocol::md_entry_size_optional>().value()) != 0x0FFFFFFFFFFFFFFFFULL ? bench::digest(read.template get<protocol::md_entry_size_optional>().value()) : std::uint64_t{0}); }
-        if constexpr (requires { read.template get<protocol::number_of_orders_optional>(); }) { checksum += (static_cast<std::uint32_t>(read.template get<protocol::number_of_orders_optional>().value()) != 0x7FFFFFFFU ? bench::digest(read.template get<protocol::number_of_orders_optional>().value()) : std::uint64_t{0}); }
-        if constexpr (requires { read.template get<protocol::md_price_level_unsigned_optional>(); }) { checksum += (static_cast<std::uint8_t>(read.template get<protocol::md_price_level_unsigned_optional>().value()) != 0x0FFU ? bench::digest(read.template get<protocol::md_price_level_unsigned_optional>().value()) : std::uint64_t{0}); }
-        if constexpr (requires { read.template get<protocol::open_close_settl_flag>(); }) { checksum += (static_cast<std::uint8_t>(read.template get<protocol::open_close_settl_flag>().value()) != 0x0FFU ? bench::digest(read.template get<protocol::open_close_settl_flag>().value()) : std::uint64_t{0}); }
-        if constexpr (requires { read.template get<protocol::md_entry_type>(); }) { checksum += bench::digest(read.template get<protocol::md_entry_type>().value()); }
-    }
-
     void operator()(const protocol::snapshot_full_refresh_long_qty&) {
     }
 
@@ -3831,16 +3620,6 @@ struct Reader {
         if constexpr (requires { section.template get<protocol::high_limit_price>(); }) { checksum += (static_cast<std::uint64_t>(section.template get<protocol::high_limit_price>().value()) != 0x7FFFFFFFFFFFFFFFULL ? bench::digest(section.template get<protocol::high_limit_price>().value()) : std::uint64_t{0}); }
         if constexpr (requires { section.template get<protocol::low_limit_price>(); }) { checksum += (static_cast<std::uint64_t>(section.template get<protocol::low_limit_price>().value()) != 0x7FFFFFFFFFFFFFFFULL ? bench::digest(section.template get<protocol::low_limit_price>().value()) : std::uint64_t{0}); }
         if constexpr (requires { section.template get<protocol::max_price_variation>(); }) { checksum += (static_cast<std::uint64_t>(section.template get<protocol::max_price_variation>().value()) != 0x7FFFFFFFFFFFFFFFULL ? bench::digest(section.template get<protocol::max_price_variation>().value()) : std::uint64_t{0}); }
-    }
-
-    void operator()(const protocol::snapshot_full_refresh_long_group& read) {
-        checksum += snapshot_full_refresh_long_group_index++;
-        if constexpr (requires { read.template get<protocol::md_entry_px_optional_ex>(); }) { checksum += (static_cast<std::uint64_t>(read.template get<protocol::md_entry_px_optional_ex>().value()) != 0x7FFFFFFFFFFFFFFFULL ? bench::digest(read.template get<protocol::md_entry_px_optional_ex>().value()) : std::uint64_t{0}); }
-        if constexpr (requires { read.template get<protocol::md_entry_size_optional>(); }) { checksum += (static_cast<std::uint64_t>(read.template get<protocol::md_entry_size_optional>().value()) != 0x0FFFFFFFFFFFFFFFFULL ? bench::digest(read.template get<protocol::md_entry_size_optional>().value()) : std::uint64_t{0}); }
-        if constexpr (requires { read.template get<protocol::number_of_orders_optional>(); }) { checksum += (static_cast<std::uint32_t>(read.template get<protocol::number_of_orders_optional>().value()) != 0x7FFFFFFFU ? bench::digest(read.template get<protocol::number_of_orders_optional>().value()) : std::uint64_t{0}); }
-        if constexpr (requires { read.template get<protocol::md_price_level_unsigned_optional>(); }) { checksum += (static_cast<std::uint8_t>(read.template get<protocol::md_price_level_unsigned_optional>().value()) != 0x0FFU ? bench::digest(read.template get<protocol::md_price_level_unsigned_optional>().value()) : std::uint64_t{0}); }
-        if constexpr (requires { read.template get<protocol::open_close_settl_flag>(); }) { checksum += (static_cast<std::uint8_t>(read.template get<protocol::open_close_settl_flag>().value()) != 0x0FFU ? bench::digest(read.template get<protocol::open_close_settl_flag>().value()) : std::uint64_t{0}); }
-        if constexpr (requires { read.template get<protocol::md_entry_type>(); }) { checksum += bench::digest(read.template get<protocol::md_entry_type>().value()); }
     }
 
     void operator()(const protocol::negotiate& message) {
@@ -3880,16 +3659,6 @@ struct Reader {
         if constexpr (requires { section.template get<protocol::subscription_req_type>(); }) { checksum += bench::digest(section.template get<protocol::subscription_req_type>().value()); }
     }
 
-    void operator()(const protocol::market_data_request_security_group& read) {
-        checksum += market_data_request_security_group_index++;
-        if constexpr (requires { read.template get<protocol::security_group>(); }) { checksum += bench::digest(read.template get<protocol::security_group>().value()); }
-    }
-
-    void operator()(const protocol::market_data_request_related_symbol_group& read) {
-        checksum += market_data_request_related_symbol_group_index++;
-        if constexpr (requires { read.template get<protocol::security_id>(); }) { checksum += bench::digest(read.template get<protocol::security_id>().value()); }
-    }
-
     void operator()(const protocol::request_ack&) {
     }
 
@@ -3923,32 +3692,12 @@ struct Reader {
         if constexpr (requires { section.template get<protocol::subscription_req_type>(); }) { checksum += bench::digest(section.template get<protocol::subscription_req_type>().value()); }
     }
 
-    void operator()(const protocol::security_list_request_security_group& read) {
-        checksum += security_list_request_security_group_index++;
-        if constexpr (requires { read.template get<protocol::security_group>(); }) { checksum += bench::digest(read.template get<protocol::security_group>().value()); }
-    }
-
-    void operator()(const protocol::security_list_request_related_symbol_group& read) {
-        checksum += security_list_request_related_symbol_group_index++;
-        if constexpr (requires { read.template get<protocol::security_id>(); }) { checksum += bench::digest(read.template get<protocol::security_id>().value()); }
-    }
-
     void operator()(const protocol::security_status_request&) {
     }
 
     void operator()(const protocol::security_status_request_section_1& section) {
         if constexpr (requires { section.template get<protocol::md_req_id>(); }) { checksum += bench::digest(section.template get<protocol::md_req_id>().value()); }
         if constexpr (requires { section.template get<protocol::subscription_req_type>(); }) { checksum += bench::digest(section.template get<protocol::subscription_req_type>().value()); }
-    }
-
-    void operator()(const protocol::security_status_request_security_group& read) {
-        checksum += security_status_request_security_group_index++;
-        if constexpr (requires { read.template get<protocol::security_group>(); }) { checksum += bench::digest(read.template get<protocol::security_group>().value()); }
-    }
-
-    void operator()(const protocol::security_status_request_related_symbol_group& read) {
-        checksum += security_status_request_related_symbol_group_index++;
-        if constexpr (requires { read.template get<protocol::security_id>(); }) { checksum += bench::digest(read.template get<protocol::security_id>().value()); }
     }
 };
 

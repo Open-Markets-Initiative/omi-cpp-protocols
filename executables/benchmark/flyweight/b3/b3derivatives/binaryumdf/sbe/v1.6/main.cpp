@@ -48,7 +48,7 @@ struct Reader {
         checksum += bench::digest(message.next_seq_no());
     }
 
-    void on(const protocol::SecurityStatus3Message& message) {
+    void on(const protocol::SecurityStatusMessage& message) {
         checksum += index++;
         checksum += bench::digest(message.security_id());
         checksum += bench::digest(message.match_event_indicator().last_trade_msg());
@@ -67,7 +67,7 @@ struct Reader {
         checksum += (message.rpt_seq().has_value() ? bench::digest((*message.rpt_seq())) : std::uint64_t{0});
     }
 
-    void on(const protocol::SecurityGroupPhase10Message& message) {
+    void on(const protocol::SecurityGroupPhaseMessage& message) {
         checksum += index++;
         checksum += bench::digest(message.security_group());
         checksum += bench::digest(message.match_event_indicator().last_trade_msg());
@@ -146,7 +146,7 @@ struct Reader {
         checksum += (message.min_cross_qty().has_value() ? bench::digest((*message.min_cross_qty())) : std::uint64_t{0});
     }
 
-    void on(const protocol::News5Message& message) {
+    void on(const protocol::NewsMessage& message) {
         checksum += index++;
         checksum += (message.security_id_optional().has_value() ? bench::digest((*message.security_id_optional())) : std::uint64_t{0});
         checksum += bench::digest(message.match_event_indicator().last_trade_msg());
@@ -178,7 +178,7 @@ struct Reader {
         checksum += (message.md_entry_timestamp().has_value() ? bench::digest((*message.md_entry_timestamp())) : std::uint64_t{0});
     }
 
-    void on(const protocol::ChannelReset11Message& message) {
+    void on(const protocol::ChannelResetMessage& message) {
         checksum += index++;
         checksum += bench::digest(message.match_event_indicator().last_trade_msg());
         checksum += bench::digest(message.match_event_indicator().last_volume_msg());
@@ -190,7 +190,7 @@ struct Reader {
         checksum += (message.md_entry_timestamp().has_value() ? bench::digest((*message.md_entry_timestamp())) : std::uint64_t{0});
     }
 
-    void on(const protocol::OpeningPrice15Message& message) {
+    void on(const protocol::OpeningPriceMessage& message) {
         checksum += index++;
         checksum += bench::digest(message.security_id());
         checksum += bench::digest(message.match_event_indicator().last_trade_msg());
@@ -209,7 +209,7 @@ struct Reader {
         checksum += (message.rpt_seq().has_value() ? bench::digest((*message.rpt_seq())) : std::uint64_t{0});
     }
 
-    void on(const protocol::TheoreticalOpeningPrice16Message& message) {
+    void on(const protocol::TheoreticalOpeningPriceMessage& message) {
         checksum += index++;
         checksum += bench::digest(message.security_id());
         checksum += bench::digest(message.match_event_indicator().last_trade_msg());
@@ -227,7 +227,7 @@ struct Reader {
         checksum += (message.rpt_seq().has_value() ? bench::digest((*message.rpt_seq())) : std::uint64_t{0});
     }
 
-    void on(const protocol::ClosingPrice17Message& message) {
+    void on(const protocol::ClosingPriceMessage& message) {
         checksum += index++;
         checksum += bench::digest(message.security_id());
         checksum += bench::digest(message.match_event_indicator().last_trade_msg());
@@ -245,7 +245,7 @@ struct Reader {
         checksum += (message.rpt_seq().has_value() ? bench::digest((*message.rpt_seq())) : std::uint64_t{0});
     }
 
-    void on(const protocol::AuctionImbalance19Message& message) {
+    void on(const protocol::AuctionImbalanceMessage& message) {
         checksum += index++;
         checksum += bench::digest(message.security_id());
         checksum += bench::digest(message.match_event_indicator().last_trade_msg());
@@ -263,7 +263,7 @@ struct Reader {
         checksum += (message.rpt_seq().has_value() ? bench::digest((*message.rpt_seq())) : std::uint64_t{0});
     }
 
-    void on(const protocol::PriceBand20Message& message) {
+    void on(const protocol::DeprecatedPriceBandMessage& message) {
         checksum += index++;
         checksum += bench::digest(message.security_id());
         checksum += bench::digest(message.match_event_indicator().last_trade_msg());
@@ -283,7 +283,7 @@ struct Reader {
         checksum += (message.rpt_seq().has_value() ? bench::digest((*message.rpt_seq())) : std::uint64_t{0});
     }
 
-    void on(const protocol::QuantityBand21Message& message) {
+    void on(const protocol::QuantityBandMessage& message) {
         checksum += index++;
         checksum += bench::digest(message.security_id());
         checksum += bench::digest(message.match_event_indicator().last_trade_msg());
@@ -299,7 +299,7 @@ struct Reader {
         checksum += (message.rpt_seq().has_value() ? bench::digest((*message.rpt_seq())) : std::uint64_t{0});
     }
 
-    void on(const protocol::HighPrice24Message& message) {
+    void on(const protocol::HighPriceMessage& message) {
         checksum += index++;
         checksum += bench::digest(message.security_id());
         checksum += bench::digest(message.match_event_indicator().last_trade_msg());
@@ -316,7 +316,7 @@ struct Reader {
         checksum += (message.rpt_seq().has_value() ? bench::digest((*message.rpt_seq())) : std::uint64_t{0});
     }
 
-    void on(const protocol::LowPrice25Message& message) {
+    void on(const protocol::LowPriceMessage& message) {
         checksum += index++;
         checksum += bench::digest(message.security_id());
         checksum += bench::digest(message.match_event_indicator().last_trade_msg());
@@ -333,7 +333,7 @@ struct Reader {
         checksum += (message.rpt_seq().has_value() ? bench::digest((*message.rpt_seq())) : std::uint64_t{0});
     }
 
-    void on(const protocol::LastTradePrice27Message& message) {
+    void on(const protocol::LastTradePriceMessage& message) {
         checksum += index++;
         checksum += bench::digest(message.security_id());
         checksum += bench::digest(message.match_event_indicator().last_trade_msg());
@@ -364,7 +364,7 @@ struct Reader {
         checksum += (message.trd_sub_type().has_value() ? bench::digest((*message.trd_sub_type())) : std::uint64_t{0});
     }
 
-    void on(const protocol::SnapshotFullRefreshHeader30Message& message) {
+    void on(const protocol::SnapshotFullRefreshHeaderMessage& message) {
         checksum += index++;
         checksum += bench::digest(message.security_id());
         checksum += bench::digest(message.last_msg_seq_num_processed());
@@ -375,7 +375,7 @@ struct Reader {
         checksum += (message.last_rpt_seq().has_value() ? bench::digest((*message.last_rpt_seq())) : std::uint64_t{0});
     }
 
-    void on(const protocol::OrderMbO50Message& message) {
+    void on(const protocol::OrderMboMessage& message) {
         checksum += index++;
         checksum += bench::digest(message.security_id());
         checksum += bench::digest(message.match_event_indicator().last_trade_msg());
@@ -397,7 +397,7 @@ struct Reader {
         checksum += (message.md_entry_timestamp().has_value() ? bench::digest((*message.md_entry_timestamp())) : std::uint64_t{0});
     }
 
-    void on(const protocol::DeleteOrderMbO51Message& message) {
+    void on(const protocol::DeleteOrderMboMessage& message) {
         checksum += index++;
         checksum += bench::digest(message.security_id());
         checksum += bench::digest(message.match_event_indicator().last_trade_msg());
@@ -415,7 +415,7 @@ struct Reader {
         checksum += (message.rpt_seq().has_value() ? bench::digest((*message.rpt_seq())) : std::uint64_t{0});
     }
 
-    void on(const protocol::MassDeleteOrdersMbO52Message& message) {
+    void on(const protocol::MassDeleteOrdersMboMessage& message) {
         checksum += index++;
         checksum += bench::digest(message.security_id());
         checksum += bench::digest(message.match_event_indicator().last_trade_msg());
@@ -432,7 +432,7 @@ struct Reader {
         checksum += (message.rpt_seq().has_value() ? bench::digest((*message.rpt_seq())) : std::uint64_t{0});
     }
 
-    void on(const protocol::Trade53Message& message) {
+    void on(const protocol::TradeMessage& message) {
         checksum += index++;
         checksum += bench::digest(message.security_id());
         checksum += bench::digest(message.match_event_indicator().last_trade_msg());
@@ -461,7 +461,7 @@ struct Reader {
         checksum += (message.rpt_seq().has_value() ? bench::digest((*message.rpt_seq())) : std::uint64_t{0});
     }
 
-    void on(const protocol::ForwardTrade54Message& message) {
+    void on(const protocol::ForwardTradeMessage& message) {
         checksum += index++;
         checksum += bench::digest(message.security_id());
         checksum += bench::digest(message.match_event_indicator().last_trade_msg());
@@ -492,7 +492,7 @@ struct Reader {
         checksum += (message.trd_sub_type().has_value() ? bench::digest((*message.trd_sub_type())) : std::uint64_t{0});
     }
 
-    void on(const protocol::ExecutionSummary55Message& message) {
+    void on(const protocol::ExecutionSummaryMessage& message) {
         checksum += index++;
         checksum += bench::digest(message.security_id());
         checksum += bench::digest(message.aggressor_side());
@@ -505,7 +505,7 @@ struct Reader {
         checksum += (message.md_entry_timestamp().has_value() ? bench::digest((*message.md_entry_timestamp())) : std::uint64_t{0});
     }
 
-    void on(const protocol::ExecutionStatistics56Message& message) {
+    void on(const protocol::ExecutionStatisticsMessage& message) {
         checksum += index++;
         checksum += bench::digest(message.security_id());
         checksum += bench::digest(message.match_event_indicator().last_trade_msg());
@@ -525,7 +525,7 @@ struct Reader {
         checksum += (message.rpt_seq().has_value() ? bench::digest((*message.rpt_seq())) : std::uint64_t{0});
     }
 
-    void on(const protocol::TradeBust57Message& message) {
+    void on(const protocol::TradeBustMessage& message) {
         checksum += index++;
         checksum += bench::digest(message.security_id());
         checksum += bench::digest(message.match_event_indicator().last_trade_msg());
@@ -544,7 +544,7 @@ struct Reader {
         checksum += (message.rpt_seq().has_value() ? bench::digest((*message.rpt_seq())) : std::uint64_t{0});
     }
 
-    void on(const protocol::SnapshotFullRefreshOrdersMbO71Message& message) {
+    void on(const protocol::SnapshotFullRefreshOrdersMboMessage& message) {
         checksum += index++;
         checksum += bench::digest(message.security_id());
     }
